@@ -259,6 +259,57 @@
   .animate-sparkle {
     animation: sparkle-fade 2.5s ease-in-out infinite;
   }
+
+  /* Skeleton Shimmer Animation */
+  @keyframes skeleton-shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .skeleton-shimmer {
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+
+  /* Light mode skeleton block */
+  .skeleton-block {
+    background: linear-gradient(
+      90deg,
+      hsl(210 40% 93%) 0%,
+      hsl(210 40% 96%) 40%,
+      hsl(210 30% 98%) 50%,
+      hsl(210 40% 96%) 60%,
+      hsl(210 40% 93%) 100%
+    );
+  }
+
+  /* Dark mode skeleton block */
+  .dark .skeleton-block {
+    background: linear-gradient(
+      90deg,
+      hsl(217 33% 17%) 0%,
+      hsl(217 33% 22%) 40%,
+      hsl(217 25% 28%) 50%,
+      hsl(217 33% 22%) 60%,
+      hsl(217 33% 17%) 100%
+    );
+  }
+
+  /* Light mode skeleton card surface */
+  .skeleton-card {
+    background-color: hsl(210 40% 97%);
+    border-color: hsl(214 32% 91%);
+  }
+
+  /* Dark mode skeleton card surface */
+  .dark .skeleton-card {
+    background-color: hsl(222 47% 13%);
+    border-color: hsl(217 33% 20%);
+  }
 }
 
 /* Respect user preference for reduced motion - accessibility */
@@ -269,7 +320,8 @@
   .animate-float-delayed-2,
   .animate-scroll,
   .animate-bounce-slow,
-  .animate-line-sweep {
+  .animate-line-sweep,
+  .skeleton-shimmer {
     animation: none !important;
   }
 
