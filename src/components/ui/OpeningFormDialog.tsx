@@ -184,7 +184,7 @@ export function OpeningFormDialog() {
                         className="fixed inset-0 z-[201] flex items-start md:items-center justify-center p-3 md:p-4 pointer-events-none overflow-y-auto"
                     >
                         <div
-                            className="relative w-full max-w-lg bg-zinc-900 rounded-2xl shadow-2xl overflow-hidden pointer-events-auto my-4 md:my-0"
+                            className="relative w-full max-w-2xl bg-zinc-900 rounded-2xl shadow-2xl overflow-hidden pointer-events-auto my-4 md:my-0"
                             onClick={(e) => e.stopPropagation()}
                         >
                             {/* Close Button */}
@@ -198,7 +198,7 @@ export function OpeningFormDialog() {
                             </button>
 
                             {/* Scrollable Content */}
-                            <div className="max-h-[90vh] overflow-y-auto">
+                            <div className="max-h-[90vh] overflow-y-auto scrollbar-hide">
                                 {/* Header Banner */}
                                 <div className="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] px-6 pt-6 pb-5 text-center">
                                     <div className="inline-flex items-center gap-1.5 bg-[#f6c804]/20 text-[#f6c804] text-xs font-semibold px-3 py-1 rounded-full mb-3">

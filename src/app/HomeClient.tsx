@@ -13,6 +13,7 @@ import { colleges, companyInfo } from "@/lib/data";
 import testimonials from "@/data/testimonials.json";
 import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider";
 import { YouTubeVideo } from "@/lib/youtube";
+import { YouTubeSectionSkeleton } from "@/components/home/YouTubeSectionSkeleton";
 
 const YouTubeSection = lazy(() => import("@/components/home/YouTubeSection").then(mod => ({ default: mod.YouTubeSection })));
 
@@ -33,7 +34,57 @@ const staggerContainer = {
   }
 };
 
+const TopCollegesIcon = () => (
+  <div className="w-24 h-24 mb-6 animate-float flex items-center justify-center">
+    <svg width="96" height="96" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" className="w-24 h-24">
+      <defs>
+        <linearGradient id="goldGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style={{ stopColor: '#f6c804', stopOpacity: 1 }} />
+          <stop offset="100%" style={{ stopColor: '#ff9900', stopOpacity: 1 }} />
+        </linearGradient>
+      </defs>
+      <rect x="20" y="50" width="15" height="30" fill="url(#goldGradient1)" rx="2" className="transition-all duration-500 group-hover:translate-y-[-10px] group-hover:h-[40px]" />
+      <rect x="42.5" y="30" width="15" height="50" fill="url(#goldGradient1)" rx="2" className="transition-all duration-500 group-hover:translate-y-[-20px] group-hover:h-[70px]" />
+      <rect x="65" y="60" width="15" height="20" fill="url(#goldGradient1)" rx="2" className="transition-all duration-500 group-hover:translate-y-[-5px] group-hover:h-[25px]" />
+      <path d="M50 10L53 18H62L55 23L58 31L50 26L42 31L45 23L38 18H47L50 10Z" fill="#f6c804" className="origin-[50px_20px] transition-transform duration-700 group-hover:rotate-[360deg]" />
+    </svg>
+  </div>
+);
 
+const ExpertGuidanceIcon = () => (
+  <div className="w-24 h-24 mb-6 animate-float-delayed flex items-center justify-center">
+    <svg width="96" height="96" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" className="w-24 h-24">
+      <defs>
+        <linearGradient id="goldGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style={{ stopColor: '#f6c804', stopOpacity: 1 }} />
+          <stop offset="100%" style={{ stopColor: '#ff9900', stopOpacity: 1 }} />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="40" stroke="url(#goldGradient2)" strokeWidth="4" fill="none" strokeDasharray="10 5" className="origin-[50px_50px] transition-transform duration-[2000ms] group-hover:rotate-[180deg]" />
+      <path d="M50 20 L55 50 L50 80 L45 50 Z" fill="url(#goldGradient2)" className="origin-[50px_50px] transition-transform duration-700 group-hover:rotate-[45deg]" />
+      <circle cx="50" cy="50" r="5" fill="#f6c804" />
+    </svg>
+  </div>
+);
+
+const StudentCommunityIcon = () => (
+  <div className="w-24 h-24 mb-6 animate-float-delayed-2 flex items-center justify-center">
+    <svg width="96" height="96" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" className="w-24 h-24">
+      <defs>
+        <linearGradient id="goldGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style={{ stopColor: '#f6c804', stopOpacity: 1 }} />
+          <stop offset="100%" style={{ stopColor: '#ff9900', stopOpacity: 1 }} />
+        </linearGradient>
+      </defs>
+      <circle cx="35" cy="45" r="12" fill="url(#goldGradient3)" opacity="0.8" className="transition-transform duration-500 group-hover:scale-110 origin-[35px_45px]" />
+      <circle cx="65" cy="45" r="12" fill="url(#goldGradient3)" opacity="0.8" className="transition-transform duration-500 group-hover:scale-110 origin-[65px_45px]" />
+      <circle cx="50" cy="70" r="15" fill="url(#goldGradient3)" className="transition-transform duration-500 group-hover:scale-110 origin-[50px_70px]" />
+      <path d="M35 45 Q50 45 65 45" stroke="#f6c804" strokeWidth="2" fill="none" strokeDasharray="4 4" />
+      <path d="M35 45 Q42.5 57.5 50 70" stroke="#f6c804" strokeWidth="2" fill="none" strokeDasharray="4 4" />
+      <path d="M65 45 Q57.5 57.5 50 70" stroke="#f6c804" strokeWidth="2" fill="none" strokeDasharray="4 4" />
+    </svg>
+  </div>
+);
 
 interface HomeClientProps {
   recentVideos: YouTubeVideo[];
@@ -203,14 +254,17 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
         {/* Stats Section - REMOVED */}
 
         {/* Features Section */}
-        <section id="features-section" className="w-full py-20 md:py-32">
+        <section id="features-section" className="w-full py-12 md:py-20 relative overflow-hidden">
+          {/* Decorative background glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#f6c804]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
+          
           <LayoutContainer>
             <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               variants={staggerContainer}
-              className="text-center space-y-4 mb-16"
+              className="text-center space-y-4 mb-10"
             >
               <m.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
                 Why Choose <span className="gradient-text-yellow">Us?</span>
@@ -218,6 +272,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 We bridge the gap between students and their dream institutions.
               </m.p>
+              <m.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
             </m.div>
 
             <m.div
@@ -228,20 +283,22 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               className="grid gap-8 md:grid-cols-3"
             >
               {[
-                { icon: Building2, title: "Top Colleges", desc: "Access curated lists of the best institutions across Engineering, Management, and Medical streams." },
-                { icon: GraduationCap, title: "Expert Guidance", desc: "Get personalized counseling from industry experts to make informed career decisions." },
-                { icon: Users, title: "Student Community", desc: "Join thousands of students who have successfully navigated their admission journey with us." }
+                { icon: TopCollegesIcon, title: "Top Colleges", desc: "Access curated lists of the best institutions across Engineering, Management, and Medical streams." },
+                { icon: ExpertGuidanceIcon, title: "Expert Guidance", desc: "Get personalized counseling from industry experts to make informed career decisions." },
+                { icon: StudentCommunityIcon, title: "Student Community", desc: "Join thousands of students who have successfully navigated their admission journey with us." }
               ].map((feature, index) => (
                 <m.div
                   key={index}
                   variants={fadeInUp}
-                  className="flex flex-col items-center text-center p-8 rounded-3xl border border-border/50 bg-card/30 hover:border-[#f6c804]/50 hover:bg-card/50 hover:scale-105 transition-all duration-300 group"
+                  className="relative group overflow-hidden rounded-3xl border border-border/50 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-4 hover:shadow-2xl hover:shadow-[#f6c804]/5 hover:border-[#f6c804]/30 flex flex-col items-center text-center"
                 >
-                  <div className="p-4 bg-[#f6c804]/10 rounded-2xl mb-6 group-hover:bg-[#f6c804]/20 transition-colors">
-                    <feature.icon className="h-10 w-10 text-[#f6c804]" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.desc}</p>
+                  {/* Decorative background glow for card hover */}
+                  <div className="absolute -inset-px bg-gradient-to-br from-[#f6c804]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl -z-10" />
+                  
+                  <feature.icon />
+                  
+                  <h3 className="text-2xl font-bold mb-4 tracking-tight group-hover:text-[#f6c804] transition-colors duration-300">{feature.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-base">{feature.desc}</p>
                 </m.div>
               ))}
             </m.div>
@@ -249,14 +306,14 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
         </section>
 
         {/* Featured Colleges */}
-        <section id="colleges-section" className="w-full py-20 md:py-32 bg-card/20">
+        <section id="colleges-section" className="w-full py-12 md:py-20 bg-card/20">
           <LayoutContainer>
             <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               variants={staggerContainer}
-              className="text-center space-y-4 mb-16"
+              className="text-center space-y-4 mb-10"
             >
               <m.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
                 Featured <span className="gradient-text-yellow">Institutions</span>
@@ -264,6 +321,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Explore some of the top-ranked colleges partnering with us across India.
               </m.p>
+              <m.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
             </m.div>
 
             <m.div
@@ -274,10 +332,10 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
             >
               {featuredColleges.map((college, index) => (
-                <m.div key={college.id} variants={fadeInUp}>
-                  <Link href={`/colleges/${college.slug}`}>
-                    <div className="group relative overflow-hidden rounded-3xl border border-border/50 bg-card/50 p-3 transition-all duration-300 hover:border-[#f6c804]/50 hover:shadow-lg hover:scale-[1.02]">
-                      <div className="aspect-video w-full overflow-hidden rounded-2xl bg-muted relative">
+                <m.div key={college.id} variants={fadeInUp} className="h-full">
+                  <Link href={`/colleges/${college.slug}`} className="block h-full">
+                    <div className="group relative overflow-hidden rounded-3xl border border-border/50 bg-card/50 p-3 transition-all duration-300 hover:border-[#f6c804]/50 hover:shadow-lg hover:scale-[1.02] flex flex-col h-full">
+                      <div className="aspect-video w-full overflow-hidden rounded-2xl bg-muted relative shrink-0">
                         {college.imageUrl ? (
                           <Image
                             src={college.imageUrl}
@@ -295,17 +353,19 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                         {/* Overlay gradient on hover */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       </div>
-                      <div className="p-4">
-                        <h3 className="font-semibold text-lg group-hover:text-[#f6c804] transition-colors">{college.name}</h3>
-                        <p className="text-sm text-muted-foreground">{college.location}</p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {college.tags.slice(0, 2).map((tag) => (
-                            <span key={tag} className="px-3 py-1 bg-[#f6c804]/10 text-[#946f00] dark:text-[#f6c804] rounded-full text-xs font-medium">
-                              {tag}
-                            </span>
-                          ))}
+                      <div className="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                          <h3 className="font-semibold text-lg group-hover:text-[#f6c804] transition-colors">{college.name}</h3>
+                          <p className="text-sm text-muted-foreground">{college.location}</p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {college.tags.slice(0, 2).map((tag) => (
+                              <span key={tag} className="px-3 py-1 bg-[#f6c804]/10 text-[#946f00] dark:text-[#f6c804] rounded-full text-xs font-medium">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                        <div className="mt-4 flex items-center justify-between">
+                        <div className="mt-4 pt-4 border-t border-border/20 flex items-center justify-between">
                           <span className="text-sm font-medium">{college.fees}</span>
                           <span className="text-sm text-[#946f00] dark:text-[#f6c804]">⭐ {college.rating}</span>
                         </div>
@@ -321,29 +381,46 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4 }}
-              className="mt-12 flex justify-center"
+              className="mt-8 flex justify-center"
             >
               <Link href="/colleges" className="inline-flex items-center justify-center rounded-full px-8 hover:scale-105 transition-all duration-300 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-11 text-base">
-                View All {colleges.length} Colleges
+                View All 95+ Colleges
               </Link>
             </m.div>
           </LayoutContainer>
         </section>
 
         {/* Testimonials Section - Verified Students Feedback */}
-        <section id="testimonials-section" className="w-full py-20 md:py-32 overflow-hidden bg-muted/30">
+        <section id="testimonials-section" className="w-full py-12 md:py-20 overflow-hidden bg-muted/30">
           <LayoutContainer>
             <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               variants={staggerContainer}
-              className="text-center space-y-4 mb-16"
+              className="text-center space-y-4 mb-10"
             >
-              <m.div variants={fadeInUp}>
-                <span className="inline-flex items-center rounded-full border border-green-500/30 bg-green-500/10 px-4 py-1.5 text-sm font-medium text-green-600">
-                  <Users className="mr-2 h-4 w-4" /> Verified Students Feedback
-                </span>
+              <m.div variants={fadeInUp} className="flex justify-center">
+                <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-[#f6c804]/30 bg-[#f6c804]/5 backdrop-blur-md shadow-lg shadow-[#f6c804]/5 relative overflow-hidden group">
+                  <div className="relative w-5 h-5 shrink-0 flex items-center justify-center">
+                    {/* Animated Golden Seal SVG */}
+                    <svg className="w-full h-full" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      {/* Pulsing outer ring */}
+                      <circle className="animate-pulse-ring" cx="12" cy="12" opacity="0.4" r="9" stroke="#f6c804" strokeWidth="1"></circle>
+                      {/* Main seal circle */}
+                      <circle cx="12" cy="12" fill="#f6c804" fillOpacity="0.15" r="10" stroke="#f6c804" strokeWidth="1.5"></circle>
+                      {/* Animated Checkmark */}
+                      <path className="animate-draw-check" d="M7 12L10 15L17 8" stroke="#f6c804" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5"></path>
+                      {/* Sparkles */}
+                      <circle className="animate-sparkle" cx="19" cy="5" fill="#f6c804" r="1.2" style={{ animationDelay: "0.2s" }}></circle>
+                      <circle className="animate-sparkle" cx="4" cy="18" fill="#f6c804" r="0.9" style={{ animationDelay: "1.1s" }}></circle>
+                      <circle className="animate-sparkle" cx="20" cy="19" fill="#f6c804" r="0.9" style={{ animationDelay: "0.7s" }}></circle>
+                    </svg>
+                  </div>
+                  <span className="font-headline font-bold text-xs uppercase tracking-[0.15em] text-[#f6c804] whitespace-nowrap">
+                    Verified Student Feedback
+                  </span>
+                </div>
               </m.div>
               <m.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
                 Stories of <span className="gradient-text-yellow">Success</span>
@@ -351,6 +428,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Don&apos;t just take our word for it. Hear from the students we&apos;ve guided to their dream colleges.
               </m.p>
+              <m.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
             </m.div>
 
             {/* Marquee Animation Container */}
@@ -391,14 +469,14 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
         </section>
 
         {/* States Section */}
-        <section id="states-section" className="w-full py-20 md:py-32 bg-card/20">
+        <section id="states-section" className="w-full py-12 md:py-20 bg-card/20">
           <LayoutContainer>
             <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               variants={staggerContainer}
-              className="text-center space-y-4 mb-16"
+              className="text-center space-y-4 mb-10"
             >
               <m.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
                 States We <span className="gradient-text-yellow">Cover</span>
@@ -406,6 +484,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Direct B.Tech admissions available in top colleges across these states.
               </m.p>
+              <m.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
             </m.div>
 
             <m.div
@@ -432,14 +511,14 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
         </section>
 
         {/* YouTube Section */}
-        <Suspense fallback={<div className="py-24" />}>
+        <Suspense fallback={<YouTubeSectionSkeleton />}>
           <YouTubeSection recentVideos={recentVideos} popularVideos={popularVideos} />
         </Suspense>
 
         {/* CTA Section - Hero Style with Cursor Tracking */}
         <section
           id="cta-section"
-          className="relative w-full min-h-[70vh] flex items-center justify-center overflow-hidden"
+          className="relative w-full min-h-[60vh] flex items-center justify-center overflow-hidden"
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -490,7 +569,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="relative z-10 w-[90%] max-w-4xl mx-auto text-white"
           >
-            <div className="text-center space-y-6 py-12 md:py-16 px-4 md:px-0">
+            <div className="text-center space-y-6 py-10 md:py-12 px-4 md:px-0">
               <m.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -553,7 +632,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
         </section>
 
         {/* Scroll to Top Button */}
-        <div className="w-full py-12 flex justify-center bg-background">
+        <div className="w-full py-6 flex justify-center bg-background">
           <m.button
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1, y: [0, -10, 0] }}

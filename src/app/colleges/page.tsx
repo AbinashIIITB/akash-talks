@@ -37,10 +37,11 @@ export const metadata: Metadata = {
 
 import { Suspense } from "react";
 import CollegesPageClient from "./CollegesPageClient";
+import CollegesPageSkeleton from "@/components/colleges/CollegesPageSkeleton";
 
 export default function CollegesPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-background pt-24"><div className="text-center">Loading...</div></div>}>
+        <Suspense fallback={<CollegesPageSkeleton />}>
             <CollegesPageClient />
         </Suspense>
     );

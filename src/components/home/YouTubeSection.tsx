@@ -44,7 +44,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
 
     return (
         <>
-            <section id="youtube-section" className="w-full py-20 md:py-32">
+            <section id="youtube-section" className="w-full py-12 md:py-20">
                 <LayoutContainer>
                     {/* Header - matching other sections (no logo icon) */}
                     <motion.div
@@ -52,7 +52,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                         whileInView="visible"
                         viewport={{ once: true, margin: "-100px" }}
                         variants={staggerContainer}
-                        className="text-center space-y-4 mb-16"
+                        className="text-center space-y-4 mb-10"
                     >
                         <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
                             Latest from <span className="gradient-text-yellow">YouTube</span>
@@ -60,6 +60,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                         <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
                             Watch our latest videos for college reviews, exam tips, and admission guidance.
                         </motion.p>
+                        <motion.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
                     </motion.div>
 
                     {/* Tabs - styled to match site theme */}
@@ -67,7 +68,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="flex justify-center gap-4 mb-12"
+                        className="flex justify-center gap-4 mb-8"
                     >
                         <button
                             onClick={() => setActiveTab("recent")}
@@ -130,7 +131,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.4 }}
-                        className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
+                        className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
                     >
                         <a
                             href="https://www.youtube.com/@akash_talks"
