@@ -19,15 +19,27 @@ or higher, which is not free.
 **Not Azure Container Registry.** ACR has no free tier; Basic is ~$5/month
 (~$60/year, more than half the student credit). GHCR is free.
 
+**The Container Apps environment is shared, and its name is not fixed.** Azure
+caps this subscription at one Container Apps environment per region, so
+`scripts/azure-provision.sh` reuses whichever one already exists instead of
+creating its own (see `azure-provision.sh:117-126`). Today that is
+`mailhelper-env` in resource group **`mailhelper`** — note the app itself lives
+in `akash-talks-rg`, a different resource group, which Azure permits. Never
+hardcode the environment name in a command; resolve it by region with
+`az containerapp env list`, the way `azure-deploy.sh:18-20` does.
+
 **Scale-to-zero + ISR.** The Container Apps free grant covers roughly 200 of the
 ~730 hours in a month at 0.25 vCPU. Running always-on costs about $14/month
 (~$168/year), which exceeds the $100 credit. Instead the app runs with
 `minReplicas=0` and every page is prerendered with `revalidate = 3600`
 (set in `src/app/layout.tsx`), so almost no request needs live compute.
 
-Tradeoff: the first request after an idle period pays a cold start (~3–10 s).
-To remove it, set `MIN_REPLICAS=1` in `scripts/azure-deploy.sh` — no image
-rebuild required.
+Tradeoff: the first request after an idle period pays a cold start. Measured at
+**21.8 s** against the deployed app (warm requests are 0.26–0.58 s). Re-measure
+before the cutover: Vercel serves the domain today with no cold start, so a
+22-second first paint would be a visible regression. To remove it, set
+`MIN_REPLICAS=1` in `scripts/azure-deploy.sh` — no image rebuild required, but
+it costs ~$14/month, which the $100 student credit covers for about 7 months.
 
 **Supabase instead of Azure Postgres.** Azure's managed PostgreSQL free grant
 lasts 12 months and does not reset on student-subscription renewal (~$12–15/month
@@ -98,9 +110,12 @@ Step 4 must run before step 5 — otherwise the database keeps local image paths
 Container Apps issues free managed certificates for both apex and subdomains.
 
 ```bash
+# Resolve the environment by region — its name is not fixed (see above)
+ENV_ID=$(az containerapp env list \
+  --query "[?location=='Central India'] | [0].id" -o tsv)
+
 # apex (akashtalks.in) needs an A record + TXT asuid
-az containerapp env show -g akash-talks-rg -n akash-talks-env \
-  --query properties.staticIp -o tsv
+az containerapp env show --ids "$ENV_ID" --query properties.staticIp -o tsv
 az containerapp show -g akash-talks-rg -n akash-talks \
   --query properties.customDomainVerificationId -o tsv
 ```
@@ -109,7 +124,7 @@ DNS records:
 
 | Domain | Type | Host | Value |
 |---|---|---|---|
-| `akashtalks.in` | A | `@` | environment static IP |
+| `akashtalks.in` | A | `@` | environment static IP (currently `4.247.234.200`) |
 | `akashtalks.in` | TXT | `asuid` | verification code |
 | `www.akashtalks.in` | CNAME | `www` | the app's generated FQDN |
 | `www.akashtalks.in` | TXT | `asuid.www` | verification code |
@@ -119,11 +134,11 @@ Then bind (apex validates over HTTP, subdomain over CNAME):
 ```bash
 az containerapp hostname add    --hostname akashtalks.in     -g akash-talks-rg -n akash-talks
 az containerapp hostname bind   --hostname akashtalks.in     -g akash-talks-rg -n akash-talks \
-  --environment akash-talks-env --validation-method HTTP
+  --environment "$ENV_ID" --validation-method HTTP
 
 az containerapp hostname add    --hostname www.akashtalks.in -g akash-talks-rg -n akash-talks
 az containerapp hostname bind   --hostname www.akashtalks.in -g akash-talks-rg -n akash-talks \
-  --environment akash-talks-env --validation-method CNAME
+  --environment "$ENV_ID" --validation-method CNAME
 ```
 
 The CNAME must point **directly** at the app FQDN. Pointing it at Cloudflare or

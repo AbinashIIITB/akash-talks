@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS colleges (
   established            VARCHAR(10),
   description            TEXT,
   about                  TEXT,
-  image_url              TEXT,          -- Cloudflare R2 URL after migration
+  image_url              TEXT,          -- Azure Blob Storage URL after migration
   logo_url               TEXT,
   cover_url              TEXT,
   -- Scalar arrays & nested display data stored as JSONB
@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS testimonials (
   name        VARCHAR(255) NOT NULL,
   role        VARCHAR(255),
   message     TEXT         NOT NULL,
-  avatar_url  TEXT,                    -- Cloudflare R2 URL after migration
+  avatar_url  TEXT,                    -- Azure Blob Storage URL after migration
   sort_order  SMALLINT     NOT NULL DEFAULT 0,
   is_active   BOOLEAN      NOT NULL DEFAULT true,
   created_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW()
