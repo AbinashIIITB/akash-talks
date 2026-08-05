@@ -1,0 +1,19 @@
+{
+  "name": "akash-talks-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Azure Static Web Apps managed Functions: lead capture and college search.",
+  "main": "dist/functions/*.js",
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && node build.mjs",
+    "prestart": "npm run build",
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

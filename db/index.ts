@@ -31,8 +31,18 @@ const useSsl = !/sslmode=disable/.test(connectionString);
  * which would silently accept any certificate.
  * Cert: certs/supabase-prod-ca-2021.crt (valid to 2031).
  */
+// Resolution order matters. Inside an Azure Functions worker, process.cwd() is
+// not the app root, so a cwd-relative path is unreliable — PG_CA_CERT carries
+// the PEM inline instead. The certificate is Supabase's published public root,
+// so holding it in an app setting leaks nothing.
 const CA_PATH = process.env.PG_CA_CERT_PATH || join(process.cwd(), 'certs', 'supabase-prod-ca-2021.crt');
-const ca = useSsl && existsSync(CA_PATH) ? readFileSync(CA_PATH, 'utf8') : undefined;
+const ca = !useSsl
+  ? undefined
+  : process.env.PG_CA_CERT?.trim()
+    ? process.env.PG_CA_CERT.replace(/\\n/g, '\n')
+    : existsSync(CA_PATH)
+      ? readFileSync(CA_PATH, 'utf8')
+      : undefined;
 
 // `pg` parses sslmode out of the connection string and lets it override the ssl
 // option object, which would discard the pinned CA above. Strip it so the
