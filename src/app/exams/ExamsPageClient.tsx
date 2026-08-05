@@ -2,13 +2,16 @@
 
 import { motion } from "framer-motion";
 import { LayoutContainer } from "@/components/layout/LayoutContainer";
-import { exams } from "@/lib/data";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, ExternalLink, GraduationCap } from "lucide-react";
 import Link from "next/link";
 
-export default function ExamsPageClient() {
+interface ExamsPageClientProps {
+    initialExams: any[];
+}
+
+export default function ExamsPageClient({ initialExams }: ExamsPageClientProps) {
     return (
         <div className="min-h-screen bg-background pt-24 pb-12">
             <LayoutContainer>
@@ -25,7 +28,7 @@ export default function ExamsPageClient() {
                     </div>
 
                     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {exams.map((exam, index) => (
+                        {initialExams.map((exam, index) => (
                             <motion.div
                                 key={exam.id}
                                 initial={{ opacity: 0, y: 20 }}

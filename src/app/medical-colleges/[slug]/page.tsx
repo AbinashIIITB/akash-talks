@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Image from "next/image";
 
-import { medicalColleges } from "@/lib/data";
+import { getMedicalCollegeBySlug, getAllMedicalCollegeSlugs } from "@/lib/queries/medicalColleges";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CollegeEnquiryForm } from "@/components/ui/CollegeEnquiryForm";
@@ -22,7 +22,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const resolvedParams = await params;
-    const college = medicalColleges.find((c) => c.slug === resolvedParams.slug);
+    const college = await getMedicalCollegeBySlug(resolvedParams.slug);
 
     if (!college) {
         return { title: "College Not Found" };
@@ -60,14 +60,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-    return medicalColleges.map((college) => ({
+    const slugs = await getAllMedicalCollegeSlugs();
+    return slugs.map((college: any) => ({
         slug: college.slug,
     }));
 }
 
 export default async function MedicalCollegeDetailPage({ params }: PageProps) {
     const resolvedParams = await params;
-    const college = medicalColleges.find((c) => c.slug === resolvedParams.slug);
+    const college = await getMedicalCollegeBySlug(resolvedParams.slug);
 
     if (!college) {
         notFound();

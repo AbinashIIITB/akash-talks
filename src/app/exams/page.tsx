@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { getExams } from "@/lib/queries/exams";
+import ExamsPageClient from "./ExamsPageClient";
 
 export const metadata: Metadata = {
     title: "Engineering Entrance Exams 2026 - WBJEE, BITSAT, COMEDK, MHT-CET",
@@ -34,4 +36,7 @@ export const metadata: Metadata = {
     },
 };
 
-export { default } from "./ExamsPageClient";
+export default async function ExamsPage() {
+    const exams = await getExams();
+    return <ExamsPageClient initialExams={exams} />;
+}

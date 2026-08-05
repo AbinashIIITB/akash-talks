@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { appendToGoogleSheet } from '@/lib/google-sheets';
 import { sendEmailNotification, sendTelegramNotification } from '@/lib/notifications';
+import { insertContactSubmission } from '@/lib/queries/contact';
 
 export async function POST(request: NextRequest) {
     try {
@@ -36,18 +37,25 @@ export async function POST(request: NextRequest) {
             appendToGoogleSheet(formData),
             sendEmailNotification(formData),
             sendTelegramNotification(formData),
+            insertContactSubmission({
+                name: `${formData.firstName} ${formData.lastName}`.trim(),
+                email: formData.email,
+                phone: formData.phone,
+                message: formData.message,
+                collegeInterest: formData.interestedCollege,
+            }),
         ]);
 
         // Log any failures
         results.forEach((result, index) => {
             if (result.status === 'rejected') {
-                const operations = ['Google Sheets', 'Email', 'Telegram'];
+                const operations = ['Google Sheets', 'Email', 'Telegram', 'PostgreSQL'];
                 console.error(`${operations[index]} operation failed:`, result.reason);
             }
         });
 
-        // Check if Google Sheets succeeded
-        if (results[0].status === 'rejected') {
+        // Check if Google Sheets or PostgreSQL succeeded
+        if (results[0].status === 'rejected' && results[3].status === 'rejected') {
             return NextResponse.json(
                 { error: 'Failed to save your submission. Please try again.' },
                 { status: 500 }

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
-import { colleges } from "@/lib/data";
+import { getCollegeBySlug, getAllCollegeSlugs, getColleges } from "@/lib/queries/colleges";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ImageGallery } from "@/components/ui/image-gallery";
@@ -28,7 +28,7 @@ interface PageProps {
 // Dynamic metadata generation for SEO
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const resolvedParams = await params;
-    const college = colleges.find((c) => c.slug === resolvedParams.slug);
+    const college = await getCollegeBySlug(resolvedParams.slug);
 
     if (!college) {
         return {
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         `${college.name} placements`,
         `${college.name} cutoff`,
         `${college.name} reviews`,
-        ...college.courses.map(c => `${c} in ${college.location}`),
+        ...college.courses.map((c: string) => `${c} in ${college.location}`),
         `engineering colleges in ${college.state}`,
         `B.Tech admission ${college.location}`,
         college.location,
@@ -87,7 +87,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 // JSON-LD Structured Data Component
-function CollegeJsonLd({ college }: { college: typeof colleges[0] }) {
+function CollegeJsonLd({ college }: { college: any }) {
     const educationalOrgSchema = {
         "@context": "https://schema.org",
         "@type": "EducationalOrganization",
@@ -113,7 +113,7 @@ function CollegeJsonLd({ college }: { college: typeof colleges[0] }) {
     const faqSchema = college.faqs && college.faqs.length > 0 ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": college.faqs.map(faq => ({
+        "mainEntity": college.faqs.map((faq: any) => ({
             "@type": "Question",
             "name": faq.question,
             "acceptedAnswer": {
@@ -170,11 +170,16 @@ function CollegeJsonLd({ college }: { college: typeof colleges[0] }) {
 
 export default async function CollegeDetailPage(props: PageProps) {
     const params = await props.params;
-    const college = colleges.find((c) => c.slug === params.slug);
+    const college = await getCollegeBySlug(params.slug);
 
     if (!college) {
         notFound();
     }
+
+    const allRelatedColleges = await getColleges({ state: college.state });
+    const relatedColleges = allRelatedColleges
+        .filter((c: any) => c.slug !== college.slug)
+        .slice(0, 4);
 
     // Build dynamic sections based on available data - using iconName strings for Client Component
     const allSections = [
@@ -656,7 +661,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                         )}
 
                         {/* Compare */}
-                        {college.compare && (
+                        {college.compare && college.compare.length > 0 && (
                             <>
                                 <section id="compare" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
@@ -668,10 +673,10 @@ export default async function CollegeDetailPage(props: PageProps) {
                                                 <tr>
                                                     <th className="px-4 py-3 text-left text-sm font-semibold">Parameter</th>
                                                     <th className="px-4 py-3 text-left text-sm font-semibold text-[#f6c804]">{college.name.split(' ')[0]}</th>
-                                                    {college.compare[0].competitor1 && (
+                                                    {college.compare[0]?.competitor1 && (
                                                         <th className="px-4 py-3 text-left text-sm font-semibold text-muted-foreground">Competitor 1</th>
                                                     )}
-                                                    {college.compare[0].competitor2 && (
+                                                    {college.compare[0]?.competitor2 && (
                                                         <th className="px-4 py-3 text-left text-sm font-semibold text-muted-foreground">Competitor 2</th>
                                                     )}
                                                 </tr>
@@ -784,16 +789,11 @@ export default async function CollegeDetailPage(props: PageProps) {
             </div>
 
             {/* Related Colleges - Internal linking for SEO */}
-            {(() => {
-                const relatedColleges = colleges
-                    .filter(c => c.state === college.state && c.slug !== college.slug)
-                    .slice(0, 4);
-                if (relatedColleges.length === 0) return null;
-                return (
-                    <div className="w-full px-4 md:px-8 py-12">
+            {relatedColleges.length > 0 && (
+                <div className="w-full px-4 md:px-8 py-12">
                         <h2 className="text-2xl font-bold mb-6">Related Colleges in {college.state}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                            {relatedColleges.map((rc) => (
+                            {relatedColleges.map((rc: any) => (
                                 <a
                                     key={rc.slug}
                                     href={`/colleges/${rc.slug}`}
@@ -805,16 +805,16 @@ export default async function CollegeDetailPage(props: PageProps) {
                                 </a>
                             ))}
                         </div>
-                    </div>
-                );
-            })()}
+                </div>
+            )}
 
         </div>
     );
 }
 
 export async function generateStaticParams() {
-    return colleges.map((college) => ({
+    const slugs = await getAllCollegeSlugs();
+    return slugs.map((college: any) => ({
         slug: college.slug,
     }));
 }

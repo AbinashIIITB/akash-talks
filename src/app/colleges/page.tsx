@@ -38,11 +38,21 @@ export const metadata: Metadata = {
 import { Suspense } from "react";
 import CollegesPageClient from "./CollegesPageClient";
 import CollegesPageSkeleton from "@/components/colleges/CollegesPageSkeleton";
+import { getColleges } from "@/lib/queries/colleges";
+import { getMedicalColleges } from "@/lib/queries/medicalColleges";
 
-export default function CollegesPage() {
+export default async function CollegesPage() {
+    const [engineeringColleges, medicalColleges] = await Promise.all([
+        getColleges(),
+        getMedicalColleges(),
+    ]);
+
     return (
         <Suspense fallback={<CollegesPageSkeleton />}>
-            <CollegesPageClient />
+            <CollegesPageClient
+                initialColleges={engineeringColleges}
+                initialMedicalColleges={medicalColleges}
+            />
         </Suspense>
     );
 }

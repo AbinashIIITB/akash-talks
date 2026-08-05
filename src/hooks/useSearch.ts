@@ -4,13 +4,23 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 
 // Import data
-import collegesData from "@/data/colleges.json"
-import { medicalColleges } from "@/lib/data"
 import examsData from "@/data/exams.json"
 
 // Types
-export type CollegeItem = typeof collegesData[number]
-export type MedicalCollegeItem = typeof medicalColleges[number]
+export type CollegeItem = {
+    id: string | number;
+    name: string;
+    location: string;
+    imageUrl?: string;
+    link?: string;
+}
+export type MedicalCollegeItem = {
+    id: string | number;
+    name: string;
+    location: string;
+    slug: string;
+    imageUrl?: string;
+}
 export type ExamItem = typeof examsData[number]
 
 export type SearchResult =
@@ -24,7 +34,7 @@ export interface UseSearchOptions {
     maxExams?: number
 }
 
-export function useSearch(query: string, options: UseSearchOptions = {}) {
+export function useSearch(queryStr: string, options: UseSearchOptions = {}) {
     const {
         maxColleges = 4,
         maxMedicalColleges = 4,
@@ -35,35 +45,62 @@ export function useSearch(query: string, options: UseSearchOptions = {}) {
     const [isLoading, setIsLoading] = React.useState(false)
 
     React.useEffect(() => {
-        if (!query.trim()) {
+        const trimmed = queryStr.trim();
+        if (trimmed.length < 2) {
             setResults([])
             return
         }
 
         setIsLoading(true)
-        const lowerQuery = query.toLowerCase()
+        const controller = new AbortController()
 
-        // Filter Engineering Colleges
-        const matchedColleges = collegesData
-            .filter(c => c.name.toLowerCase().includes(lowerQuery) || c.location.toLowerCase().includes(lowerQuery))
-            .slice(0, maxColleges)
-            .map(c => ({ type: 'college' as const, item: c }))
+        fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, { signal: controller.signal })
+            .then((res) => res.json())
+            .then((data) => {
+                const matchedColleges = (data.colleges || [])
+                    .slice(0, maxColleges)
+                    .map((c: any) => ({
+                        type: 'college' as const,
+                        item: {
+                            id: c.id,
+                            name: c.name,
+                            location: c.location,
+                            imageUrl: c.imageUrl,
+                            link: `/colleges/${c.slug}`,
+                        },
+                    }))
 
-        // Filter Medical Colleges
-        const matchedMedicalColleges = medicalColleges
-            .filter((c: MedicalCollegeItem) => c.name.toLowerCase().includes(lowerQuery) || c.location.toLowerCase().includes(lowerQuery))
-            .slice(0, maxMedicalColleges)
-            .map((c: MedicalCollegeItem) => ({ type: 'medical' as const, item: c }))
+                const matchedMedicalColleges = (data.medicalColleges || [])
+                    .slice(0, maxMedicalColleges)
+                    .map((c: any) => ({
+                        type: 'medical' as const,
+                        item: {
+                            id: c.id,
+                            name: c.name,
+                            location: c.location,
+                            slug: c.slug,
+                            imageUrl: c.imageUrl,
+                        },
+                    }))
 
-        // Filter Exams
-        const matchedExams = examsData
-            .filter(e => e.title.toLowerCase().includes(lowerQuery))
-            .slice(0, maxExams)
-            .map(e => ({ type: 'exam' as const, item: e }))
+                // Filter Exams client-side from static JSON
+                const matchedExams = examsData
+                    .filter((e) => e.title.toLowerCase().includes(trimmed.toLowerCase()))
+                    .slice(0, maxExams)
+                    .map((e) => ({ type: 'exam' as const, item: e }))
 
-        setResults([...matchedColleges, ...matchedMedicalColleges, ...matchedExams])
-        setIsLoading(false)
-    }, [query, maxColleges, maxMedicalColleges, maxExams])
+                setResults([...matchedColleges, ...matchedMedicalColleges, ...matchedExams])
+                setIsLoading(false)
+            })
+            .catch((err) => {
+                if (err.name !== 'AbortError') {
+                    console.error('Search error:', err)
+                    setIsLoading(false)
+                }
+            })
+
+        return () => controller.abort()
+    }, [queryStr, maxColleges, maxMedicalColleges, maxExams])
 
     return { results, isLoading }
 }

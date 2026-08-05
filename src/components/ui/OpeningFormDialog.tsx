@@ -9,58 +9,18 @@ import {
     MessageCircle, Search, Building2, ChevronDown, ArrowRight
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { colleges, medicalColleges } from '@/lib/data';
+import type { CollegeOption, TopCollege } from '@/lib/queries/picker';
+import { TAG_BY_SLUG } from '@/lib/featuredColleges';
 import { trackConversion } from '@/lib/gtag';
-
-// Top 6 popular colleges for the card section
-const TOP_COLLEGES = [
-    {
-        slug: 'institute-of-engineering-management-kolkata',
-        name: 'Institute of Engineering & Management',
-        location: 'Salt Lake, Kolkata',
-        imageUrl: '/images/colleges/iem-salt-lake.jpg',
-        tag: 'Top Ranked',
-    },
-    {
-        slug: 'techno-india-salt-lake',
-        name: 'Techno India Main Salt Lake',
-        location: 'Salt Lake, Kolkata',
-        imageUrl: '/images/colleges/techno-india-salt-lake.png',
-        tag: 'Affordable',
-    },
-    {
-        slug: 'haldia-institute-of-technology',
-        name: 'Haldia Institute of Technology',
-        location: 'Haldia, West Bengal',
-        imageUrl: '/images/colleges/haldia-institute-of-technology.jpg',
-        tag: 'Core Placements',
-    },
-    {
-        slug: 'rcc-institute-of-information-technology',
-        name: 'RCC Institute of Information Technology',
-        location: 'Kolkata, West Bengal',
-        imageUrl: '/images/colleges/rcc-institute-of-information-technology.png',
-        tag: 'Semi-Government',
-    },
-    {
-        slug: 'jis-college-of-engineering',
-        name: 'JIS College of Engineering',
-        location: 'Kalyani, West Bengal',
-        imageUrl: '/images/colleges/jis-college-of-engineering.jpg',
-        tag: 'Autonomous',
-    },
-    {
-        slug: 'heritage-institute-of-technology',
-        name: 'Heritage Institute of Technology',
-        location: 'Kolkata, West Bengal',
-        imageUrl: '/images/colleges/heritage-institute-of-technology.png',
-        tag: 'Top Ranked',
-    },
-];
 
 type CollegeFilter = 'all' | 'engineering' | 'medical';
 
-export function OpeningFormDialog() {
+type OpeningFormDialogProps = {
+    collegeOptions: CollegeOption[];
+    topColleges: TopCollege[];
+};
+
+export function OpeningFormDialog({ collegeOptions, topColleges }: OpeningFormDialogProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState({
         fullName: '',
@@ -88,28 +48,13 @@ export function OpeningFormDialog() {
         }
     }, []);
 
-    // Build combined college list keeping their original order from data.ts
-    const allColleges = useMemo(() => {
-        const engg = colleges.map(c => ({
-            name: c.name,
-            type: 'engineering' as const,
-            reviews: c.reviews,
-        }));
-        const med = medicalColleges.map(c => ({
-            name: c.name,
-            type: 'medical' as const,
-            reviews: c.reviews,
-        }));
-        return [...engg, ...med];
-    }, []);
-
     const filteredColleges = useMemo(() => {
-        return allColleges.filter(c => {
+        return collegeOptions.filter(c => {
             const matchesFilter = collegeFilter === 'all' || c.type === collegeFilter;
             const matchesSearch = c.name.toLowerCase().includes(collegeSearch.toLowerCase());
             return matchesFilter && matchesSearch;
         });
-    }, [allColleges, collegeFilter, collegeSearch]);
+    }, [collegeOptions, collegeFilter, collegeSearch]);
 
     const handleClose = () => {
         if (!isSubmitting) {
@@ -412,7 +357,7 @@ export function OpeningFormDialog() {
                                                     Get admission into top colleges
                                                 </h3>
                                                 <div className="grid grid-cols-3 gap-2">
-                                                    {TOP_COLLEGES.map((college) => (
+                                                    {topColleges.map((college) => (
                                                         <Link
                                                             key={college.slug}
                                                             href={`/colleges/${college.slug}`}
@@ -420,20 +365,22 @@ export function OpeningFormDialog() {
                                                             className="group block rounded-lg border border-zinc-700 overflow-hidden hover:border-[#f6c804]/50 hover:shadow-md transition-all duration-200"
                                                         >
                                                             <div className="relative aspect-[4/3] bg-zinc-800">
-                                                                <Image
-                                                                    src={college.imageUrl}
-                                                                    alt={college.name}
-                                                                    fill
-                                                                    sizes="120px"
-                                                                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                                                                />
+                                                                {college.imageUrl && (
+                                                                    <Image
+                                                                        src={college.imageUrl}
+                                                                        alt={college.name}
+                                                                        fill
+                                                                        sizes="120px"
+                                                                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                                                                    />
+                                                                )}
                                                             </div>
                                                             <div className="p-1.5">
                                                                 <p className="text-[10px] font-semibold leading-tight text-zinc-200 line-clamp-2 group-hover:text-[#f6c804] transition-colors">
                                                                     {college.name}
                                                                 </p>
                                                                 <span className="inline-block mt-0.5 text-[8px] px-1.5 py-0.5 bg-[#f6c804]/10 text-[#f6c804] rounded-full font-medium">
-                                                                    {college.tag}
+                                                                    {TAG_BY_SLUG.get(college.slug)}
                                                                 </span>
                                                             </div>
                                                         </Link>

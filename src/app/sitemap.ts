@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next'
-import { colleges, medicalColleges } from '@/lib/data'
-import { exams } from '@/lib/examData'
+import { getAllCollegeSlugs } from '@/lib/queries/colleges'
+import { getAllMedicalCollegeSlugs } from '@/lib/queries/medicalColleges'
+import { getAllExamSlugs } from '@/lib/queries/exams'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://www.akashtalks.in'
     // Use a stable date to avoid confusing Google with constantly changing lastModified
     // Update this date when you make meaningful content changes
@@ -42,8 +43,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
     ]
 
+    const [collegeSlugs, medicalCollegeSlugs, examSlugs] = await Promise.all([
+        getAllCollegeSlugs(),
+        getAllMedicalCollegeSlugs(),
+        getAllExamSlugs(),
+    ]);
+
     // Dynamic engineering college pages
-    const collegePages: MetadataRoute.Sitemap = colleges.map((college) => ({
+    const collegePages: MetadataRoute.Sitemap = collegeSlugs.map((college) => ({
         url: `${baseUrl}/colleges/${college.slug}`,
         lastModified: currentDate,
         changeFrequency: 'weekly' as const,
@@ -51,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
 
     // Dynamic medical college pages
-    const medicalCollegePages: MetadataRoute.Sitemap = medicalColleges.map((college) => ({
+    const medicalCollegePages: MetadataRoute.Sitemap = medicalCollegeSlugs.map((college) => ({
         url: `${baseUrl}/medical-colleges/${college.slug}`,
         lastModified: currentDate,
         changeFrequency: 'weekly' as const,
@@ -59,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
 
     // Dynamic exam pages
-    const examPages: MetadataRoute.Sitemap = exams.map((exam) => ({
+    const examPages: MetadataRoute.Sitemap = examSlugs.map((exam) => ({
         url: `${baseUrl}/exams/${exam.slug}`,
         lastModified: currentDate,
         changeFrequency: 'weekly' as const,

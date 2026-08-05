@@ -6,11 +6,17 @@ import { MapPin, ArrowRight, GraduationCap, Stethoscope, Building2 } from "lucid
 import Link from "next/link"
 import Image from "next/image"
 import { useSearchParams } from "next/navigation";
-import { colleges as engineeringColleges, medicalColleges } from "@/lib/data"
-
 type CollegeType = "Engineering" | "Medical" | "All";
 
-export default function CollegesPageClient() {
+interface CollegesPageClientProps {
+    initialColleges: any[];
+    initialMedicalColleges: any[];
+}
+
+export default function CollegesPageClient({
+    initialColleges,
+    initialMedicalColleges,
+}: CollegesPageClientProps) {
     const searchParams = useSearchParams();
     const initialType = (searchParams.get("type") as CollegeType) || "Engineering";
     const initialState = searchParams.get("state") || "All";
@@ -22,14 +28,14 @@ export default function CollegesPageClient() {
     const currentData = useMemo(() => {
         if (collegeType === "All") {
             return [
-                ...engineeringColleges.map((c: any) => ({ ...c, _category: "Engineering" as const })),
-                ...medicalColleges.map((c: any) => ({ ...c, _category: "Medical" as const }))
+                ...initialColleges.map((c: any) => ({ ...c, _category: "Engineering" as const })),
+                ...initialMedicalColleges.map((c: any) => ({ ...c, _category: "Medical" as const }))
             ];
         }
         return collegeType === "Engineering"
-            ? engineeringColleges.map((c: any) => ({ ...c, _category: "Engineering" as const }))
-            : medicalColleges.map((c: any) => ({ ...c, _category: "Medical" as const }));
-    }, [collegeType]);
+            ? initialColleges.map((c: any) => ({ ...c, _category: "Engineering" as const }))
+            : initialMedicalColleges.map((c: any) => ({ ...c, _category: "Medical" as const }));
+    }, [collegeType, initialColleges, initialMedicalColleges]);
 
     // Extract unique states from the current data
     const states = useMemo(() => {

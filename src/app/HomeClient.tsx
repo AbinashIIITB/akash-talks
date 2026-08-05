@@ -9,8 +9,7 @@ import { Button } from "@/components/ui/button";
 import { MagneticWrapper } from "@/components/ui/magnetic-wrapper";
 import { LayoutContainer } from "@/components/layout/LayoutContainer";
 import { ArrowRight, Building2, GraduationCap, Users, Phone, ChevronDown, Shield, Award, MapPin, Mail } from "lucide-react";
-import { colleges, companyInfo } from "@/lib/data";
-import testimonials from "@/data/testimonials.json";
+import { companyInfo, College } from "@/lib/data";
 import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider";
 import { YouTubeVideo } from "@/lib/youtube";
 import { YouTubeSectionSkeleton } from "@/components/home/YouTubeSectionSkeleton";
@@ -89,10 +88,17 @@ const StudentCommunityIcon = () => (
 interface HomeClientProps {
   recentVideos: YouTubeVideo[];
   popularVideos: YouTubeVideo[];
+  initialColleges: College[];
+  initialTestimonials: any[];
 }
 
-export default function HomeClient({ recentVideos, popularVideos }: HomeClientProps) {
-  const featuredColleges = colleges.slice(0, 6);
+export default function HomeClient({
+  recentVideos,
+  popularVideos,
+  initialColleges,
+  initialTestimonials,
+}: HomeClientProps) {
+  const featuredColleges = initialColleges.slice(0, 6);
   const [imageLoaded, setImageLoaded] = useState(false);
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -434,7 +440,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
             {/* Marquee Animation Container */}
             <div className="relative w-full overflow-hidden mask-linear-fade">
               <div className="flex gap-6 animate-scroll hover:[animation-play-state:paused] w-max">
-                {[...testimonials, ...testimonials].map((testimonial, index) => (
+                {[...initialTestimonials, ...initialTestimonials].map((testimonial, index) => (
                   <div
                     key={`${testimonial.id}-${index}`}
                     className="w-[350px] md:w-[400px] flex-shrink-0 p-6 rounded-3xl border border-border/50 bg-card shadow-sm hover:shadow-xl hover:border-[#f6c804]/30 hover:scale-[1.02] transition-all duration-300"

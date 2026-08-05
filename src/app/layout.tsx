@@ -100,17 +100,35 @@ import { ThemeTransitionProvider } from "@/components/providers/theme-transition
 import { CounsellingDialogProvider } from "@/components/providers/CounsellingDialogProvider";
 import { CounsellingDialog } from "@/components/ui/CounsellingDialog";
 import { OpeningFormDialog } from "@/components/ui/OpeningFormDialog";
+import { FEATURED_COLLEGES } from "@/lib/featuredColleges";
+import { getCollegeOptions, getCollegesBySlugs } from "@/lib/queries/picker";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 
 // ... existing imports
 
-export default function RootLayout({
+/**
+ * App-wide ISR default: pages are prerendered at build and regenerated in the
+ * background at most once an hour. College/exam data changes rarely, so this
+ * keeps the container off the critical path for almost every request — which is
+ * what makes scale-to-zero on Azure Container Apps affordable.
+ * Individual routes can opt out with their own `revalidate`/`dynamic` export.
+ */
+export const revalidate = 3600;
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Data for the opening enquiry dialog. Fetched here in the server layout so the
+  // client bundle never has to ship the full college dataset.
+  const [collegeOptions, topColleges] = await Promise.all([
+    getCollegeOptions(),
+    getCollegesBySlugs(FEATURED_COLLEGES.map((c) => c.slug)),
+  ]);
+
   // JSON-LD Structured Data for Organization and WebSite
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -209,7 +227,10 @@ export default function RootLayout({
                 <Footer />
                 <FloatingContact />
                 <CounsellingDialog />
-                <OpeningFormDialog />
+                <OpeningFormDialog
+                  collegeOptions={collegeOptions}
+                  topColleges={topColleges}
+                />
                 <Analytics />
               </div>
             </CounsellingDialogProvider>

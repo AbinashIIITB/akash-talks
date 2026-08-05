@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { exams } from "@/lib/data";
+import { getExamBySlug, getAllExamSlugs, getExams } from "@/lib/queries/exams";
 import ExamDetailContent from "./ExamDetailContent";
+import { Exam } from "@/lib/data";
 
 // Dynamic metadata generation for SEO
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const resolvedParams = await params;
-    const exam = exams.find((e) => e.slug === resolvedParams.slug);
+    const exam = await getExamBySlug(resolvedParams.slug);
 
     if (!exam) {
         return {
@@ -57,8 +58,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 // SSG: Only allow known slugs, return 404 for others
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-    return exams.map((exam) => ({
+export async function generateStaticParams() {
+    const slugs = await getAllExamSlugs();
+    return slugs.map((exam: any) => ({
         slug: exam.slug,
     }));
 }
@@ -71,7 +73,7 @@ interface PageProps {
 }
 
 // JSON-LD Structured Data for Exam
-function ExamJsonLd({ exam }: { exam: typeof exams[0] }) {
+function ExamJsonLd({ exam }: { exam: Exam }) {
     const articleSchema = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -148,11 +150,14 @@ function ExamJsonLd({ exam }: { exam: typeof exams[0] }) {
 
 export default async function ExamDetailPage(props: PageProps) {
     const params = await props.params;
-    const exam = exams.find((e) => e.slug === params.slug);
+    const exam = await getExamBySlug(params.slug);
 
     if (!exam) {
         notFound();
     }
+
+    const allExams = await getExams();
+    const relatedExams = allExams.filter((e: any) => e.slug !== exam.slug).slice(0, 4);
 
     return (
         <>
@@ -160,28 +165,24 @@ export default async function ExamDetailPage(props: PageProps) {
             <ExamDetailContent exam={exam} />
 
             {/* Related Exams - Internal linking for SEO */}
-            {(() => {
-                const relatedExams = exams.filter(e => e.slug !== exam.slug).slice(0, 4);
-                if (relatedExams.length === 0) return null;
-                return (
-                    <div className="w-full px-4 md:px-8 py-12">
-                        <h2 className="text-2xl font-bold mb-6">Other Exams You Should Know About</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                            {relatedExams.map((re) => (
-                                <a
-                                    key={re.slug}
-                                    href={`/exams/${re.slug}`}
-                                    className="block p-4 border rounded-xl bg-card hover:border-[#f6c804]/50 hover:shadow-md transition-all"
-                                >
-                                    <h3 className="font-semibold text-sm mb-1">{re.name}</h3>
-                                    <p className="text-xs text-muted-foreground line-clamp-2">{re.fullName}</p>
-                                    <p className="text-xs text-[#f6c804] mt-2">View Details →</p>
-                                </a>
-                            ))}
-                        </div>
+            {relatedExams.length > 0 && (
+                <div className="w-full px-4 md:px-8 py-12">
+                    <h2 className="text-2xl font-bold mb-6">Other Exams You Should Know About</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {relatedExams.map((re: any) => (
+                            <a
+                                key={re.slug}
+                                href={`/exams/${re.slug}`}
+                                className="block p-4 border rounded-xl bg-card hover:border-[#f6c804]/50 hover:shadow-md transition-all"
+                            >
+                                <h3 className="font-semibold text-sm mb-1">{re.name}</h3>
+                                <p className="text-xs text-muted-foreground line-clamp-2">{re.fullName}</p>
+                                <p className="text-xs text-[#f6c804] mt-2">View Details →</p>
+                            </a>
+                        ))}
                     </div>
-                );
-            })()}
+                </div>
+            )}
         </>
     );
 }
