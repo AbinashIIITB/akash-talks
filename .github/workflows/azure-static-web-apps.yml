@@ -1,0 +1,64 @@
+name: Deploy to Azure Static Web Apps
+
+# The site is a static export, so publishing content means rebuilding. Pushing
+# to master redeploys; the scheduled run exists because the YouTube feed on the
+# homepage is fetched at build time and would otherwise freeze until the next
+# code change.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    # 02:30 UTC = 08:00 IST daily
+    - cron: "30 2 * * *"
+
+concurrency:
+  group: swa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Name is load-bearing: the SWA CLI and the Azure portal both look for a job
+  # called build_and_deploy_job when they parse this file.
+  build_and_deploy_job:
+    runs-on: ubuntu-latest
+    name: Build and Deploy
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Pages are prerendered from PostgreSQL, so the build needs database
+      # access. PG_POOL_MAX=1 keeps the parallel prerender workers under
+      # Supabase's 15-client session-pooler limit.
+      - name: Build static export
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PG_CA_CERT: ${{ secrets.PG_CA_CERT }}
+          PG_POOL_MAX: "1"
+          NEXT_PUBLIC_BLOB_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_BLOB_PUBLIC_URL }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+        run: npm run build
+
+      - name: Build API functions
+        run: npm ci && npm run build
+        working-directory: api
+
+      - name: Deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          # Pre-built: skip Oryx, which would otherwise try to build the app
+          # itself and fail without the database env vars above.
+          skip_app_build: true
+          skip_api_build: true
+          app_location: out
+          api_location: api
+          output_location: ""
