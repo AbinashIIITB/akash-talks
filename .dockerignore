@@ -14,3 +14,10 @@ npm-debug.log*
 docker/
 README.md
 tsconfig.tsbuildinfo
+
+# Source images for scripts/migrate-images.ts. All 90 files were uploaded to
+# Azure Blob Storage and the database stores blob URLs, so nothing is served
+# from here at runtime — but COPY /app/public would still bake in 44 MB and pay
+# for it on every cold-start image pull. Root-level assets (logo.webp,
+# college.webp, footer-logo.webp) ARE served locally and must stay.
+public/images

@@ -23,6 +23,22 @@ const nextConfig: NextConfig = {
   // project's relative path (.next/standalone/Downloads/akash-talks/server.js),
   // which breaks the Dockerfile's COPY and CMD paths.
   outputFileTracingRoot: path.join(__dirname),
+  // Trim dead weight from .next/standalone. Every byte here is pulled on each
+  // Container Apps cold start (the app runs at minReplicas=0), and the image
+  // pull measured 10 s of a 19.4 s cold start.
+  //
+  //  - typescript (19 MB) is only needed to compile this .ts config at build time.
+  //  - @img/*-linux-x64 are the glibc libvips builds (16 MB). The runtime image is
+  //    node:22-alpine, which is musl, so sharp always loads the linuxmusl variant
+  //    and these can never be dlopen'd. Both the binding and its libvips are
+  //    excluded together so neither is left referencing a missing half.
+  outputFileTracingExcludes: {
+    "*": [
+      "node_modules/typescript/**",
+      "node_modules/@img/sharp-libvips-linux-x64/**",
+      "node_modules/@img/sharp-linux-x64/**",
+    ],
+  },
   // SEO: Consistent URL format (no trailing slashes)
   trailingSlash: false,
   // SEO: Redirect non-www to www for domain consolidation
