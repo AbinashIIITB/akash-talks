@@ -109,13 +109,11 @@ import Script from "next/script";
 // ... existing imports
 
 /**
- * App-wide ISR default: pages are prerendered at build and regenerated in the
- * background at most once an hour. College/exam data changes rarely, so this
- * keeps the container off the critical path for almost every request — which is
- * what makes scale-to-zero on Azure Container Apps affordable.
- * Individual routes can opt out with their own `revalidate`/`dynamic` export.
+ * Every page is generated once at build time and served as a static file from
+ * the Static Web Apps CDN — there is no server to revalidate against, so ISR
+ * does not apply. College/exam data changes rarely; publishing a change means
+ * rebuilding and redeploying, which is already how content went live.
  */
-export const revalidate = 3600;
 
 export default async function RootLayout({
   children,

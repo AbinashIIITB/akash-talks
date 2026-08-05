@@ -46,7 +46,9 @@ function walk(dir: string): string[] {
 }
 
 async function run() {
-  const imagesDir = path.join(PUBLIC_DIR, 'images');
+  // Source images live outside public/ so the static export doesn't ship 44 MB
+  // of originals that are only ever served from Blob Storage.
+  const imagesDir = path.join(process.cwd(), 'assets-source-images');
   if (!existsSync(imagesDir)) {
     console.error(`❌ Images directory does not exist at: ${imagesDir}`);
     process.exit(1);

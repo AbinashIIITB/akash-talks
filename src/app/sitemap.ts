@@ -1,4 +1,8 @@
 import { MetadataRoute } from 'next'
+
+// Static export has no server to regenerate metadata routes, so this must be
+// emitted once at build time. Content changes go live via a rebuild.
+export const dynamic = 'force-static'
 import { getAllCollegeSlugs } from '@/lib/queries/colleges'
 import { getAllMedicalCollegeSlugs } from '@/lib/queries/medicalColleges'
 import { getAllExamSlugs } from '@/lib/queries/exams'

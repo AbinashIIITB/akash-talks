@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import path from "path";
 
 // Azure Blob Storage host that serves college/exam imagery. Read from env so the
 // storage account can differ per environment without a code change.
@@ -15,43 +14,18 @@ const getBlobHostname = () => {
 };
 
 const nextConfig: NextConfig = {
-  // Emit a self-contained server bundle so the Docker image for Azure Container
-  // Apps stays small and doesn't need node_modules at runtime.
-  output: "standalone",
-  // Without this, Next walks up and picks a parent directory containing another
-  // lockfile as the workspace root, and nests the standalone output under the
-  // project's relative path (.next/standalone/Downloads/akash-talks/server.js),
-  // which breaks the Dockerfile's COPY and CMD paths.
-  outputFileTracingRoot: path.join(__dirname),
-  // Trim dead weight from .next/standalone. Every byte here is pulled on each
-  // Container Apps cold start (the app runs at minReplicas=0), and the image
-  // pull measured 10 s of a 19.4 s cold start.
-  //
-  //  - typescript (19 MB) is only needed to compile this .ts config at build time.
-  //  - @img/*-linux-x64 are the glibc libvips builds (16 MB). The runtime image is
-  //    node:22-alpine, which is musl, so sharp always loads the linuxmusl variant
-  //    and these can never be dlopen'd. Both the binding and its libvips are
-  //    excluded together so neither is left referencing a missing half.
-  outputFileTracingExcludes: {
-    "*": [
-      "node_modules/typescript/**",
-      "node_modules/@img/sharp-libvips-linux-x64/**",
-      "node_modules/@img/sharp-linux-x64/**",
-    ],
-  },
+  // Emit a fully static site: every page is prerendered at build time and served
+  // from the Static Web Apps CDN, so there is no server, no cold start, and no
+  // compute cost. Publishing content means rebuilding.
+  output: "export",
   // SEO: Consistent URL format (no trailing slashes)
   trailingSlash: false,
-  // SEO: Redirect non-www to www for domain consolidation
-  async redirects() {
-    return [
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'akashtalks.in' }],
-        destination: 'https://www.akashtalks.in/:path*',
-        permanent: true,
-      },
-    ];
-  },
+  // NOTE: the non-www -> www redirect that used to live here has been removed.
+  // `redirects()` requires a server and is silently ignored by `output: export`
+  // (Next warns: "rewrites, redirects, and headers are not applied when
+  // exporting"). Because it is host-based rather than path-based, it also cannot
+  // move into staticwebapp.config.json, whose route rules match paths only.
+  // It has to be handled at the DNS/registrar layer — see DEPLOYMENT.md.
   // Image optimization for faster loading
   images: {
     remotePatterns: [
@@ -69,6 +43,11 @@ const nextConfig: NextConfig = {
       },
       ...getBlobHostname(),
     ],
+    // Static export ships to a CDN with no Next image optimizer behind it, so
+    // /_next/image URLs would 404. Serve the blob originals directly instead —
+    // which is why scripts/migrate-images.ts resizes and re-encodes to WebP at
+    // upload time rather than relying on on-demand optimization.
+    unoptimized: true,
     // Use modern formats for smaller file sizes
     formats: ["image/avif", "image/webp"],
     // Define device sizes for responsive images
