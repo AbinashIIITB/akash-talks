@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     openGraph: {
         title: "About Us - Akash Talks",
         description: "India's trusted educational consultancy for B.Tech and MBA admissions.",
-        url: "https://www.akashtalks.in/about",
+        url: "https://akashtalks.in/about",
         siteName: "Akash Talks",
         locale: "en_IN",
         type: "website",
     },
     alternates: {
-        canonical: "https://www.akashtalks.in/about",
+        canonical: "https://akashtalks.in/about",
     },
 };
 

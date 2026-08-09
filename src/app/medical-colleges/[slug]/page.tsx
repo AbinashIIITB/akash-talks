@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         openGraph: {
             title,
             description,
-            url: `https://www.akashtalks.in/medical-colleges/${college.slug}`,
+            url: `https://akashtalks.in/medical-colleges/${college.slug}`,
             siteName: "Akash Talks",
             locale: "en_IN",
             type: "website",
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             ] : undefined,
         },
         alternates: {
-            canonical: `https://www.akashtalks.in/medical-colleges/${college.slug}`,
+            canonical: `https://akashtalks.in/medical-colleges/${college.slug}`,
         },
     };
 }

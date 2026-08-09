@@ -8,7 +8,7 @@ import { getAllMedicalCollegeSlugs } from '@/lib/queries/medicalColleges'
 import { getAllExamSlugs } from '@/lib/queries/exams'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = 'https://www.akashtalks.in'
+    const baseUrl = 'https://akashtalks.in'
     // Use a stable date to avoid confusing Google with constantly changing lastModified
     // Update this date when you make meaningful content changes
     const currentDate = new Date('2026-02-10')

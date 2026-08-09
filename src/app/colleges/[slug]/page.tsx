@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         openGraph: {
             title,
             description,
-            url: `https://www.akashtalks.in/colleges/${college.slug}`,
+            url: `https://akashtalks.in/colleges/${college.slug}`,
             siteName: "Akash Talks",
             locale: "en_IN",
             type: "website",
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             images: college.imageUrl ? [college.imageUrl] : undefined,
         },
         alternates: {
-            canonical: `https://www.akashtalks.in/colleges/${college.slug}`,
+            canonical: `https://akashtalks.in/colleges/${college.slug}`,
         },
     };
 }
@@ -131,19 +131,19 @@ function CollegeJsonLd({ college }: { college: any }) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://www.akashtalks.in"
+                "item": "https://akashtalks.in"
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Colleges",
-                "item": "https://www.akashtalks.in/colleges"
+                "item": "https://akashtalks.in/colleges"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
                 "name": college.name,
-                "item": `https://www.akashtalks.in/colleges/${college.slug}`
+                "item": `https://akashtalks.in/colleges/${college.slug}`
             }
         ]
     };

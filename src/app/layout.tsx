@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 const siteConfig = {
   name: "Akash Talks",
-  url: "https://www.akashtalks.in",
+  url: "https://akashtalks.in",
   description: "Get direct B.Tech, MBA & Medical admission guidance in top colleges of West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand & Odisha. Expert counseling for WBJEE, COMEDK, MHT-CET, NEET with 28+ partner colleges.",
   keywords: [
     // High-intent commercial keywords
@@ -132,8 +132,8 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": ["Organization", "EducationalOrganization"],
     "name": "Akash Talks",
-    "url": "https://www.akashtalks.in",
-    "logo": "https://www.akashtalks.in/logo.png",
+    "url": "https://akashtalks.in",
+    "logo": "https://akashtalks.in/logo.png",
     "description": "Premier educational guidance and college admission consulting service in India. Expert counseling for B.Tech, MBA, and Medical admissions across West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand & Odisha.",
     "address": {
       "@type": "PostalAddress",
@@ -170,10 +170,10 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Akash Talks",
-    "url": "https://www.akashtalks.in",
+    "url": "https://akashtalks.in",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://www.akashtalks.in/colleges?q={search_term_string}",
+      "target": "https://akashtalks.in/colleges?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

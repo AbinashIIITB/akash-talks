@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         openGraph: {
             title,
             description,
-            url: `https://www.akashtalks.in/exams/${exam.slug}`,
+            url: `https://akashtalks.in/exams/${exam.slug}`,
             siteName: "Akash Talks",
             locale: "en_IN",
             type: "article",
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             description,
         },
         alternates: {
-            canonical: `https://www.akashtalks.in/exams/${exam.slug}`,
+            canonical: `https://akashtalks.in/exams/${exam.slug}`,
         },
     };
 }
@@ -86,7 +86,7 @@ function ExamJsonLd({ exam }: { exam: Exam }) {
         "publisher": {
             "@type": "Organization",
             "name": "Akash Talks",
-            "url": "https://www.akashtalks.in"
+            "url": "https://akashtalks.in"
         },
     };
 
@@ -111,19 +111,19 @@ function ExamJsonLd({ exam }: { exam: Exam }) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://www.akashtalks.in"
+                "item": "https://akashtalks.in"
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Exams",
-                "item": "https://www.akashtalks.in/exams"
+                "item": "https://akashtalks.in/exams"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
                 "name": exam.name,
-                "item": `https://www.akashtalks.in/exams/${exam.slug}`
+                "item": `https://akashtalks.in/exams/${exam.slug}`
             }
         ]
     };

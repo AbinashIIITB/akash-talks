@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Top Engineering Colleges for B.Tech Admission 2026",
         description: "Explore 28+ top engineering colleges with fees, placements, and direct admission guidance.",
-        url: "https://www.akashtalks.in/colleges",
+        url: "https://akashtalks.in/colleges",
         siteName: "Akash Talks",
         locale: "en_IN",
         type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         description: "Explore 28+ top engineering colleges with fees, placements, and direct admission guidance.",
     },
     alternates: {
-        canonical: "https://www.akashtalks.in/colleges",
+        canonical: "https://akashtalks.in/colleges",
     },
 };
 

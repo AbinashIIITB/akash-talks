@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Contact Us - Akash Talks",
         description: "Get in touch with our expert counselors for personalized guidance.",
-        url: "https://www.akashtalks.in/contact",
+        url: "https://akashtalks.in/contact",
         siteName: "Akash Talks",
         locale: "en_IN",
         type: "website",
     },
     alternates: {
-        canonical: "https://www.akashtalks.in/contact",
+        canonical: "https://akashtalks.in/contact",
     },
 };
 

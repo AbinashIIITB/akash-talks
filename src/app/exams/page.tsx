@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Engineering Entrance Exams 2026 - Complete Guide",
         description: "Get exam dates, eligibility, and application details for WBJEE, BITSAT, COMEDK, and more.",
-        url: "https://www.akashtalks.in/exams",
+        url: "https://akashtalks.in/exams",
         siteName: "Akash Talks",
         locale: "en_IN",
         type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         description: "Get exam dates, eligibility, and application details for WBJEE, BITSAT, COMEDK, and more.",
     },
     alternates: {
-        canonical: "https://www.akashtalks.in/exams",
+        canonical: "https://akashtalks.in/exams",
     },
 };
 
