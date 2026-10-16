@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
-import Image from "next/image";
 
 import { medicalColleges } from "@/lib/data";
+import { entityMetadata, medicalSeo } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CollegeEnquiryForm } from "@/components/ui/CollegeEnquiryForm";
@@ -20,7 +20,7 @@ interface PageProps {
     }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps) {
     const resolvedParams = await params;
     const college = medicalColleges.find((c) => c.slug === resolvedParams.slug);
 
@@ -28,32 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         return { title: "College Not Found" };
     }
 
-    const title = `${college.name} - MBBS Admission, Fees, NEET Cutoff 2026`;
-    const description = `Get MBBS admission in ${college.name}, ${college.location}. MQ Fees: ${college.mqFees.total}. NEET Cutoff available. Apply through Akash Talks for expert guidance.`;
-
-    return {
-        title,
-        description,
-        openGraph: {
-            title,
-            description,
-            url: `https://www.akashtalks.in/medical-colleges/${college.slug}`,
-            siteName: "Akash Talks",
-            locale: "en_IN",
-            type: "website",
-            images: college.imageUrl ? [
-                {
-                    url: college.imageUrl,
-                    width: 1200,
-                    height: 630,
-                    alt: college.name,
-                },
-            ] : undefined,
-        },
-        alternates: {
-            canonical: `https://www.akashtalks.in/medical-colleges/${college.slug}`,
-        },
-    };
+    return entityMetadata(medicalSeo(college));
 }
 
 // SSG: Only allow known slugs, return 404 for others
@@ -94,8 +69,16 @@ export default async function MedicalCollegeDetailPage({ params }: PageProps) {
 
     const sections = allSections.filter(s => s.available).map(({ available, ...rest }) => rest);
 
+    const relatedColleges = medicalColleges
+        .filter((item) => item.state === college.state && item.slug !== college.slug)
+        .slice(0, 4);
+
     return (
         <div className="min-h-screen bg-background pb-20">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalSeo(college).jsonLd) }}
+            />
             {/* Hero Section - Premium Medical Theme Design */}
             <div className="relative h-[400px] w-full bg-slate-800 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-teal-900/80 via-slate-900/70 to-slate-900/90 z-10" />
@@ -142,6 +125,11 @@ export default async function MedicalCollegeDetailPage({ params }: PageProps) {
             </div>
 
             <div className="container mx-auto px-4 md:px-6 lg:px-8 xl:px-12 mt-8">
+                <Breadcrumbs items={[
+                    { name: "Home", href: "/" },
+                    { name: "Colleges", href: "/colleges" },
+                    { name: college.name },
+                ]} />
                 {/* Mobile TOC - Floating button with drawer */}
                 <FloatingMobileTOC sections={sections} className="lg:hidden" />
 
@@ -588,6 +576,25 @@ export default async function MedicalCollegeDetailPage({ params }: PageProps) {
                     </div>
                 </div>
             </div>
+
+            {relatedColleges.length > 0 && (
+                <div className="w-full px-4 md:px-8 py-12">
+                    <h2 className="text-2xl font-bold mb-6">Related Medical Colleges in {college.state}</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {relatedColleges.map((related) => (
+                            <a
+                                key={related.slug}
+                                href={`/medical-colleges/${related.slug}`}
+                                className="block p-4 border rounded-xl bg-card hover:border-[#f6c804]/50 hover:shadow-md transition-all"
+                            >
+                                <h3 className="font-semibold text-sm mb-1 line-clamp-2">{related.name}</h3>
+                                <p className="text-xs text-muted-foreground">{related.location}</p>
+                                <p className="text-xs text-[#f6c804] mt-2">View Details →</p>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

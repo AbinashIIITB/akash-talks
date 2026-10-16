@@ -1,48 +1,32 @@
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-    title: "Top Engineering Colleges for B.Tech Admission 2026",
-    description: "Explore 28+ top engineering colleges across West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand & Odisha. Get fees, placements, cutoffs, and direct admission guidance through Akash Talks.",
-    keywords: [
-        "top engineering colleges India",
-        "B.Tech colleges 2026",
-        "best private engineering colleges",
-        "engineering college admission",
-        "WBJEE colleges",
-        "COMEDK colleges",
-        "MHT-CET colleges",
-        "West Bengal engineering colleges",
-        "Karnataka engineering colleges",
-        "Kolkata colleges",
-        "Bangalore colleges",
-        "Pune colleges",
-    ],
-    openGraph: {
-        title: "Top Engineering Colleges for B.Tech Admission 2026",
-        description: "Explore 28+ top engineering colleges with fees, placements, and direct admission guidance.",
-        url: "https://www.akashtalks.in/colleges",
-        siteName: "Akash Talks",
-        locale: "en_IN",
-        type: "website",
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: "Top Engineering Colleges for B.Tech Admission 2026",
-        description: "Explore 28+ top engineering colleges with fees, placements, and direct admission guidance.",
-    },
-    alternates: {
-        canonical: "https://www.akashtalks.in/colleges",
-    },
-};
-
 import { Suspense } from "react";
 import CollegesPageClient from "./CollegesPageClient";
 import CollegesPageSkeleton from "@/components/colleges/CollegesPageSkeleton";
+import { colleges, medicalColleges } from "@/lib/data";
+import { directoryJsonLd, sitePageByPath, sitePageMetadata, SITE_URL } from "@/lib/seo";
+
+export const metadata = sitePageMetadata(sitePageByPath("/colleges"));
 
 export default function CollegesPage() {
+    const items = [
+        ...colleges.map((college) => ({
+            name: college.name,
+            url: `${SITE_URL}/colleges/${college.slug}`,
+        })),
+        ...medicalColleges.map((college) => ({
+            name: college.name,
+            url: `${SITE_URL}/medical-colleges/${college.slug}`,
+        })),
+    ];
+
     return (
-        <Suspense fallback={<CollegesPageSkeleton />}>
-            <CollegesPageClient />
-        </Suspense>
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(directoryJsonLd(items)) }}
+            />
+            <Suspense fallback={<CollegesPageSkeleton />}>
+                <CollegesPageClient />
+            </Suspense>
+        </>
     );
 }

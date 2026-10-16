@@ -1,9 +1,6 @@
-import { Metadata } from "next";
+import { sitePageByPath, sitePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Terms & Conditions",
-    description: "Terms and Conditions for using Akash Talks services - College admission counseling and guidance.",
-};
+export const metadata = sitePageMetadata(sitePageByPath("/terms"));
 
 export default function TermsPage() {
     return (

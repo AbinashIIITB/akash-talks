@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
         destination: 'https://www.akashtalks.in/:path*',
         permanent: true,
       },
+      { source: '/exams/bitsat-2026', destination: '/exams/bitsat-2027', permanent: true },
+      { source: '/exams/wbjee-2026', destination: '/exams/wbjee-2027', permanent: true },
+      { source: '/exams/srmjeee-2026', destination: '/exams/srmjeee-2027', permanent: true },
     ];
   },
   // Image optimization for faster loading

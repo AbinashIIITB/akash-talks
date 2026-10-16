@@ -1,33 +1,11 @@
-import { Metadata } from "next";
 import { Users, Target, Award, Heart, CheckCircle, Building2, GraduationCap, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { CursorTrackingCTA } from "@/components/ui/CursorTrackingCTA";
 import { companyInfo } from "@/lib/data";
+import { sitePageByPath, sitePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "About Us - Akash Talks | B.Tech & MBA Admission Guidance",
-    description: "Learn about Akash Talks - India's trusted educational consultancy for B.Tech and MBA admissions. We provide expert guidance for admissions in top colleges across West Bengal, Karnataka, Maharashtra, and more.",
-    keywords: [
-        "about Akash Talks",
-        "educational consultancy India",
-        "college admission counseling",
-        "B.Tech admission guidance",
-        "MBA counseling",
-        "career counseling India",
-    ],
-    openGraph: {
-        title: "About Us - Akash Talks",
-        description: "India's trusted educational consultancy for B.Tech and MBA admissions.",
-        url: "https://www.akashtalks.in/about",
-        siteName: "Akash Talks",
-        locale: "en_IN",
-        type: "website",
-    },
-    alternates: {
-        canonical: "https://www.akashtalks.in/about",
-    },
-};
+export const metadata = sitePageMetadata(sitePageByPath("/about"));
 
 export default function AboutPage() {
     const stats = [

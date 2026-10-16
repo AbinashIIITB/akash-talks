@@ -1,9 +1,6 @@
-import { Metadata } from "next";
+import { sitePageByPath, sitePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Privacy Policy",
-    description: "Privacy Policy for Akash Talks - Learn how we collect, use, and protect your personal information.",
-};
+export const metadata = sitePageMetadata(sitePageByPath("/privacy-policy"));
 
 export default function PrivacyPolicyPage() {
     return (

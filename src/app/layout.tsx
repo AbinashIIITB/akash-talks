@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { rootOrganizationJsonLd, rootWebsiteJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { GA4_ID, GOOGLE_ADS_ID } from "@/lib/gtag";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 const siteConfig = {
-  name: "Akash Talks",
-  url: "https://www.akashtalks.in",
-  description: "Get direct B.Tech, MBA & Medical admission guidance in top colleges of West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand & Odisha. Expert counseling for WBJEE, COMEDK, MHT-CET, NEET with 28+ partner colleges.",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: "Direct B.Tech and MBBS admission counseling for West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand, Odisha, and Uttar Pradesh. Fees, cutoffs, and a free counselor callback.",
   keywords: [
     // High-intent commercial keywords
     "direct admission in engineering colleges",
-    "management quota admission 2026",
+    "management quota admission 2027",
     "B.Tech admission consultant Kolkata",
     "MBBS admission guidance",
     "college admission consultant India",
@@ -22,7 +24,7 @@ const siteConfig = {
     "private engineering colleges Karnataka",
     "management quota fees Maharashtra",
     // Exam-specific
-    "WBJEE counseling 2026",
+    "WBJEE counseling 2027",
     "COMEDK admission guidance",
     "MHT-CET college admission",
     "NEET counseling West Bengal",
@@ -43,7 +45,7 @@ const siteConfig = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} - B.Tech & MBA Admission Guidance | Engineering College Admissions`,
+    default: "Direct B.Tech & MBBS Admission 2027 | Akash Talks",
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -67,7 +69,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} - B.Tech & MBA Admission Guidance`,
+    title: "Direct B.Tech & MBBS Admission 2027 | Akash Talks",
     description: siteConfig.description,
     images: [
       {
@@ -80,12 +82,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} - B.Tech & MBA Admission Guidance`,
+    title: "Direct B.Tech & MBBS Admission 2027 | Akash Talks",
     description: siteConfig.description,
     images: ["/college.jpg"],
   },
   verification: {
-    // Already verified via DNS/domain registrar — no HTML tag needed
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+      : {}),
   },
   alternates: {
     canonical: siteConfig.url,
@@ -101,8 +108,8 @@ import { CounsellingDialogProvider } from "@/components/providers/CounsellingDia
 import { CounsellingDialog } from "@/components/ui/CounsellingDialog";
 import { OpeningFormDialog } from "@/components/ui/OpeningFormDialog";
 import { Analytics } from "@vercel/analytics/next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
+import { LeadAnalytics } from "@/components/analytics/LeadAnalytics";
 
 // ... existing imports
 
@@ -112,58 +119,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   // JSON-LD Structured Data for Organization and WebSite
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": ["Organization", "EducationalOrganization"],
-    "name": "Akash Talks",
-    "url": "https://www.akashtalks.in",
-    "logo": "https://www.akashtalks.in/logo.png",
-    "description": "Premier educational guidance and college admission consulting service in India. Expert counseling for B.Tech, MBA, and Medical admissions across West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand & Odisha.",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "GN-34/1, Aurora Water Front, Street Number 311, Sector V, Bidhannagar",
-      "addressLocality": "Kolkata",
-      "addressRegion": "West Bengal",
-      "postalCode": "700091",
-      "addressCountry": "IN"
-    },
-    "telephone": ["+91 78150 52090", "+91 98748 78782"],
-    "email": "akashtalks.in@gmail.com",
-    "contactPoint": [
-      {
-        "@type": "ContactPoint",
-        "telephone": "+91-78150-52090",
-        "contactType": "customer service",
-        "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi", "Bengali"]
-      },
-      {
-        "@type": "ContactPoint",
-        "telephone": "+91-98748-78782",
-        "contactType": "sales",
-        "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi", "Bengali"]
-      }
-    ],
-    "areaServed": ["West Bengal", "Karnataka", "Maharashtra", "Tamil Nadu", "Uttarakhand", "Odisha"],
-    "serviceType": ["College Admission Counseling", "B.Tech Admission Guidance", "MBA Admission Guidance", "Medical Admission Guidance"],
-    "sameAs": []
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Akash Talks",
-    "url": "https://www.akashtalks.in",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://www.akashtalks.in/colleges?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
-  };
+  const organizationSchema = rootOrganizationJsonLd();
+  const websiteSchema = rootWebsiteJsonLd();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <link
           rel="preload"
@@ -181,18 +141,15 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <GoogleAnalytics gaId="G-FF19WBVKF0" />
-        {/* Google Ads Conversion Tracking Tag */}
-        <Script 
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18090757488" 
-          strategy="afterInteractive" 
-        />
-        <Script id="google-ads-tag" strategy="afterInteractive">
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} strategy="beforeInteractive" />
+        <Script id="google-tag" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
             gtag('js', new Date());
-            gtag('config', 'AW-18090757488');
+            gtag('config', '${GOOGLE_ADS_ID}');
+            gtag('config', '${GA4_ID}');
           `}
         </Script>
         <ThemeProvider
@@ -210,6 +167,7 @@ export default function RootLayout({
                 <FloatingContact />
                 <CounsellingDialog />
                 <OpeningFormDialog />
+                <LeadAnalytics />
                 <Analytics />
               </div>
             </CounsellingDialogProvider>

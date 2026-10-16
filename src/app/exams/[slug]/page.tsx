@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
 import { exams } from "@/lib/data";
 import ExamDetailContent from "./ExamDetailContent";
+import { entityMetadata, examSeo } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
-// Dynamic metadata generation for SEO
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps) {
     const resolvedParams = await params;
     const exam = exams.find((e) => e.slug === resolvedParams.slug);
 
@@ -15,43 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         };
     }
 
-    const title = `${exam.name} ${new Date().getFullYear() + 1} - Dates, Eligibility, Application Process`;
-    const description = `Complete guide to ${exam.fullName}. ${exam.description} Get application dates, eligibility criteria, exam pattern, and counselling process.`;
-
-    const keywords = [
-        exam.name,
-        exam.fullName,
-        `${exam.name} ${new Date().getFullYear() + 1}`,
-        `${exam.name} exam date`,
-        `${exam.name} eligibility`,
-        `${exam.name} application`,
-        `${exam.name} syllabus`,
-        `${exam.name} counselling`,
-        "engineering entrance exam",
-        "B.Tech entrance exam",
-    ];
-
-    return {
-        title,
-        description,
-        keywords,
-        openGraph: {
-            title,
-            description,
-            url: `https://www.akashtalks.in/exams/${exam.slug}`,
-            siteName: "Akash Talks",
-            locale: "en_IN",
-            type: "article",
-        },
-        twitter: {
-            card: "summary_large_image",
-            title,
-            description,
-        },
-        alternates: {
-            canonical: `https://www.akashtalks.in/exams/${exam.slug}`,
-        },
-    };
+    return entityMetadata(examSeo(exam));
 }
 
 // SSG: Only allow known slugs, return 404 for others
@@ -70,79 +34,12 @@ interface PageProps {
     }>;
 }
 
-// JSON-LD Structured Data for Exam
 function ExamJsonLd({ exam }: { exam: typeof exams[0] }) {
-    const articleSchema = {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": `${exam.fullName} - Complete Guide`,
-        "description": exam.description,
-        "author": {
-            "@type": "Organization",
-            "name": "Akash Talks"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "Akash Talks",
-            "url": "https://www.akashtalks.in"
-        },
-    };
-
-    const faqSchema = exam.faqs && exam.faqs.length > 0 ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": exam.faqs.map(faq => ({
-            "@type": "Question",
-            "name": faq.question,
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer
-            }
-        }))
-    } : null;
-
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://www.akashtalks.in"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Exams",
-                "item": "https://www.akashtalks.in/exams"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": exam.name,
-                "item": `https://www.akashtalks.in/exams/${exam.slug}`
-            }
-        ]
-    };
-
     return (
-        <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-            />
-            {faqSchema && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-                />
-            )}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-            />
-        </>
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(examSeo(exam).jsonLd) }}
+        />
     );
 }
 
@@ -157,6 +54,13 @@ export default async function ExamDetailPage(props: PageProps) {
     return (
         <>
             <ExamJsonLd exam={exam} />
+            <div className="w-full px-4 md:px-8 pt-8">
+                <Breadcrumbs items={[
+                    { name: "Home", href: "/" },
+                    { name: "Exams", href: "/exams" },
+                    { name: exam.name },
+                ]} />
+            </div>
             <ExamDetailContent exam={exam} />
 
             {/* Related Exams - Internal linking for SEO */}

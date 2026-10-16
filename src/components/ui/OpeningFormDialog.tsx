@@ -146,7 +146,12 @@ export function OpeningFormDialog() {
 
             if (!response.ok) throw new Error('Failed to submit');
 
-            trackConversion();
+            trackConversion({
+                leadType: "Opening Form",
+                college: formData.selectedCollege,
+                email: formData.email,
+                phone: formData.phone,
+            });
             setIsSuccess(true);
             setFormData({ fullName: '', email: '', phone: '', selectedCollege: '' });
             // Auto close after 3s on success
@@ -206,10 +211,10 @@ export function OpeningFormDialog() {
                                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f6c804] opacity-75"></span>
                                             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#f6c804]"></span>
                                         </span>
-                                        Admissions Open 2026
+                                        Admissions Open 2027
                                     </div>
                                     <h2 className="text-xl md:text-2xl font-bold text-white leading-tight">
-                                        Register Now for <span className="text-[#f6c804]">Admission 2026</span>
+                                        Register Now for <span className="text-[#f6c804]">Admission 2027</span>
                                     </h2>
                                     <p className="text-zinc-400 text-sm mt-1.5">Get free counselling & admission guidance</p>
                                 </div>
@@ -229,7 +234,7 @@ export function OpeningFormDialog() {
                                     ) : (
                                         <>
                                             {/* Form */}
-                                            <form onSubmit={handleSubmit} className="space-y-3.5">
+                                            <form data-form="opening_form" onSubmit={handleSubmit} className="space-y-3.5">
                                                 {/* Name */}
                                                 <div className="relative">
                                                     <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />

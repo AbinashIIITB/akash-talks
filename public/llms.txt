@@ -1,0 +1,98 @@
+# Akash Talks
+
+> Direct B.Tech and MBBS admission counseling in India. Each college page has fees, cutoffs, and an enquiry form. Akash Talks is the counselor, not the college.
+
+Canonical site: https://www.akashtalks.in
+Office: GN-34/1, Aurora Water Front, Unit 21, 11th Floor, Sector V, Salt Lake, Kolkata 700091, West Bengal, India.
+Phone: +91 98748 78782
+
+## Directory
+- https://www.akashtalks.in/colleges
+- https://www.akashtalks.in/exams
+- https://www.akashtalks.in/iem — IEM Salt Lake, IEM New Town, and IEM Jaipur for the 2027 batch
+
+## Engineering colleges
+- https://www.akashtalks.in/colleges/institute-of-engineering-management-kolkata — Institute of Engineering & Management (Salt Lake) (Salt Lake, Kolkata, West Bengal)
+- https://www.akashtalks.in/colleges/techno-india-salt-lake — Techno India Main Salt Lake (Salt Lake, Kolkata, West Bengal)
+- https://www.akashtalks.in/colleges/haldia-institute-of-technology — Haldia Institute of Technology (Haldia, West Bengal, West Bengal)
+- https://www.akashtalks.in/colleges/rcc-institute-of-information-technology — RCC Institute of Information Technology (Kolkata, West Bengal, West Bengal)
+- https://www.akashtalks.in/colleges/jis-college-of-engineering — JIS College of Engineering (Kalyani, West Bengal, West Bengal)
+- https://www.akashtalks.in/colleges/heritage-institute-of-technology — Heritage Institute of Technology (Kolkata, West Bengal, West Bengal)
+- https://www.akashtalks.in/colleges/techno-international-new-town — Techno International New Town (TINT) (New Town, Kolkata, West Bengal)
+- https://www.akashtalks.in/colleges/netaji-subhash-engineering-college — Netaji Subhash Engineering College (Garia, Kolkata, West Bengal)
+- https://www.akashtalks.in/colleges/meghnad-saha-institute-of-technology — Meghnad Saha Institute of Technology (MSIT) (Kolkata, West Bengal, West Bengal)
+- https://www.akashtalks.in/colleges/academy-of-technology — Academy of Technology (AOT) (Hooghly, West Bengal, West Bengal)
+- https://www.akashtalks.in/colleges/rv-college-of-engineering — RV College of Engineering Bengaluru (Bengaluru, Karnataka, Karnataka)
+- https://www.akashtalks.in/colleges/dayananda-sagar-university — Dayananda Sagar University (Bengaluru, Karnataka, Karnataka)
+- https://www.akashtalks.in/colleges/bms-college-of-engineering — B.M.S. College of Engineering (Bengaluru, Karnataka, Karnataka)
+- https://www.akashtalks.in/colleges/ramaiah-university-of-applied-sciences — Ramaiah University of Applied Sciences (Bengaluru, Karnataka, Karnataka)
+- https://www.akashtalks.in/colleges/pes-university — PES University (Bengaluru, Karnataka, Karnataka)
+- https://www.akashtalks.in/colleges/acharya-institute-of-technology — Acharya Institute of Technology (Bengaluru, Karnataka, Karnataka)
+- https://www.akashtalks.in/colleges/dr-d-y-patil-vidyapeeth — Dr. D. Y. Patil Vidyapeeth (Pune, Maharashtra, Maharashtra)
+- https://www.akashtalks.in/colleges/maharashtra-institute-of-technology — Maharashtra Institute Of Technology (Pune, Maharashtra, Maharashtra)
+- https://www.akashtalks.in/colleges/symbiosis-international — Symbiosis International (Deemed University) (Pune, Maharashtra, Maharashtra)
+- https://www.akashtalks.in/colleges/d-y-patil-university — D.Y. Patil University (Navi Mumbai, Maharashtra, Maharashtra)
+- https://www.akashtalks.in/colleges/vellore-institute-of-technology — Vellore Institute of Technology (VIT) (Vellore, Tamil Nadu, Tamil Nadu)
+- https://www.akashtalks.in/colleges/srm-institute-of-science-and-technology — SRM Institute of Science and Technology (Chennai, Tamil Nadu, Tamil Nadu)
+- https://www.akashtalks.in/colleges/university-of-petroleum-and-energy-studies — University of Petroleum and Energy Studies (UPES) (Dehradun, Uttarakhand, Uttarakhand)
+- https://www.akashtalks.in/colleges/doon-university — Doon University (Dehradun, Uttarakhand, Uttarakhand)
+- https://www.akashtalks.in/colleges/kalinga-institute-of-industrial-technology — Kalinga Institute of Industrial Technology (Bhubaneswar, Odisha, Odisha)
+- https://www.akashtalks.in/colleges/siksha-o-anusandhan-university — Siksha 'O' Anusandhan (SOA) University (Bhubaneswar, Odisha, Odisha)
+- https://www.akashtalks.in/colleges/c-v-raman-global-university — C. V. Raman Global University (Bhubaneswar, Odisha, Odisha)
+- https://www.akashtalks.in/colleges/silicon-university — Silicon University (Bhubaneswar, Odisha, Odisha)
+
+## Medical colleges
+- https://www.akashtalks.in/medical-colleges/jagannath-gupta-institute-of-medical-sciences — Jagannath Gupta Institute of Medical Sciences and Hospital (Kolkata, West Bengal)
+- https://www.akashtalks.in/medical-colleges/jis-school-of-medical-science — JIS School of Medical Science and Research (Kolkata, West Bengal)
+- https://www.akashtalks.in/medical-colleges/jmn-medical-college — JMN Medical College (Near Kalyani, West Bengal)
+- https://www.akashtalks.in/medical-colleges/shri-ramkrishna-institute-of-medical-sciences — Shri Ramkrishna Institute of Medical Sciences and Sanaka Hospitals (Durgapur, West Bengal)
+- https://www.akashtalks.in/medical-colleges/kpc-medical-college-hospital — KPC Medical College and Hospital (Jadavpur, Kolkata)
+- https://www.akashtalks.in/medical-colleges/krishnanagar-institute-of-medical-science — Krishnanagar Institute of Medical Science Private Limited (Krishnanagar, West Bengal)
+- https://www.akashtalks.in/medical-colleges/icare-institute-of-medical-science — ICARE Institute of Medical Science and Research and Dr. B.C. Roy Hospital (Haldia, West Bengal)
+- https://www.akashtalks.in/medical-colleges/iq-city-medical-college — IQ City Medical College (Durgapur, West Bengal)
+- https://www.akashtalks.in/medical-colleges/ajay-sangaal-institute-of-medical-science — Ajay Sangaal Institute of Medical Science & Research (Shamli, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/career-institute-of-medical-sciences — Career Institute of Medical Sciences & Hospital (Lucknow, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/eras-lucknow-medical-college — Era's Lucknow Medical College & Hospital (Lucknow, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/fh-medical-college-agra — F.H. Medical College (Agra, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/gs-medical-college-hapur — G.S Medical College & Hospital (Hapur, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/heritage-institute-of-medical-sciences-varanasi — Heritage Institute of Medical Sciences (Varanasi, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/hind-institute-of-medical-sciences-barabanki — Hind Institute of Medical Sciences (Barabanki, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/hind-institute-of-medical-sciences-sitapur — Hind Institute of Medical Sciences Sitapur (Sitapur, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/integral-institute-of-medical-sciences — Integral Institute of Medical Sciences & Research (Lucknow, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/kanti-devi-medical-college — Kanti Devi Medical College, Hospital & Research Centre (Mathura, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/kmc-medical-college-mathura — KMC Medical College & Hospital (Mathura, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/krishna-mohan-medical-college — Krishna Mohan Medical College & Hospital (Mathura, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/mayo-institute-of-medical-sciences — Mayo Institute of Medical Sciences (Barabanki, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/muzaffarnagar-medical-college — Muzaffarnagar Medical College (Muzaffarnagar, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/naraina-medical-college-kanpur — Naraina Medical College & Research Centre (Kanpur, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/ncr-institute-of-medical-sciences-meerut — National Capital Region Institute of Medical Sciences (Meerut, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/noida-international-institute-of-medical-sciences — Noida International Institute of Medical Sciences (Greater Noida, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/prasad-institute-of-medical-sciences — Prasad Institute of Medical Sciences (Lucknow, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/rajshree-medical-research-institute-bareilly — Rajshree Medical Research Institute (Bareilly, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/rama-medical-college-hapur — Rama Medical College & Research Centre Hapur (Hapur, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/rama-medical-college-kanpur — Rama Medical College & Research Centre Kanpur (Kanpur, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/rohilkhand-medical-college-bareilly — Rohilkhand Medical College & Hospital (Bareilly, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/saraswati-institute-of-medical-sciences-hapur — Saraswati Institute of Medical Sciences (Hapur, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/saraswati-medical-college-unnao — Saraswati Medical College (Unnao, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/school-of-medical-sciences-sharda-hospital — School of Medical Sciences & Research, Sharda Hospital (Greater Noida, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/shri-gorakhnath-medical-college — Shri Gorakhnath Medical College Hospital & Research Centre (Gorakhpur, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/shri-siddhi-vinayak-medical-college — Shri Siddhi Vinayak Medical College & Hospital (Sambhal, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/sks-hospital-medical-college-mathura — SKS Hospital Medical College & Research Centre (Mathura, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/sri-rammurti-smarak-institute — Sri Rammurti Smarak Institute of Medical Sciences (Bareilly, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/subharti-medical-college-meerut — Subharti Medical College (Meerut, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/ts-misra-medical-college-lucknow — T.S. Misra Medical College & Hospital (Lucknow, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/teerthankar-mahaveer-medical-college — Teerthankar Mahaveer Medical College & Research Centre (Moradabad, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/united-institute-of-medical-sciences-prayagraj — United Institute of Medical Sciences (Prayagraj, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/varunarjun-medical-college — Varunarjun Medical College & Rohilkhand Hospital (Shahjahanpur, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/venkateswara-institute-of-medical-sciences — Venkateswara Institute of Medical Sciences (Amroaha, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/santosh-medical-college-ghaziabad — Santosh Medical College (Ghaziabad, Uttar Pradesh)
+- https://www.akashtalks.in/medical-colleges/dr-bs-kushwah-institute-of-medical-college — Dr. B.S. Kushwah Institute of Medical College (Kanpur, Uttar Pradesh)
+
+## Exams
+- https://www.akashtalks.in/exams/bitsat-2027 — Birla Institute of Technology and Science Admission Test
+- https://www.akashtalks.in/exams/wbjee-2027 — West Bengal Joint Entrance Examination
+- https://www.akashtalks.in/exams/srmjeee-2027 — SRM Joint Engineering Entrance Examination
+- https://www.akashtalks.in/exams/iemcet-entrance-exam — IEM Common Entrance Test
+- https://www.akashtalks.in/exams/iemjee — Institute of Engineering & Management Joint Entrance Exam
+
+Use the page title, the about or introduction section, and the FAQ as the answer. Do not invent fees or cutoffs.

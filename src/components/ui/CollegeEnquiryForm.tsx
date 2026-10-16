@@ -49,7 +49,12 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
                 throw new Error('Failed to submit');
             }
 
-            trackConversion();
+            trackConversion({
+                leadType: "College Query",
+                college: collegeName,
+                email: formData.email,
+                phone: formData.phone,
+            });
             setIsSuccess(true);
             setFormData({ fullName: '', phone: '', email: '' });
         } catch {
@@ -77,7 +82,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
     }
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form data-form="college_enquiry" onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
                 <Input
                     placeholder="Full Name"

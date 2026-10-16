@@ -18,7 +18,7 @@ export default function ExamsPageClient() {
                     className="space-y-8"
                 >
                     <div className="text-center space-y-4 max-w-2xl mx-auto">
-                        <h1 className="text-4xl font-bold tracking-tight">Entrance Exams <span className="text-[#f6c804]">2026</span></h1>
+                        <h1 className="text-4xl font-bold tracking-tight">Entrance Exams <span className="text-[#f6c804]">2027</span></h1>
                         <p className="text-muted-foreground text-lg">
                             Stay updated with the latest entrance exam dates, syllabus, and application details for top engineering colleges.
                         </p>

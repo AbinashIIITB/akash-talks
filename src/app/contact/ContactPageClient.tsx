@@ -44,7 +44,11 @@ export default function ContactPageClient() {
                 throw new Error(result.error || 'Something went wrong');
             }
 
-            trackConversion();
+            trackConversion({
+                leadType: "Contact",
+                email: String(data.email || ""),
+                phone: String(data.phone || ""),
+            });
             setSubmitStatus('success');
             (e.target as HTMLFormElement).reset();
         } catch (error) {
@@ -161,7 +165,7 @@ export default function ContactPageClient() {
                                 </Button>
                             </div>
                         ) : (
-                            <form className="space-y-4" onSubmit={handleSubmit}>
+                            <form data-form="contact" className="space-y-4" onSubmit={handleSubmit}>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label htmlFor="firstName">First name <span className="text-red-500">*</span></Label>

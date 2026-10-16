@@ -33,7 +33,10 @@ export function CounsellingDialog() {
                 throw new Error('Failed to submit');
             }
 
-            trackConversion();
+            trackConversion({
+                leadType: "Counselling",
+                phone: formData.phone,
+            });
             setIsSuccess(true);
             setTimeout(() => {
                 closeDialog();
@@ -112,7 +115,7 @@ export function CounsellingDialog() {
                                             <p className="text-zinc-400 mt-1">Get expert guidance for your admission</p>
                                         </div>
 
-                                        <form onSubmit={handleSubmit} className="space-y-5">
+                                        <form data-form="counselling" onSubmit={handleSubmit} className="space-y-5">
                                             {/* Full Name */}
                                             <div className="space-y-2">
                                                 <label className="text-sm font-medium text-zinc-300">Full Name</label>

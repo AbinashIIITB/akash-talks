@@ -29,22 +29,22 @@ export interface Exam {
 export const exams: Exam[] = [
     {
         id: "bitsat",
-        slug: "bitsat-2026",
-        title: "BITSAT 2026",
+        slug: "bitsat-2027",
+        title: "BITSAT 2027",
         description: "Birla Institute of Technology and Science Admission Test (BITSAT) is a computer-based online test for admissions to Integrated First Degree Programmes of BITS Pilani Campuses in Pilani, Goa, and Hyderabad.",
         logoUrl: "/bitsat-logo.png",
         sections: {
             introduction: {
                 id: "intro",
                 title: "Introduction",
-                content: "BITSAT 2026 is the entrance exam for admission to B.E., B.Pharm, and M.Sc. programs at BITS Pilani, Goa, and Hyderabad campuses. It is one of the most competitive engineering entrance exams in India, known for testing speed and accuracy."
+                content: "BITSAT 2027 is the entrance exam for admission to B.E., B.Pharm, and M.Sc. programs at BITS Pilani, Goa, and Hyderabad campuses. It is one of the most competitive engineering entrance exams in India, known for testing speed and accuracy."
             },
             overview: {
                 id: "overview",
                 title: "Overview",
                 content: "BITSAT is conducted annually in online mode (Computer Based Test). The exam assesses candidates on Physics, Chemistry, Mathematics/Biology, English Proficiency, and Logical Reasoning.",
                 table: [
-                    { label: "Exam Name", value: "BITSAT 2026" },
+                    { label: "Exam Name", value: "BITSAT 2027" },
                     { label: "Conducting Body", value: "BITS Pilani" },
                     { label: "Exam Level", value: "University Level" },
                     { label: "Mode", value: "Online (CBT)" },
@@ -54,13 +54,13 @@ export const exams: Exam[] = [
             importantDates: {
                 id: "dates",
                 title: "Important Dates",
-                content: "Tentative schedule for BITSAT 2026 based on previous trends.",
+                content: "Tentative schedule for BITSAT 2027 based on previous trends.",
                 table: [
-                    { label: "Application Start", value: "January 2026" },
-                    { label: "Last Date to Apply", value: "April 2026" },
-                    { label: "Slot Booking", value: "May 2026" },
-                    { label: "Session 1 Exam", value: "May 2026" },
-                    { label: "Session 2 Exam", value: "June 2026" }
+                    { label: "Application Start", value: "January 2027" },
+                    { label: "Last Date to Apply", value: "April 2027" },
+                    { label: "Slot Booking", value: "May 2027" },
+                    { label: "Session 1 Exam", value: "May 2027" },
+                    { label: "Session 2 Exam", value: "June 2027" }
                 ]
             },
             applicationProcess: {
@@ -128,8 +128,8 @@ export const exams: Exam[] = [
     },
     {
         id: "wbjee",
-        slug: "wbjee-2026",
-        title: "WBJEE 2026",
+        slug: "wbjee-2027",
+        title: "WBJEE 2027",
         description: "West Bengal Joint Entrance Examination (WBJEE) is the gateway for admission to Engineering and Pharmacy courses in West Bengal.",
         logoUrl: "/footer-logo.jpg",
         sections: {
@@ -143,7 +143,7 @@ export const exams: Exam[] = [
                 title: "Overview",
                 content: "The exam is conducted in offline (OMR) mode. It relies heavily on Mathematics.",
                 table: [
-                    { label: "Exam Name", value: "WBJEE 2026" },
+                    { label: "Exam Name", value: "WBJEE 2027" },
                     { label: "Level", value: "State Level" },
                     { label: "Mode", value: "Offline (Pen & Paper)" }
                 ]
@@ -153,8 +153,8 @@ export const exams: Exam[] = [
                 title: "Important Dates",
                 content: "Tentative timeline.",
                 table: [
-                    { label: "Application Start", value: "December 2025" },
-                    { label: "Exam Date", value: "April 2026" }
+                    { label: "Application Start", value: "December 2026" },
+                    { label: "Exam Date", value: "April 2027" }
                 ]
             },
             applicationProcess: {
