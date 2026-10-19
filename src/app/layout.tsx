@@ -98,6 +98,9 @@ export const metadata: Metadata = {
     canonical: siteConfig.url,
   },
   category: "Education",
+  other: {
+    "google-adsense-account": "ca-pub-1917250664005579",
+  },
 };
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -125,6 +128,11 @@ export default function RootLayout({
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1917250664005579"
+          crossOrigin="anonymous"
+        />
         <link
           rel="preload"
           href="/college.webp"
