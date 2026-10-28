@@ -6,7 +6,7 @@ import { rootOrganizationJsonLd, rootWebsiteJsonLd, SITE_NAME, SITE_URL } from "
 import { GoogleTagManager } from "@next/third-parties/google";
 import { GA4_ID, GOOGLE_ADS_ID, GTM_ID } from "@/lib/gtag";
 
-const inter = localFont({ src: "./fonts/inter-latin.woff2", display: "swap", weight: "100 900" });
+const inter = localFont({ src: "../fonts/inter-latin.woff2", display: "swap", weight: "100 900" });
 
 const siteConfig = {
   name: SITE_NAME,
