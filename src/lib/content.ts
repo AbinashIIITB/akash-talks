@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import catalogue from "@/content/admissions.json";
+import { SITE_NAME, SITE_URL, clip } from "@/lib/seo";
+
+export type Article = (typeof catalogue.articles)[number];
+export const articles: Article[] = catalogue.articles;
+export const sources = catalogue.sources;
+export const CONTENT_UPDATED = "2026-10-26";
+export const blogPosts = articles.filter((item) => item.path.startsWith("/blog/"));
+export const findArticle = (path: string) => articles.find((item) => item.path === path);
+export const sourceFor = (key: string) => sources[key as keyof typeof sources];
+export const readingMinutes = (item: Article) => Math.max(1, Math.ceil(JSON.stringify(item.sections).split(/\s+/).length / 200));
+export const jsonLdText = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
+export const sectionId = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+
+export function contentMetadata(path: string, title: string, description: string, article?: Article): Metadata {
+    const canonical = `${SITE_URL}${path}`;
+    const image = `${SITE_URL}/opengraph-image`;
+    return {
+        title: { absolute: `${title} | ${SITE_NAME}` },
+        description: clip(description, 160),
+        alternates: { canonical, types: { "application/rss+xml": `${SITE_URL}/feed.xml` } },
+        robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+        openGraph: { title, description: clip(description, 200), url: canonical, siteName: SITE_NAME, locale: "en_IN", type: article ? "article" : "website", images: [{ url: image, width: 1200, height: 630, alt: "Akash Talks — IEM and UEM admission guides" }], ...(article ? { publishedTime: `${article.published}T00:00:00+05:30`, modifiedTime: `${article.updated}T00:00:00+05:30`, authors: [article.author] } : {}) },
+        twitter: { card: "summary_large_image", title, description: clip(description, 160), images: [image] },
+    };
+}
+
+export function articleSchema(item: Article) {
+    const url = `${SITE_URL}${item.path}`;
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            { "@type": item.path.startsWith("/blog/") ? "BlogPosting" : "Article", "@id": `${url}#article`, headline: item.title, description: item.description, url, mainEntityOfPage: { "@id": `${url}#webpage` }, inLanguage: "en-IN", datePublished: `${item.published}T00:00:00+05:30`, dateModified: `${item.updated}T00:00:00+05:30`, author: { "@type": "Organization", name: item.author, url: `${SITE_URL}/editorial-policy` }, publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } }, image: `${SITE_URL}/opengraph-image`, articleSection: item.category, citation: item.sources.map((key) => sourceFor(key).url), about: [{ "@type": "Thing", name: "IEM and UEM admissions" }] },
+            { "@type": "WebPage", "@id": `${url}#webpage`, name: item.title, url, description: item.description, isPartOf: { "@id": `${SITE_URL}/#website` }, lastReviewed: item.updated },
+            { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: item.category === "Blog" ? "Blog" : "Guides", item: `${SITE_URL}${item.category === "Blog" ? "/blog" : "/guides"}` }, { "@type": "ListItem", position: 3, name: item.title, item: url }] },
+        ],
+    };
+}
+
+export function collectionSchema(path: string, title: string, items: Article[]) {
+    return { "@context": "https://schema.org", "@type": path === "/blog" ? "Blog" : "CollectionPage", name: title, url: `${SITE_URL}${path}`, mainEntity: { "@type": "ItemList", numberOfItems: items.length, itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.title, url: `${SITE_URL}${item.path}` })) } };
+}

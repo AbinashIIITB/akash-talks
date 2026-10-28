@@ -783,12 +783,13 @@ export function examDirectoryJsonLd(items: { name: string; url: string }[]): Rec
 export function rootOrganizationJsonLd() {
     return {
         "@context": "https://schema.org",
-        "@type": ["Organization", "EducationalOrganization"],
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         description:
-            "Admission counseling for B.Tech, MBA, and MBBS seats in partner colleges across West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand, Odisha, and Uttar Pradesh.",
+            "Independent college admission information and counselling. Akash Talks is not an official IEM or UEM examination authority.",
         address: {
             "@type": "PostalAddress",
             streetAddress: "GN-34/1, Aurora Water Front, Unit 21, 11th Floor, Sector V",
@@ -829,13 +830,10 @@ export function rootWebsiteJsonLd() {
     return {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
         name: SITE_NAME,
         url: SITE_URL,
         inLanguage: "en-IN",
-        potentialAction: {
-            "@type": "SearchAction",
-            target: `${SITE_URL}/colleges?q={search_term_string}`,
-            "query-input": "required name=search_term_string",
-        },
+
     };
 }

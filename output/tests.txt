@@ -1,0 +1,21 @@
+
+> akash-talks@0.1.0 test
+> node --test tests/content.test.mjs
+
+✔ published pages have unique decisions, sources, dates and no orphan related links (21.804166ms)
+✔ metadata and article schema resolve each canonical page and visible sources (5.138958ms)
+✔ sitemaps contain canonical published URLs and separate blog inventory (2.879333ms)
+✔ budget preserves cash-flow meaning and does not double-count refundable deposits (0.345291ms)
+✔ generated search and optional directory match the published catalogue (403.931916ms)
+✔ IndexNow reports authorization and upstream failure without claiming indexing (13.525625ms)
+✔ ad engagement stays distinct from successful lead conversions (3.659583ms)
+✔ large guide library pagination preserves complete coverage without huge rendered pages (1.77925ms)
+✔ preparation and course expansion records contain their actual learning or decision material (7.218708ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 686.861333

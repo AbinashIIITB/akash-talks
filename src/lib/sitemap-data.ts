@@ -1,46 +1,25 @@
-import type { MetadataRoute } from "next";
 import { colleges, exams, medicalColleges } from "@/lib/data";
-import { iemIndexablePaths } from "@/lib/iem-page";
+import { guideDirectoryPagePaths } from "@/lib/guide-directory";
+import { articles, CONTENT_UPDATED } from "@/lib/content";
 import { SEO_UPDATED, SITE_URL } from "@/lib/seo";
 
-const LAST_MODIFIED = new Date(SEO_UPDATED);
-
-type Entry = MetadataRoute.Sitemap[number];
-
-function entry(path: string, priority: number, changeFrequency: Entry["changeFrequency"]): Entry {
-    return {
-        url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
-        lastModified: LAST_MODIFIED,
-        changeFrequency,
-        priority,
-    };
+export type SitemapEntry = { url: string; lastModified: string };
+export const SITEMAP_CHUNK_SIZE = 2000;
+const entry = (path: string, date = SEO_UPDATED): SitemapEntry => ({ url: `${SITE_URL}${path === "/" ? "" : path}`, lastModified: date });
+export function sitemapSections() {
+ const core = ["/", "/colleges", "/exams", "/about", "/contact", "/privacy-policy", "/terms"].map((path) => entry(path));
+ core.push(...colleges.filter((c) => c.id !== "1").map((c) => entry(`/colleges/${c.slug}`, c.id === "1" ? CONTENT_UPDATED : SEO_UPDATED)), ...medicalColleges.map((c) => entry(`/medical-colleges/${c.slug}`)), ...exams.filter((e) => !["iemjee", "iemcet-entrance-exam"].includes(e.slug)).map((e) => entry(`/exams/${e.slug}`)));
+ const groups = [
+  { id: "core", entries: core },
+  { id: "guides", entries: [...[...guideDirectoryPagePaths(), "/sources", "/editorial-policy", "/sitemap", "/tools/admission-budget"].map((p) => entry(p, CONTENT_UPDATED)), ...articles.filter((a) => a.category !== "Blog" && !a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated))] },
+  { id: "preparation", entries: articles.filter((a) => a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated)) },
+  { id: "blog", entries: [entry("/blog", CONTENT_UPDATED), ...articles.filter((a) => a.category === "Blog").map((a) => entry(a.path, a.updated))] },
+ ];
+ return groups.flatMap((group) => Array.from({ length: Math.ceil(group.entries.length / SITEMAP_CHUNK_SIZE) }, (_, i) => ({ id: `${group.id}-${i + 1}`, entries: group.entries.slice(i * SITEMAP_CHUNK_SIZE, (i + 1) * SITEMAP_CHUNK_SIZE) })));
 }
-
-export function sitemapSections(): { id: number; entries: Entry[] }[] {
-    const core: Entry[] = [
-        entry("/", 1, "weekly"),
-        entry("/colleges", 0.9, "weekly"),
-        entry("/exams", 0.9, "weekly"),
-        entry("/about", 0.8, "monthly"),
-        entry("/contact", 0.7, "monthly"),
-        entry("/privacy-policy", 0.2, "yearly"),
-        entry("/terms", 0.2, "yearly"),
-        ...colleges.map((college) => entry(`/colleges/${college.slug}`, 0.8, "weekly")),
-        ...medicalColleges.map((college) => entry(`/medical-colleges/${college.slug}`, 0.8, "weekly")),
-        ...exams.map((exam) => entry(`/exams/${exam.slug}`, 0.8, "weekly")),
-    ];
-
-    const sections = [{ id: 0, entries: core }];
-    const iemPaths = iemIndexablePaths();
-    for (let index = 0; index < iemPaths.length; index += 2500) {
-        sections.push({
-            id: sections.length,
-            entries: iemPaths.slice(index, index + 2500).map((path) => entry(path, 0.7, "weekly")),
-        });
-    }
-    return sections;
-}
-
-export function liveSitemapUrls(): string[] {
-    return sitemapSections().flatMap((section) => section.entries.map((item) => item.url));
+export const liveSitemapUrls = () => sitemapSections().flatMap((section) => section.entries.map((item) => item.url));
+export const xmlEscape = (value: string) => value.replace(/[<>&"']/g, (char) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[char]!));
+export const xmlResponse = (body: string, status = 200) => new Response(body, { status, headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=3600" } });
+export function sitemapIndexXml() {
+ return `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapSections().map((s) => `<sitemap><loc>${SITE_URL}/sitemaps/${s.id}.xml</loc><lastmod>${s.entries.map((e) => e.lastModified).sort().at(-1)}</lastmod></sitemap>`).join("")}</sitemapindex>`;
 }

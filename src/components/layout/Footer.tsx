@@ -79,7 +79,11 @@ export function Footer() {
                             <Link href="/about" className="hover:text-[#f6c804] transition-colors text-lg w-fit">About Us</Link>
                             <Link href="/colleges" className="hover:text-[#f6c804] transition-colors text-lg w-fit">Colleges</Link>
                             <Link href="/exams" className="hover:text-[#f6c804] transition-colors text-lg w-fit">Exams</Link>
-                            <Link href="/iem" className="hover:text-[#f6c804] transition-colors text-lg w-fit">IEM 2027</Link>
+                            <Link href="/iem" className="hover:text-[#f6c804] transition-colors text-lg w-fit">IEM & UEM Guides</Link>
+                            <Link href="/uem" className="hover:text-[#f6c804] transition-colors text-lg w-fit">UEM Campuses</Link>
+                            <Link href="/blog" className="hover:text-[#f6c804] transition-colors text-lg w-fit">Blog</Link>
+                            <Link href="/sitemap" className="hover:text-[#f6c804] transition-colors text-lg w-fit">All Admission Guides</Link>
+                            <Link href="/editorial-policy" className="hover:text-[#f6c804] transition-colors text-lg w-fit">Editorial Policy</Link>
                         </nav>
 
                         {/* Social Links */}

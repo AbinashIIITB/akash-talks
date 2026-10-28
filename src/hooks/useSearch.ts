@@ -1,4 +1,5 @@
 "use client"
+import articles from "@/content/search-index.json"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -61,7 +62,8 @@ export function useSearch(query: string, options: UseSearchOptions = {}) {
             .slice(0, maxExams)
             .map(e => ({ type: 'exam' as const, item: e }))
 
-        setResults([...matchedColleges, ...matchedMedicalColleges, ...matchedExams])
+        const matchedGuides = articles.filter(a => `${a.title} ${a.description}`.toLowerCase().includes(lowerQuery)).slice(0, 4).map((a, i) => ({ type: 'exam' as const, item: { id: 10000 + i, title: a.title, description: a.description, logoUrl: '/logo.webp', link: a.path } }))
+        setResults([...matchedGuides, ...matchedColleges, ...matchedMedicalColleges, ...matchedExams])
         setIsLoading(false)
     }, [query, maxColleges, maxMedicalColleges, maxExams])
 

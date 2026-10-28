@@ -9,8 +9,9 @@ import { Mail, MapPin, Phone, Clock, Loader2, CheckCircle, AlertCircle, Calendar
 import { companyInfo } from "@/lib/data";
 import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider";
 import { trackConversion } from "@/lib/gtag";
+import { getStoredUtm } from "@/lib/utm";
 
-export default function ContactPageClient() {
+export default function ContactPageClient({ guideTitle, guidePath }: { guideTitle?: string; guidePath?: string }) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
@@ -23,12 +24,18 @@ export default function ContactPageClient() {
         setErrorMessage('');
 
         const formData = new FormData(e.currentTarget);
+        const utm = getStoredUtm();
         const data = {
             firstName: formData.get('firstName'),
             lastName: formData.get('lastName'),
             phone: formData.get('phone'),
             email: formData.get('email'),
-            message: formData.get('message'),
+            message: `${String(formData.get('message') || '')}${guidePath ? `\nGuide: ${guidePath}` : ''}`,
+            interestedCollege: guideTitle || '',
+            ...(utm.utm_campaign ? { campaign: utm.utm_campaign } : {}),
+            ...(utm.utm_source ? { source: utm.utm_source } : {}),
+            ...(utm.gclid ? { gclid: utm.gclid } : {}),
+            ...(utm.landing_page ? { landingPage: utm.landing_page } : {}),
         };
 
         try {
@@ -46,8 +53,10 @@ export default function ContactPageClient() {
 
             trackConversion({
                 leadType: "Contact",
+                college: guideTitle,
                 email: String(data.email || ""),
                 phone: String(data.phone || ""),
+                campaign: utm.utm_campaign,
             });
             setSubmitStatus('success');
             (e.target as HTMLFormElement).reset();
@@ -65,6 +74,7 @@ export default function ContactPageClient() {
                 <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
                     <div className="space-y-2">
                         <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">Contact Us</h1>
+                        {guideTitle && <p className="text-sm font-medium">Your enquiry: {guideTitle}</p>}
                         <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                             Get in touch with our expert counselors for personalized guidance on B.Tech admissions.
                         </p>

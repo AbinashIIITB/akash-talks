@@ -1,7 +1,10 @@
+import { getStoredUtm } from "@/lib/utm";
+
 export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "G-FF19WBVKF0";
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18090757488";
 export const GOOGLE_ADS_LEAD_LABEL =
     process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || "NBb1CP7MopwcEPCarLJD";
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TJJV3HQM";
 
 export type LeadEvent = {
     leadType?: string;
@@ -10,12 +13,20 @@ export type LeadEvent = {
     email?: string;
     phone?: string;
     redirectUrl?: string;
+    campaign?: string;
+    adGroup?: string;
 };
 
 declare global {
     interface Window {
         gtag: (...args: unknown[]) => void;
     }
+}
+
+export function pushToDataLayer(event: Record<string, unknown>) {
+    if (typeof window === "undefined") return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(event);
 }
 
 function gtag(...args: unknown[]) {
@@ -63,14 +74,23 @@ export function trackConversion(context?: LeadEvent | string) {
         },
     });
 
-    gtag("event", "generate_lead", {
+    const utm = getStoredUtm();
+    const leadPayload = {
         currency: "INR",
         value: 1,
         lead_type: event.leadType || "form",
         college: event.college || undefined,
         exam: event.exam || undefined,
         intake_year: "2027",
-    });
+        campaign: event.campaign || utm.utm_campaign || undefined,
+        ad_group: event.adGroup || utm.utm_content || undefined,
+        traffic_source: utm.utm_source || undefined,
+        traffic_medium: utm.utm_medium || undefined,
+        landing_page: utm.landing_page || undefined,
+    };
+
+    gtag("event", "generate_lead", leadPayload);
+    pushToDataLayer({ event: "generate_lead", ...leadPayload });
 }
 
 /** GA4 only. Phone and WhatsApp clicks are not Ads conversions. */
@@ -81,6 +101,12 @@ export function trackContactClick(channel: "phone" | "whatsapp" | "email", href:
         page_path: window.location.pathname,
         intake_year: "2027",
     });
+    pushToDataLayer({
+        event: "contact_click",
+        channel,
+        link_url: href,
+        page_path: window.location.pathname,
+    });
 }
 
 export function trackFormStart(formName: string) {
@@ -88,22 +114,43 @@ export function trackFormStart(formName: string) {
         form_name: formName,
         page_path: window.location.pathname,
     });
+    pushToDataLayer({
+        event: "form_start",
+        form_name: formName,
+        page_path: window.location.pathname,
+    });
+}
+
+/** Classify a pathname into a content group for GA4 reporting. */
+function contentGroupFor(pathname: string): string {
+    if (pathname.startsWith("/iem/exams/iemjee")) return "iemjee";
+    if (pathname.startsWith("/iem/exams/iemcet")) return "iemcet";
+    if (pathname.startsWith("/iem")) return "iem";
+    if (pathname.startsWith("/uem")) return "uem";
+    if (pathname.startsWith("/guides/mba")) return "mba_guides";
+    if (pathname.startsWith("/guides")) return "admission_guides";
+    if (pathname.startsWith("/blog")) return "blog";
+    if (pathname.startsWith("/tools")) return "planning_tools";
+    if (pathname.startsWith("/colleges")) return "engineering";
+    if (pathname.startsWith("/medical-colleges")) return "medical";
+    if (pathname.startsWith("/exams")) return "exam";
+    return "site";
 }
 
 export function trackContentView(pathname: string) {
-    const contentGroup = pathname.startsWith("/iem")
-        ? "iem"
-        : pathname.startsWith("/colleges")
-          ? "engineering"
-          : pathname.startsWith("/medical-colleges")
-            ? "medical"
-            : pathname.startsWith("/exams")
-              ? "exam"
-              : "site";
+    const contentGroup = contentGroupFor(pathname);
+    const utm = getStoredUtm();
 
     gtag("event", "content_view", {
         content_group: contentGroup,
         page_path: pathname,
         intake_year: "2027",
+        ...(utm.utm_campaign ? { campaign: utm.utm_campaign } : {}),
+        ...(utm.utm_source ? { traffic_source: utm.utm_source } : {}),
     });
+}
+
+/** GA4 engagement only; a click is never a completed lead. */
+export function trackCounsellingClick(guidePath: string) {
+    gtag("event", "counselling_click", { guide_path: guidePath, page_path: window.location.pathname });
 }

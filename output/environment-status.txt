@@ -1,0 +1,14 @@
+
+> akash-talks@0.1.0 check:env
+> node --env-file-if-exists=.env.local scripts/check-env.mjs
+
+.env.local not found. Continuing without it.
+Contact/counselling persistence: not configured in this process
+Google verification token: not configured in this process
+Bing verification token: not configured in this process
+Explicit analytics overrides (archive has defaults): not configured in this process
+Email notification: not configured in this process
+Telegram notification: not configured in this process
+Zoho CRM: not configured in this process
+YouTube content: not configured in this process
+IndexNow submission authorization: not configured in this process

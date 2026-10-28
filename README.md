@@ -1,37 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Akash Talks
 
-## Getting Started
+Next.js 16 application with the existing college directory and lead integrations, plus a 1,015-page IEM/UEM admission, course-decision and exam-preparation library and blog.
 
-First, run the development server:
+This delivery is local only. See [the SEO setup and operating notes](docs/SEO-SETUP.md), [the primary-source research](docs/IEM-UEM-RESEARCH-2026-10-26.md) and [verification evidence](docs/VERIFICATION.md).
+
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Content and verification
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run content:sync
+npm test
+npm run lint
+npm run typecheck
+npm run build
+npm run start -- --hostname 127.0.0.1 --port 3189
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+With that local production server running, `npm run verify:local` checks the complete canonical sitemap inventory. `TEST_ORIGIN` can select a different local origin.
 
-## Learn More
+Author content in `src/content/admissions.json`; metadata, pages, source links and sitemaps derive from it. The generated search/LLM files are refreshed with `content:sync`. External services require real environment configuration; `.env.example` lists the existing integration variables. No secrets are supplied.
 
-To learn more about Next.js, take a look at the following resources:
+## Page inventory and reproducible expansion
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Trigger redeploy after env update
+`docs/PAGE-INVENTORY.csv` lists all 1,015 editorial paths. The local sitemap inventory has 1,119 canonical URLs including the pre-existing catalogue and directory pages. `npm run content:expand` rebuilds the checked expansion inputs; then run `npm run content:sync` to update search and LLM formats. See `docs/IEM-EXPANSION-SOURCES.md` for curriculum-reference scope.

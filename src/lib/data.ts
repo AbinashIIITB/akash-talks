@@ -192,7 +192,7 @@ export const colleges: College[] = [
         state: "West Bengal",
         rating: 4.5,
         reviews: 1850,
-        fees: "₹10,05,000 Total",
+        fees: "₹9,45,000 displayed*",
         courses: ["B.Tech", "M.Tech", "MBA", "BCA", "MCA"],
         type: "Private",
         tags: ["Top Ranked", "Best Placements", "NAAC A Grade"],
@@ -200,7 +200,7 @@ export const colleges: College[] = [
         established: "1989",
         description: "Premier private engineering college in Kolkata known for strict academic discipline and excellent placements.",
         imageUrl: "/images/colleges/iem-salt-lake.jpg",
-        about: "Institute of Engineering & Management (IEM) is a premier private engineering college in Kolkata, established in 1989. It is one of the oldest and most reputed private engineering colleges in West Bengal, known for its strict academic discipline, excellent placement records, and strong alumni network. The institute is affiliated to MAKAUT (Maulana Abul Kalam Azad University of Technology) and approved by AICTE. The institute emphasizes a holistic development approach, encouraging students to participate in technical fests, hackathons, and research projects. With a curriculum designed to meet industry 4.0 standards, students are trained in emerging technologies like AI, ML, and IoT. The campus provides a vibrant atmosphere with various clubs and societies for extracurricular activities.",
+        about: "Institute of Engineering & Management (IEM) is a premier private engineering college in Kolkata, established in 1989. It is one of the oldest and most reputed private engineering colleges in West Bengal, known for its strict academic discipline, excellent placement records, and strong alumni network. The current engineering website refers to UEM Kolkata affiliation. Verify the exact programme, campus, regulatory approval and admission batch with current official documents. The institute emphasizes a holistic development approach, encouraging students to participate in technical fests, hackathons, and research projects. With a curriculum designed to meet industry 4.0 standards, students are trained in emerging technologies like AI, ML, and IoT. The campus provides a vibrant atmosphere with various clubs and societies for extracurricular activities.",
         highlights: ["NAAC 'A' Grade Accredited", "NIRF Ranked Institution", "Oldest Private Engineering College in West Bengal (Est. 1989)", "Located in Salt Lake IT Hub", "1054+ Students Placed in 2024", "₹32 LPA Highest Package", "Experienced Faculty", "Modern Infrastructure", "Holistic Development", "Industry-Ready Curriculum"],
         infrastructure: ["3 Campuses located in the IT Hub of Salt Lake", "State-of-the-art Innovation & IoT Labs", "AI/ML Research Center", "Digital Library with IEEE/ACM/Springer Access", "Smart Classrooms with Projectors", "Separate Boys and Girls Hostels", "Cafeteria and Food Court", "Sports Facilities including Cricket, Football, Basketball"],
         cutoffs: [
@@ -219,7 +219,7 @@ export const colleges: College[] = [
             { name: "Master of Computer Applications", duration: "2 Years", type: "MCA" }
         ],
         feesDetails: [
-            { title: "B.Tech Fee Structure (2027)", items: [{ label: "Total B.Tech (4 Years)", value: "₹10,05,000" }], note: "10 lakh 5 thousand for the 2027 batch. Excludes hostel and mess." },
+            { title: "Displayed B.Tech Fee Reference", items: [{ label: "Published total — verify campus and batch", value: "₹9,45,000" }], note: "Official displayed schedule checked 26 October 2026. UEM Kolkata labels its table 2026. Not a verified 2027 quotation; living costs are additional." },
             { title: "Hostel Fees", items: [{ label: "Annual Hostel Fee", value: "₹70,000 - 90,000" }, { label: "Mess Charges (Annual)", value: "₹48,000 - 55,000" }], note: "Separate hostels for boys and girls." }
         ],
         placements: {
@@ -289,7 +289,7 @@ export const colleges: College[] = [
         ],
         faqs: [
             { question: "Is IEM Kolkata a good college?", answer: "Yes, IEM is one of the top private engineering colleges in West Bengal with NAAC 'A' grade accreditation, strong placements (95%+), and a legacy of 35+ years." },
-            { question: "What is the fee structure of IEM?", answer: "The B.Tech fee at IEM for the 2027 batch is ₹10,05,000 (10 lakh 5 thousand) for 4 years, excluding hostel and mess." },
+            { question: "What is the fee structure of IEM?", answer: "The official displayed B.Tech schedule totals ₹9,45,000. Confirm the applicable campus, programme, joining batch and additional charges in writing; this is not a verified 2027 quotation." },
             { question: "What is the WBJEE cutoff for IEM CSE?", answer: "The WBJEE cutoff for CSE at IEM typically ranges from Rank 3287 to 6398 depending on the year and category." },
             { question: "Does IEM have hostels?", answer: "Yes, IEM has separate hostels for boys and girls with modern facilities. Hostel fees are around ₹70,000 - 90,000 per year." },
             { question: "What companies visit IEM for placements?", answer: "Top recruiters include Amazon, Microsoft, TCS, Cognizant, Wipro, Infosys, Capgemini, Accenture, Zoho, and many more." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }

@@ -1,0 +1,94 @@
+
+> akash-talks@0.1.0 build
+> next build
+
+▲ Next.js 16.1.3 (Turbopack)
+- Experiments (use with caution):
+  ✓ optimizeCss
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.0s
+  Running TypeScript ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/1138) ...
+  Generating static pages using 9 workers (284/1138) 
+  Generating static pages using 9 workers (568/1138) 
+  Generating static pages using 9 workers (853/1138) 
+✓ Generating static pages using 9 workers (1138/1138) in 2.9s
+  Finalizing page optimization ...
+
+Route (app)                                                          Revalidate  Expire
+┌ ○ /                                                                        1h      1y
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/contact
+├ ƒ /api/counselling
+├ ƒ /api/indexnow
+├ ○ /blog
+├ ● /blog/[slug]
+│ ├ /blog/read-a-fee-letter
+│ ├ /blog/choosing-cse-or-specialisation
+│ ├ /blog/placement-claims
+│ └ [+7 more paths]
+├ ƒ /colleges
+├ ● /colleges/[slug]
+│ ├ /colleges/institute-of-engineering-management-kolkata
+│ ├ /colleges/techno-india-salt-lake
+│ ├ /colleges/haldia-institute-of-technology
+│ └ [+25 more paths]
+├ ƒ /contact
+├ ○ /editorial-policy
+├ ○ /exams
+├ ● /exams/[slug]
+│ ├ /exams/bitsat-2027
+│ ├ /exams/wbjee-2027
+│ ├ /exams/srmjeee-2027
+│ └ [+2 more paths]
+├ ○ /feed.xml
+├ ○ /guides
+├ ● /guides/[slug]
+│ ├ /guides/iem-exam-dates
+│ ├ /guides/iem-exam-apply
+│ ├ /guides/iem-exam-admit-card
+│ └ [+968 more paths]
+├ ● /guides/page/[page]
+│ ├ /guides/page/1
+│ ├ /guides/page/2
+│ ├ /guides/page/3
+│ └ [+14 more paths]
+├ ○ /icon.png
+├ ● /iem/[[...slug]]
+│ ├ /iem
+│ ├ /iem/salt-lake
+│ ├ /iem/salt-lake/fees
+│ └ [+23 more paths]
+├ ● /medical-colleges/[slug]
+│ ├ /medical-colleges/jagannath-gupta-institute-of-medical-sciences
+│ ├ /medical-colleges/jis-school-of-medical-science
+│ ├ /medical-colleges/jmn-medical-college
+│ └ [+42 more paths]
+├ ○ /opengraph-image
+├ ○ /privacy-policy
+├ ○ /robots.txt
+├ ○ /sitemap
+├ ƒ /sitemap-index.xml
+├ ○ /sitemap.xml
+├ ● /sitemaps/[section]
+│ ├ /sitemaps/core-1.xml
+│ ├ /sitemaps/guides-1.xml
+│ ├ /sitemaps/preparation-1.xml
+│ └ /sitemaps/blog-1.xml
+├ ○ /sources
+├ ○ /terms
+├ ○ /tools/admission-budget
+└ ● /uem/[[...slug]]
+  ├ /uem
+  ├ /uem/kolkata
+  ├ /uem/jaipur
+  └ [+5 more paths]
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

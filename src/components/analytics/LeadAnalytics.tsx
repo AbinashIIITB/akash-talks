@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { trackContactClick, trackContentView, trackFormStart } from "@/lib/gtag";
+import { trackContactClick, trackContentView, trackFormStart, trackCounsellingClick } from "@/lib/gtag";
+import { captureUtm } from "@/lib/utm";
 
 function channelFor(href: string): "phone" | "whatsapp" | "email" | null {
     if (href.startsWith("tel:")) return "phone";
@@ -15,6 +16,7 @@ export function LeadAnalytics() {
     const pathname = usePathname();
 
     useEffect(() => {
+        captureUtm();
         trackContentView(pathname);
     }, [pathname]);
 
@@ -27,6 +29,8 @@ export function LeadAnalytics() {
             const href = anchor.getAttribute("href") || "";
             const channel = channelFor(href);
             if (channel) trackContactClick(channel, href);
+            const guide = anchor.getAttribute("data-counselling-context");
+            if (guide) trackCounsellingClick(guide);
         };
 
         const onFocusIn = (event: FocusEvent) => {

@@ -1,0 +1,8 @@
+import Link from "next/link";
+import Image from "next/image";
+import { blogPosts, collectionSchema, contentMetadata, jsonLdText } from "@/lib/content";
+export const metadata = contentMetadata("/blog", "Akash Talks blog: better college decisions", "Practical articles on IEM and UEM admission choices, fees, branches, placements, preparation and campus life.");
+export default function Page() {
+ const [lead, ...rest] = blogPosts;
+ return <div className="reading-surface"><div className="reading-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(collectionSchema("/blog", "Akash Talks blog", blogPosts)) }} /><header className="reading-hero"><h1>Better questions.<br />Better college decisions.</h1><p className="reading-deck">Notes on the choices behind an admission: the course, the cost and the life you are signing up for.</p></header><article className="reading-feature"><Image src="/images/colleges/iem-salt-lake.jpg" width={960} height={600} alt="IEM Salt Lake campus" sizes="(max-width: 767px) 100vw, 55vw" priority /><div><h2><Link href={lead.path}>{lead.title}</Link></h2><p>{lead.summary}</p><Link className="reading-button" href={lead.path}>Read the article</Link></div></article><div className="reading-directory">{rest.map((item) => <Link key={item.path} href={item.path}><span>Reviewed 26 October 2026</span><h2>{item.title}</h2><p>{item.summary}</p></Link>)}</div><p className="reading-bottom-note"><Link href="/feed.xml">Subscribe with RSS</Link> · <Link href="/guides">Browse all admission guides</Link> · <Link href="/editorial-policy">Our editorial policy</Link></p></div></div>;
+}

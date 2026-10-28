@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { ChevronRight, Search as SearchIcon, X } from "lucide-react"
 import { useTheme } from "next-themes"
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion"
@@ -53,6 +53,8 @@ export function Navbar() {
         { name: "Home", href: "/" },
         { name: "Colleges", href: "/colleges" },
         { name: "Exams", href: "/exams" },
+        { name: "IEM & UEM", href: "/guides" },
+        { name: "Blog", href: "/blog" },
         { name: "About Us", href: "/about" },
         { name: "Contact Us", href: "/contact" },
     ]

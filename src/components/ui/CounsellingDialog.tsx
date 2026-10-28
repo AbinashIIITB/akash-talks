@@ -6,6 +6,7 @@ import { X, Phone, User, Loader2, CheckCircle, MessageCircle } from 'lucide-reac
 import { Button } from '@/components/ui/button';
 import { useCounsellingDialog } from '@/components/providers/CounsellingDialogProvider';
 import { trackConversion } from '@/lib/gtag';
+import { getStoredUtm } from '@/lib/utm';
 
 export function CounsellingDialog() {
     const { isOpen, closeDialog } = useCounsellingDialog();
@@ -20,12 +21,17 @@ export function CounsellingDialog() {
         setError('');
 
         try {
+            const utm = getStoredUtm();
             const response = await fetch('/api/counselling', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     fullName: formData.fullName,
                     phone: formData.phone,
+                    ...(utm.utm_campaign ? { campaign: utm.utm_campaign } : {}),
+                    ...(utm.utm_source ? { source: utm.utm_source } : {}),
+                    ...(utm.gclid ? { gclid: utm.gclid } : {}),
+                    ...(utm.landing_page ? { landingPage: utm.landing_page } : {}),
                 }),
             });
 
@@ -36,6 +42,7 @@ export function CounsellingDialog() {
             trackConversion({
                 leadType: "Counselling",
                 phone: formData.phone,
+                campaign: utm.utm_campaign,
             });
             setIsSuccess(true);
             setTimeout(() => {

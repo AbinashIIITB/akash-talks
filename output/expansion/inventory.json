@@ -1,0 +1,15 @@
+{
+  "total": 1015,
+  "previous": 85,
+  "courseDecisions": 120,
+  "engineeringComparisons": 78,
+  "preparationPages": 732,
+  "teachingUnits": 183,
+  "subjects": {
+    "Maths": 50,
+    "Physics": 50,
+    "Chemistry": 40,
+    "Computing": 30,
+    "Aptitude": 13
+  }
+}

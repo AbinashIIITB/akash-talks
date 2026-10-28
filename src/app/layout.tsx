@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { rootOrganizationJsonLd, rootWebsiteJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
-import { GA4_ID, GOOGLE_ADS_ID } from "@/lib/gtag";
+import { GoogleTagManager } from "@next/third-parties/google";
+import { GA4_ID, GOOGLE_ADS_ID, GTM_ID } from "@/lib/gtag";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const inter = localFont({ src: "./fonts/inter-latin.woff2", display: "swap", weight: "100 900" });
 
 const siteConfig = {
   name: SITE_NAME,
@@ -28,8 +29,21 @@ const siteConfig = {
     "COMEDK admission guidance",
     "MHT-CET college admission",
     "NEET counseling West Bengal",
-    // College-specific (money keywords)
+    // IEMJEE + IEM specific
+    "IEMJEE 2027",
+    "IEMJEE application",
+    "IEMJEE syllabus",
+    "IEMJEE eligibility",
     "IEM Kolkata admission",
+    "IEM Salt Lake fees",
+    "IEM B.Tech CSE admission",
+    "IEMCET 2027",
+    // MBA specific
+    "IEM MBA admission",
+    "MBA colleges Kolkata",
+    "IEM MBA fees",
+    "MBA admission Kolkata 2027",
+    // College-specific (money keywords)
     "Heritage Institute of Technology fees",
     "Techno India Salt Lake admission",
     "Haldia Institute of Technology placement",
@@ -98,9 +112,7 @@ export const metadata: Metadata = {
     canonical: siteConfig.url,
   },
   category: "Education",
-  other: {
-    "google-adsense-account": "ca-pub-1917250664005579",
-  },
+  other: { "application-name": "Akash Talks" },
 };
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -127,18 +139,9 @@ export default function RootLayout({
 
   return (
     <html lang="en-IN" suppressHydrationWarning>
+      <GoogleTagManager gtmId={GTM_ID} />
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1917250664005579"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/college.webp"
-          as="image"
-          type="image/webp"
-        />
+        <link rel="alternate" type="application/rss+xml" title="Akash Talks Blog" href={`${SITE_URL}/feed.xml`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -149,8 +152,18 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} strategy="beforeInteractive" />
-        <Script id="google-tag" strategy="beforeInteractive">
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        {/* End Google Tag Manager (noscript) */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} strategy="afterInteractive" />
+        <Script id="google-tag" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -170,7 +183,8 @@ export default function RootLayout({
             <CounsellingDialogProvider>
               <div className="relative flex min-h-screen flex-col">
                 <Navbar />
-                <main className="flex-1">{children}</main>
+                <a className="skip-content" href="#main-content">Skip to content</a>
+                <main id="main-content" className="flex-1">{children}</main>
                 <Footer />
                 <FloatingContact />
                 <CounsellingDialog />

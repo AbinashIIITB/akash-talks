@@ -1,0 +1,143 @@
+import test from 'node:test';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const nodeRequire = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import ts from 'typescript';
+const root = path.resolve(__dirname, '..');
+const cache = new Map();
+function load(file) {
+ const resolved = path.resolve(root, file);
+ if (cache.has(resolved)) return cache.get(resolved).exports;
+ const loadedModule = { exports: {} }; cache.set(resolved, loadedModule);
+ const code = ts.transpileModule(fs.readFileSync(resolved, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true, resolveJsonModule: true } }).outputText;
+ const scopedRequire = (id) => id.startsWith('@/') ? id.endsWith('.json') ? nodeRequire(path.join(root, 'src', id.slice(2))) : load(`src/${id.slice(2)}.ts`) : nodeRequire(id);
+ new Function('require', 'module', 'exports', code)(scopedRequire, loadedModule, loadedModule.exports);
+ return loadedModule.exports;
+}
+const { articles, findArticle, contentMetadata, articleSchema, jsonLdText } = load('src/lib/content.ts');
+const { calculateBudget, programmeFees } = load('src/lib/budget.ts');
+const { sitemapSections, liveSitemapUrls, sitemapIndexXml, xmlEscape } = load('src/lib/sitemap-data.ts');
+const { sources } = nodeRequire('../src/content/admissions.json');
+
+test('published pages have unique decisions, sources, dates and no orphan related links', () => {
+ assert(articles.length >= 1000 && articles.length <= 2000);
+ assert.equal(new Set(articles.map(a => a.path)).size, articles.length);
+ assert.equal(new Set(articles.map(a => a.title)).size, articles.length);
+ const bodies = new Set();
+ for (const a of articles) {
+  assert.match(a.path, /^\/(iem|uem|guides|blog)(\/[a-z0-9-]+)*$/);
+  assert(a.sections.length >= 3, a.path);
+  assert(a.sections.every(s => s.paragraphs.length && s.paragraphs.every(p => p.trim())), a.path);
+  const body = JSON.stringify(a.sections); assert(!bodies.has(body), `Duplicate body: ${a.path}`); bodies.add(body);
+  assert(a.sources.length && a.sources.every(key => sources[key]?.url.startsWith('https://')), a.path);
+  assert(a.related.length && a.related.every(p => p !== a.path && findArticle(p)), a.path);
+  assert.match(a.updated, /^\d{4}-\d{2}-\d{2}$/);
+  assert(a.published <= a.updated && a.updated <= new Date().toISOString().slice(0,10));
+ }
+});
+test('metadata and article schema resolve each canonical page and visible sources', () => {
+ for (const a of articles) {
+  const meta = contentMetadata(a.path, a.title, a.description, a);
+  assert.equal(meta.alternates.canonical, `https://www.akashtalks.in${a.path}`);
+  assert.equal(meta.robots.index, true);
+  assert.equal(meta.openGraph.url, meta.alternates.canonical);
+  const schema = articleSchema(a)['@graph'][0];
+  assert.equal(schema.headline, a.title);
+  assert.equal(schema.citation.length, a.sources.length);
+  assert.equal(schema.author.name, a.author);
+  assert(!JSON.stringify(schema).includes('AggregateRating'));
+ }
+ assert.equal(findArticle('/iem/not-a-published-guide'), undefined);
+ assert(!jsonLdText({ text: '</script><script>alert(1)</script>' }).includes('<'));
+});
+test('sitemaps contain canonical published URLs and separate blog inventory', () => {
+ const urls = liveSitemapUrls();
+ assert.equal(new Set(urls).size, urls.length);
+ for (const a of articles) assert(urls.includes(`https://www.akashtalks.in${a.path}`), a.path);
+ assert(!urls.some(u => u.includes('/from/') || u.includes('/rank/') || u.includes('/iemjee-2027') || u === 'https://www.akashtalks.in/exams/iemjee' || u.includes('/colleges/institute-of-engineering-management-kolkata')));
+ for (const s of sitemapSections()) { assert(s.entries.length <= 2000); assert(s.entries.every(e => e.lastModified && new URL(e.url).host === 'www.akashtalks.in')); }
+ assert(sitemapSections().find(s => s.id.startsWith('blog-')).entries.every(e => e.url.includes('/blog')));
+ assert.match(sitemapIndexXml(), /sitemapindex/);
+ assert.equal(xmlEscape('A&B<"'), 'A&amp;B&lt;&quot;');
+});
+test('budget preserves cash-flow meaning and does not double-count refundable deposits', () => {
+ assert.equal(140000 + 7 * 115000, programmeFees[0].total);
+ const b = calculateBudget(945000, 4, 10000, 5000, 20000);
+ assert.deepEqual(b, { living: 480000, other: 20000, deposit: 20000, cost: 1445000, cashNeeded: 1465000 });
+ assert.deepEqual(calculateBudget(300000, 2, 0, 0, 0), { living: 0, other: 0, deposit: 0, cost: 300000, cashNeeded: 300000 });
+ assert.equal(calculateBudget(100, 1, -10, NaN, Infinity).cashNeeded, 100);
+});
+test('generated search and optional directory match the published catalogue', () => {
+ const index = nodeRequire('../src/content/search-index.json');
+ assert.deepEqual(index.map(a => a.path), articles.map(a => a.path));
+ const directory = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8');
+ for (const a of articles) assert(directory.includes(`https://www.akashtalks.in${a.path}`));
+ const full = fs.readFileSync(path.join(root, 'public/llms-full.txt'), 'utf8');
+ for (const a of articles) { assert(full.includes(a.title)); assert(full.includes(`Canonical: https://www.akashtalks.in${a.path}`)); }
+});
+test('IndexNow reports authorization and upstream failure without claiming indexing', async () => {
+ const { POST } = load('src/app/api/indexnow/route.ts');
+ const originalSecret = process.env.INDEXNOW_SUBMIT_SECRET;
+ const originalKey = process.env.INDEXNOW_KEY;
+ const originalFetch = global.fetch;
+ process.env.INDEXNOW_SUBMIT_SECRET = 'local-test-only'; delete process.env.INDEXNOW_KEY;
+ try {
+  assert.equal((await POST(new Request('http://localhost/api/indexnow', { method: 'POST' }))).status, 401);
+  const req = (urls) => new Request('http://localhost/api/indexnow', { method: 'POST', headers: { 'x-indexnow-secret': 'local-test-only', 'content-type': 'application/json' }, body: JSON.stringify({ urls }) });
+  assert.equal((await POST(req(['https://unrelated.example/']))).status, 400);
+  global.fetch = async () => new Response('', { status: 422 });
+  const failed = await POST(req([liveSitemapUrls()[0]])); assert.equal(failed.status, 502); assert.equal((await failed.json()).accepted, 0);
+  global.fetch = async () => new Response('', { status: 202 });
+  const accepted = await POST(req([liveSitemapUrls()[0]])); assert.equal(accepted.status, 200);
+  const data = await accepted.json(); assert.equal(data.accepted, 1); assert.equal(data.indexed, false);
+  global.fetch = async () => { throw new Error('offline'); };
+  assert.equal((await POST(req([liveSitemapUrls()[0]]))).status, 502);
+ } finally {
+  global.fetch = originalFetch;
+  if (originalSecret === undefined) delete process.env.INDEXNOW_SUBMIT_SECRET; else process.env.INDEXNOW_SUBMIT_SECRET = originalSecret;
+  if (originalKey === undefined) delete process.env.INDEXNOW_KEY; else process.env.INDEXNOW_KEY = originalKey;
+ }
+});
+
+test('ad engagement stays distinct from successful lead conversions', () => {
+ const analytics = load('src/lib/gtag.ts');
+ const events = [];
+ global.window = { gtag: (...args) => events.push(args), location: { pathname: '/uem/kolkata' } };
+ try {
+  analytics.trackContentView('/uem/kolkata');
+  analytics.trackCounsellingClick('/uem/kolkata');
+  analytics.trackContactClick('phone', 'tel:+919874878782');
+  assert.equal(events[0][2].content_group, 'uem');
+  assert(!events.some(event => event[1] === 'conversion' || event[1] === 'generate_lead'));
+  analytics.trackConversion({ leadType: 'Contact', college: 'UEM Kolkata' });
+  assert.equal(events.filter(event => event[1] === 'conversion').length, 1);
+  assert.equal(events.filter(event => event[1] === 'generate_lead').length, 1);
+ } finally { delete global.window; }
+});
+
+test('large guide library pagination preserves complete coverage without huge rendered pages', () => {
+ const { directoryGuides, GUIDE_PAGE_SIZE, guidePageCount, guidePageItems, guideDirectoryPagePaths } = load('src/lib/guide-directory.ts');
+ const published = Array.from({ length: guidePageCount }, (_, i) => guidePageItems(i+1)).flat();
+ assert.equal(published.length, directoryGuides.length);
+ assert.equal(new Set(published.map(a=>a.path)).size, directoryGuides.length);
+ assert(Array.from({ length: guidePageCount }, (_, i) => guidePageItems(i+1).length).every(n=>n<=GUIDE_PAGE_SIZE));
+ assert.equal(guidePageItems(0), undefined);
+ assert.equal(guidePageItems(guidePageCount+1), undefined);
+ for (const p of guideDirectoryPagePaths()) assert(liveSitemapUrls().includes(`https://www.akashtalks.in${p}`));
+});
+test('preparation and course expansion records contain their actual learning or decision material', () => {
+ const prepared = articles.filter(a=>a.category.endsWith(' preparation'));
+ assert.equal(prepared.length, 732);
+ for(const a of prepared) {
+  const body = a.sections.flatMap(s=>s.paragraphs).join(' ');
+  assert(body.split(/\s+/).length>=180,a.path);
+  assert(a.sections.length>=5,a.path);
+  assert(a.related.some(p=>p!==a.path&&p.includes('guides/')),a.path);
+ }
+ const decisions = articles.filter(a=>/eligibility-documents|fee-cashflow|campus-course|curriculum-inspection|placement-evidence|higher-study|compare-.*-vs-.*-iem-uem/.test(a.path));
+ assert(decisions.length>=78);
+});

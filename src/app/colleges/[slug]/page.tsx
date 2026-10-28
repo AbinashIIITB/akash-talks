@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { colleges } from "@/lib/data";
@@ -107,9 +108,9 @@ export default async function CollegeDetailPage(props: PageProps) {
                                 {college.name}
                             </h1>
                             {college.slug === "institute-of-engineering-management-kolkata" && (
-                                <a href="/iem/salt-lake" className="inline-flex text-sm font-semibold text-[#f6c804] hover:underline">
-                                    IEM 2027 campuses, IEMJEE, and exam centers
-                                </a>
+                                <Link href="/iem/salt-lake" className="inline-flex text-sm font-semibold text-[#f6c804] hover:underline">
+                                    IEM campuses, IEMJEE, and exam guides
+                                </Link>
                             )}
 
                             {/* Badges - Below title for mobile */}

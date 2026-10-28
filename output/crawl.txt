@@ -1,0 +1,6 @@
+
+> akash-talks@0.1.0 verify:local
+> node scripts/verify-local.mjs
+
+Crawled 1119 sitemap URLs: 200, one h1, matching canonical, unique title, parseable JSON-LD, indexable.
+Robots asset access, RSS, unknown-route 404/noindex, four legacy redirects, unauthorized IndexNow and 1200×630 social image passed.

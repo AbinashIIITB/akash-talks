@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { BudgetPlanner } from "@/components/content/BudgetPlanner";
+import { contentMetadata } from "@/lib/content";
+export const metadata = contentMetadata("/tools/admission-budget", "IEM and UEM college budget planner", "Estimate tuition, living costs, additional expenses and deposits using the dated UEM Kolkata 2026 fee table and your own quotations.");
+export default function Page() { return <div className="reading-surface"><div className="reading-shell"><header className="reading-hero"><h1>Plan beyond the tuition fee.</h1><p className="reading-deck">Build a complete college budget from a published fee reference and your own living-cost quotations.</p></header><BudgetPlanner /><p className="reading-bottom-note">Fee reference: <a href="https://uem.edu.in/uem-kolkata/admissions/" target="_blank" rel="noopener noreferrer">official UEM Kolkata 2026 admission table</a>. Checked 26 October 2026. <Link href="/uem/kolkata/fees">Read the scope and exclusions</Link>.</p></div></div>; }
