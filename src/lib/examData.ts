@@ -131,7 +131,7 @@ export const exams: Exam[] = [
         slug: "wbjee-2027",
         title: "WBJEE 2027",
         description: "West Bengal Joint Entrance Examination (WBJEE) is the gateway for admission to Engineering and Pharmacy courses in West Bengal.",
-        logoUrl: "/footer-logo.jpg",
+        logoUrl: "/footer-logo.webp",
         sections: {
             introduction: {
                 id: "intro",

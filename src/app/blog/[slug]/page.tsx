@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ArticlePage } from "@/components/content/ArticlePage";
 import { articles, contentMetadata, findArticle } from "@/lib/content";
 type Props = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
+export const dynamicParams = true;
 export function generateStaticParams() { return articles.filter((a) => a.path.startsWith("/blog/")).map((a) => ({ slug: a.path.split("/")[2] })); }
 export async function generateMetadata({ params }: Props) {
  const { slug } = await params; const item = findArticle(`/blog/${slug}`);

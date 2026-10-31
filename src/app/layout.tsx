@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/college.jpg",
+        url: "/college.webp",
         width: 1200,
         height: 630,
         alt: "Akash Talks - College Admission Guidance",
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Direct B.Tech & MBBS Admission 2027 | Akash Talks",
     description: siteConfig.description,
-    images: ["/college.jpg"],
+    images: ["/college.webp"],
   },
   verification: {
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION

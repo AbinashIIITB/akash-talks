@@ -107,11 +107,6 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <h1 className="text-3xl md:text-6xl font-bold text-white tracking-tight">
                                 {college.name}
                             </h1>
-                            {college.slug === "institute-of-engineering-management-kolkata" && (
-                                <Link href="/iem/salt-lake" className="inline-flex text-sm font-semibold text-[#f6c804] hover:underline">
-                                    IEM campuses, IEMJEE, and exam guides
-                                </Link>
-                            )}
 
                             {/* Badges - Below title for mobile */}
                             <div className="flex flex-wrap gap-2">

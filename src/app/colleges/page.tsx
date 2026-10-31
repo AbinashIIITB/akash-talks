@@ -10,7 +10,7 @@ export default async function CollegesPage({ searchParams }: { searchParams: Pro
     const items = [
         ...colleges.map((college) => ({
             name: college.name,
-            url: college.id === "1" ? `${SITE_URL}/iem/salt-lake` : `${SITE_URL}/colleges/${college.slug}`,
+            url: `${SITE_URL}/colleges/${college.slug}`,
         })),
         ...medicalColleges.map((college) => ({
             name: college.name,

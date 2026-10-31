@@ -3,7 +3,7 @@ import type { College, Exam, MedicalCollege } from "@/lib/data";
 
 export const SITE_URL = "https://www.akashtalks.in";
 export const SITE_NAME = "Akash Talks";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/college.jpg`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/college.webp`;
 export const SEO_UPDATED = "2026-10-12";
 
 const REGION_CODE: Record<string, string> = {

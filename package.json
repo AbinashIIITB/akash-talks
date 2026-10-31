@@ -12,7 +12,12 @@
     "typecheck": "tsc --noEmit",
     "verify:local": "node scripts/verify-local.mjs",
     "check:env": "node --env-file-if-exists=.env.local scripts/check-env.mjs",
-    "content:expand": "node scripts/expand-library.mjs"
+    "content:expand": "node scripts/expand-library.mjs",
+    "blog:pipeline": "node scripts/blog-pipeline.mjs",
+    "blog:generate": "node scripts/blog-pipeline.mjs --generate",
+    "blog:publish": "node scripts/blog-pipeline.mjs --publish",
+    "blog:print": "node scripts/blog-pipeline.mjs --print",
+    "blog:status": "node scripts/blog-pipeline.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.1.6",

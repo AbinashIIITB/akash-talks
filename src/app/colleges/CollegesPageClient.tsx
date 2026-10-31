@@ -143,7 +143,7 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                                 >
                                     <div className="relative h-48 w-full overflow-hidden">
                                         <Image
-                                            src={college.imageUrl || "/college.jpg"}
+                                            src={college.imageUrl || "/college.webp"}
                                             alt={college.name}
                                             fill
                                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

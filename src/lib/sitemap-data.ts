@@ -8,10 +8,10 @@ export const SITEMAP_CHUNK_SIZE = 2000;
 const entry = (path: string, date = SEO_UPDATED): SitemapEntry => ({ url: `${SITE_URL}${path === "/" ? "" : path}`, lastModified: date });
 export function sitemapSections() {
  const core = ["/", "/colleges", "/exams", "/about", "/contact", "/privacy-policy", "/terms"].map((path) => entry(path));
- core.push(...colleges.filter((c) => c.id !== "1").map((c) => entry(`/colleges/${c.slug}`, c.id === "1" ? CONTENT_UPDATED : SEO_UPDATED)), ...medicalColleges.map((c) => entry(`/medical-colleges/${c.slug}`)), ...exams.filter((e) => !["iemjee", "iemcet-entrance-exam"].includes(e.slug)).map((e) => entry(`/exams/${e.slug}`)));
+ core.push(...colleges.map((c) => entry(`/colleges/${c.slug}`, SEO_UPDATED)), ...medicalColleges.map((c) => entry(`/medical-colleges/${c.slug}`)), ...exams.filter((e) => !["iemjee", "iemcet-entrance-exam"].includes(e.slug)).map((e) => entry(`/exams/${e.slug}`)));
  const groups = [
   { id: "core", entries: core },
-  { id: "guides", entries: [...[...guideDirectoryPagePaths(), "/sources", "/editorial-policy", "/sitemap", "/tools/admission-budget"].map((p) => entry(p, CONTENT_UPDATED)), ...articles.filter((a) => a.category !== "Blog" && !a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated))] },
+  { id: "guides", entries: [...[...guideDirectoryPagePaths(), "/sources", "/editorial-policy", "/sitemap", "/tools/admission-budget"].map((p) => entry(p, CONTENT_UPDATED)), ...articles.filter((a) => a.category !== "Blog" && !a.category.endsWith(" preparation") && a.path !== "/iem/salt-lake").map((a) => entry(a.path, a.updated))] },
   { id: "preparation", entries: articles.filter((a) => a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated)) },
   { id: "blog", entries: [entry("/blog", CONTENT_UPDATED), ...articles.filter((a) => a.category === "Blog").map((a) => entry(a.path, a.updated))] },
  ];
