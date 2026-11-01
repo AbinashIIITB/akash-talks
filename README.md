@@ -30,4 +30,4 @@ Author content in `src/content/admissions.json`; metadata, pages, source links a
 
 `docs/PAGE-INVENTORY.csv` lists all 1,015 editorial paths. The local sitemap inventory has 1,119 canonical URLs including the pre-existing catalogue and directory pages. `npm run content:expand` rebuilds the checked expansion inputs; then run `npm run content:sync` to update search and LLM formats. See `docs/IEM-EXPANSION-SOURCES.md` for curriculum-reference scope.
 
-currently live at akashtalks.in
+currently live at www.akashtalks.in
