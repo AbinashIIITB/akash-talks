@@ -5,7 +5,7 @@
  * Fees, cutoffs, and 2027 exam dates are not stored here.
  */
 
-export const IEM_ROUTES_LIVE = false;
+export const IEM_ROUTES_LIVE = true;
 
 export const IEM_CAMPUSES = [
     { slug: "salt-lake", name: "IEM Salt Lake" },
