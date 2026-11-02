@@ -427,20 +427,22 @@ export function medicalSeo(college: MedicalCollege): EntitySeo {
 
 export function examSeo(exam: Exam): EntitySeo {
     const url = `${SITE_URL}/exams/${exam.slug}`;
-    const title = `${exam.name}: Dates, Eligibility & Counselling`;
+    const title = `${exam.name} Exam Date, Registration Schedule & Pattern | Akash Talks`;
     const description = clip(
-        `${exam.fullName}. ${exam.description} Dates, eligibility, pattern, and counselling help from Akash Talks.`
+        `${exam.fullName} (${exam.name}) complete guide: expected exam date, registration schedule, eligibility criteria, paper pattern, and admission counselling by Akash Talks.`
     );
     const keywords = uniq([
         exam.name,
         exam.fullName,
         `${exam.name} exam date`,
+        `${exam.name} registration date`,
+        `${exam.name} application form`,
         `${exam.name} eligibility`,
-        `${exam.name} application`,
+        `${exam.name} pattern`,
         `${exam.name} counselling`,
         `${exam.name} syllabus`,
         "engineering entrance exam 2027",
-        "B.Tech admission exam",
+        "B.Tech admission exam 2027",
     ]).slice(0, 12);
     const faqs = exam.faqs || [];
     const steps = exam.applicationProcess || [];
