@@ -45,11 +45,8 @@ export function CounsellingDialog() {
                 campaign: utm.utm_campaign,
             });
             setIsSuccess(true);
-            setTimeout(() => {
-                closeDialog();
-                setIsSuccess(false);
-                setFormData({ fullName: '', phone: '' });
-            }, 2000);
+            closeDialog();
+            window.location.href = '/thank-you';
         } catch {
             setError('Something went wrong. Please try again.');
         } finally {

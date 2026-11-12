@@ -158,11 +158,8 @@ export function OpeningFormDialog() {
             });
             setIsSuccess(true);
             setFormData({ fullName: '', email: '', phone: '', selectedCollege: '' });
-            // Auto close after 3s on success
-            setTimeout(() => {
-                handleClose();
-                setIsSuccess(false);
-            }, 3000);
+            handleClose();
+            window.location.href = '/thank-you';
         } catch {
             setError('Something went wrong. Please try again.');
         } finally {

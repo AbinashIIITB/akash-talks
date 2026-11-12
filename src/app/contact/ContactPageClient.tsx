@@ -60,6 +60,7 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
             });
             setSubmitStatus('success');
             (e.target as HTMLFormElement).reset();
+            window.location.href = '/thank-you';
         } catch (error) {
             setSubmitStatus('error');
             setErrorMessage(error instanceof Error ? error.message : 'Failed to submit form');

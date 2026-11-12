@@ -49,9 +49,8 @@ export function ExamCounsellingDialog({ isOpen, onClose, examName, examFullName 
                 phone: formData.phone,
             });
             setIsSuccess(true);
-            setTimeout(() => {
-                handleClose();
-            }, 2000);
+            handleClose();
+            window.location.href = '/thank-you';
         } catch {
             setError('Something went wrong. Please try again.');
         } finally {
