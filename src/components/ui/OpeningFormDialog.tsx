@@ -64,7 +64,7 @@ type CollegeFilter = 'all' | 'engineering' | 'medical';
 
 export function OpeningFormDialog() {
     const pathname = usePathname();
-    const isReadingPage = /^\/(iem|uem|guides|blog|tools|sources|editorial-policy|sitemap)(\/|$)/.test(pathname);
+    const isExcludedPage = /^\/(iem|uem|guides|blog|tools|sources|editorial-policy|sitemap|admissions|iem-admission|thank-you)(\/|$)/.test(pathname);
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState({
         fullName: '',
@@ -83,7 +83,7 @@ export function OpeningFormDialog() {
 
     // Show dialog on page load (after 1.5s delay) if not dismissed in this session
     useEffect(() => {
-        if (isReadingPage) return;
+        if (isExcludedPage) return;
         const dismissed = sessionStorage.getItem('openingFormDismissed');
         if (!dismissed) {
             const timer = setTimeout(() => {
@@ -91,7 +91,7 @@ export function OpeningFormDialog() {
             }, 1500);
             return () => clearTimeout(timer);
         }
-    }, [isReadingPage]);
+    }, [isExcludedPage]);
 
     // Build combined college list keeping their original order from data.ts
     const allColleges = useMemo(() => {

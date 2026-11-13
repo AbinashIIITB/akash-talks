@@ -68,7 +68,7 @@ const FAQS = [
     }
 ];
 
-export function IemAdmissionClient() {
+export function AdmissionsClient() {
     const [formData, setFormData] = useState({
         fullName: '',
         phone: '',
@@ -139,7 +139,7 @@ export function IemAdmissionClient() {
                 `Course/Branch: ${formData.selectedCourse}`,
                 `Status/Exam: ${formData.entranceStatus}`,
                 formData.city ? `City: ${formData.city}` : '',
-                `Lead Source: Dedicated IEM Admission Ad Page`,
+                `Lead Source: Dedicated Admissions Ad Page`,
             ].filter(Boolean).join('\n');
 
             const payload = {
@@ -148,7 +148,7 @@ export function IemAdmissionClient() {
                 phone: phoneCheck.cleanPhone || formData.phone,
                 email: formData.email,
                 message,
-                leadType: 'IEM Ad Landing Page',
+                leadType: 'Admissions Landing Page',
                 interestedCollege: formData.selectedCampus,
                 ...(utm.utm_campaign ? { campaign: utm.utm_campaign } : {}),
                 ...(utm.utm_source ? { source: utm.utm_source } : {}),

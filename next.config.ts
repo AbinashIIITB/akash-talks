@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
         destination: 'https://www.akashtalks.in/:path*',
         permanent: true,
       },
+      { source: '/iem-admission', destination: '/admissions', permanent: true },
       { source: '/iem/new-town', destination: '/uem/kolkata', permanent: true },
       { source: '/iem/jaipur', destination: '/uem/jaipur', permanent: true },
       { source: '/iem/new-town/fees', destination: '/uem/kolkata/fees', permanent: true },
