@@ -691,32 +691,6 @@ export function AdmissionsClient() {
                 </div>
             </section>
 
-            {/* Anti-Scam Precautions */}
-            <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                <div className="rounded-3xl border border-amber-500/30 bg-amber-500/5 p-6 sm:p-10 space-y-4">
-                    <div className="flex items-center gap-2 text-amber-500 font-bold text-base sm:text-lg">
-                        <AlertCircle className="h-6 w-6" /> Crucial Warning for Engineering Aspirants & Parents
-                    </div>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                        Every admission season, unauthorized agents mislead students by guaranteeing seats for cash or promising non-existent campuses. Keep these facts in mind:
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs text-muted-foreground">
-                        <div className="p-4 rounded-xl bg-background/80 border border-border space-y-1">
-                            <span className="font-bold text-foreground block">❌ Never Pay Cash Donations</span>
-                            <span>IEM does not accept cash donations. All genuine fees must be paid to the official institution bank account with a receipt.</span>
-                        </div>
-                        <div className="p-4 rounded-xl bg-background/80 border border-border space-y-1">
-                            <span className="font-bold text-foreground block">❌ Never Surrender Original Docs</span>
-                            <span>Original marksheets are inspected during reporting and returned. Never hand over original documents to an agent.</span>
-                        </div>
-                        <div className="p-4 rounded-xl bg-background/80 border border-border space-y-1">
-                            <span className="font-bold text-foreground block">❌ Verify Real Teaching Campuses</span>
-                            <span>IEM teaching campuses are in Salt Lake (Sector V), New Town, and Jaipur. Cities like Bankura or Siliguri are only exam venues.</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             {/* Interactive FAQs Accordion */}
             <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-8">
                 <div className="text-center space-y-2">
