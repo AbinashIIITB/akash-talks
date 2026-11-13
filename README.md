@@ -1,6 +1,6 @@
 # Akash Talks
 
-on
+online
 
 Next.js 16 application with the existing college directory and lead integrations, plus a 1,015-page IEM/UEM admission, course-decision and exam-preparation library and blog.
 
