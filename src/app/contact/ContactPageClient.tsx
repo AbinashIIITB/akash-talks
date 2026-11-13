@@ -10,6 +10,7 @@ import { companyInfo } from "@/lib/data";
 import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider";
 import { trackConversion } from "@/lib/gtag";
 import { getStoredUtm } from "@/lib/utm";
+import { validateIndianMobile } from "@/lib/validation";
 
 export default function ContactPageClient({ guideTitle, guidePath }: { guideTitle?: string; guidePath?: string }) {
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,16 +20,24 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setIsSubmitting(true);
         setSubmitStatus('idle');
         setErrorMessage('');
 
         const formData = new FormData(e.currentTarget);
+        const phone = String(formData.get('phone') || '');
+        const phoneCheck = validateIndianMobile(phone);
+        if (!phoneCheck.isValid) {
+            setSubmitStatus('error');
+            setErrorMessage(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            return;
+        }
+
+        setIsSubmitting(true);
         const utm = getStoredUtm();
         const data = {
             firstName: formData.get('firstName'),
             lastName: formData.get('lastName'),
-            phone: formData.get('phone'),
+            phone: phoneCheck.cleanPhone || phone,
             email: formData.get('email'),
             message: `${String(formData.get('message') || '')}${guidePath ? `\nGuide: ${guidePath}` : ''}`,
             interestedCollege: guideTitle || '',

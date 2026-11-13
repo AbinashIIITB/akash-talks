@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { colleges, medicalColleges } from '@/lib/data';
 import { trackConversion } from '@/lib/gtag';
+import { validateIndianMobile } from '@/lib/validation';
 
 // Top 6 popular colleges for the card section
 const TOP_COLLEGES = [
@@ -124,8 +125,15 @@ export function OpeningFormDialog() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setIsSubmitting(true);
         setError('');
+
+        const phoneCheck = validateIndianMobile(formData.phone);
+        if (!phoneCheck.isValid) {
+            setError(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            return;
+        }
+
+        setIsSubmitting(true);
 
         try {
             const nameParts = formData.fullName.trim().split(' ');
@@ -138,7 +146,7 @@ export function OpeningFormDialog() {
                 body: JSON.stringify({
                     firstName,
                     lastName,
-                    phone: formData.phone,
+                    phone: phoneCheck.cleanPhone || formData.phone,
                     email: formData.email,
                     message: formData.selectedCollege
                         ? `Interested in: ${formData.selectedCollege}`
@@ -148,20 +156,23 @@ export function OpeningFormDialog() {
                 }),
             });
 
-            if (!response.ok) throw new Error('Failed to submit');
+            if (!response.ok) {
+                const resData = await response.json().catch(() => null);
+                throw new Error(resData?.error || 'Failed to submit');
+            }
 
             trackConversion({
                 leadType: "Opening Form",
                 college: formData.selectedCollege,
                 email: formData.email,
-                phone: formData.phone,
+                phone: phoneCheck.cleanPhone || formData.phone,
             });
             setIsSuccess(true);
             setFormData({ fullName: '', email: '', phone: '', selectedCollege: '' });
             handleClose();
             window.location.href = '/thank-you';
-        } catch {
-            setError('Something went wrong. Please try again.');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
         } finally {
             setIsSubmitting(false);
         }

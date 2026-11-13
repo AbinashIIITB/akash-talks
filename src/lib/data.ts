@@ -233,9 +233,9 @@ export const colleges: College[] = [
         },
         admissions: {
             process: [
-                "Appear for WBJEE / JEE Main entrance exam",
+                "Appear for IEMJEE / IEMCET entrance exam",
                 "Check cutoff ranks and eligibility on official website",
-                "Register for WBJEE Counseling or apply through JEE Main quota",
+                "Register for counselling or apply through institutional quota",
                 "Fill college preference order during counseling",
                 "Attend document verification upon seat allotment",
                 "Pay admission fees and confirm seat"
@@ -243,12 +243,12 @@ export const colleges: College[] = [
             eligibility: [
                 "Passed 10+2 with Physics, Chemistry and Mathematics",
                 "Minimum 60% aggregate marks in PCM (55% for reserved categories)",
-                "Valid WBJEE or JEE Main score",
+                "Valid IEMJEE, IEMCET, WBJEE or JEE Main score",
                 "Age requirement: 17 years as of December 31st of admission year"
             ],
             documents: [
                 "10th and 12th Marksheets and Certificates",
-                "WBJEE/JEE Main Scorecard and Rank Card",
+                "IEMJEE / IEMCET / WBJEE / JEE Main Scorecard and Rank Card",
                 "Domicile Certificate (for WB candidates)",
                 "Category Certificate (if applicable)",
                 "Transfer Certificate from previous institution",

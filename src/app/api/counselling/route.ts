@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { appendToGoogleSheet } from '@/lib/google-sheets';
 import { sendEmailNotification, sendTelegramNotification } from '@/lib/notifications';
 import { pushLeadToZoho } from '@/lib/zoho-crm';
+import { validateIndianMobile } from '@/lib/validation';
 
 export async function POST(request: NextRequest) {
     try {
@@ -16,6 +17,14 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        const phoneValidation = validateIndianMobile(phone);
+        if (!phoneValidation.isValid) {
+            return NextResponse.json(
+                { error: phoneValidation.error || 'Please provide a valid 10-digit Indian mobile number' },
+                { status: 400 }
+            );
+        }
+
         // Split full name into first and last
         const nameParts = fullName.trim().split(' ');
         const firstName = nameParts[0] || '';
@@ -25,7 +34,7 @@ export async function POST(request: NextRequest) {
             leadType: 'Free Counselling',
             firstName,
             lastName,
-            phone,
+            phone: phoneValidation.cleanPhone || phone,
             email: '',
             message: '',
             interestedCollege: '',

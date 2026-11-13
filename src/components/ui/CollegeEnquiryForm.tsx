@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { trackConversion } from '@/lib/gtag';
+import { validateIndianMobile } from '@/lib/validation';
 
 interface CollegeEnquiryFormProps {
     collegeName: string;
@@ -22,8 +23,15 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setIsSubmitting(true);
         setError('');
+
+        const phoneCheck = validateIndianMobile(formData.phone);
+        if (!phoneCheck.isValid) {
+            setError(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            return;
+        }
+
+        setIsSubmitting(true);
 
         try {
             // Split full name into first and last
@@ -37,7 +45,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
                 body: JSON.stringify({
                     firstName,
                     lastName,
-                    phone: formData.phone,
+                    phone: phoneCheck.cleanPhone || formData.phone,
                     email: formData.email,
                     message: `Interested in admission at ${collegeName}`,
                     leadType: 'College Query',
@@ -46,20 +54,21 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
             });
 
             if (!response.ok) {
-                throw new Error('Failed to submit');
+                const resData = await response.json().catch(() => null);
+                throw new Error(resData?.error || 'Failed to submit');
             }
 
             trackConversion({
                 leadType: "College Query",
                 college: collegeName,
                 email: formData.email,
-                phone: formData.phone,
+                phone: phoneCheck.cleanPhone || formData.phone,
             });
             setIsSuccess(true);
             setFormData({ fullName: '', phone: '', email: '' });
             window.location.href = '/thank-you';
-        } catch {
-            setError('Something went wrong. Please try again.');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
         } finally {
             setIsSubmitting(false);
         }

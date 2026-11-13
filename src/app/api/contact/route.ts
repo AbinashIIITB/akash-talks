@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { appendToGoogleSheet } from '@/lib/google-sheets';
 import { sendEmailNotification, sendTelegramNotification } from '@/lib/notifications';
 import { pushLeadToZoho } from '@/lib/zoho-crm';
+import { validateIndianMobile } from '@/lib/validation';
 
 export async function POST(request: NextRequest) {
     try {
@@ -17,11 +18,19 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        const phoneValidation = validateIndianMobile(phone);
+        if (!phoneValidation.isValid) {
+            return NextResponse.json(
+                { error: phoneValidation.error || 'Please provide a valid 10-digit Indian mobile number' },
+                { status: 400 }
+            );
+        }
+
         const formData = {
             leadType: body.leadType || 'Contact Us',
             firstName: body.firstName,
             lastName: body.lastName || '',
-            phone: body.phone,
+            phone: phoneValidation.cleanPhone || body.phone,
             email: body.email || '',
             message: body.message || '',
             interestedCollege: body.interestedCollege || '',

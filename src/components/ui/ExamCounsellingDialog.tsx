@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Phone, User, Loader2, CheckCircle, BookOpen, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { trackConversion } from '@/lib/gtag';
+import { validateIndianMobile } from '@/lib/validation';
 
 interface ExamCounsellingDialogProps {
     isOpen: boolean;
@@ -23,8 +24,15 @@ export function ExamCounsellingDialog({ isOpen, onClose, examName, examFullName 
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setIsSubmitting(true);
         setError('');
+
+        const phoneCheck = validateIndianMobile(formData.phone);
+        if (!phoneCheck.isValid) {
+            setError(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            return;
+        }
+
+        setIsSubmitting(true);
 
         try {
             const response = await fetch('/api/contact', {
@@ -32,7 +40,7 @@ export function ExamCounsellingDialog({ isOpen, onClose, examName, examFullName 
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     firstName: formData.fullName,
-                    phone: formData.phone,
+                    phone: phoneCheck.cleanPhone || formData.phone,
                     leadType: 'Exam Counselling',
                     message: `Interested in ${examName} counselling`,
                     interestedCollege: examName,
@@ -40,19 +48,20 @@ export function ExamCounsellingDialog({ isOpen, onClose, examName, examFullName 
             });
 
             if (!response.ok) {
-                throw new Error('Failed to submit');
+                const resData = await response.json().catch(() => null);
+                throw new Error(resData?.error || 'Failed to submit');
             }
 
             trackConversion({
                 leadType: "Exam Counselling",
                 exam: examName,
-                phone: formData.phone,
+                phone: phoneCheck.cleanPhone || formData.phone,
             });
             setIsSuccess(true);
             handleClose();
             window.location.href = '/thank-you';
-        } catch {
-            setError('Something went wrong. Please try again.');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
         } finally {
             setIsSubmitting(false);
         }

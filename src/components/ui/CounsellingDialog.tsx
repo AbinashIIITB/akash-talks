@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useCounsellingDialog } from '@/components/providers/CounsellingDialogProvider';
 import { trackConversion } from '@/lib/gtag';
 import { getStoredUtm } from '@/lib/utm';
+import { validateIndianMobile } from '@/lib/validation';
 
 export function CounsellingDialog() {
     const { isOpen, closeDialog } = useCounsellingDialog();
@@ -17,8 +18,15 @@ export function CounsellingDialog() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setIsSubmitting(true);
         setError('');
+
+        const phoneCheck = validateIndianMobile(formData.phone);
+        if (!phoneCheck.isValid) {
+            setError(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            return;
+        }
+
+        setIsSubmitting(true);
 
         try {
             const utm = getStoredUtm();
@@ -27,7 +35,7 @@ export function CounsellingDialog() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     fullName: formData.fullName,
-                    phone: formData.phone,
+                    phone: phoneCheck.cleanPhone || formData.phone,
                     ...(utm.utm_campaign ? { campaign: utm.utm_campaign } : {}),
                     ...(utm.utm_source ? { source: utm.utm_source } : {}),
                     ...(utm.gclid ? { gclid: utm.gclid } : {}),
@@ -36,19 +44,20 @@ export function CounsellingDialog() {
             });
 
             if (!response.ok) {
-                throw new Error('Failed to submit');
+                const resData = await response.json().catch(() => null);
+                throw new Error(resData?.error || 'Failed to submit');
             }
 
             trackConversion({
                 leadType: "Counselling",
-                phone: formData.phone,
+                phone: phoneCheck.cleanPhone || formData.phone,
                 campaign: utm.utm_campaign,
             });
             setIsSuccess(true);
             closeDialog();
             window.location.href = '/thank-you';
-        } catch {
-            setError('Something went wrong. Please try again.');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
         } finally {
             setIsSubmitting(false);
         }
