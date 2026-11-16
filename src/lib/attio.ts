@@ -10,9 +10,19 @@ interface AttioRecordResponse {
     message?: string;
 }
 
+function extractField(text: string | undefined, key: string): string {
+    if (!text) return '';
+    const regex = new RegExp(`^${key}:\\s*(.+)$`, 'im');
+    const match = text.match(regex);
+    return match ? match[1].trim() : '';
+}
+
 /**
  * Pushes a new or existing lead to Attio CRM (People object).
- * Attio free plan allows up to 3 users and 50,000 records with full API access.
+ * Maps all lead fields into dedicated Attio attributes matching the Excel structure:
+ * - Full Name, Phone (+91), Email
+ * - Lead Type, Target College, Course / Branch, Exam / Academic Status, City, Submission Date
+ * - Attaches rich markdown Activity Note with the inquiry details
  */
 export async function pushLeadToAttio(data: ContactFormData): Promise<{ success: boolean; recordId?: string; error?: string }> {
     const apiKey = process.env.ATTIO_API_KEY;
@@ -36,6 +46,14 @@ export async function pushLeadToAttio(data: ContactFormData): Promise<{ success:
                 : rawDigits;
         const formattedPhone = cleanDigits.length === 10 ? `+91${cleanDigits}` : data.phone;
 
+        // Extract structured lead attributes (matching Google Sheet / Excel columns)
+        const college = data.interestedCollege || extractField(data.message, 'Campus') || extractField(data.message, 'College') || '';
+        const course = extractField(data.message, 'Course/Branch') || extractField(data.message, 'Course') || '';
+        const examStatus = extractField(data.message, 'Status/Exam') || extractField(data.message, 'Exam') || extractField(data.message, 'Status') || '';
+        const city = extractField(data.message, 'City') || '';
+        const leadType = data.leadType || 'Website Enquiry';
+        const submittedDate = data.submittedAt || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
         // Build Attio Person values payload
         const values: Record<string, unknown> = {
             name: [
@@ -51,7 +69,22 @@ export async function pushLeadToAttio(data: ContactFormData): Promise<{ success:
                     country_code: 'IN',
                 },
             ],
+            lead_type: leadType,
+            submission_date: submittedDate,
         };
+
+        if (college) {
+            values.target_college = college;
+        }
+        if (course) {
+            values.course_branch = course;
+        }
+        if (examStatus) {
+            values.exam_status = examStatus;
+        }
+        if (city) {
+            values.city = city;
+        }
 
         if (data.email && data.email.includes('@')) {
             values.email_addresses = [data.email.trim().toLowerCase()];
@@ -59,10 +92,13 @@ export async function pushLeadToAttio(data: ContactFormData): Promise<{ success:
 
         // Set lead summary in the description attribute
         const descriptionLines = [
-            `Lead Type: ${data.leadType || 'Website Enquiry'}`,
-            data.interestedCollege ? `Target College: ${data.interestedCollege}` : '',
+            `Lead Type: ${leadType}`,
+            college ? `Target College: ${college}` : '',
+            course ? `Course / Branch: ${course}` : '',
+            examStatus ? `Status: ${examStatus}` : '',
+            city ? `City: ${city}` : '',
             data.message ? `Details:\n${data.message}` : '',
-            `Submitted: ${data.submittedAt || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
+            `Submitted: ${submittedDate}`,
         ].filter(Boolean).join('\n\n');
 
         values.description = descriptionLines;
@@ -94,15 +130,19 @@ export async function pushLeadToAttio(data: ContactFormData): Promise<{ success:
         const recordId = resData.data?.id?.record_id;
 
         // Optionally attach an enquiry Note to the Person record for rich timeline visibility
-        if (recordId && (data.message || data.interestedCollege)) {
+        if (recordId && (data.message || college)) {
             try {
                 const noteContent = [
-                    `**Lead Type:** ${data.leadType || 'Website Enquiry'}`,
-                    data.interestedCollege ? `**Target College:** ${data.interestedCollege}` : '',
+                    `### Admission Enquiry: ${college || leadType}`,
+                    `**Student:** ${fullName}`,
                     `**Mobile:** ${formattedPhone}`,
                     data.email ? `**Email:** ${data.email}` : '',
-                    data.message ? `\n**Student Inquiry / Academic Details:**\n${data.message}` : '',
-                    `\n*Submitted at: ${data.submittedAt}*`,
+                    college ? `**Target College:** ${college}` : '',
+                    course ? `**Course:** ${course}` : '',
+                    examStatus ? `**Exam / Status:** ${examStatus}` : '',
+                    city ? `**City:** ${city}` : '',
+                    data.message ? `\n**Full Form Message:**\n${data.message}` : '',
+                    `\n*Submitted at: ${submittedDate}*`,
                 ].filter(Boolean).join('\n');
 
                 await fetch('https://api.attio.com/v2/notes', {
@@ -115,7 +155,7 @@ export async function pushLeadToAttio(data: ContactFormData): Promise<{ success:
                         data: {
                             parent_object: 'people',
                             parent_record_id: recordId,
-                            title: `Admission Enquiry: ${data.interestedCollege || data.leadType || 'Lead'}`,
+                            title: `Admission Enquiry: ${college || leadType}`,
                             format: 'markdown',
                             content: noteContent,
                         },
