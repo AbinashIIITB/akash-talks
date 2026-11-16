@@ -6,6 +6,7 @@ const groups = {
  'Email notification': ['RESEND_API_KEY','ADMIN_EMAIL'],
  'Telegram notification': ['TELEGRAM_BOT_TOKEN','TELEGRAM_CHAT_ID'],
  'Zoho CRM': ['ZOHO_CLIENT_ID','ZOHO_CLIENT_SECRET','ZOHO_REFRESH_TOKEN'],
+ 'Attio CRM': ['ATTIO_API_KEY'],
  'YouTube content': ['YOUTUBE_API_KEY','YOUTUBE_CHANNEL_ID'],
  'IndexNow submission authorization': ['INDEXNOW_SUBMIT_SECRET'],
 };

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { appendToGoogleSheet } from '@/lib/google-sheets';
 import { sendEmailNotification, sendTelegramNotification } from '@/lib/notifications';
 import { pushLeadToZoho } from '@/lib/zoho-crm';
+import { pushLeadToAttio } from '@/lib/attio';
 import { validateIndianMobile } from '@/lib/validation';
 
 export async function POST(request: NextRequest) {
@@ -43,12 +44,13 @@ export async function POST(request: NextRequest) {
             sendEmailNotification(formData),
             sendTelegramNotification(formData),
             pushLeadToZoho(formData),
+            pushLeadToAttio(formData),
         ]);
 
-        // Sheet is the only write that fails the request. Email, Telegram, and Zoho are best-effort.
+        // Sheet is the only write that fails the request. Email, Telegram, Zoho, and Attio are best-effort.
         results.forEach((result, index) => {
             if (result.status === 'rejected') {
-                const operations = ['Google Sheets', 'Email', 'Telegram', 'Zoho CRM'];
+                const operations = ['Google Sheets', 'Email', 'Telegram', 'Zoho CRM', 'Attio CRM'];
                 console.error(`${operations[index]} operation failed:`, result.reason);
             }
         });
