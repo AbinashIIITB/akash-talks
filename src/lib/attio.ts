@@ -71,6 +71,10 @@ export async function pushLeadToAttio(data: ContactFormData): Promise<{ success:
             ],
             lead_type: leadType,
             submission_date: submittedDate,
+            status: 'New Lead',
+            called: false,
+            called_7: false,
+            followed_up: false,
         };
 
         if (college) {
