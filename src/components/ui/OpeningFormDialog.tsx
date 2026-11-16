@@ -64,7 +64,7 @@ type CollegeFilter = 'all' | 'engineering' | 'medical';
 
 export function OpeningFormDialog() {
     const pathname = usePathname();
-    const isExcludedPage = /^\/(iem|uem|guides|blog|tools|sources|editorial-policy|sitemap|admissions|iem-admission|thank-you)(\/|$)/.test(pathname);
+    const isExcludedPage = /^\/(iem|uem|blog|tools|sources|editorial-policy|sitemap|admissions|iem-admission|thank-you)(\/|$)/.test(pathname);
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState({
         fullName: '',
