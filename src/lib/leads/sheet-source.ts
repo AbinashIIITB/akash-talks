@@ -90,8 +90,19 @@ class ServiceAccountSource implements SheetSource {
     try {
       await doc.loadInfo();
     } catch (err) {
+      // Fallback: If Apps Script is also configured, try it seamlessly
+      const webhook = process.env.GOOGLE_SHEETS_WEBHOOK_URL || '';
+      const token = process.env.LEADS_SYNC_TOKEN || '';
+      if (webhook && token) {
+        try {
+          const fallback = new AppsScriptSource(webhook, token);
+          return await fallback.read();
+        } catch {
+          // Ignore fallback error and throw informative service account error below
+        }
+      }
       throw new SheetSourceError(
-        `Google refused the service account (${err instanceof Error ? err.message : String(err)}). Share the sheet with ${this.email} as Viewer.`,
+        `Google refused the service account (${err instanceof Error ? err.message : String(err)}). Share the sheet with ${this.email} as Viewer, or verify GOOGLE_SHEET_ID.`,
       );
     }
     const sheets = filterTabs(doc.sheetsByIndex.map((s) => ({ name: s.title, rows: [] })));
