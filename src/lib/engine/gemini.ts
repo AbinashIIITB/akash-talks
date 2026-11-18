@@ -1,8 +1,8 @@
 // Google Gemini (free tier via an AI Studio key: https://aistudio.google.com/apikey).
 // GEMINI_API_KEY is required; GEMINI_MODEL defaults to a fast model available on the free tier.
 
-const DEFAULT_MODEL = 'gemini-3.8-flash';
-const FALLBACK_MODELS = ['gemini-3-flash-preview', 'gemini-flash-latest'];
+const DEFAULT_MODEL = 'gemini-3.5-flash';
+const FALLBACK_MODELS = ['gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-flash-latest'];
 const TIMEOUT_MS = 90_000;
 
 export class GeminiError extends Error {
