@@ -79,14 +79,22 @@ async function fetchText(url: string): Promise<{ status: number; type: string; t
   }
 }
 
+function cleanSpreadsheetId(input: string): string {
+  const s = String(input ?? '').trim();
+  const match = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if (match) return match[1];
+  return s.replace(/^https?:\/\/[^/]+\//, '').split(/[/?#&]/)[0].trim() || s;
+}
+
 class ServiceAccountSource implements SheetSource {
   readonly kind = 'service-account' as const;
   constructor(private email: string, private key: string, private sheetId: string) {}
 
   async read(): Promise<SheetSnapshot> {
+    const cleanId = cleanSpreadsheetId(this.sheetId);
     const [{ GoogleSpreadsheet }, { JWT }] = await Promise.all([import('google-spreadsheet'), import('google-auth-library')]);
     const auth = new JWT({ email: this.email, key: this.key, scopes: ['https://www.googleapis.com/auth/spreadsheets.readonly'] });
-    const doc = new GoogleSpreadsheet(this.sheetId, auth);
+    const doc = new GoogleSpreadsheet(cleanId, auth);
     try {
       await doc.loadInfo();
     } catch (err) {
@@ -102,7 +110,7 @@ class ServiceAccountSource implements SheetSource {
         }
       }
       throw new SheetSourceError(
-        `Google refused the service account (${err instanceof Error ? err.message : String(err)}). Share the sheet with ${this.email} as Viewer, or verify GOOGLE_SHEET_ID.`,
+        `Google refused the service account (${err instanceof Error ? err.message : String(err)}). Sheet ID: "${cleanId}". Share that sheet with ${this.email} as Viewer, or check GOOGLE_SHEET_ID on Vercel.`,
       );
     }
     const sheets = filterTabs(doc.sheetsByIndex.map((s) => ({ name: s.title, rows: [] })));
