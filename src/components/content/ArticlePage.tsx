@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight, BookOpen, Sparkles, GraduationCap } from "lucide-react";
 import { Article, articles, findArticle, jsonLdText, readingMinutes, sectionId, sources as bundledSources } from "@/lib/content";
 import { definition as articlePageDefinition } from "@/content/cms/article-page";
 import { articleSchemaWithSources, type SourceMap } from "@/lib/cms/record-seo";
 import { fill } from "@/lib/cms/record-labels";
 import { JsonLd } from "@/lib/cms/seo";
 import type { SeoFields } from "@/lib/cms/types";
+import { GuideAdmissionsCard } from "./GuideAdmissionsCard";
+import { getGuideContext } from "@/lib/guide-elevate";
 
 type ArticleCard = Pick<Article, "path" | "category" | "title" | "description">;
 type ArticleLike = Article & { seo?: SeoFields };
@@ -41,14 +43,44 @@ export function ArticlePage({
     const related: ArticleCard[] = relatedProp ?? item.related.map(findArticle).filter((value): value is Article => Boolean(value));
     const topics = topicsProp ?? articles.filter((a) => a.path.startsWith(`${item.path}/`) && a.category !== "Blog");
     const reviewedDate = L.reviewedDate.trim() ? L.reviewedDate : formatReviewed(item.updated, L.monthNames);
+    const ctx = getGuideContext(item);
+    const displayFaqs = item.faqs && item.faqs.length > 0 ? item.faqs : ctx.faqs;
+
+    const faqSchema = displayFaqs.length > 0 ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": displayFaqs.map((faq) => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.answer,
+            },
+        })),
+    } : null;
+
     return (
         <div className="reading-surface">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(articleSchemaWithSources(item, sources)) }} />
+            {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(faqSchema) }} />}
             <JsonLd seo={item.seo} />
             <div className="reading-shell">
                 <nav aria-label={L.breadcrumbAria} className="reading-breadcrumb"><Link href="/">{L.breadcrumbHome}</Link><span>/</span><Link href={item.category === "Blog" ? "/blog" : "/guides"}>{item.category === "Blog" ? L.breadcrumbBlog : L.breadcrumbGuides}</Link><span>/</span><span aria-current="page">{item.title}</span></nav>
                 <header className={isHub ? "reading-hero reading-hub-hero" : "reading-hero"}>
                     <div>
+                        {!isHub && (
+                            <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-adm-royal/10 px-3 py-1 font-semibold text-adm-royal border border-adm-royal/20">
+                                    <GraduationCap className="h-3.5 w-3.5" /> {ctx.examBadge}
+                                </span>
+                                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-700 border border-slate-200">
+                                    🏛️ {ctx.campusBadge}
+                                </span>
+                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-800 border border-emerald-200">
+                                    ⚡ {ctx.routeBadge}
+                                </span>
+                            </div>
+                        )}
                         <h1>{item.title}</h1>
                         <p className="reading-deck">{item.summary}</p>
                         <p className="reading-byline"><Link href="/editorial-policy">{item.author}</Link><span>{`${L.reviewedPrefix} `}<time dateTime={item.updated}>{reviewedDate}</time></span><span>{fill(L.readTime, { minutes: readingMinutes(item) })}</span></p>
@@ -56,8 +88,31 @@ export function ArticlePage({
                     {isHub && <Image src={L.hubImage} width={760} height={500} alt={L.hubImageAlt} className="reading-campus-image" sizes="(max-width: 767px) 100vw, 45vw" priority />}
                 </header>
                 <div className="reading-layout">
-                    <aside className="reading-toc"><nav aria-label={L.tocTitle}><strong>{L.tocTitle}</strong>{item.sections.map((block) => <a key={block.heading} href={`#${sectionId(block.heading)}`}>{block.heading}</a>)}<a href="#sources">{L.tocSources}</a></nav><Link href={L.budgetLinkHref} className="reading-tool-link">{`${L.budgetLink} `}<ArrowUpRight size={17} aria-hidden="true" /></Link></aside>
+                    <aside className="reading-toc">
+                        <nav aria-label={L.tocTitle}>
+                            <strong>{L.tocTitle}</strong>
+                            {item.sections.map((block) => <a key={block.heading} href={`#${sectionId(block.heading)}`}>{block.heading}</a>)}
+                            <a href="#sources">{L.tocSources}</a>
+                            {displayFaqs.length > 0 && <a href="#faqs">{L.faqHeading}</a>}
+                        </nav>
+                        <Link href={L.budgetLinkHref} className="reading-tool-link">{`${L.budgetLink} `}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+                    </aside>
                     <article className="reading-article">
+                        {!isHub && (
+                            <div className="mb-8 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-blue-50/40 p-5 shadow-xs">
+                                <div className="flex items-center gap-2 font-semibold text-adm-navy text-sm">
+                                    <Sparkles className="h-4 w-4 text-adm-royal" />
+                                    <span>{ctx.contextTitle}</span>
+                                </div>
+                                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{ctx.contextText}</p>
+                                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-sky-100/80 pt-3 text-xs text-slate-500">
+                                    <span>✓ <strong>Target Intake:</strong> 2027 Admissions Session</span>
+                                    <Link href="/iem/direct-admission" className="font-semibold text-adm-royal hover:underline inline-flex items-center gap-1">
+                                        Check Direct Admission Seats <ArrowUpRight size={13} />
+                                    </Link>
+                                </div>
+                            </div>
+                        )}
                         <p className="reading-disclosure">{`${L.disclosure} `}<Link href={L.disclosureLinkHref}>{L.disclosureLink}</Link></p>
                         {item.sections.map((block) => <section id={sectionId(block.heading)} key={block.heading}>
                             <h2>{block.heading}</h2>
@@ -66,11 +121,87 @@ export function ArticlePage({
                             {"table" in block && block.table && <div className="reading-table-wrap" role="region" aria-label={block.heading} tabIndex={0}><table><caption>{fill(L.tableCaption, { heading: block.heading })}</caption><thead><tr>{block.table.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead><tbody>{block.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th scope="row" key={index}>{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>}
                         </section>)}
                         {isHub && <section><h2>{fill(L.hubTopics, { hub: item.path === "/iem" ? L.hubIem : L.hubUem })}</h2><div className="reading-topic-list">{topics.map((a) => <Link key={a.path} href={a.path}><span>{a.title}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>)}</div></section>}
+                        {!isHub && (
+                            <GuideAdmissionsCard guidePath={item.path} isIemjee={ctx.isIemjee} isIemcet={ctx.isIemcet} />
+                        )}
                         <section id="sources"><h2>{L.sourcesHeading}</h2><p>{L.sourcesIntro}</p><ol className="reading-sources">{item.sources.map((key) => { const source = sources[key]; if (!source) return null; return <li key={key}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<ArrowUpRight size={14} aria-hidden="true" /></a><p>{source.scope}</p></li>; })}</ol><p>{`${L.discrepancy} `}<Link href={L.discrepancyLinkHref}>{L.discrepancyLink}</Link></p></section>
-                        {item.faqs.length > 0 && <section><h2>{L.faqHeading}</h2>{item.faqs.map((faq) => <div key={faq.question} className="reading-faq"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>}
+                        {displayFaqs.length > 0 && <section id="faqs"><h2>{L.faqHeading}</h2>{displayFaqs.map((faq) => <div key={faq.question} className="reading-faq"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>}
                         <section className="reading-next"><BookOpen size={24} aria-hidden="true" /><div><h2>{L.nextHeading}</h2><p>{L.nextText}</p><Link className="reading-button" data-counselling-context={item.path} href={`/contact?guide=${encodeURIComponent(item.path)}`}>{`${L.nextButton} `}<ArrowUpRight size={17} aria-hidden="true" /></Link><Link className="reading-text-link" href={L.portalLinkHref} target="_blank" rel="noopener noreferrer">{L.portalLink}</Link></div></section>
                     </article>
                 </div>
+
+                {!isHub && (
+                    <section className="my-12 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:p-8">
+                        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+                            <div>
+                                <h2 className="!mb-1 font-adm-display text-xl font-bold text-adm-navy md:text-2xl">
+                                    IEM & UEM 2027 Essential Portals
+                                </h2>
+                                <p className="text-xs text-slate-500">
+                                    Official fee schedules, direct admission rules, and campus comparisons for applicants.
+                                </p>
+                            </div>
+                            <Link href="/iem" className="text-xs font-bold text-adm-royal hover:underline inline-flex items-center gap-1">
+                                Explore Complete IEM Directory <ArrowUpRight size={14} />
+                            </Link>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <Link
+                                href="/iem/salt-lake"
+                                className="group rounded-xl border border-white bg-white p-4 shadow-xs transition hover:border-adm-royal/30 hover:shadow-md"
+                            >
+                                <span className="text-xl">🏛️</span>
+                                <h3 className="mt-2 text-sm font-bold text-adm-navy group-hover:text-adm-royal">
+                                    IEM Salt Lake Gurukul
+                                </h3>
+                                <p className="mt-1 text-xs text-slate-500 leading-normal">
+                                    Sector V campus courses, WBJEE cutoffs, and NIRF placements.
+                                </p>
+                            </Link>
+
+                            <Link
+                                href="/uem/kolkata"
+                                className="group rounded-xl border border-white bg-white p-4 shadow-xs transition hover:border-adm-royal/30 hover:shadow-md"
+                            >
+                                <span className="text-xl">🏢</span>
+                                <h3 className="mt-2 text-sm font-bold text-adm-navy group-hover:text-adm-royal">
+                                    UEM Kolkata New Town
+                                </h3>
+                                <p className="mt-1 text-xs text-slate-500 leading-normal">
+                                    Action Area III campus life, university status, and lab facilities.
+                                </p>
+                            </Link>
+
+                            <Link
+                                href="/iem/fees"
+                                className="group rounded-xl border border-white bg-white p-4 shadow-xs transition hover:border-adm-royal/30 hover:shadow-md"
+                            >
+                                <span className="text-xl">💰</span>
+                                <h3 className="mt-2 text-sm font-bold text-adm-navy group-hover:text-adm-royal">
+                                    IEM & UEM Fees 2027
+                                </h3>
+                                <p className="mt-1 text-xs text-slate-500 leading-normal">
+                                    Full 4-year tuition packages and Gurukul hostel cost breakdown.
+                                </p>
+                            </Link>
+
+                            <Link
+                                href="/iem/direct-admission"
+                                className="group rounded-xl border border-white bg-white p-4 shadow-xs transition hover:border-adm-royal/30 hover:shadow-md"
+                            >
+                                <span className="text-xl">🎯</span>
+                                <h3 className="mt-2 text-sm font-bold text-adm-navy group-hover:text-adm-royal">
+                                    Direct Admission 2027
+                                </h3>
+                                <p className="mt-1 text-xs text-slate-500 leading-normal">
+                                    Management quota eligibility, seat availability, and application timeline.
+                                </p>
+                            </Link>
+                        </div>
+                    </section>
+                )}
+
                 <nav className="reading-related" aria-label={L.relatedAria}><h2>{L.relatedHeading}</h2><div>{related.map((a) => <Link key={a.path} href={a.path}><span>{a.category}</span><h3>{a.title}</h3><p>{a.description}</p><ArrowUpRight size={20} aria-hidden="true" /></Link>)}</div></nav>
             </div>
         </div>
