@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { useSiteContent } from "@/components/cms/SiteContentProvider"
 import {
     useSearch,
     useSearchNavigation,
@@ -23,6 +24,7 @@ export function MobileSearchInput({
     onNavigate,
     className = ""
 }: MobileSearchInputProps) {
+    const { navbar } = useSiteContent()
     const [query, setQuery] = React.useState("")
     const { results } = useSearch(query)
     const { navigateToResult } = useSearchNavigation()
@@ -69,7 +71,7 @@ export function MobileSearchInput({
                             {/* Engineering Colleges */}
                             {hasResultType(results, 'college') && (
                                 <div className="px-4 py-2 text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-                                    Engineering Colleges
+                                    {navbar.searchGroupColleges}
                                 </div>
                             )}
                             {filterByType(results, 'college').map((result) => (
@@ -90,7 +92,7 @@ export function MobileSearchInput({
                             {/* Medical Colleges */}
                             {hasResultType(results, 'medical') && (
                                 <div className="px-4 py-2 text-xs font-semibold text-zinc-500 uppercase tracking-wider border-t border-zinc-800">
-                                    Medical Colleges
+                                    {navbar.searchGroupMedical}
                                 </div>
                             )}
                             {filterByType(results, 'medical').map((result) => (
@@ -111,7 +113,7 @@ export function MobileSearchInput({
                             {/* Exams */}
                             {hasResultType(results, 'exam') && (
                                 <div className="px-4 py-2 text-xs font-semibold text-zinc-500 uppercase tracking-wider border-t border-zinc-800">
-                                    Exams
+                                    {navbar.searchGroupExams}
                                 </div>
                             )}
                             {filterByType(results, 'exam').map((result) => (
@@ -140,7 +142,7 @@ export function MobileSearchInput({
                         className="absolute top-full left-0 right-0 mt-2 bg-zinc-900 rounded-lg shadow-xl overflow-hidden z-50"
                     >
                         <div className="p-4 text-center text-sm text-zinc-500">
-                            No results found
+                            {navbar.searchNoResults}
                         </div>
                     </motion.div>
                 )}

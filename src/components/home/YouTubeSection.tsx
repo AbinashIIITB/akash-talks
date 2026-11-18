@@ -8,6 +8,7 @@ import { VideoCard } from "@/components/ui/VideoCard";
 import { VideoModal } from "@/components/ui/VideoModal";
 import { YouTubeVideo } from "@/lib/youtube";
 import { LayoutContainer } from "@/components/layout/LayoutContainer";
+import { useSiteContent } from "@/components/cms/SiteContentProvider";
 
 interface YouTubeSectionProps {
     recentVideos: YouTubeVideo[];
@@ -32,6 +33,8 @@ const staggerContainer = {
 };
 
 export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionProps) {
+    const { site } = useSiteContent();
+    const yt = site.youtube;
     const [selectedVideoId, setSelectedVideoId] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<"recent" | "popular">("recent");
 
@@ -55,10 +58,10 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                         className="text-center space-y-4 mb-10"
                     >
                         <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
-                            Latest from <span className="gradient-text-yellow">YouTube</span>
+                            {`${yt.headingPrefix} `}<span className="gradient-text-yellow">{yt.headingHighlight}</span>
                         </motion.h2>
                         <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                            Watch our latest videos for college reviews, exam tips, and admission guidance.
+                            {yt.blurb}
                         </motion.p>
                         <motion.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
                     </motion.div>
@@ -78,7 +81,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                                 }`}
                         >
                             <Play className="h-4 w-4" />
-                            Fresh Content
+                            {yt.recentTab}
                         </button>
                         <button
                             onClick={() => setActiveTab("popular")}
@@ -88,7 +91,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                                 }`}
                         >
                             <TrendingUp className="h-4 w-4" />
-                            Most Watched
+                            {yt.popularTab}
                         </button>
                     </motion.div>
 
@@ -113,13 +116,13 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                             ))
                         ) : (
                             <motion.div variants={fadeInUp} className="col-span-full flex flex-col items-center justify-center text-center py-12 text-muted-foreground">
-                                <p className="text-lg">No videos found for this section.</p>
+                                <p className="text-lg">{yt.emptyText}</p>
                                 <Button
                                     variant="link"
-                                    onClick={() => window.open("https://www.youtube.com/@akash_talks", "_blank")}
+                                    onClick={() => window.open(yt.channelUrl, "_blank")}
                                     className="mt-2 text-[#f6c804]"
                                 >
-                                    Check our YouTube Channel
+                                    {yt.emptyLinkLabel}
                                 </Button>
                             </motion.div>
                         )}
@@ -134,7 +137,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                         className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
                     >
                         <a
-                            href="https://www.youtube.com/@akash_talks"
+                            href={yt.channelUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
@@ -144,11 +147,11 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                                 className="rounded-full px-8 hover:scale-105 transition-all duration-300"
                             >
                                 <ExternalLink className="h-5 w-5 mr-2" />
-                                Visit Channel
+                                {yt.visitLabel}
                             </Button>
                         </a>
                         <a
-                            href="https://www.youtube.com/@akash_talks?sub_confirmation=1"
+                            href={yt.subscribeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
@@ -157,7 +160,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
                                 className="rounded-full px-8 bg-[#FF0000] hover:bg-[#CC0000] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg shadow-[#FF0000]/25"
                             >
                                 <Youtube className="h-5 w-5 mr-2" />
-                                Subscribe to Channel
+                                {yt.subscribeLabel}
                             </Button>
                         </a>
                     </motion.div>
@@ -168,6 +171,7 @@ export function YouTubeSection({ recentVideos, popularVideos }: YouTubeSectionPr
             <VideoModal
                 videoId={selectedVideoId}
                 onClose={() => setSelectedVideoId(null)}
+                labels={{ watchOnYoutube: yt.watchOnYoutube, iframeTitle: yt.iframeTitle }}
             />
         </>
     );

@@ -7,16 +7,22 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, MapPin, Phone, Clock, Loader2, CheckCircle, AlertCircle, Calendar } from "lucide-react";
 import { companyInfo } from "@/lib/data";
+import { contactDefaults, type ContactContent } from "@/content/cms/contact.defaults";
 import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider";
+import { useSiteContent } from "@/components/cms/SiteContentProvider";
 import { trackConversion } from "@/lib/gtag";
 import { getStoredUtm } from "@/lib/utm";
 import { validateIndianMobile } from "@/lib/validation";
 
-export default function ContactPageClient({ guideTitle, guidePath }: { guideTitle?: string; guidePath?: string }) {
+type ContactCompany = { phones: string[]; email: string; states: string[]; officeTiming?: string; address: { line1: string; line2: string; city: string; pincode: string } };
+
+export default function ContactPageClient({ guideTitle, guidePath, content = contactDefaults, company = companyInfo }: { guideTitle?: string; guidePath?: string; content?: ContactContent; company?: ContactCompany }) {
+    const { hero, info, form } = content;
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
     const { openDialog } = useCounsellingDialog();
+    const { forms } = useSiteContent();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -25,10 +31,10 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
 
         const formData = new FormData(e.currentTarget);
         const phone = String(formData.get('phone') || '');
-        const phoneCheck = validateIndianMobile(phone);
+        const phoneCheck = validateIndianMobile(phone, forms.phoneErrors);
         if (!phoneCheck.isValid) {
             setSubmitStatus('error');
-            setErrorMessage(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            setErrorMessage(phoneCheck.error || form.invalidPhone);
             return;
         }
 
@@ -57,7 +63,7 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(result.error || 'Something went wrong');
+                throw new Error(result.error || form.serverError);
             }
 
             trackConversion({
@@ -72,7 +78,7 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
             window.location.href = '/thank-you';
         } catch (error) {
             setSubmitStatus('error');
-            setErrorMessage(error instanceof Error ? error.message : 'Failed to submit form');
+            setErrorMessage(error instanceof Error ? error.message : form.submitFailed);
         } finally {
             setIsSubmitting(false);
         }
@@ -83,10 +89,10 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
             <div className="container max-w-5xl mx-auto">
                 <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
                     <div className="space-y-2">
-                        <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">Contact Us</h1>
-                        {guideTitle && <p className="text-sm font-medium">Your enquiry: {guideTitle}</p>}
+                        <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{hero.title}</h1>
+                        {guideTitle && <p className="text-sm font-medium">{hero.enquiryLabel} {guideTitle}</p>}
                         <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                            Get in touch with our expert counselors for personalized guidance on B.Tech admissions.
+                            {hero.subtitle}
                         </p>
                     </div>
                     <Button
@@ -95,7 +101,7 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
                         size="lg"
                     >
                         <Calendar className="mr-2 h-5 w-5" />
-                        Book a Free Consultation
+                        {hero.consultLabel}
                     </Button>
                 </div>
 
@@ -107,11 +113,11 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
                                 <MapPin className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold">Visit Us</h3>
+                                <h3 className="text-lg font-bold">{info.visitTitle}</h3>
                                 <p className="text-muted-foreground">
-                                    {companyInfo.address.line1}<br />
-                                    {companyInfo.address.line2}<br />
-                                    {companyInfo.address.city} - {companyInfo.address.pincode}
+                                    {company.address.line1}<br />
+                                    {company.address.line2}<br />
+                                    {company.address.city} - {company.address.pincode}
                                 </p>
                             </div>
                         </div>
@@ -120,9 +126,9 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
                                 <Mail className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold">Email Us</h3>
+                                <h3 className="text-lg font-bold">{info.emailTitle}</h3>
                                 <p className="text-muted-foreground">
-                                    {companyInfo.email}
+                                    {company.email}
                                 </p>
                             </div>
                         </div>
@@ -131,10 +137,10 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
                                 <Phone className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold">Call Us</h3>
+                                <h3 className="text-lg font-bold">{info.callTitle}</h3>
                                 <p className="text-muted-foreground">
-                                    {companyInfo.phones[0]}<br />
-                                    {companyInfo.phones[1]}
+                                    {company.phones[0]}<br />
+                                    {company.phones[1]}
                                 </p>
                             </div>
                         </div>
@@ -143,18 +149,18 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
                                 <Clock className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold">Office Timing</h3>
+                                <h3 className="text-lg font-bold">{info.timingTitle}</h3>
                                 <p className="text-muted-foreground">
-                                    10:00 am to 6:00 pm
+                                    {info.timing || company.officeTiming}
                                 </p>
                             </div>
                         </div>
 
                         {/* States We Cover */}
                         <div className="mt-8 p-6 bg-secondary/50 rounded-xl">
-                            <h3 className="text-lg font-bold mb-3">States We Cover</h3>
+                            <h3 className="text-lg font-bold mb-3">{info.statesTitle}</h3>
                             <div className="flex flex-wrap gap-2">
-                                {companyInfo.states.map((state) => (
+                                {company.states.map((state) => (
                                     <span key={state} className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
                                         {state}
                                     </span>
@@ -166,49 +172,49 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
                     {/* Contact Form */}
                     <div className="space-y-6 bg-card border rounded-xl p-8 shadow-sm">
                         <div className="space-y-2 text-center lg:text-left">
-                            <h2 className="text-2xl font-bold">Send us a message</h2>
-                            <p className="text-sm text-muted-foreground">We usually respond within 24 hours.</p>
+                            <h2 className="text-2xl font-bold">{form.title}</h2>
+                            <p className="text-sm text-muted-foreground">{form.note}</p>
                         </div>
 
                         {submitStatus === 'success' ? (
                             <div className="flex flex-col items-center justify-center py-12 space-y-4">
                                 <CheckCircle className="h-16 w-16 text-green-500" />
-                                <h3 className="text-xl font-bold text-green-600">Thank You!</h3>
+                                <h3 className="text-xl font-bold text-green-600">{form.successTitle}</h3>
                                 <p className="text-muted-foreground text-center">
-                                    Your message has been received. We will contact you soon.
+                                    {form.successText}
                                 </p>
                                 <Button
                                     variant="outline"
                                     onClick={() => setSubmitStatus('idle')}
                                 >
-                                    Send Another Message
+                                    {form.anotherLabel}
                                 </Button>
                             </div>
                         ) : (
                             <form data-form="contact" className="space-y-4" onSubmit={handleSubmit}>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <Label htmlFor="firstName">First name <span className="text-red-500">*</span></Label>
-                                        <Input id="firstName" name="firstName" placeholder="Akash" required />
+                                        <Label htmlFor="firstName">{form.firstNameLabel} <span className="text-red-500">*</span></Label>
+                                        <Input id="firstName" name="firstName" placeholder={form.firstNamePlaceholder} required />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label htmlFor="phone">Phone Number <span className="text-red-500">*</span></Label>
-                                        <Input id="phone" name="phone" placeholder="+91 98765 43210" type="tel" required />
+                                        <Label htmlFor="phone">{form.phoneLabel} <span className="text-red-500">*</span></Label>
+                                        <Input id="phone" name="phone" placeholder={form.phonePlaceholder} type="tel" required />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label htmlFor="lastName">Last name <span className="text-muted-foreground text-xs font-normal">(Optional)</span></Label>
-                                    <Input id="lastName" name="lastName" placeholder="Sharma" />
+                                    <Label htmlFor="lastName">{form.lastNameLabel} <span className="text-muted-foreground text-xs font-normal">{form.optionalLabel}</span></Label>
+                                    <Input id="lastName" name="lastName" placeholder={form.lastNamePlaceholder} />
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label htmlFor="email">Email <span className="text-muted-foreground text-xs font-normal">(Optional)</span></Label>
-                                    <Input id="email" name="email" placeholder="akash@example.com" type="email" />
+                                    <Label htmlFor="email">{form.emailLabel} <span className="text-muted-foreground text-xs font-normal">{form.optionalLabel}</span></Label>
+                                    <Input id="email" name="email" placeholder={form.emailPlaceholder} type="email" />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="message">Message <span className="text-muted-foreground text-xs font-normal">(Optional)</span></Label>
-                                    <Textarea className="min-h-[120px]" id="message" name="message" placeholder="How can we help you?" />
+                                    <Label htmlFor="message">{form.messageLabel} <span className="text-muted-foreground text-xs font-normal">{form.optionalLabel}</span></Label>
+                                    <Textarea className="min-h-[120px]" id="message" name="message" placeholder={form.messagePlaceholder} />
                                 </div>
 
                                 {submitStatus === 'error' && (
@@ -227,10 +233,10 @@ export default function ContactPageClient({ guideTitle, guidePath }: { guideTitl
                                     {isSubmitting ? (
                                         <>
                                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                            Sending...
+                                            {form.sendingLabel}
                                         </>
                                     ) : (
-                                        'Send Message'
+                                        form.submitLabel
                                     )}
                                 </Button>
                             </form>

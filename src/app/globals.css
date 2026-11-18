@@ -423,3 +423,16 @@
 @media print { header.sticky, .reading-toc, .reading-related, .reading-next { display: none; } .reading-layout { display: block; } .reading-shell { padding: 0; } .reading-article { max-width: 100%; } }
 .skip-content { position: fixed; top: -100px; left: 16px; z-index: 1000; padding: 12px 18px; background: #f6c804; color: #142033; border-radius: 6px; }
 .skip-content:focus { top: 12px; }
+
+/* Admin CMS palette (used only by /admin screens) */
+@theme {
+  --color-adm-navy: #1B1F5E;
+  --color-adm-royal: #3B4CC0;
+  --color-adm-sky: #5B9BD5;
+  --color-adm-ice: #E8EEF8;
+  --color-adm-gold: #D4A843;
+  --color-adm-text: #1E293B;
+  --color-adm-muted: #64748B;
+  --font-adm-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-adm-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}

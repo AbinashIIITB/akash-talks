@@ -1,20 +1,17 @@
-import { notFound } from "next/navigation";
-import { ArticlePage } from "@/components/content/ArticlePage";
-import { articles, contentMetadata, findArticle } from "@/lib/content";
+import { articleRouteMetadata, renderArticleRoute, sectionPaths } from "@/lib/cms/record-article-route";
 
 type Props = { params: Promise<{ slug?: string[] }> };
-export const dynamicParams = false;
-export function generateStaticParams() {
-    return articles.filter((a) => a.path === "/iem" || a.path.startsWith("/iem/")).map((a) => ({ slug: a.path === "/iem" ? [] : a.path.slice(5).split("/") }));
+// Records added in the admin render on demand; ids that exist nowhere still return 404.
+export const dynamicParams = true;
+const pathOf = (slug: string[]) => `/iem${slug.length ? `/${slug.join("/")}` : ""}`;
+export async function generateStaticParams() {
+    return (await sectionPaths("/iem")).map((path) => ({ slug: path === "/iem" ? [] : path.slice(5).split("/") }));
 }
 export async function generateMetadata({ params }: Props) {
     const { slug = [] } = await params;
-    const item = findArticle(`/iem${slug.length ? `/${slug.join("/")}` : ""}`);
-    return item ? contentMetadata(item.path, item.title, item.description, item) : { title: "Guide not found", robots: { index: false } };
+    return articleRouteMetadata(pathOf(slug));
 }
 export default async function Page({ params }: Props) {
     const { slug = [] } = await params;
-    const item = findArticle(`/iem${slug.length ? `/${slug.join("/")}` : ""}`);
-    if (!item) notFound();
-    return <ArticlePage item={item} />;
+    return renderArticleRoute(pathOf(slug));
 }

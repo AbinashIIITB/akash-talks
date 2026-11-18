@@ -2,13 +2,15 @@
 
 import { motion } from "framer-motion";
 import { LayoutContainer } from "@/components/layout/LayoutContainer";
-import { exams } from "@/lib/data";
+import { exams as bundledExams, type Exam } from "@/lib/data";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, ExternalLink, GraduationCap } from "lucide-react";
 import Link from "next/link";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { examsIndexDefaults, type ExamsIndexContent } from "@/content/cms/exams-index.defaults";
 
-export default function ExamsPageClient() {
+export default function ExamsPageClient({ content = examsIndexDefaults, exams = bundledExams }: { content?: ExamsIndexContent; exams?: Exam[] }) {
     return (
         <div className="min-h-screen bg-background pt-24 pb-12">
             <LayoutContainer>
@@ -18,9 +20,9 @@ export default function ExamsPageClient() {
                     className="space-y-8"
                 >
                     <div className="text-center space-y-4 max-w-2xl mx-auto">
-                        <h1 className="text-4xl font-bold tracking-tight">Entrance Exams <span className="text-[#f6c804]">2027</span></h1>
+                        <h1 className="text-4xl font-bold tracking-tight">{content.titlePrefix} <span className="text-[#f6c804]">{content.titleHighlight}</span></h1>
                         <p className="text-muted-foreground text-lg">
-                            Stay updated with the latest entrance exam dates, syllabus, and application details for top engineering colleges.
+                            {content.deck}
                         </p>
                     </div>
 
@@ -52,19 +54,19 @@ export default function ExamsPageClient() {
                                             {exam.description}
                                         </p>
                                         <div className="flex items-center gap-2 text-sm font-medium">
-                                            <Calendar className="h-4 w-4 text-[#f6c804]" />
+                                            <CmsIcon name={content.dateIcon} known={{ calendar: Calendar }} fallback={Calendar} className="h-4 w-4 text-[#f6c804]" />
                                             {exam.date}
                                         </div>
                                     </CardContent>
                                     <CardFooter className="grid grid-cols-2 gap-3">
                                         <Link href={`/exams/${exam.slug}`} className="w-full">
                                             <Button variant="outline" className="w-full hover:bg-[#f6c804] hover:text-black">
-                                                <GraduationCap className="mr-2 h-4 w-4" /> Details
+                                                <CmsIcon name={content.detailsIcon} known={{ "graduation-cap": GraduationCap }} fallback={GraduationCap} className="mr-2 h-4 w-4" /> {content.detailsLabel}
                                             </Button>
                                         </Link>
                                         <a href={exam.applicationLink} target="_blank" rel="noopener noreferrer" className="w-full">
                                             <Button className="w-full bg-black text-white hover:bg-black/80">
-                                                Apply <ExternalLink className="ml-2 h-4 w-4" />
+                                                {content.applyLabel} <CmsIcon name={content.applyIcon} known={{ "external-link": ExternalLink }} fallback={ExternalLink} className="ml-2 h-4 w-4" />
                                             </Button>
                                         </a>
                                     </CardFooter>

@@ -7,7 +7,9 @@ export async function POST(request: Request) {
  const key = process.env.INDEXNOW_KEY || DEFAULT_KEY;
  if (!/^[a-zA-Z0-9-]{8,128}$/.test(key)) return Response.json({ error: "Invalid IndexNow key configuration." }, { status: 503 });
  const allowed = new Set(liveSitemapUrls());
+ // Records added or edited in the admin: allow their URLs too (the import fails harmlessly outside Next, e.g. in unit tests).
  let urls = [...allowed];
+ try { const { getRuntimeSitemapUrls } = await import("@/lib/cms/site-data"); const live = await getRuntimeSitemapUrls(); for (const u of live) allowed.add(u); urls = live; } catch { /* bundled list only */ }
  if (request.headers.get("content-type")?.includes("application/json")) {
   let body: unknown;
   try { body = await request.json(); } catch { return Response.json({ error: "Invalid JSON body." }, { status: 400 }); }

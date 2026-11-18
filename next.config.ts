@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: '/iem-admission', destination: '/admissions', permanent: true },
-      { source: '/iem/new-town', destination: '/uem/kolkata', permanent: true },
+      { source: '/guides/direct-admission', destination: '/iem/direct-admission', permanent: true },
       { source: '/iem/jaipur', destination: '/uem/jaipur', permanent: true },
       { source: '/iem/new-town/fees', destination: '/uem/kolkata/fees', permanent: true },
       { source: '/iem/jaipur/fees', destination: '/uem/jaipur/fees', permanent: true },
@@ -56,6 +56,9 @@ const nextConfig: NextConfig = {
       { source: '/iem/jaipur/placements', destination: '/guides/placement-statistics', permanent: true },
       { source: '/iem/exams/iemjee-2027/centers', destination: '/iem/exams/iemjee/centres', permanent: true },
       { source: '/iem/exams/iemjee-2027/lateral', destination: '/iem/exams/iemjee/lateral-entry', permanent: true },
+      // Exact matches first: the :path* rules add a trailing slash for the bare URL (two hops). Google Ads lands here.
+      { source: '/iem/exams/iemjee-2027', destination: '/iem/exams/iemjee', permanent: true },
+      { source: '/iem/exams/iemcet-2027', destination: '/iem/exams/iemcet', permanent: true },
       { source: '/iem/exams/iemjee-2027/:path*', destination: '/iem/exams/iemjee/:path*', permanent: true },
       { source: '/iem/exams/iemcet-2027/:path*', destination: '/iem/exams/iemcet/:path*', permanent: true },
       { source: '/iem/compare/iemjee-vs-wbjee', destination: '/guides/iem-wbjee-route', permanent: true },
@@ -69,7 +72,6 @@ const nextConfig: NextConfig = {
       { source: '/iem/centers/:city', destination: '/iem/exams/iemjee/centres', permanent: true },
       { source: '/exams/iemjee', destination: '/iem/exams/iemjee', permanent: true },
       { source: '/exams/iemcet-entrance-exam', destination: '/iem/exams/iemcet', permanent: true },
-      { source: '/iem/salt-lake', destination: '/colleges/institute-of-engineering-management-kolkata', permanent: true },
       { source: '/colleges/iem-salt-lake', destination: '/colleges/institute-of-engineering-management-kolkata', permanent: true },
       { source: '/colleges/iem', destination: '/colleges/institute-of-engineering-management-kolkata', permanent: true },
       { source: '/iem/:campus(salt-lake|new-town|jaipur)/btech/cse', destination: '/guides/cse-iem-uem', permanent: true },
@@ -112,6 +114,12 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "i.ytimg.com",
       },
+      {
+        // Admin-uploaded images (Supabase Storage bucket "public-images").
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
     ],
     // Use modern formats for smaller file sizes
     formats: ["image/avif", "image/webp"],
@@ -129,6 +137,29 @@ const nextConfig: NextConfig = {
   compress: true,
   // Production optimizations
   poweredByHeader: false,
+  async headers() {
+    const site = [
+      { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+      // Same-origin framing only: the admin preview frames public pages.
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+    ];
+    const admin = [
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+      { key: "X-Robots-Tag", value: "noindex, nofollow" },
+    ];
+    // Later entries win for the same header, so admin rules come last.
+    return [
+      { source: "/:path*", headers: site },
+      { source: "/admin/:path*", headers: admin },
+      { source: "/admin", headers: admin },
+      { source: "/api/admin/:path*", headers: admin },
+    ];
+  },
 };
 
 export default nextConfig;

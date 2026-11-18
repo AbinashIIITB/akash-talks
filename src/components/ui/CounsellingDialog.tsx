@@ -8,9 +8,12 @@ import { useCounsellingDialog } from '@/components/providers/CounsellingDialogPr
 import { trackConversion } from '@/lib/gtag';
 import { getStoredUtm } from '@/lib/utm';
 import { validateIndianMobile } from '@/lib/validation';
+import { useSiteContent } from '@/components/cms/SiteContentProvider';
+import { fillTemplate, whatsappUrl } from '@/lib/cms/site-helpers';
 
 export function CounsellingDialog() {
     const { isOpen, closeDialog } = useCounsellingDialog();
+    const { forms, site } = useSiteContent();
     const [formData, setFormData] = useState({ fullName: '', phone: '' });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
@@ -20,9 +23,9 @@ export function CounsellingDialog() {
         e.preventDefault();
         setError('');
 
-        const phoneCheck = validateIndianMobile(formData.phone);
+        const phoneCheck = validateIndianMobile(formData.phone, forms.phoneErrors);
         if (!phoneCheck.isValid) {
-            setError(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            setError(phoneCheck.error || forms.common.invalidPhoneFallback);
             return;
         }
 
@@ -45,7 +48,7 @@ export function CounsellingDialog() {
 
             if (!response.ok) {
                 const resData = await response.json().catch(() => null);
-                throw new Error(resData?.error || 'Failed to submit');
+                throw new Error(resData?.error || forms.common.submitFailed);
             }
 
             trackConversion({
@@ -57,7 +60,7 @@ export function CounsellingDialog() {
             closeDialog();
             window.location.href = '/thank-you';
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+            setError(err instanceof Error ? err.message : forms.common.genericError);
         } finally {
             setIsSubmitting(false);
         }
@@ -117,27 +120,27 @@ export function CounsellingDialog() {
                                         className="text-center py-6"
                                     >
                                         <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
-                                        <h3 className="text-xl font-bold text-white mb-2">Thank You!</h3>
-                                        <p className="text-zinc-400">We&apos;ll contact you shortly.</p>
+                                        <h3 className="text-xl font-bold text-white mb-2">{forms.common.successTitle}</h3>
+                                        <p className="text-zinc-400">{forms.counselling.successMessage}</p>
                                     </motion.div>
                                 ) : (
                                     <>
                                         {/* Title */}
                                         <div className="mb-6">
-                                            <h2 className="text-2xl font-bold text-white">Book Free Counselling</h2>
-                                            <p className="text-zinc-400 mt-1">Get expert guidance for your admission</p>
+                                            <h2 className="text-2xl font-bold text-white">{forms.counselling.title}</h2>
+                                            <p className="text-zinc-400 mt-1">{forms.counselling.subtitle}</p>
                                         </div>
 
                                         <form data-form="counselling" onSubmit={handleSubmit} className="space-y-5">
                                             {/* Full Name */}
                                             <div className="space-y-2">
-                                                <label className="text-sm font-medium text-zinc-300">Full Name</label>
+                                                <label className="text-sm font-medium text-zinc-300">{forms.common.nameLabel}</label>
                                                 <div className="relative">
                                                     <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                                                     <input
                                                         type="text"
                                                         required
-                                                        placeholder="Enter your full name"
+                                                        placeholder={forms.common.namePlaceholder}
                                                         value={formData.fullName}
                                                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                                                         className="w-full h-12 pl-10 pr-4 rounded-lg bg-zinc-800 border border-zinc-700 text-white text-sm placeholder:text-zinc-500 placeholder:text-xs focus:border-[#f6c804] focus:ring-1 focus:ring-[#f6c804] outline-none transition-all"
@@ -147,13 +150,13 @@ export function CounsellingDialog() {
 
                                             {/* Phone */}
                                             <div className="space-y-2">
-                                                <label className="text-sm font-medium text-zinc-300">Phone Number</label>
+                                                <label className="text-sm font-medium text-zinc-300">{forms.common.phoneLabel}</label>
                                                 <div className="relative">
                                                     <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                                                     <input
                                                         type="tel"
                                                         required
-                                                        placeholder="Enter your phone number"
+                                                        placeholder={forms.common.phonePlaceholder}
                                                         value={formData.phone}
                                                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                                         className="w-full h-12 pl-10 pr-4 rounded-lg bg-zinc-800 border border-zinc-700 text-white text-sm placeholder:text-zinc-500 placeholder:text-xs focus:border-[#f6c804] focus:ring-1 focus:ring-[#f6c804] outline-none transition-all"
@@ -173,10 +176,10 @@ export function CounsellingDialog() {
                                                 {isSubmitting ? (
                                                     <>
                                                         <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                                        Submitting...
+                                                        {forms.common.submittingLabel}
                                                     </>
                                                 ) : (
-                                                    'Get Free Counselling'
+                                                    forms.counselling.submitLabel
                                                 )}
                                             </Button>
 
@@ -185,12 +188,12 @@ export function CounsellingDialog() {
                                                     <span className="w-full border-t border-zinc-700"></span>
                                                 </div>
                                                 <div className="relative flex justify-center text-xs uppercase">
-                                                    <span className="bg-zinc-900 px-2 text-zinc-500">Or</span>
+                                                    <span className="bg-zinc-900 px-2 text-zinc-500">{forms.common.orText}</span>
                                                 </div>
                                             </div>
 
                                             <a
-                                                href="https://wa.me/919874878782"
+                                                href={whatsappUrl(site.company)}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="block w-full"
@@ -201,12 +204,12 @@ export function CounsellingDialog() {
                                                     className="w-full h-12 border-green-600 text-green-500 hover:bg-green-600/10 hover:text-green-500 font-bold rounded-lg transition-all gap-2"
                                                 >
                                                     <MessageCircle className="h-5 w-5" />
-                                                    WhatsApp Us
+                                                    {forms.common.whatsappLabel}
                                                 </Button>
                                             </a>
 
                                             <p className="text-xs text-center text-zinc-500">
-                                                By submitting, you agree to be contacted by our counselors.
+                                                {forms.common.consent}
                                             </p>
                                         </form>
                                     </>

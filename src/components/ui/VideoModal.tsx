@@ -8,9 +8,11 @@ import { Button } from "@/components/ui/button";
 interface VideoModalProps {
     videoId: string | null;
     onClose: () => void;
+    /** Visible / accessible texts (editable in the admin); defaults are today's wording. */
+    labels?: { watchOnYoutube?: string; iframeTitle?: string };
 }
 
-export function VideoModal({ videoId, onClose }: VideoModalProps) {
+export function VideoModal({ videoId, onClose, labels }: VideoModalProps) {
     // Close on escape key
     useEffect(() => {
         const handleEscape = (e: KeyboardEvent) => {
@@ -61,7 +63,7 @@ export function VideoModal({ videoId, onClose }: VideoModalProps) {
                             {/* YouTube Embed */}
                             <iframe
                                 src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
-                                title="YouTube Video"
+                                title={labels?.iframeTitle ?? "YouTube Video"}
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowFullScreen
                                 className="w-full h-full rounded-xl"
@@ -80,7 +82,7 @@ export function VideoModal({ videoId, onClose }: VideoModalProps) {
                                 className="bg-[#FF0000] hover:bg-[#CC0000] text-white gap-2"
                             >
                                 <ExternalLink className="h-4 w-4" />
-                                Watch on YouTube
+                                {labels?.watchOnYoutube ?? "Watch on YouTube"}
                             </Button>
                         </a>
                     </motion.div>

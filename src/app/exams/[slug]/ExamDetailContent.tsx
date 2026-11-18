@@ -8,42 +8,58 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, CheckCircle2, FileText, ChevronRight, HelpCircle, BookOpen, AlertCircle, ExternalLink, Info, GraduationCap, Users } from "lucide-react";
 import { motion } from "framer-motion";
-import { Exam } from "@/lib/data";
+import type { LucideIcon } from "lucide-react";
+import type { ExamRecord } from "@/lib/cms/record-shapes";
+import { fill } from "@/lib/cms/record-labels";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { definition as examPageDefinition, type ExamPageContent } from "@/content/cms/exam-page";
 import { ExamCounsellingDialog } from "@/components/ui/ExamCounsellingDialog";
 
 interface ExamDetailContentProps {
-    exam: Exam;
+    exam: ExamRecord;
+    /** Template texts and icons (content doc "exam-page"); defaults to today's wording. */
+    labels?: ExamPageContent;
 }
 
-export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
+// Statically imported icons render with zero flicker; any other lucide name chosen in the admin loads lazily.
+const ICONS: Record<string, LucideIcon> = {
+    "info": Info, "book-open": BookOpen, "calendar": Calendar, "file-text": FileText, "circle-check-big": CheckCircle2,
+    "graduation-cap": GraduationCap, "circle-alert": AlertCircle, "users": Users, "circle-help": HelpCircle,
+};
+
+export default function ExamDetailContent({ exam, labels = examPageDefinition.defaults }: ExamDetailContentProps) {
+    const L = labels;
+    const headingIcon = (name: string | undefined, fallback: LucideIcon) => (
+        <CmsIcon name={name} known={ICONS} fallback={fallback} className="h-6 w-6 text-[#f6c804]" />
+    );
     const [activeSection, setActiveSection] = useState("introduction");
     const [isCounsellingDialogOpen, setIsCounsellingDialogOpen] = useState(false);
 
     const sections = [
-        { id: "introduction", label: "Introduction", icon: Info },
-        { id: "overview", label: "Overview", icon: BookOpen },
-        { id: "dates", label: "Important Dates", icon: Calendar },
-        { id: "process", label: "Application Process", icon: FileText },
-        { id: "documents", label: "Documents Required", icon: FileText },
-        { id: "eligibility", label: "Eligibility", icon: CheckCircle2 },
-        { id: "about", label: "About Exam", icon: GraduationCap },
-        { id: "pattern", label: "Exam Pattern", icon: AlertCircle },
-        { id: "counselling", label: "Counselling", icon: Users },
-        { id: "faqs", label: "FAQs", icon: HelpCircle },
+        { id: "introduction", label: L.tocIntroduction, icon: Info, iconName: L.iIntroduction },
+        { id: "overview", label: L.tocOverview, icon: BookOpen, iconName: L.iOverview },
+        { id: "dates", label: L.tocDates, icon: Calendar, iconName: L.iDates },
+        { id: "process", label: L.tocProcess, icon: FileText, iconName: L.iProcess },
+        { id: "documents", label: L.tocDocuments, icon: FileText, iconName: L.iDocuments },
+        { id: "eligibility", label: L.tocEligibility, icon: CheckCircle2, iconName: L.iEligibility },
+        { id: "about", label: L.tocAbout, icon: GraduationCap, iconName: L.iAbout },
+        { id: "pattern", label: L.tocPattern, icon: AlertCircle, iconName: L.iPattern },
+        { id: "counselling", label: L.tocCounselling, icon: Users, iconName: L.iCounselling },
+        { id: "faqs", label: L.tocFaqs, icon: HelpCircle, iconName: L.iFaqs },
     ];
 
     // iconName-based sections for FloatingMobileTOC component
     const mobileSections = [
-        { id: "introduction", label: "Introduction", iconName: "BookOpen" },
-        { id: "overview", label: "Overview", iconName: "BookOpen" },
-        { id: "dates", label: "Important Dates", iconName: "Calendar" },
-        { id: "process", label: "Application Process", iconName: "ClipboardList" },
-        { id: "documents", label: "Documents Required", iconName: "ClipboardList" },
-        { id: "eligibility", label: "Eligibility", iconName: "Award" },
-        { id: "about", label: "About Exam", iconName: "BookOpen" },
-        { id: "pattern", label: "Exam Pattern", iconName: "TrendingUp" },
-        { id: "counselling", label: "Counselling", iconName: "Users" },
-        { id: "faqs", label: "FAQs", iconName: "HelpCircle" },
+        { id: "introduction", label: L.tocIntroduction, iconName: "BookOpen" },
+        { id: "overview", label: L.tocOverview, iconName: "BookOpen" },
+        { id: "dates", label: L.tocDates, iconName: "Calendar" },
+        { id: "process", label: L.tocProcess, iconName: "ClipboardList" },
+        { id: "documents", label: L.tocDocuments, iconName: "ClipboardList" },
+        { id: "eligibility", label: L.tocEligibility, iconName: "Award" },
+        { id: "about", label: L.tocAbout, iconName: "BookOpen" },
+        { id: "pattern", label: L.tocPattern, iconName: "TrendingUp" },
+        { id: "counselling", label: L.tocCounselling, iconName: "Users" },
+        { id: "faqs", label: L.tocFaqs, iconName: "HelpCircle" },
     ];
 
     // Intersection Observer for scroll-based active section detection
@@ -94,7 +110,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                     <div className="lg:col-span-3 hidden lg:block">
                         <div className="sticky top-24 space-y-4">
                             <div className="p-4 rounded-xl bg-card border shadow-sm">
-                                <h3 className="font-bold text-lg mb-4 px-2">Table of Contents</h3>
+                                <h3 className="font-bold text-lg mb-4 px-2">{L.tocTitle}</h3>
                                 <nav className="flex flex-col space-y-1 relative">
                                     {sections.map((section) => {
                                         const isActive = activeSection === section.id;
@@ -111,7 +127,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                                                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                                                     />
                                                 )}
-                                                <section.icon className={`h-4 w-4 relative z-10 transition-colors ${isActive ? "text-[#f6c804]" : "text-muted-foreground"}`} />
+                                                <CmsIcon name={section.iconName} known={ICONS} fallback={section.icon} className={`h-4 w-4 relative z-10 transition-colors ${isActive ? "text-[#f6c804]" : "text-muted-foreground"}`} />
                                                 <span className={`relative z-10 transition-colors ${isActive ? "text-[#f6c804]" : "text-muted-foreground hover:text-foreground"}`}>
                                                     {section.label}
                                                 </span>
@@ -124,10 +140,10 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Quick Apply Card in Sidebar */}
                             <Card className="bg-gradient-to-br from-[#f6c804]/20 to-transparent border-[#f6c804]/50">
                                 <CardContent className="p-4 space-y-3">
-                                    <h4 className="font-bold">Ready to Apply?</h4>
-                                    <p className="text-xs text-muted-foreground">Don&apos;t miss the deadline. Start your application now.</p>
+                                    <h4 className="font-bold">{L.applyTitle}</h4>
+                                    <p className="text-xs text-muted-foreground">{L.applyText}</p>
                                     <a href={exam.applicationLink} target="_blank" rel="noopener noreferrer">
-                                        <Button className="w-full bg-[#f6c804] text-black hover:bg-[#e5b703] font-bold">Apply Now</Button>
+                                        <Button className="w-full bg-[#f6c804] text-black hover:bg-[#e5b703] font-bold">{L.applyButton}</Button>
                                     </a>
                                 </CardContent>
                             </Card>
@@ -135,7 +151,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                     </div>
 
                     {/* Mobile Table of Contents - Floating button with drawer */}
-                    <FloatingMobileTOC sections={mobileSections} className="lg:hidden" />
+                    <FloatingMobileTOC sections={mobileSections} className="lg:hidden" labels={{ title: L.tocQuickNav, hint: L.tocQuickNavHint, close: L.tocClose }} />
 
                     {/* Main Content */}
                     <div className="lg:col-span-9 space-y-10 min-w-0">
@@ -148,11 +164,11 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                         >
                             <div className="flex flex-col md:flex-row items-start gap-6">
                                 <div className="h-24 w-24 bg-white rounded-2xl p-2 border shadow-sm flex-shrink-0 flex items-center justify-center">
-                                    <img src={exam.logoUrl} alt={exam.name} className="w-full h-full object-contain" />
+                                    <img src={exam.logoUrl} alt={exam.logoAlt || exam.name} className="w-full h-full object-contain" />
                                 </div>
                                 <div className="flex-1 space-y-3">
                                     <div>
-                                        <Badge className="bg-[#f6c804] text-black hover:bg-[#e5b703] mb-2">Entrance Exam</Badge>
+                                        <Badge className="bg-[#f6c804] text-black hover:bg-[#e5b703] mb-2">{L.badge}</Badge>
                                         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{exam.name}</h1>
                                     </div>
                                     <p className="text-lg text-muted-foreground font-medium break-words">{exam.fullName}</p>
@@ -161,7 +177,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                                     <div className="flex flex-wrap gap-3 pt-2">
                                         <a href={exam.applicationLink} target="_blank" rel="noopener noreferrer">
                                             <Button className="rounded-full bg-black text-white hover:bg-black/80">
-                                                Official Website <ExternalLink className="ml-2 h-4 w-4" />
+                                                {`${L.officialWebsite} `}<ExternalLink className="ml-2 h-4 w-4" />
                                             </Button>
                                         </a>
                                         <Button
@@ -169,7 +185,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                                             className="rounded-full"
                                             onClick={() => setIsCounsellingDialogOpen(true)}
                                         >
-                                            Talk to Counselor
+                                            {L.talkToCounselor}
                                         </Button>
                                     </div>
                                 </div>
@@ -182,7 +198,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Introduction */}
                             <section id="introduction" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <Info className="h-6 w-6 text-[#f6c804]" /> Introduction
+                                    {headingIcon(L.iIntroduction, Info)}{` ${L.hIntroduction}`}
                                 </h2>
                                 <div className="bg-gradient-to-br from-[#f6c804]/5 to-transparent border border-[#f6c804]/20 rounded-2xl p-6 text-foreground leading-relaxed break-words overflow-hidden">
                                     {exam.introduction}
@@ -192,7 +208,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Overview */}
                             <section id="overview" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <BookOpen className="h-6 w-6 text-[#f6c804]" /> Overview
+                                    {headingIcon(L.iOverview, BookOpen)}{` ${L.hOverview}`}
                                 </h2>
                                 <div className="bg-card border rounded-2xl p-6 text-muted-foreground leading-relaxed break-words overflow-hidden">
                                     {exam.overview}
@@ -202,7 +218,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Important Dates */}
                             <section id="dates" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <Calendar className="h-6 w-6 text-[#f6c804]" /> Important Dates
+                                    {headingIcon(L.iDates, Calendar)}{` ${L.hDates}`}
                                 </h2>
                                 <div className="grid gap-4 md:grid-cols-2">
                                     {exam.importantDates.map((item, idx) => (
@@ -222,7 +238,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Application Process */}
                             <section id="process" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <FileText className="h-6 w-6 text-[#f6c804]" /> Application Process
+                                    {headingIcon(L.iProcess, FileText)}{` ${L.hProcess}`}
                                 </h2>
                                 <div className="bg-card border rounded-2xl p-6 relative overflow-hidden">
                                     <div className="space-y-6 relative z-10">
@@ -246,7 +262,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Documents Required */}
                             <section id="documents" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <FileText className="h-6 w-6 text-[#f6c804]" /> Documents Required
+                                    {headingIcon(L.iDocuments, FileText)}{` ${L.hDocuments}`}
                                 </h2>
                                 <div className="bg-card border rounded-2xl p-6">
                                     <ul className="grid md:grid-cols-2 gap-3">
@@ -263,7 +279,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Eligibility */}
                             <section id="eligibility" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <CheckCircle2 className="h-6 w-6 text-[#f6c804]" /> Eligibility Criteria
+                                    {headingIcon(L.iEligibility, CheckCircle2)}{` ${L.hEligibility}`}
                                 </h2>
                                 <div className="bg-card border rounded-2xl p-6">
                                     <ul className="space-y-3">
@@ -280,7 +296,7 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* About Exam */}
                             <section id="about" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <GraduationCap className="h-6 w-6 text-[#f6c804]" /> About {exam.name}
+                                    {headingIcon(L.iAbout, GraduationCap)}{` ${fill(L.hAbout, { name: exam.name })}`}
                                 </h2>
                                 <div className="bg-gradient-to-br from-[#f6c804]/5 to-transparent border border-[#f6c804]/20 rounded-2xl p-6">
                                     <p className="text-foreground leading-relaxed break-words">{exam.aboutExam}</p>
@@ -290,29 +306,29 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Exam Pattern */}
                             <section id="pattern" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <AlertCircle className="h-6 w-6 text-[#f6c804]" /> Exam Pattern
+                                    {headingIcon(L.iPattern, AlertCircle)}{` ${L.hPattern}`}
                                 </h2>
                                 <div className="bg-card border rounded-2xl p-6">
                                     <div className="grid md:grid-cols-4 gap-6 mb-8">
                                         <div className="text-center p-4 bg-background rounded-xl border border-border">
-                                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Mode</p>
+                                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{L.lblMode}</p>
                                             <p className="font-bold">{exam.examPattern.mode}</p>
                                         </div>
                                         <div className="text-center p-4 bg-background rounded-xl border border-border">
-                                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Duration</p>
+                                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{L.lblDuration}</p>
                                             <p className="font-bold">{exam.examPattern.duration}</p>
                                         </div>
                                         <div className="text-center p-4 bg-background rounded-xl border border-border">
-                                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Marks</p>
+                                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{L.lblMarks}</p>
                                             <p className="font-bold">{exam.examPattern.totalMarks}</p>
                                         </div>
                                         <div className="text-center p-4 bg-background rounded-xl border border-border">
-                                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Scheme</p>
+                                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{L.lblScheme}</p>
                                             <p className="font-bold text-sm">{exam.examPattern.markingScheme}</p>
                                         </div>
                                     </div>
 
-                                    <h4 className="font-semibold mb-3">Subjects Breakdown:</h4>
+                                    <h4 className="font-semibold mb-3">{L.subjectsHeading}</h4>
                                     <div className="flex flex-wrap gap-2">
                                         {exam.examPattern.subjects.map((sub, idx) => (
                                             <Badge key={idx} variant="secondary" className="px-3 py-1 text-base font-normal whitespace-normal h-auto text-center">
@@ -326,17 +342,17 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* Counselling */}
                             <section id="counselling" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <Users className="h-6 w-6 text-[#f6c804]" /> Counselling Process
+                                    {headingIcon(L.iCounselling, Users)}{` ${L.hCounselling}`}
                                 </h2>
                                 <div className="bg-card border rounded-2xl p-6">
                                     <p className="text-muted-foreground leading-relaxed">{exam.counselling}</p>
                                     <div className="mt-6 pt-6 border-t">
-                                        <p className="text-sm text-muted-foreground mb-3">Need help with counselling and seat allotment?</p>
+                                        <p className="text-sm text-muted-foreground mb-3">{L.counsellingPrompt}</p>
                                         <Button
                                             className="bg-[#f6c804] text-black hover:bg-[#e5b703]"
                                             onClick={() => setIsCounsellingDialogOpen(true)}
                                         >
-                                            Get Expert Counselling Support
+                                            {L.counsellingButton}
                                         </Button>
                                     </div>
                                 </div>
@@ -345,13 +361,13 @@ export default function ExamDetailContent({ exam }: ExamDetailContentProps) {
                             {/* FAQs */}
                             <section id="faqs" className="scroll-mt-28 space-y-4">
                                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                                    <HelpCircle className="h-6 w-6 text-[#f6c804]" /> Frequently Asked Questions
+                                    {headingIcon(L.iFaqs, HelpCircle)}{` ${L.hFaqs}`}
                                 </h2>
                                 <div className="grid gap-4">
                                     {exam.faqs.map((faq, idx) => (
                                         <div key={idx} className="bg-card border rounded-xl p-5">
                                             <h4 className="font-bold text-lg mb-2 flex gap-3">
-                                                <span className="text-[#f6c804]">Q.</span> {faq.question}
+                                                <span className="text-[#f6c804]">{L.faqMarker}</span> {faq.question}
                                             </h4>
                                             <p className="text-muted-foreground pl-7 leading-relaxed">
                                                 {faq.answer}

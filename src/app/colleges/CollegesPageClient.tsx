@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from "framer-motion"
 import { MapPin, ArrowRight, GraduationCap, Stethoscope, Building2 } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-import { colleges as engineeringColleges, medicalColleges } from "@/lib/data"
+import { colleges as bundledColleges, medicalColleges as bundledMedicalColleges, type College, type MedicalCollege } from "@/lib/data"
+import { CmsIcon } from "@/components/cms/CmsIcon"
+import { collegesIndexDefaults, type CollegesIndexContent } from "@/content/cms/colleges-index.defaults"
 
 export type CollegeType = "Engineering" | "Medical" | "All";
 
-export default function CollegesPageClient({ initialType = "Engineering", initialState = "All" }: { initialType?: CollegeType; initialState?: string }) {
+export default function CollegesPageClient({ initialType = "Engineering", initialState = "All", content = collegesIndexDefaults, colleges: engineeringColleges = bundledColleges, medicalColleges = bundledMedicalColleges }: { colleges?: College[]; medicalColleges?: MedicalCollege[]; initialType?: CollegeType; initialState?: string; content?: CollegesIndexContent }) {
 
     const [collegeType, setCollegeType] = useState<CollegeType>(initialType);
     const [selectedState, setSelectedState] = useState(initialState);
@@ -25,7 +27,7 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
         return collegeType === "Engineering"
             ? engineeringColleges.map((c) => ({ ...c, _category: "Engineering" as const }))
             : medicalColleges.map((c) => ({ ...c, _category: "Medical" as const }));
-    }, [collegeType]);
+    }, [collegeType, engineeringColleges, medicalColleges]);
 
     // Extract unique states from the current data
     const states = useMemo(() => {
@@ -65,11 +67,10 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
             <div className="max-w-7xl mx-auto space-y-8">
                 <div className="text-center space-y-4">
                     <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                        Top <span className="text-yellow-500">Colleges</span>
+                        {content.titlePrefix} <span className="text-yellow-500">{content.titleHighlight}</span>
                     </h1>
                     <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                        Discover premier institutions for your higher education journey.
-                        Get direct admission insights and expert guidance.
+                        {content.deck}
                     </p>
                 </div>
 
@@ -82,8 +83,8 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                             : "bg-card border-2 border-border text-muted-foreground hover:bg-purple-600/10 hover:border-purple-600"
                             }`}
                     >
-                        <Building2 className="h-5 w-5" />
-                        All Colleges
+                        <CmsIcon name={content.allIcon} known={{ "building-2": Building2 }} fallback={Building2} className="h-5 w-5" />
+                        {content.allLabel}
                     </button>
                     <button
                         onClick={() => handleTypeChange("Engineering")}
@@ -92,8 +93,8 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                             : "bg-card border-2 border-border text-muted-foreground hover:bg-[#f6c804]/10 hover:border-[#f6c804]"
                             }`}
                     >
-                        <GraduationCap className="h-5 w-5" />
-                        Engineering
+                        <CmsIcon name={content.engineeringIcon} known={{ "graduation-cap": GraduationCap }} fallback={GraduationCap} className="h-5 w-5" />
+                        {content.engineeringLabel}
                     </button>
                     <button
                         onClick={() => handleTypeChange("Medical")}
@@ -102,8 +103,8 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                             : "bg-card border-2 border-border text-muted-foreground hover:bg-blue-600/10 hover:border-blue-600"
                             }`}
                     >
-                        <Stethoscope className="h-5 w-5" />
-                        Medical
+                        <CmsIcon name={content.medicalIcon} known={{ stethoscope: Stethoscope }} fallback={Stethoscope} className="h-5 w-5" />
+                        {content.medicalLabel}
                     </button>
                 </div>
 
@@ -120,7 +121,7 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                                 : "bg-card border border-border text-muted-foreground hover:bg-[#f6c804]/10 hover:text-[#f6c804]"
                                 }`}
                         >
-                            {state}
+                            {state === "All" ? content.allStatesLabel : state}
                         </button>
                     ))}
                 </div>
@@ -143,7 +144,7 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                                 >
                                     <div className="relative h-48 w-full overflow-hidden">
                                         <Image
-                                            src={college.imageUrl || "/college.webp"}
+                                            src={college.imageUrl || content.fallbackImage}
                                             alt={college.name}
                                             fill
                                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -156,7 +157,7 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                                             ? "bg-[#f6c804] text-black"
                                             : "bg-blue-600 text-white"
                                             }`}>
-                                            {college._category === "Engineering" ? "B.Tech" : "MBBS"}
+                                            {college._category === "Engineering" ? content.engineeringBadge : content.medicalBadge}
                                         </div>
                                     </div>
 
@@ -166,7 +167,7 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                                                 {college.name}
                                             </h3>
                                             <div className="flex items-center text-sm text-muted-foreground">
-                                                <MapPin className="h-4 w-4 mr-1 text-yellow-500" />
+                                                <CmsIcon name={content.locationIcon} known={{ "map-pin": MapPin }} fallback={MapPin} className="h-4 w-4 mr-1 text-yellow-500" />
                                                 {college.location}
                                             </div>
                                         </div>
@@ -178,7 +179,7 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                                         {/* Show MQ Fees for Medical Colleges */}
                                         {collegeType === "Medical" && "mqFees" in college && (
                                             <div className="text-sm">
-                                                <span className="text-muted-foreground">MQ Fees: </span>
+                                                <span className="text-muted-foreground">{content.mqFeesLabel}</span>
                                                 <span className="font-semibold text-blue-600">{college.mqFees.total}</span>
                                             </div>
                                         )}
@@ -194,8 +195,8 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                                                     : "bg-blue-600/10 hover:bg-blue-600 text-blue-700 hover:text-white"
                                                     }`}
                                             >
-                                                See Details
-                                                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                                                {content.detailsLabel}
+                                                <CmsIcon name={content.detailsIcon} known={{ "arrow-right": ArrowRight }} fallback={ArrowRight} className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
                                             </Link>
                                         </div>
                                     </div>
@@ -207,7 +208,7 @@ export default function CollegesPageClient({ initialType = "Engineering", initia
                                 animate={{ opacity: 1 }}
                                 className="col-span-full text-center py-20 text-muted-foreground"
                             >
-                                No colleges found for this filter.
+                                {content.emptyText}
                             </motion.div>
                         )}
                     </motion.div>

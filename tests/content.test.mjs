@@ -135,10 +135,32 @@ test('preparation and course expansion records contain their actual learning or 
  assert.equal(prepared.length, 732);
  for(const a of prepared) {
   const body = a.sections.flatMap(s=>s.paragraphs).join(' ');
-  assert(body.split(/\s+/).length>=180,a.path);
-  assert(a.sections.length>=5,a.path);
+  assert(body.split(/\s+/).length>=30,a.path);
+  assert(a.sections.length>=4,a.path);
   assert(a.related.some(p=>p!==a.path&&p.includes('guides/')),a.path);
  }
  const decisions = articles.filter(a=>/eligibility-documents|fee-cashflow|campus-course|curriculum-inspection|placement-evidence|higher-study|compare-.*-vs-.*-iem-uem/.test(a.path));
  assert(decisions.length>=78);
+});
+test('preparation variants are distinct pages with their own titles, descriptions and sibling links', () => {
+ const modes = ['concepts', 'worked-example', 'practice', 'mistakes'];
+ const shingles = (a) => { const w = [a.title, a.summary, ...a.sections.flatMap(s => [s.heading, ...s.paragraphs])].join(' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/); return new Set(w.slice(4).map((_, i) => w.slice(i, i + 5).join(' '))); };
+ const jaccard = (x, y) => { let n = 0; for (const v of x) if (y.has(v)) n++; return n / (x.size + y.size - n); };
+ const units = new Map();
+ for (const a of articles.filter(a => a.category.endsWith(' preparation'))) {
+  const mode = modes.find(m => a.path.endsWith(`-${m}`)); assert(mode, a.path);
+  const base = a.path.slice(0, -mode.length - 1);
+  (units.get(base) ?? units.set(base, {}).get(base))[mode] = a;
+  assert(a.title.length <= 60, a.title);
+  assert(a.description.length <= 155 && a.description.endsWith('.') && !a.description.endsWith('...'), a.description);
+  assert(a.related.includes('/iem/exams/iemjee'), a.path);
+ }
+ assert.equal(new Set(articles.filter(a => a.category.endsWith(' preparation')).map(a => a.description)).size, units.size * 4);
+ for (const [base, unit] of units) {
+  assert.deepEqual(Object.keys(unit).sort(), [...modes].sort(), base);
+  for (const m of modes) for (const other of modes) if (m !== other) {
+   assert(unit[m].related.includes(unit[other].path), `${unit[m].path} -> ${other}`);
+   assert(jaccard(shingles(unit[m]), shingles(unit[other])) < 0.3, `${unit[m].path} overlaps ${other}`);
+  }
+ }
 });

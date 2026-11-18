@@ -13,9 +13,12 @@ interface GalleryImage {
 interface ImageGalleryProps {
     images: GalleryImage[];
     collegeName: string;
+    /** Accessible names (editable in the admin); defaults are today's wording. */
+    labels?: { previous?: string; next?: string; fullscreen?: string; close?: string; goTo?: string };
 }
 
-export function ImageGallery({ images, collegeName }: ImageGalleryProps) {
+export function ImageGallery({ images, collegeName, labels }: ImageGalleryProps) {
+    const L = { previous: "Previous image", next: "Next image", fullscreen: "View fullscreen", close: "Close fullscreen", goTo: "Go to image {n}", ...labels };
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [isPaused, setIsPaused] = useState(false);
@@ -85,14 +88,14 @@ export function ImageGallery({ images, collegeName }: ImageGalleryProps) {
                     <button
                         onClick={prevImage}
                         className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors backdrop-blur-sm"
-                        aria-label="Previous image"
+                        aria-label={L.previous}
                     >
                         <ChevronLeft className="h-6 w-6" />
                     </button>
                     <button
                         onClick={nextImage}
                         className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors backdrop-blur-sm"
-                        aria-label="Next image"
+                        aria-label={L.next}
                     >
                         <ChevronRight className="h-6 w-6" />
                     </button>
@@ -101,7 +104,7 @@ export function ImageGallery({ images, collegeName }: ImageGalleryProps) {
                     <button
                         onClick={() => setIsFullscreen(true)}
                         className="absolute top-4 right-4 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors backdrop-blur-sm"
-                        aria-label="View fullscreen"
+                        aria-label={L.fullscreen}
                     >
                         <Expand className="h-5 w-5" />
                     </button>
@@ -145,7 +148,7 @@ export function ImageGallery({ images, collegeName }: ImageGalleryProps) {
                                     ? "w-6 bg-[#f6c804]"
                                     : "w-1.5 bg-white/50 hover:bg-white/80"
                                 }`}
-                            aria-label={`Go to image ${idx + 1}`}
+                            aria-label={L.goTo.replace("{n}", String(idx + 1))}
                         />
                     ))}
                 </div>
@@ -165,7 +168,7 @@ export function ImageGallery({ images, collegeName }: ImageGalleryProps) {
                         <button
                             onClick={() => setIsFullscreen(false)}
                             className="absolute top-6 right-6 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10"
-                            aria-label="Close fullscreen"
+                            aria-label={L.close}
                         >
                             <X className="h-6 w-6" />
                         </button>
@@ -174,14 +177,14 @@ export function ImageGallery({ images, collegeName }: ImageGalleryProps) {
                         <button
                             onClick={(e) => { e.stopPropagation(); prevImage(); }}
                             className="absolute left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                            aria-label="Previous image"
+                            aria-label={L.previous}
                         >
                             <ChevronLeft className="h-8 w-8" />
                         </button>
                         <button
                             onClick={(e) => { e.stopPropagation(); nextImage(); }}
                             className="absolute right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                            aria-label="Next image"
+                            aria-label={L.next}
                         >
                             <ChevronRight className="h-8 w-8" />
                         </button>

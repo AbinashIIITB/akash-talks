@@ -1,0 +1,37 @@
+// Server wrappers that feed the pure generators (sitemap-data.ts, feed, search index, IndexNow) with
+// MERGED records (bundled + site_records: edited, added, hidden) so changes appear without a rebuild.
+// Always published data only (never drafts). With no Supabase, or when a collection's bundled list is
+// empty, they fall back to exactly what the bundled modules contain today.
+import { articles as bundledArticles, type Article } from '@/lib/content';
+import { colleges, exams, medicalColleges } from '@/lib/data';
+import { liveSitemapUrls, type SitemapInput } from '@/lib/sitemap-data';
+import { getPublishedCollection } from './records';
+
+export type SearchIndexItem = { path: string; title: string; description: string; category: string };
+
+async function merged<T>(key: Parameters<typeof getPublishedCollection>[0], fallback: T[]): Promise<T[]> {
+  const list = await getPublishedCollection<T>(key);
+  return list.length > 0 ? list : fallback;
+}
+
+export const getRuntimeArticles = (): Promise<Article[]> => merged<Article>('articles', bundledArticles);
+
+export async function getRuntimeSitemapInput(): Promise<SitemapInput> {
+  const [a, c, m, e] = await Promise.all([
+    getRuntimeArticles(),
+    merged('colleges', colleges as { slug: string }[]),
+    merged('medical-colleges', medicalColleges as { slug: string }[]),
+    merged('exams', exams as { slug: string }[]),
+  ]);
+  return { articles: a, colleges: c, medicalColleges: m, exams: e };
+}
+
+/** Same shape as src/content/search-index.json. */
+export async function getRuntimeSearchIndex(): Promise<SearchIndexItem[]> {
+  return (await getRuntimeArticles()).map(({ path, title, description, category }) => ({ path, title, description, category }));
+}
+
+/** Union of the bundled and the runtime sitemap URLs (so a URL that was just hidden can still be submitted for removal). */
+export async function getRuntimeSitemapUrls(): Promise<string[]> {
+  return liveSitemapUrls(await getRuntimeSitemapInput());
+}

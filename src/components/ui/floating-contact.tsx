@@ -5,11 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider";
+import { useSiteContent } from "@/components/cms/SiteContentProvider";
+import { CmsIcon } from "@/components/cms/CmsIcon";
 
 export function FloatingContact() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const pathname = usePathname();
     const { openDialog } = useCounsellingDialog();
+    const { floating } = useSiteContent();
 
     // Listen for menu open state
     useEffect(() => {
@@ -21,7 +24,7 @@ export function FloatingContact() {
     }, []);
 
     // Don't show on contact page
-    if (pathname === '/contact') return null;
+    if (floating.hideOnPaths.includes(pathname)) return null;
 
     return (
         <div className={`fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-none transition-opacity duration-200 ${isMenuOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
@@ -78,8 +81,9 @@ export function FloatingContact() {
                     whileTap={{ scale: 0.95 }}
                     onClick={openDialog}
                     className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#f6c804] text-black shadow-lg"
+                    {...(floating.ariaLabel ? { "aria-label": floating.ariaLabel } : {})}
                 >
-                    <Phone className="h-6 w-6" />
+                    <CmsIcon name={floating.icon} known={{ phone: Phone }} fallback={Phone} className="h-6 w-6" />
                 </motion.button>
             </AnimatePresence>
         </div>

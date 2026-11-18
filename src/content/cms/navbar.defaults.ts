@@ -1,0 +1,35 @@
+// Today's navigation bar content (previously hardcoded in Navbar.tsx, Search.tsx, MobileSearchInput.tsx).
+export const navbarDefaults = {
+  logo: '/logo.webp',
+  logoDark: '',
+  logoAlt: 'Akash Talks',
+  links: [
+    { name: 'Home', href: '/' },
+    { name: 'Colleges', href: '/colleges' },
+    { name: 'Exams', href: '/exams' },
+    { name: 'IEM & UEM', href: '/guides' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Contact Us', href: '/contact' },
+  ],
+  whatsappAria: 'WhatsApp',
+  searchAria: 'Search',
+  openSearchAria: 'Open Search',
+  closeSearchAria: 'Close Search',
+  searchPlaceholderDesktop: 'Search colleges or exams...',
+  searchPlaceholderMobile: 'Search for colleges or exams...',
+  searchPlaceholderMenu: 'Search...',
+  searchGroupColleges: 'Engineering Colleges',
+  searchGroupMedical: 'Medical Colleges',
+  searchGroupExams: 'Exams',
+  searchNoResults: 'No results found',
+  menuBrandText: 'Akash Talks',
+  ctaLabel: 'Book Free Consultation',
+  menuWhatsappLabel: 'WhatsApp Us',
+  menuOpenAria: 'Open Menu',
+  menuCloseAria: 'Close Menu',
+  themeToggleAria: 'Toggle theme',
+  skipToContent: 'Skip to content',
+};
+
+export type NavbarContent = typeof navbarDefaults;

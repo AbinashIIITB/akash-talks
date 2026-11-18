@@ -1,8 +1,18 @@
 import Link from "next/link";
+import { jsonLdText } from "@/lib/content";
 import { notFound } from "next/navigation";
 
-import { colleges } from "@/lib/data";
+import type { LucideIcon } from "lucide-react";
 import { entityMetadata, engineeringSeo } from "@/lib/seo";
+import { getContent } from "@/lib/cms/content";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { JsonLd } from "@/lib/cms/seo";
+import { overlaySeo } from "@/lib/cms/record-seo";
+import { fill } from "@/lib/cms/record-labels";
+import { getRecordIds } from "@/lib/cms/records";
+import { loadCollege, loadRelatedColleges } from "@/lib/cms/record-server";
+import type { CollegeRecord } from "@/lib/cms/record-shapes";
+import type { CollegePageContent } from "@/content/cms/college-page";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -17,8 +27,20 @@ import {
     ClipboardList, HelpCircle, Lightbulb, MessageCircle, Images
 } from "lucide-react";
 
-// SSG: Only allow known slugs, return 404 for others
-export const dynamicParams = false;
+// Records added in the admin render on demand; slugs that exist nowhere (or are hidden) still return 404.
+export const dynamicParams = true;
+
+const DEFAULT_HERO_IMAGE = "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1920&auto=format&fit=crop";
+
+// Statically imported icons render with zero flicker; any other lucide name chosen in the admin loads lazily.
+const ICONS: Record<string, LucideIcon> = {
+    "images": Images, "building-2": Building2, "trending-up": TrendingUp, "book-open": BookOpen, "dollar-sign": DollarSign,
+    "briefcase": Briefcase, "clipboard-list": ClipboardList, "calendar": Calendar, "lightbulb": Lightbulb, "award": Award,
+    "users": Users, "scale": Scale, "circle-help": HelpCircle,
+};
+const headingIcon = (name: string | undefined, fallback: LucideIcon) => (
+    <CmsIcon name={name} known={ICONS} fallback={fallback} className="h-6 w-6 text-[#f6c804]" />
+);
 
 // In Next.js 15, params is a Promise
 interface PageProps {
@@ -29,51 +51,63 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
     const resolvedParams = await params;
-    const college = colleges.find((c) => c.slug === resolvedParams.slug);
+    const college = await loadCollege(resolvedParams.slug);
 
     if (!college) {
+        const L = await getContent<CollegePageContent>("college-page");
         return {
-            title: "College Not Found",
-            description: "The requested college page could not be found.",
+            title: L.notFoundTitle,
+            description: L.notFoundDescription,
         };
     }
 
-    return entityMetadata(engineeringSeo(college));
+    return overlaySeo(entityMetadata(engineeringSeo(college)), college.seo);
 }
 
-function CollegeJsonLd({ college }: { college: typeof colleges[0] }) {
+function CollegeJsonLd({ college }: { college: CollegeRecord }) {
     return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(engineeringSeo(college).jsonLd) }}
-        />
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: jsonLdText(engineeringSeo(college).jsonLd) }}
+            />
+            <JsonLd seo={college.seo} />
+        </>
     );
 }
 
 export default async function CollegeDetailPage(props: PageProps) {
     const params = await props.params;
-    const college = colleges.find((c) => c.slug === params.slug);
+    const college = await loadCollege(params.slug);
 
     if (!college) {
         notFound();
     }
 
+    const [L, relatedColleges] = await Promise.all([
+        getContent<CollegePageContent>("college-page"),
+        loadRelatedColleges(college.state, college.slug),
+    ]);
+    const firstName = college.name.split(' ')[0];
+    const shortName = college.name.split('(')[0].trim();
+    const heroIsDefault = L.heroImage === DEFAULT_HERO_IMAGE;
+
     // Build dynamic sections based on available data - using iconName strings for Client Component
     const allSections = [
-        { id: "gallery", label: "Gallery", iconName: "Images", available: !!college.galleryImages && college.galleryImages.length > 0 },
-        { id: "about", label: "About", iconName: "Building2", available: true },
-        { id: "cutoffs", label: "Cutoffs", iconName: "TrendingUp", available: !!college.cutoffs },
-        { id: "courses", label: "Courses", iconName: "BookOpen", available: true },
-        { id: "fees", label: "Fees", iconName: "DollarSign", available: true },
-        { id: "placements", label: "Placements", iconName: "Briefcase", available: !!college.placements },
-        { id: "admission", label: "How to Apply", iconName: "ClipboardList", available: !!college.admissions },
-        { id: "keyDates", label: "Key Dates", iconName: "Calendar", available: !!college.keyDates },
-        { id: "whyChoose", label: "Why Choose Us", iconName: "Lightbulb", available: !!college.whyChoose },
-        { id: "scholarships", label: "Scholarships", iconName: "Award", available: !!college.scholarships },
-        { id: "alumni", label: "Alumni", iconName: "Users", available: !!college.alumni },
-        { id: "compare", label: "Compare", iconName: "Scale", available: !!college.compare },
-        { id: "faqs", label: "FAQs", iconName: "HelpCircle", available: !!college.faqs },
-        { id: "akashTalks", label: "Why Akash Talks", iconName: "Award", available: !!college.whyChooseAkashTalks },
+        { id: "gallery", label: L.tocGallery, iconName: "Images", available: !!college.galleryImages && college.galleryImages.length > 0 },
+        { id: "about", label: L.tocAbout, iconName: "Building2", available: true },
+        { id: "cutoffs", label: L.tocCutoffs, iconName: "TrendingUp", available: !!college.cutoffs },
+        { id: "courses", label: L.tocCourses, iconName: "BookOpen", available: true },
+        { id: "fees", label: L.tocFees, iconName: "DollarSign", available: true },
+        { id: "placements", label: L.tocPlacements, iconName: "Briefcase", available: !!college.placements },
+        { id: "admission", label: L.tocAdmission, iconName: "ClipboardList", available: !!college.admissions },
+        { id: "keyDates", label: L.tocKeyDates, iconName: "Calendar", available: !!college.keyDates },
+        { id: "whyChoose", label: L.tocWhyChoose, iconName: "Lightbulb", available: !!college.whyChoose },
+        { id: "scholarships", label: L.tocScholarships, iconName: "Award", available: !!college.scholarships },
+        { id: "alumni", label: L.tocAlumni, iconName: "Users", available: !!college.alumni },
+        { id: "compare", label: L.tocCompare, iconName: "Scale", available: !!college.compare },
+        { id: "faqs", label: L.tocFaqs, iconName: "HelpCircle", available: !!college.faqs },
+        { id: "akashTalks", label: L.tocAkashTalks, iconName: "Award", available: !!college.whyChooseAkashTalks },
     ];
 
     const sections = allSections.filter(s => s.available).map(({ available, ...rest }) => rest);
@@ -90,7 +124,10 @@ export default async function CollegeDetailPage(props: PageProps) {
 
                 {/* Background Image - Generic Engineering Theme */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1920&auto=format&fit=crop')] bg-cover bg-center opacity-40" />
+                    <div
+                        className={`w-full h-full ${heroIsDefault ? "bg-[url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1920&auto=format&fit=crop')]" : ""} bg-cover bg-center opacity-40`}
+                        style={heroIsDefault ? undefined : { backgroundImage: `url('${L.heroImage}')` }}
+                    />
                 </div>
 
                 <div className="relative z-30 container h-full flex flex-col justify-end pb-12 px-4 md:px-8">
@@ -98,7 +135,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                         {college.imageUrl && (
                             <img 
                                 src={college.imageUrl} 
-                                alt={college.name} 
+                                alt={college.imageAlt || college.name} 
                                 className="w-20 h-20 md:w-32 md:h-32 rounded-xl object-cover border-4 border-white/10 shadow-lg bg-white shrink-0" 
                             />
                         )}
@@ -124,12 +161,12 @@ export default async function CollegeDetailPage(props: PageProps) {
                                 <span className="flex items-center gap-1.5 md:gap-2">
                                     <MapPin className="h-4 w-4 md:h-5 md:w-5 text-[#f6c804]" /> {college.location}
                                 </span>
-                                <span className="flex items-center gap-1.5 md:gap-2">
-                                    <Star className="h-4 w-4 md:h-5 md:w-5 fill-[#f6c804] text-[#f6c804]" /> {college.rating} ({college.reviews})
+                                <span className="flex items-center gap-1.5 md:gap-2 text-emerald-400">
+                                    <CheckCircle2 className="h-4 w-4 md:h-5 md:w-5 text-emerald-400" /> Verified Admissions Profile
                                 </span>
                                 {college.established && (
                                     <span className="hidden md:flex items-center gap-2">
-                                        <Globe className="h-5 w-5 text-blue-400" /> Est. {college.established}
+                                        <Globe className="h-5 w-5 text-blue-400" />{` ${L.establishedPrefix} `}{college.established}
                                     </span>
                                 )}
                             </div>
@@ -139,35 +176,35 @@ export default async function CollegeDetailPage(props: PageProps) {
             </div>
 
             <div className="container mx-auto px-4 md:px-6 lg:px-8 xl:px-12 mt-8">
-                <Breadcrumbs items={[
-                    { name: "Home", href: "/" },
-                    { name: "Colleges", href: "/colleges" },
+                <Breadcrumbs ariaLabel={L.breadcrumbAria} items={[
+                    { name: L.breadcrumbHome, href: "/" },
+                    { name: L.breadcrumbParent, href: "/colleges" },
                     { name: college.name },
                 ]} />
                 {/* Mobile Table of Contents - Floating button with drawer */}
-                <FloatingMobileTOC sections={sections} className="lg:hidden" />
+                <FloatingMobileTOC sections={sections} className="lg:hidden" labels={{ title: L.tocQuickNav, hint: L.tocQuickNavHint, close: L.tocClose }} />
 
                 {/* Mobile Enquiry Form (Visible only on mobile/tablet) */}
                 <div className="block lg:hidden mb-8">
                     <div className="border border-[#f6c804]/20 rounded-2xl p-6 bg-card shadow-lg relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-1 bg-[#f6c804]" />
-                        <h3 className="text-xl font-bold mb-2">Secure Your Admission Now</h3>
-                        <p className="text-sm text-muted-foreground mb-6">Get detailed counseling and fee breakdown for {college.name}.</p>
+                        <h3 className="text-xl font-bold mb-2">{L.enquiryTitle}</h3>
+                        <p className="text-sm text-muted-foreground mb-6">{fill(L.enquiryText, { name: college.name })}</p>
 
                         <CollegeEnquiryForm collegeName={college.name} />
 
                         <p className="text-xs text-center text-muted-foreground mt-4">
-                            800+ students applied last week
+                            {L.enquiryNote}
                         </p>
                     </div>
 
                     <a
-                        href={college.contact?.whatsapp ? `https://wa.me/${college.contact.whatsapp.replace(/[^0-9]/g, '')}` : "https://wa.me/919874878782"}
+                        href={college.contact?.whatsapp ? `https://wa.me/${college.contact.whatsapp.replace(/[^0-9]/g, '')}` : L.whatsappFallbackUrl}
                         target="_blank"
                         className="mt-4 flex items-center justify-center gap-2 w-full p-4 rounded-xl border-2 border-dashed border-green-500/20 bg-green-500/5 text-green-600 font-bold hover:bg-green-500/10 transition-colors cursor-pointer"
                     >
                         <MessageCircle className="h-5 w-5" />
-                        Chat on WhatsApp
+                        {L.whatsappButton}
                     </a>
                 </div>
 
@@ -176,7 +213,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                     {/* Sidebar Navigation (Desktop) - with scroll spy */}
                     <div className="hidden lg:block lg:col-span-3">
                         <div className="sticky top-24">
-                            <ScrollSpyTOC sections={sections} />
+                            <ScrollSpyTOC sections={sections} labels={{ title: L.tocTitle }} />
                         </div>
                     </div>
 
@@ -187,9 +224,13 @@ export default async function CollegeDetailPage(props: PageProps) {
                         {college.galleryImages && college.galleryImages.length > 0 && (
                             <section id="gallery" className="scroll-mt-24 space-y-4">
                                 <h2 className="text-3xl font-bold flex items-center gap-2">
-                                    <Images className="h-6 w-6 text-[#f6c804]" /> Campus Gallery
+                                    {headingIcon(L.iGallery, Images)}{` ${L.hGallery}`}
                                 </h2>
-                                <ImageGallery images={college.galleryImages} collegeName={college.name} />
+                                <ImageGallery
+                                    images={college.galleryImages}
+                                    collegeName={college.name}
+                                    labels={{ previous: L.galleryPrev, next: L.galleryNext, fullscreen: L.galleryFullscreen, close: L.galleryClose, goTo: L.galleryGoTo }}
+                                />
                             </section>
                         )}
 
@@ -198,10 +239,10 @@ export default async function CollegeDetailPage(props: PageProps) {
                         {/* About */}
                         <section id="about" className="scroll-mt-24 space-y-4">
                             <h2 className="text-3xl font-bold flex items-center gap-2">
-                                <Building2 className="h-6 w-6 text-[#f6c804]" /> About
+                                {headingIcon(L.iAbout, Building2)}{` ${L.hAbout}`}
                             </h2>
                             <div className="text-lg text-muted-foreground leading-relaxed whitespace-pre-line">
-                                {college.about || college.description || "No description available."}
+                                {college.about || college.description || L.noDescription}
                             </div>
                             {college.highlights && (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
@@ -215,7 +256,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                             )}
                             {college.infrastructure && (
                                 <div className="mt-6">
-                                    <h3 className="font-semibold text-lg mb-3">Infrastructure & Facilities</h3>
+                                    <h3 className="font-semibold text-lg mb-3">{L.hInfrastructure}</h3>
                                     <div className="grid grid-cols-1 gap-2">
                                         {college.infrastructure.map((item, i) => (
                                             <div key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -235,7 +276,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="cutoffs" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <TrendingUp className="h-6 w-6 text-[#f6c804]" /> Cutoffs
+                                        {headingIcon(L.iCutoffs, TrendingUp)}{` ${L.hCutoffs}`}
                                     </h2>
                                     <div className="space-y-6">
                                         {college.cutoffs.map((cutoff, i) => (
@@ -267,7 +308,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                         {/* Courses */}
                         <section id="courses" className="scroll-mt-24 space-y-6">
                             <h2 className="text-3xl font-bold flex items-center gap-2">
-                                <BookOpen className="h-6 w-6 text-[#f6c804]" /> Courses Offered
+                                {headingIcon(L.iCourses, BookOpen)}{` ${L.hCourses}`}
                             </h2>
                             {college.coursesDetails ? (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -283,7 +324,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                                     {college.courses.map((course, idx) => (
                                         <div key={idx} className="p-4 border rounded-xl hover:border-[#f6c804]/50 transition-colors bg-card">
                                             <h3 className="font-bold text-lg">{course}</h3>
-                                            <p className="text-sm text-muted-foreground mt-1">4 Years • Full Time</p>
+                                            <p className="text-sm text-muted-foreground mt-1">{L.courseFallbackMeta}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -295,7 +336,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                         {/* Fees */}
                         <section id="fees" className="scroll-mt-24 space-y-6">
                             <h2 className="text-3xl font-bold flex items-center gap-2">
-                                <DollarSign className="h-6 w-6 text-[#f6c804]" /> Fee Structure
+                                {headingIcon(L.iFees, DollarSign)}{` ${L.hFees}`}
                             </h2>
                             {college.feesDetails ? (
                                 <div className="space-y-6">
@@ -326,7 +367,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                                         <span className="text-3xl font-bold text-primary">{college.fees}</span>
                                     </div>
                                     <p className="text-sm text-muted-foreground mt-2">
-                                        *Fees are approximate and subject to change. Valid for 2027-28 session.
+                                        {L.feeFallbackNote}
                                     </p>
                                 </div>
                             )}
@@ -339,7 +380,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="placements" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <Briefcase className="h-6 w-6 text-[#f6c804]" /> Jobs & Placements
+                                        {headingIcon(L.iPlacements, Briefcase)}{` ${L.hPlacements}`}
                                     </h2>
                                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                                         {college.placements.stats.map((stat, i) => (
@@ -361,7 +402,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                                     )}
                                     {college.placements.topRecruiters && (
                                         <div className="space-y-4 mt-4">
-                                            <h3 className="font-semibold text-lg">Top Recruiters</h3>
+                                            <h3 className="font-semibold text-lg">{L.hRecruiters}</h3>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 {college.placements.topRecruiters.map((cat, i) => (
                                                     <div key={i}>
@@ -386,12 +427,12 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="admission" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <ClipboardList className="h-6 w-6 text-[#f6c804]" /> How to Apply
+                                        {headingIcon(L.iApply, ClipboardList)}{` ${L.hApply}`}
                                     </h2>
 
                                     <div className="space-y-6">
                                         <div>
-                                            <h3 className="font-semibold text-lg mb-3">Application Process</h3>
+                                            <h3 className="font-semibold text-lg mb-3">{L.hProcess}</h3>
                                             <div className="space-y-4">
                                                 {college.admissions.process.map((step, i) => (
                                                     <div key={i} className="flex gap-4">
@@ -405,7 +446,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                                         </div>
 
                                         <div className="border rounded-xl p-4">
-                                            <h3 className="font-semibold text-lg mb-3">Eligibility Criteria</h3>
+                                            <h3 className="font-semibold text-lg mb-3">{L.hEligibility}</h3>
                                             <ul className="space-y-2">
                                                 {college.admissions.eligibility.map((item, i) => (
                                                     <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -417,7 +458,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                                         </div>
 
                                         <div className="border rounded-xl p-4">
-                                            <h3 className="font-semibold text-lg mb-3">Documents Required</h3>
+                                            <h3 className="font-semibold text-lg mb-3">{L.hDocuments}</h3>
                                             <ul className="space-y-2">
                                                 {college.admissions.documents.map((doc, i) => (
                                                     <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -438,7 +479,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="keyDates" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <Calendar className="h-6 w-6 text-[#f6c804]" /> Key Dates
+                                        {headingIcon(L.iKeyDates, Calendar)}{` ${L.hKeyDates}`}
                                     </h2>
                                     <div className="border rounded-xl overflow-hidden">
                                         <div className="divide-y">
@@ -460,7 +501,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="whyChoose" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <Lightbulb className="h-6 w-6 text-[#f6c804]" /> Why Choose {college.name.split(' ')[0]}?
+                                        {headingIcon(L.iWhyChoose, Lightbulb)}{` ${fill(L.hWhyChoose, { firstName, name: college.name })}`}
                                     </h2>
                                     <div className="grid grid-cols-1 gap-3">
                                         {college.whyChoose.map((reason, i) => (
@@ -480,7 +521,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="scholarships" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <Award className="h-6 w-6 text-[#f6c804]" /> Scholarships
+                                        {headingIcon(L.iScholarships, Award)}{` ${L.hScholarships}`}
                                     </h2>
                                     <div className="space-y-4">
                                         {college.scholarships.map((sch, i) => (
@@ -509,14 +550,14 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="alumni" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <Users className="h-6 w-6 text-[#f6c804]" /> Alumni Network
+                                        {headingIcon(L.iAlumni, Users)}{` ${L.hAlumni}`}
                                     </h2>
                                     {college.alumni.description && (
                                         <p className="text-muted-foreground leading-relaxed">{college.alumni.description}</p>
                                     )}
                                     {college.alumni.companies && (
                                         <div>
-                                            <h3 className="font-semibold text-lg mb-3">Alumni Working At</h3>
+                                            <h3 className="font-semibold text-lg mb-3">{L.hAlumniWorking}</h3>
                                             <div className="flex flex-wrap gap-2">
                                                 {college.alumni.companies.map((company, i) => (
                                                     <span key={i} className="px-3 py-1.5 bg-muted rounded-full text-sm">{company}</span>
@@ -526,7 +567,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                                     )}
                                     {college.alumni.achievements && (
                                         <div>
-                                            <h3 className="font-semibold text-lg mb-3">Notable Achievements</h3>
+                                            <h3 className="font-semibold text-lg mb-3">{L.hAchievements}</h3>
                                             <div className="space-y-2">
                                                 {college.alumni.achievements.map((achievement, i) => (
                                                     <div key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -547,19 +588,19 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="compare" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <Scale className="h-6 w-6 text-[#f6c804]" /> Compare
+                                        {headingIcon(L.iCompare, Scale)}{` ${L.hCompare}`}
                                     </h2>
                                     <div className="border rounded-xl overflow-hidden overflow-x-auto">
                                         <table className="w-full">
                                             <thead className="bg-muted/50">
                                                 <tr>
-                                                    <th className="px-4 py-3 text-left text-sm font-semibold">Parameter</th>
+                                                    <th className="px-4 py-3 text-left text-sm font-semibold">{L.thParameter}</th>
                                                     <th className="px-4 py-3 text-left text-sm font-semibold text-[#f6c804]">{college.name.split(' ')[0]}</th>
                                                     {college.compare[0].competitor1 && (
-                                                        <th className="px-4 py-3 text-left text-sm font-semibold text-muted-foreground">Competitor 1</th>
+                                                        <th className="px-4 py-3 text-left text-sm font-semibold text-muted-foreground">{L.thCompetitor1}</th>
                                                     )}
                                                     {college.compare[0].competitor2 && (
-                                                        <th className="px-4 py-3 text-left text-sm font-semibold text-muted-foreground">Competitor 2</th>
+                                                        <th className="px-4 py-3 text-left text-sm font-semibold text-muted-foreground">{L.thCompetitor2}</th>
                                                     )}
                                                 </tr>
                                             </thead>
@@ -589,7 +630,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="faqs" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <HelpCircle className="h-6 w-6 text-[#f6c804]" /> FAQs
+                                        {headingIcon(L.iFaqs, HelpCircle)}{` ${L.hFaqs}`}
                                     </h2>
                                     <div className="space-y-4">
                                         {college.faqs.map((faq, i) => (
@@ -609,10 +650,10 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <>
                                 <section id="akashTalks" className="scroll-mt-24 space-y-6">
                                     <h2 className="text-3xl font-bold flex items-center gap-2">
-                                        <Award className="h-6 w-6 text-[#f6c804]" /> Why Choose {college.name.split('(')[0].trim()} Through Akash Talks?
+                                        {headingIcon(L.iAkashTalks, Award)}{` ${fill(L.hAkashTalks, { shortName, name: college.name })}`}
                                     </h2>
                                     <div className="bg-gradient-to-br from-[#f6c804]/10 to-transparent border-2 border-[#f6c804]/30 rounded-2xl p-6">
-                                        <p className="text-muted-foreground mb-4">Akash Talks is your trusted partner for hassle-free admissions. Here&apos;s why:</p>
+                                        <p className="text-muted-foreground mb-4">{L.akashTalksIntro}</p>
                                         <div className="grid grid-cols-1 gap-3">
                                             {college.whyChooseAkashTalks.map((reason, i) => (
                                                 <div key={i} className="flex items-start gap-3 p-3 bg-background/50 rounded-lg">
@@ -622,14 +663,14 @@ export default async function CollegeDetailPage(props: PageProps) {
                                             ))}
                                         </div>
                                         <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                                            <a href="/contact" className="flex-1">
+                                            <a href={L.bookCounselingHref} className="flex-1">
                                                 <Button className="w-full bg-[#f6c804] hover:bg-[#e5b703] text-black font-bold">
-                                                    Book Free Counseling
+                                                    {L.bookCounseling}
                                                 </Button>
                                             </a>
-                                            <a href="https://wa.me/919874878782" target="_blank" className="flex-1">
+                                            <a href={L.whatsappUsHref} target="_blank" className="flex-1">
                                                 <Button variant="outline" className="w-full border-[#f6c804] text-[#f6c804] hover:bg-[#f6c804]/10">
-                                                    <MessageCircle className="h-4 w-4 mr-2" /> WhatsApp Us
+                                                    <MessageCircle className="h-4 w-4 mr-2" />{` ${L.whatsappUs}`}
                                                 </Button>
                                             </a>
                                         </div>
@@ -646,23 +687,23 @@ export default async function CollegeDetailPage(props: PageProps) {
                         <div className="sticky top-24 space-y-6">
                             <div className="border border-[#f6c804]/20 rounded-2xl p-6 bg-card shadow-lg relative overflow-hidden">
                                 <div className="absolute top-0 left-0 w-full h-1 bg-[#f6c804]" />
-                                <h3 className="text-xl font-bold mb-2">Secure Your Admission Now</h3>
-                                <p className="text-sm text-muted-foreground mb-6">Get detailed counseling and fee breakdown for {college.name}.</p>
+                                <h3 className="text-xl font-bold mb-2">{L.enquiryTitle}</h3>
+                                <p className="text-sm text-muted-foreground mb-6">{fill(L.enquiryText, { name: college.name })}</p>
 
                                 <CollegeEnquiryForm collegeName={college.name} />
 
                                 <p className="text-xs text-center text-muted-foreground mt-4">
-                                    800+ students applied last week
+                                    {L.enquiryNote}
                                 </p>
                             </div>
 
                             <a
-                                href={college.contact?.whatsapp ? `https://wa.me/${college.contact.whatsapp.replace(/[^0-9]/g, '')}` : "https://wa.me/919874878782"}
+                                href={college.contact?.whatsapp ? `https://wa.me/${college.contact.whatsapp.replace(/[^0-9]/g, '')}` : L.whatsappFallbackUrl}
                                 target="_blank"
                                 className="flex items-center justify-center gap-2 w-full p-4 rounded-xl border-2 border-dashed border-green-500/20 bg-green-500/5 text-green-600 font-bold hover:bg-green-500/10 transition-colors cursor-pointer"
                             >
                                 <MessageCircle className="h-5 w-5" />
-                                Chat on WhatsApp
+                                {L.whatsappButton}
                             </a>
                         </div>
                     </div>
@@ -672,13 +713,10 @@ export default async function CollegeDetailPage(props: PageProps) {
 
             {/* Related Colleges - Internal linking for SEO */}
             {(() => {
-                const relatedColleges = colleges
-                    .filter(c => c.state === college.state && c.slug !== college.slug)
-                    .slice(0, 4);
                 if (relatedColleges.length === 0) return null;
                 return (
                     <div className="w-full px-4 md:px-8 py-12">
-                        <h2 className="text-2xl font-bold mb-6">Related Colleges in {college.state}</h2>
+                        <h2 className="text-2xl font-bold mb-6">{fill(L.relatedTitle, { state: college.state })}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             {relatedColleges.map((rc) => (
                                 <a
@@ -688,7 +726,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                                 >
                                     <h3 className="font-semibold text-sm mb-1 line-clamp-2">{rc.name}</h3>
                                     <p className="text-xs text-muted-foreground">{rc.location}</p>
-                                    <p className="text-xs text-[#f6c804] mt-2">View Details →</p>
+                                    <p className="text-xs text-[#f6c804] mt-2">{L.viewDetails}</p>
                                 </a>
                             ))}
                         </div>
@@ -701,7 +739,5 @@ export default async function CollegeDetailPage(props: PageProps) {
 }
 
 export async function generateStaticParams() {
-    return colleges.map((college) => ({
-        slug: college.slug,
-    }));
+    return (await getRecordIds("colleges")).map((slug) => ({ slug }));
 }

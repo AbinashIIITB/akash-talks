@@ -1,10 +1,19 @@
 import ExamsPageClient from "./ExamsPageClient";
-import { exams } from "@/lib/data";
+import { jsonLdText } from "@/lib/content";
+import { getListingExams } from "@/lib/cms/listing-data";
+import { getContent } from "@/lib/cms/content";
+import { buildMetadata } from "@/lib/cms/seo";
+import type { ExamsIndexContent } from "@/content/cms/exams-index";
 import { examDirectoryJsonLd, sitePageByPath, sitePageMetadata, SITE_URL } from "@/lib/seo";
 
-export const metadata = sitePageMetadata(sitePageByPath("/exams"));
+export async function generateMetadata() {
+    const content = await getContent<ExamsIndexContent>("exams-index");
+    return { ...sitePageMetadata(sitePageByPath("/exams")), ...buildMetadata(content.seo) };
+}
 
-export default function ExamsPage() {
+export default async function ExamsPage() {
+    const content = await getContent<ExamsIndexContent>("exams-index");
+    const exams = await getListingExams();
     const items = exams.map((exam) => ({
         name: exam.name,
         url: `${SITE_URL}/exams/${exam.slug}`,
@@ -14,9 +23,9 @@ export default function ExamsPage() {
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(examDirectoryJsonLd(items)) }}
+                dangerouslySetInnerHTML={{ __html: jsonLdText(examDirectoryJsonLd(items)) }}
             />
-            <ExamsPageClient />
+            <ExamsPageClient content={content} exams={exams} />
         </>
     );
 }

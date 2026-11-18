@@ -6,7 +6,7 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useThemeTransition } from "@/components/providers/theme-transition-provider"
 
-export function AnimatedThemeToggle() {
+export function AnimatedThemeToggle({ ariaLabel = "Toggle theme" }: { ariaLabel?: string }) {
     const { toggleTheme } = useThemeTransition()
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = React.useState(false)
@@ -36,7 +36,7 @@ export function AnimatedThemeToggle() {
                 ? "bg-gradient-to-br from-slate-900 to-slate-800 border-slate-700"
                 : "bg-[#f9f4e9] border-amber-200"
                 }`}
-            aria-label="Toggle theme"
+            aria-label={ariaLabel}
         >
             {/* Track background glow */}
             <div className={`absolute inset-0 rounded-full transition-opacity duration-300 blur-sm ${isDark ? "bg-[#f6c804]/10 opacity-100" : "bg-yellow-400/20 opacity-0"

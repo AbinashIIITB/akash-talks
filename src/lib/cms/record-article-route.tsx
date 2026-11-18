@@ -1,0 +1,27 @@
+// Shared by the /iem, /uem, /guides/[slug] and /blog/[slug] routes: resolve an article through the records runtime,
+// keep today's metadata, lay admin SEO over it, and render ArticlePage with the template texts.
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { ArticlePage } from '@/components/content/ArticlePage';
+import { contentMetadata } from '@/lib/content';
+import { getContent } from './content';
+import { loadArticle, loadArticleExtras, articlePaths } from './record-server';
+import { overlaySeo } from './record-seo';
+
+export async function articleRouteMetadata(path: string): Promise<Metadata> {
+  const item = await loadArticle(path);
+  if (!item) return { title: 'Guide not found', robots: { index: false } };
+  return overlaySeo(contentMetadata(item.path, item.title, item.description, item), item.seo);
+}
+
+export async function renderArticleRoute(path: string) {
+  const item = await loadArticle(path);
+  if (!item) notFound();
+  const [labels, extras] = await Promise.all([getContent<Record<string, string>>('article-page'), loadArticleExtras(item)]);
+  return <ArticlePage item={item} labels={labels} related={extras.related} topics={extras.topics} sources={extras.sources} />;
+}
+
+/** generateStaticParams helper: article paths for a section, e.g. sectionPaths("/iem") or sectionPaths("/guides/"). */
+export async function sectionPaths(prefix: string): Promise<string[]> {
+  return articlePaths((p) => (prefix.endsWith('/') ? p.startsWith(prefix) : p === prefix || p.startsWith(`${prefix}/`)));
+}

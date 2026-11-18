@@ -1,0 +1,25 @@
+name: Content Engine Publish
+
+# Publishes queued articles according to the daily cap (default: up to 30/day).
+# Runs every 30 minutes. Needs repository secret: CRON_SECRET.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger publish
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ secrets.SITE_URL || 'https://www.akashtalks.in' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET secret is not set"; exit 1; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' -m 180 -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/cron/content-publish")
+          cat out.json
+          echo ""
+          echo "HTTP $code"
+          test "$code" = "200"

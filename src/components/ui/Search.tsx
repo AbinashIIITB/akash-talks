@@ -5,6 +5,7 @@ import { Search as SearchIcon, X } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
+import { useSiteContent } from "@/components/cms/SiteContentProvider"
 import {
     useSearch,
     useSearchNavigation,
@@ -14,6 +15,7 @@ import {
 } from "@/hooks/useSearch"
 
 export function Search() {
+    const { navbar } = useSiteContent()
     const [isOpen, setIsOpen] = React.useState(false)
     const [query, setQuery] = React.useState("")
     const { results } = useSearch(query)
@@ -52,7 +54,7 @@ export function Search() {
                             type="text"
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Search colleges or exams..."
+                            placeholder={navbar.searchPlaceholderDesktop}
                             className="w-full h-10 pl-9 pr-9 rounded-full border border-border bg-background/50 backdrop-blur-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#f6c804]/50"
                         />
                         <button
@@ -69,7 +71,7 @@ export function Search() {
                     <button
                         onClick={() => setIsOpen(true)}
                         className="h-8 w-8 flex items-center justify-center rounded-full hover:bg-muted/50 transition-colors"
-                        aria-label="Search"
+                        aria-label={navbar.searchAria}
                     >
                         <SearchIcon className="h-4 w-4 text-foreground/70" />
                     </button>
@@ -91,7 +93,7 @@ export function Search() {
                                     {/* Engineering Colleges */}
                                     {hasResultType(results, 'college') && (
                                         <div className="px-4 py-2 text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-                                            Engineering Colleges
+                                            {navbar.searchGroupColleges}
                                         </div>
                                     )}
                                     {filterByType(results, 'college').map((result) => (
@@ -112,7 +114,7 @@ export function Search() {
                                     {/* Medical Colleges */}
                                     {hasResultType(results, 'medical') && (
                                         <div className="px-4 py-2 text-xs font-semibold text-zinc-500 uppercase tracking-wider border-t border-zinc-800">
-                                            Medical Colleges
+                                            {navbar.searchGroupMedical}
                                         </div>
                                     )}
                                     {filterByType(results, 'medical').map((result) => (
@@ -133,7 +135,7 @@ export function Search() {
                                     {/* Exams */}
                                     {hasResultType(results, 'exam') && (
                                         <div className="px-4 py-2 text-xs font-semibold text-zinc-500 uppercase tracking-wider border-t border-zinc-800">
-                                            Exams
+                                            {navbar.searchGroupExams}
                                         </div>
                                     )}
                                     {filterByType(results, 'exam').map((result) => (
@@ -150,7 +152,7 @@ export function Search() {
                                 </>
                             ) : (
                                 <div className="p-4 text-center text-sm text-zinc-500">
-                                    No results found
+                                    {navbar.searchNoResults}
                                 </div>
                             )}
                         </div>

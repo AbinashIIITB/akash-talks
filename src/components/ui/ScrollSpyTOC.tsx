@@ -34,9 +34,11 @@ interface Section {
 interface ScrollSpyTOCProps {
     sections: Section[]
     className?: string
+    /** Visible texts (editable in the admin); defaults are today's wording. */
+    labels?: { title?: string }
 }
 
-export function ScrollSpyTOC({ sections, className = "" }: ScrollSpyTOCProps) {
+export function ScrollSpyTOC({ sections, className = "", labels }: ScrollSpyTOCProps) {
     const [activeSection, setActiveSection] = React.useState<string>(sections[0]?.id || "")
 
     React.useEffect(() => {
@@ -78,7 +80,7 @@ export function ScrollSpyTOC({ sections, className = "" }: ScrollSpyTOCProps) {
     return (
         <div className={`space-y-1 bg-card border rounded-2xl p-4 shadow-sm max-h-[80vh] overflow-y-auto ${className}`}>
             <p className="font-semibold text-muted-foreground px-4 mb-2 text-sm uppercase tracking-wider">
-                Table of Contents
+                {labels?.title ?? "Table of Contents"}
             </p>
             <nav className="relative">
                 {sections.map(({ id, label, iconName }) => {
@@ -113,9 +115,10 @@ export function ScrollSpyTOC({ sections, className = "" }: ScrollSpyTOCProps) {
 interface MobileScrollSpyTOCProps {
     sections: Section[]
     className?: string
+    labels?: { title?: string }
 }
 
-export function MobileScrollSpyTOC({ sections, className = "" }: MobileScrollSpyTOCProps) {
+export function MobileScrollSpyTOC({ sections, className = "", labels }: MobileScrollSpyTOCProps) {
     const [activeSection, setActiveSection] = React.useState<string>(sections[0]?.id || "")
     const scrollContainerRef = React.useRef<HTMLDivElement>(null)
 
@@ -166,7 +169,7 @@ export function MobileScrollSpyTOC({ sections, className = "" }: MobileScrollSpy
     return (
         <div className={className}>
             <p className="font-semibold text-muted-foreground text-xs uppercase tracking-wider mb-3">
-                Jump to Section
+                {labels?.title ?? "Jump to Section"}
             </p>
             <div
                 ref={scrollContainerRef}
@@ -199,9 +202,10 @@ export function MobileScrollSpyTOC({ sections, className = "" }: MobileScrollSpy
 interface FloatingMobileTOCProps {
     sections: Section[]
     className?: string
+    labels?: { title?: string; hint?: string; close?: string }
 }
 
-export function FloatingMobileTOC({ sections, className = "" }: FloatingMobileTOCProps) {
+export function FloatingMobileTOC({ sections, className = "", labels }: FloatingMobileTOCProps) {
     const [isOpen, setIsOpen] = React.useState(false)
     const [activeSection, setActiveSection] = React.useState<string>(sections[0]?.id || "")
 
@@ -339,8 +343,8 @@ export function FloatingMobileTOC({ sections, className = "" }: FloatingMobileTO
                                             <BookOpen className="h-5 w-5 text-black" />
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-bold text-white">Quick Navigation</h3>
-                                            <p className="text-xs text-white/50">Tap to jump to section</p>
+                                            <h3 className="text-lg font-bold text-white">{labels?.title ?? "Quick Navigation"}</h3>
+                                            <p className="text-xs text-white/50">{labels?.hint ?? "Tap to jump to section"}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -383,7 +387,7 @@ export function FloatingMobileTOC({ sections, className = "" }: FloatingMobileTO
 
                                 {/* Close hint */}
                                 <div className="text-center pb-6 pt-2">
-                                    <p className="text-[11px] text-white/30 tracking-wide uppercase">Tap outside to close</p>
+                                    <p className="text-[11px] text-white/30 tracking-wide uppercase">{labels?.close ?? "Tap outside to close"}</p>
                                 </div>
                             </div>
                         </motion.div>

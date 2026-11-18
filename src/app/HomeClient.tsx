@@ -9,11 +9,14 @@ import { Button } from "@/components/ui/button";
 import { MagneticWrapper } from "@/components/ui/magnetic-wrapper";
 import { LayoutContainer } from "@/components/layout/LayoutContainer";
 import { ArrowRight, Building2, GraduationCap, Users, Phone, ChevronDown, Shield, Award, MapPin, Mail } from "lucide-react";
-import { colleges, companyInfo } from "@/lib/data";
-import testimonials from "@/data/testimonials.json";
+import { colleges as bundledColleges, companyInfo, type College } from "@/lib/data";
 import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider";
 import { YouTubeVideo } from "@/lib/youtube";
+import { CmsIcon } from "@/components/cms/CmsIcon";
+import { homeDefaults, type HomeContent } from "@/content/cms/home.defaults";
+import { testimonialsDefaults, type TestimonialItem } from "@/content/cms/testimonials";
 import { YouTubeSectionSkeleton } from "@/components/home/YouTubeSectionSkeleton";
+import { useSiteContent } from "@/components/cms/SiteContentProvider";
 
 const YouTubeSection = lazy(() => import("@/components/home/YouTubeSection").then(mod => ({ default: mod.YouTubeSection })));
 
@@ -86,17 +89,36 @@ const StudentCommunityIcon = () => (
   </div>
 );
 
+const KNOWN_ICONS = { 'arrow-right': ArrowRight, phone: Phone, shield: Shield, award: Award, 'map-pin': MapPin, mail: Mail, 'chevron-down': ChevronDown, 'building-2': Building2, 'graduation-cap': GraduationCap, users: Users };
+const FEATURE_ART = [TopCollegesIcon, ExpertGuidanceIcon, StudentCommunityIcon];
+
+/** "Heading" + optional highlighted word (rendered like the original `Heading <span>Word</span>`). */
+function Hl({ title, hl, className = "gradient-text-yellow" }: { title: string; hl?: string; className?: string }) {
+  return (
+    <>
+      {title}
+      {hl ? <>{title ? " " : null}<span className={className}>{hl}</span></> : null}
+    </>
+  );
+}
+
 interface HomeClientProps {
   recentVideos: YouTubeVideo[];
   popularVideos: YouTubeVideo[];
+  content?: HomeContent;
+  testimonials?: TestimonialItem[];
+  colleges?: College[];
+  company?: { name: string; phones: string[]; email: string; states: string[] };
 }
 
-export default function HomeClient({ recentVideos, popularVideos }: HomeClientProps) {
-  const featuredColleges = colleges.slice(0, 6);
+export default function HomeClient({ recentVideos, popularVideos, content = homeDefaults, testimonials = testimonialsDefaults.items, company = companyInfo, colleges = bundledColleges }: HomeClientProps) {
+  const c = content;
+  const featuredColleges = colleges.slice(0, c.featured.count);
   const [imageLoaded, setImageLoaded] = useState(false);
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const { openDialog } = useCounsellingDialog();
+  const { site } = useSiteContent();
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -122,8 +144,8 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
           {/* Background Image Container - centered with margins */}
           <div className="absolute inset-y-0 left-[5%] right-[5%] z-0 rounded-[2rem] overflow-hidden">
             <Image
-              src="/college.webp"
-              alt="College Campus"
+              src={c.hero.image}
+              alt={c.hero.imageAlt}
               fill
               sizes="90vw"
               className={`object-cover transition-all duration-1000 ease-out md:object-center object-[center_30%] ${imageLoaded ? 'blur-0 scale-100' : 'blur-xl scale-105 brightness-50'}`}
@@ -162,10 +184,10 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                     variants={fadeInUp}
                     className="text-4xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-7xl"
                   >
-                    Unlock Your{" "}
-                    <span className="gradient-text-yellow">Future</span>
+                    {c.hero.titleLine1}{" "}
+                    <span className="gradient-text-yellow">{c.hero.titleHighlight1}</span>
                     <br />
-                    with <span className="gradient-text-yellow">{companyInfo.name}</span>
+                    {c.hero.titleLine2}{" "}<span className="gradient-text-yellow">{c.hero.brandName || company.name}</span>
                   </m.h1>
 
                   {/* Specific Description Text */}
@@ -173,7 +195,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                     variants={fadeInUp}
                     className="text-white/80 text-base md:text-xl max-w-3xl mx-auto pt-3 md:pt-4"
                   >
-                    Get admission in top colleges of West Bengal, Maharashtra, Karnataka, Tamil Nadu, Uttar Pradesh, Uttarakhand & Odisha
+                    {c.hero.description}
                   </m.p>
 
                   {/* Buttons */}
@@ -181,8 +203,8 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                     variants={fadeInUp}
                     className="flex flex-col sm:flex-row gap-4 md:gap-4 justify-center pt-4 md:pt-4 items-center"
                   >
-                    <Link href="/colleges" className="inline-flex items-center justify-center h-14 md:h-14 px-10 md:px-10 text-lg md:text-lg font-semibold bg-[#f6c804] hover:bg-[#e5b703] text-black rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(246,200,4,0.5)] transition-all duration-300">
-                      Explore Colleges <ArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
+                    <Link href={c.hero.primaryCtaHref} className="inline-flex items-center justify-center h-14 md:h-14 px-10 md:px-10 text-lg md:text-lg font-semibold bg-[#f6c804] hover:bg-[#e5b703] text-black rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(246,200,4,0.5)] transition-all duration-300">
+                      {c.hero.primaryCtaLabel} <CmsIcon name={c.hero.primaryCtaIcon} known={KNOWN_ICONS} className="ml-2 h-4 w-4 md:h-5 md:w-5" />
                     </Link>
 
                     <MagneticWrapper strength={0.4} range={150}>
@@ -192,26 +214,28 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                         size="lg"
                         className="h-14 md:h-14 px-10 md:px-10 text-lg md:text-lg rounded-full bg-secondary/50 backdrop-blur-sm border-white/40 dark:border-white hover:bg-white/10 hover:scale-105 hover:shadow-lg transition-all duration-300 text-white"
                       >
-                        <Phone className="mr-2 h-5 w-5" />
-                        Book Free Consultation
+                        <CmsIcon name={c.hero.secondaryCtaIcon} known={KNOWN_ICONS} className="mr-2 h-5 w-5" />
+                        {c.hero.secondaryCtaLabel}
                       </Button>
                     </MagneticWrapper>
                   </m.div>
 
                   {/* Phone Numbers */}
+                  {c.hero.showContactLinks && (
                   <m.div
                     variants={fadeInUp}
                     className="flex flex-wrap justify-center gap-5 md:gap-6 text-sm md:text-sm text-muted-foreground mt-4"
                   >
-                    {companyInfo.phones.map((phone) => (
+                    {company.phones.map((phone) => (
                       <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-2 hover:text-[#f6c804] transition-colors">
                         <Phone className="h-4 w-4" /> {phone}
                       </a>
                     ))}
-                    <a href={`mailto:${companyInfo.email}`} className="flex items-center gap-2 hover:text-[#f6c804] transition-colors">
-                      <Mail className="h-4 w-4" /> {companyInfo.email}
+                    <a href={`mailto:${company.email}`} className="flex items-center gap-2 hover:text-[#f6c804] transition-colors">
+                      <Mail className="h-4 w-4" /> {company.email}
                     </a>
                   </m.div>
+                  )}
                 </m.div>
 
                 {/* Floating Trust Pills - Inside Container Bottom */}
@@ -221,15 +245,11 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                   transition={{ delay: 0.8, duration: 0.6 }}
                   className="flex flex-wrap justify-center gap-3 md:gap-4 pb-4 md:pb-4 mt-4 md:mt-0"
                 >
-                  <div className="animate-float flex items-center gap-2 md:gap-2 bg-secondary/50 backdrop-blur-sm border border-border/50 dark:border-white rounded-full px-5 md:px-5 py-2.5 md:py-2.5 text-sm md:text-sm font-medium">
-                    <Shield className="h-4 w-4 md:h-4 md:w-4 text-[#f6c804]" /> Trusted
-                  </div>
-                  <div className="animate-float-delayed flex items-center gap-2 md:gap-2 bg-secondary/50 backdrop-blur-sm border border-border/50 dark:border-white rounded-full px-5 md:px-5 py-2.5 md:py-2.5 text-sm md:text-sm font-medium">
-                    <Award className="h-4 w-4 md:h-4 md:w-4 text-[#f6c804]" /> 5+ Years
-                  </div>
-                  <div className="animate-float-delayed-2 flex items-center gap-2 md:gap-2 bg-secondary/50 backdrop-blur-sm border border-border/50 dark:border-white rounded-full px-5 md:px-5 py-2.5 md:py-2.5 text-sm md:text-sm font-medium">
-                    <MapPin className="h-4 w-4 md:h-4 md:w-4 text-[#f6c804]" /> Nationwide
-                  </div>
+                  {c.hero.pills.map((pill, index) => (
+                    <div key={index} className={`${["animate-float", "animate-float-delayed", "animate-float-delayed-2"][index % 3]} flex items-center gap-2 md:gap-2 bg-secondary/50 backdrop-blur-sm border border-border/50 dark:border-white rounded-full px-5 md:px-5 py-2.5 md:py-2.5 text-sm md:text-sm font-medium`}>
+                      <CmsIcon name={pill.icon} known={KNOWN_ICONS} className="h-4 w-4 md:h-4 md:w-4 text-[#f6c804]" /> {pill.label}
+                    </div>
+                  ))}
                 </m.div>
               </div>
             </div>
@@ -245,7 +265,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
             }}
             onClick={() => scrollToSection('features-section')}
             className="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2 z-20 p-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all duration-300 cursor-pointer"
-            aria-label="Scroll down"
+            aria-label={c.hero.scrollLabel}
           >
             <ChevronDown className="h-6 w-6" />
           </m.button>
@@ -254,6 +274,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
         {/* Stats Section - REMOVED */}
 
         {/* Features Section */}
+        {c.features.enabled && (
         <section id="features-section" className="w-full py-12 md:py-20 relative overflow-hidden">
           {/* Decorative background glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#f6c804]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
@@ -267,10 +288,10 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               className="text-center space-y-4 mb-10"
             >
               <m.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
-                Why Choose <span className="gradient-text-yellow">Us?</span>
+                <Hl title={c.features.title} hl={c.features.highlight} />
               </m.h2>
               <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                We bridge the gap between students and their dream institutions.
+                {c.features.subtitle}
               </m.p>
               <m.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
             </m.div>
@@ -282,11 +303,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               variants={staggerContainer}
               className="grid gap-8 md:grid-cols-3"
             >
-              {[
-                { icon: TopCollegesIcon, title: "Top Colleges", desc: "Access curated lists of the best institutions across Engineering, Management, and Medical streams." },
-                { icon: ExpertGuidanceIcon, title: "Expert Guidance", desc: "Get personalized counseling from industry experts to make informed career decisions." },
-                { icon: StudentCommunityIcon, title: "Student Community", desc: "Join thousands of students who have successfully navigated their admission journey with us." }
-              ].map((feature, index) => (
+              {c.features.items.map((feature, index) => (
                 <m.div
                   key={index}
                   variants={fadeInUp}
@@ -295,17 +312,23 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                   {/* Decorative background glow for card hover */}
                   <div className="absolute -inset-px bg-gradient-to-br from-[#f6c804]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl -z-10" />
                   
-                  <feature.icon />
+                  {feature.icon ? (
+                    <div className="w-24 h-24 mb-6 flex items-center justify-center">
+                      <CmsIcon name={feature.icon} known={KNOWN_ICONS} className="w-16 h-16 text-[#f6c804]" />
+                    </div>
+                  ) : (() => { const Art = FEATURE_ART[index % FEATURE_ART.length]; return <Art />; })()}
                   
                   <h3 className="text-2xl font-bold mb-4 tracking-tight group-hover:text-[#f6c804] transition-colors duration-300">{feature.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed text-base">{feature.desc}</p>
+                  <p className="text-muted-foreground leading-relaxed text-base">{feature.description}</p>
                 </m.div>
               ))}
             </m.div>
           </LayoutContainer>
         </section>
+        )}
 
         {/* Featured Colleges */}
+        {c.featured.enabled && (
         <section id="colleges-section" className="w-full py-12 md:py-20 bg-card/20">
           <LayoutContainer>
             <m.div
@@ -316,10 +339,10 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               className="text-center space-y-4 mb-10"
             >
               <m.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
-                Featured <span className="gradient-text-yellow">Institutions</span>
+                <Hl title={c.featured.title} hl={c.featured.highlight} />
               </m.h2>
               <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                Explore some of the top-ranked colleges partnering with us across India.
+                {c.featured.subtitle}
               </m.p>
               <m.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
             </m.div>
@@ -367,7 +390,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                         </div>
                         <div className="mt-4 pt-4 border-t border-border/20 flex items-center justify-between">
                           <span className="text-sm font-medium">{college.fees}</span>
-                          <span className="text-sm text-[#946f00] dark:text-[#f6c804]">⭐ {college.rating}</span>
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Verified Partner</span>
                         </div>
                       </div>
                     </div>
@@ -383,14 +406,16 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               transition={{ delay: 0.4 }}
               className="mt-8 flex justify-center"
             >
-              <Link href="/colleges" className="inline-flex items-center justify-center rounded-full px-8 hover:scale-105 transition-all duration-300 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-11 text-base">
-                View All 95+ Colleges
+              <Link href={c.featured.viewAllHref} className="inline-flex items-center justify-center rounded-full px-8 hover:scale-105 transition-all duration-300 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-11 text-base">
+                {c.featured.viewAllLabel}
               </Link>
             </m.div>
           </LayoutContainer>
         </section>
+        )}
 
         {/* Testimonials Section - Verified Students Feedback */}
+        {c.testimonials.enabled && (
         <section id="testimonials-section" className="w-full py-12 md:py-20 overflow-hidden bg-muted/30">
           <LayoutContainer>
             <m.div
@@ -418,15 +443,15 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                     </svg>
                   </div>
                   <span className="font-headline font-bold text-xs uppercase tracking-[0.15em] text-[#f6c804] whitespace-nowrap">
-                    Verified Student Feedback
+                    {c.testimonials.badge}
                   </span>
                 </div>
               </m.div>
               <m.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
-                Stories of <span className="gradient-text-yellow">Success</span>
+                <Hl title={c.testimonials.title} hl={c.testimonials.highlight} />
               </m.h2>
               <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                Don&apos;t just take our word for it. Hear from the students we&apos;ve guided to their dream colleges.
+                {c.testimonials.subtitle}
               </m.p>
               <m.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
             </m.div>
@@ -443,7 +468,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                       <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-[#f6c804]/20">
                         <Image
                           src={testimonial.avatarUrl}
-                          alt={testimonial.name}
+                          alt={testimonial.avatarAlt || testimonial.name}
                           width={48}
                           height={48}
                           className="h-full w-full object-cover"
@@ -457,7 +482,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                     </div>
                     <p className="text-muted-foreground italic">&quot;{testimonial.message}&quot;</p>
                     <div className="mt-4 flex text-[#f6c804]">
-                      {[1, 2, 3, 4, 5].map((star) => (
+                      {Array.from({ length: Math.max(0, Math.floor(c.testimonials.stars)) }, (_, k) => k + 1).map((star) => (
                         <span key={star}>★</span>
                       ))}
                     </div>
@@ -467,8 +492,10 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
             </div>
           </LayoutContainer>
         </section>
+        )}
 
         {/* States Section */}
+        {c.states.enabled && (
         <section id="states-section" className="w-full py-12 md:py-20 bg-card/20">
           <LayoutContainer>
             <m.div
@@ -479,10 +506,10 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               className="text-center space-y-4 mb-10"
             >
               <m.h2 variants={fadeInUp} className="text-3xl md:text-4xl lg:text-5xl font-bold">
-                States We <span className="gradient-text-yellow">Cover</span>
+                <Hl title={c.states.title} hl={c.states.highlight} />
               </m.h2>
               <m.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                Direct B.Tech admissions available in top colleges across these states.
+                {c.states.subtitle}
               </m.p>
               <m.div variants={fadeInUp} className="h-1.5 w-24 bg-[#f6c804] mx-auto mt-6 rounded-full" />
             </m.div>
@@ -494,7 +521,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               variants={staggerContainer}
               className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[repeat(7,minmax(0,1fr))]"
             >
-              {companyInfo.states.map((state, index) => (
+              {company.states.map((state) => (
                 <m.div
                   key={state}
                   variants={fadeInUp}
@@ -509,13 +536,15 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
             </m.div>
           </LayoutContainer>
         </section>
+        )}
 
         {/* YouTube Section */}
-        <Suspense fallback={<YouTubeSectionSkeleton />}>
+        <Suspense fallback={<YouTubeSectionSkeleton ariaLabel={site.youtube.loadingAria} />}>
           <YouTubeSection recentVideos={recentVideos} popularVideos={popularVideos} />
         </Suspense>
 
         {/* CTA Section - Hero Style with Cursor Tracking */}
+        {c.cta.enabled && (
         <section
           id="cta-section"
           className="relative w-full min-h-[60vh] flex items-center justify-center overflow-hidden"
@@ -577,8 +606,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                 transition={{ delay: 0.2 }}
                 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold leading-tight"
               >
-                Ready to Start Your{" "}
-                <span className="gradient-text-yellow">Journey?</span>
+                <Hl title={c.cta.title} hl={c.cta.highlight} />
               </m.h2>
 
               <m.p
@@ -588,7 +616,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                 transition={{ delay: 0.3 }}
                 className="max-w-2xl mx-auto text-white/70 text-base md:text-xl px-2"
               >
-                Get in touch with our expert counselors for personalized guidance on B.Tech admissions across top colleges in India.
+                {c.cta.description}
               </m.p>
 
               <m.div
@@ -604,16 +632,17 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                   className="group h-14 px-10 text-lg font-semibold bg-[#f6c804] text-black hover:bg-[#e5b703] rounded-full transition-all duration-300 shadow-lg shadow-[#f6c804]/25 hover:shadow-[#f6c804]/40 hover:scale-105"
                 >
                   <Phone className="mr-2 h-5 w-5 group-hover:animate-pulse" />
-                  Book Free Consultation
+                  {c.cta.primaryLabel}
                 </Button>
-                <a href="https://wa.me/919874878782" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center h-14 px-8 text-lg font-semibold rounded-full border border-green-500/50 bg-green-500/10 text-green-500 hover:bg-green-500/20 hover:border-green-500 transition-all duration-300">
+                <a href={c.cta.whatsappHref} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center h-14 px-8 text-lg font-semibold rounded-full border border-green-500/50 bg-green-500/10 text-green-500 hover:bg-green-500/20 hover:border-green-500 transition-all duration-300">
                   <svg viewBox="0 0 24 24" className="mr-2 h-5 w-5 fill-current group-hover:scale-110 transition-transform" aria-hidden="true">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                   </svg>
-                  WhatsApp Us
+                  {c.cta.whatsappLabel}
                 </a>
               </m.div>
 
+              {c.cta.showPhones && (
               <m.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -621,15 +650,17 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
                 transition={{ delay: 0.5 }}
                 className="flex flex-wrap justify-center gap-6 pt-8 text-sm text-white/50"
               >
-                {companyInfo.phones.map((phone) => (
+                {company.phones.map((phone) => (
                   <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-2 hover:text-[#f6c804] transition-colors duration-300">
                     <Phone className="h-4 w-4" /> {phone}
                   </a>
                 ))}
               </m.div>
+              )}
             </div>
           </m.div>
         </section>
+        )}
 
         {/* Scroll to Top Button */}
         <div className="w-full py-6 flex justify-center bg-background">
@@ -658,7 +689,7 @@ export default function HomeClient({ recentVideos, popularVideos }: HomeClientPr
               borderColor: mounted && resolvedTheme === 'dark' ? 'rgba(255, 255, 255, 0.2)' : '#e2e8f0',
               color: mounted && resolvedTheme === 'dark' ? '#ffffff' : '#0f172b'
             }}
-            aria-label="Scroll to top"
+            aria-label={c.scrollTopLabel}
           >
             <ArrowRight className="h-6 w-6 rotate-[-90deg]" />
           </m.button>

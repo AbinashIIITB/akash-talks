@@ -1,14 +1,13 @@
-import { notFound } from "next/navigation";
-import { ArticlePage } from "@/components/content/ArticlePage";
-import { articles, contentMetadata, findArticle } from "@/lib/content";
+import { articleRouteMetadata, renderArticleRoute, sectionPaths } from "@/lib/cms/record-article-route";
 type Props = { params: Promise<{ slug: string }> };
+// Records added in the admin render on demand; ids that exist nowhere still return 404.
 export const dynamicParams = true;
-export function generateStaticParams() { return articles.filter((a) => a.path.startsWith("/blog/")).map((a) => ({ slug: a.path.split("/")[2] })); }
+export async function generateStaticParams() { return (await sectionPaths("/blog/")).map((path) => ({ slug: path.split("/")[2] })); }
 export async function generateMetadata({ params }: Props) {
- const { slug } = await params; const item = findArticle(`/blog/${slug}`);
- return item ? contentMetadata(item.path, item.title, item.description, item) : { title: "Guide not found", robots: { index: false } };
+ const { slug } = await params;
+ return articleRouteMetadata(`/blog/${slug}`);
 }
 export default async function Page({ params }: Props) {
- const { slug } = await params; const item = findArticle(`/blog/${slug}`);
- if (!item) notFound(); return <ArticlePage item={item} />;
+ const { slug } = await params;
+ return renderArticleRoute(`/blog/${slug}`);
 }

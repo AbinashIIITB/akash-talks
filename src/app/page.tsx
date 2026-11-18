@@ -1,24 +1,48 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
 import { getRecentVideos, getPopularVideos } from "@/lib/youtube";
 import { sitePageByPath, sitePageMetadata } from "@/lib/seo";
+import { companyInfo } from "@/lib/data";
+import { getContents } from "@/lib/cms/content";
+import { getListingColleges } from "@/lib/cms/listing-data";
+import { overlaySeo } from "@/content/cms/p2a-helpers";
+import type { HomeContent } from "@/content/cms/home.defaults";
+import type { TestimonialsContent } from "@/content/cms/testimonials";
 
-export const metadata = sitePageMetadata(sitePageByPath("/"));
+export async function generateMetadata(): Promise<Metadata> {
+    const { home } = await getContents(["home"]);
+    return overlaySeo(sitePageMetadata(sitePageByPath("/")), (home as HomeContent).seo);
+}
 
 export default async function Home() {
     // Fetch YouTube data on the server
-    const [recentVideos, popularVideos] = await Promise.all([
+    const [recentVideos, popularVideos, docs, colleges] = await Promise.all([
         getRecentVideos(6),
         getPopularVideos(6),
+        getContents(["home", "testimonials", "site"]),
+        getListingColleges(),
     ]);
+    const content = docs.home as HomeContent;
+    const testimonials = (docs.testimonials as TestimonialsContent).items;
+    // Company info: lane P1's `site.company` when present, otherwise today's data.ts values.
+    const siteCompany = (docs.site as { company?: Partial<typeof companyInfo> } | undefined)?.company;
+    const company = { ...companyInfo, ...(siteCompany ?? {}) };
+    const r = content.research;
 
     return (
         <>
         <HomeClient
             recentVideos={recentVideos}
             popularVideos={popularVideos}
+            content={content}
+            testimonials={testimonials}
+            company={company}
+            colleges={colleges}
         />
-        <section className="reading-surface"><div className="reading-shell"><h2 className="text-3xl font-bold mb-4">Research IEM and UEM with official sources</h2><p className="reading-deck">Understand campuses, fees, course choices and entrance examinations before choosing an offer.</p><nav className="reading-shortcuts" aria-label="IEM and UEM resources"><Link href="/iem">IEM admission guide</Link><Link href="/uem">UEM campuses</Link><Link href="/iem/exams/iemjee">IEMJEE</Link><Link href="/iem/exams/iemcet">IEMCET</Link><Link href="/guides">All guides</Link><Link href="/blog">Admission blog</Link><Link href="/tools/admission-budget">Budget planner</Link></nav></div></section>
+        {r.enabled && (
+        <section className="reading-surface"><div className="reading-shell"><h2 className="text-3xl font-bold mb-4">{r.title}</h2><p className="reading-deck">{r.deck}</p><nav className="reading-shortcuts" aria-label={r.navLabel}>{r.links.map((l, i) => <Link key={i} href={l.href}>{l.label}</Link>)}</nav></div></section>
+        )}
         </>
     );
 }

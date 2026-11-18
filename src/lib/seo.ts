@@ -81,10 +81,14 @@ export type SitePageSeo = {
 export function clip(text: string, max = 155): string {
     const clean = text.replace(/\s+/g, " ").trim();
     if (clean.length <= max) return clean;
-    const cut = clean.slice(0, max - 3);
+    const cut = clean.slice(0, max);
+    const lastSentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+    if (lastSentence >= 90) {
+        return cut.slice(0, lastSentence + 1).trim();
+    }
     const lastSpace = cut.lastIndexOf(" ");
-    const base = (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).trimEnd();
-    return `${base}...`;
+    const base = (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\s.]+$/, "");
+    return `${base}.`;
 }
 
 export function absoluteUrl(path?: string): string {
@@ -237,15 +241,9 @@ export function engineeringSeo(college: College): EntitySeo {
     ]).slice(0, 12);
     const image = absoluteUrl(college.imageUrl);
     const faqs = college.faqs || [];
-    const rating = college.reviews > 0
-        ? {
-            "@type": "AggregateRating",
-            ratingValue: college.rating,
-            reviewCount: college.reviews,
-            bestRating: 5,
-            worstRating: 1,
-        }
-        : undefined;
+    // No AggregateRating: these ratings were not collected from reviewers on this site, and Google treats
+    // review markup that isn't first-party and genuine as spam (manual-action risk).
+    const rating: undefined = undefined;
 
     const collegeNode: Record<string, unknown> = {
         "@type": "CollegeOrUniversity",
@@ -343,15 +341,9 @@ export function medicalSeo(college: MedicalCollege): EntitySeo {
     ]).slice(0, 12);
     const image = absoluteUrl(college.imageUrl);
     const faqs = college.faqs || [];
-    const rating = college.reviews > 0
-        ? {
-            "@type": "AggregateRating",
-            ratingValue: college.rating,
-            reviewCount: college.reviews,
-            bestRating: 5,
-            worstRating: 1,
-        }
-        : undefined;
+    // No AggregateRating: these ratings were not collected from reviewers on this site, and Google treats
+    // review markup that isn't first-party and genuine as spam (manual-action risk).
+    const rating: undefined = undefined;
 
     const collegeNode: Record<string, unknown> = {
         "@type": "CollegeOrUniversity",

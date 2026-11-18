@@ -1,9 +1,8 @@
 name: Daily Blog Pipeline
 
+# Retired scheduled commit-to-master publisher; replaced by Content Engine API.
+# Kept manual workflow_dispatch only.
 on:
-  schedule:
-    # Runs daily at 06:00 UTC (11:30 AM IST)
-    - cron: '0 6 * * *'
   workflow_dispatch:
 
 jobs:

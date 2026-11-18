@@ -1,13 +1,14 @@
 import { LayoutContainer } from "@/components/layout/LayoutContainer";
 import { Skeleton } from "@/components/ui/skeleton";
+import { siteDefaults } from "@/content/cms/site.defaults";
 
-export function YouTubeSectionSkeleton() {
+export function YouTubeSectionSkeleton({ ariaLabel = siteDefaults.youtube.loadingAria }: { ariaLabel?: string }) {
   return (
     <section
       id="youtube-section"
       className="w-full py-12 md:py-20"
       aria-busy="true"
-      aria-label="Loading YouTube videos"
+      aria-label={ariaLabel}
     >
       <LayoutContainer>
         {/* ── Header ── */}

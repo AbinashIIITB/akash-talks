@@ -8,9 +8,10 @@ interface MorphingMenuButtonProps {
     isOpen: boolean
     onClick: () => void
     className?: string
+    labels?: { open?: string; close?: string }
 }
 
-export function MorphingMenuButton({ isOpen, onClick, className }: MorphingMenuButtonProps) {
+export function MorphingMenuButton({ isOpen, onClick, className, labels }: MorphingMenuButtonProps) {
     return (
         <motion.button
             onClick={onClick}
@@ -19,7 +20,7 @@ export function MorphingMenuButton({ isOpen, onClick, className }: MorphingMenuB
                 className
             )}
             whileTap={{ scale: 0.95 }}
-            aria-label={isOpen ? "Close Menu" : "Open Menu"}
+            aria-label={isOpen ? (labels?.close ?? "Close Menu") : (labels?.open ?? "Open Menu")}
         >
             <svg
                 width="18"

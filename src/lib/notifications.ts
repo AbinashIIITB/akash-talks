@@ -11,6 +11,13 @@ export interface ContactFormData {
     submittedAt: string;
 }
 
+/** Form text is untrusted: escape it before putting it into the email's HTML. */
+const esc = (v: unknown) =>
+    String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+
+/** Telegram Markdown: escape the characters that would break formatting or the whole message. */
+const md = (v: unknown) => String(v ?? '').replace(/([_*`\[\]])/g, '\\$1');
+
 /**
  * Send email notification to admin about new contact form submission
  */
@@ -25,23 +32,23 @@ export async function sendEmailNotification(data: ContactFormData): Promise<void
 
     try {
         const resend = new Resend(resendApiKey);
-        const leadType = data.leadType || 'Contact Us';
+        const leadType = esc(data.leadType || 'Contact Us');
 
         const result = await resend.emails.send({
             from: 'Akash Talks <onboarding@resend.dev>',
             to: adminEmail,
-            subject: `[${leadType}] New Lead from ${data.firstName}`,
+            subject: `[${data.leadType || 'Contact Us'}] New Lead from ${data.firstName}`.replace(/[\r\n]+/g, ' ').slice(0, 150),
             html: `
           <h2>New ${leadType} Lead</h2>
           <p><strong>Lead Type:</strong> ${leadType}</p>
-          <p><strong>Name:</strong> ${data.firstName} ${data.lastName || ''}</p>
-          <p><strong>Phone:</strong> ${data.phone}</p>
-          <p><strong>Email:</strong> ${data.email || 'Not provided'}</p>
-          ${data.interestedCollege ? `<p><strong>Interested College:</strong> ${data.interestedCollege}</p>` : ''}
+          <p><strong>Name:</strong> ${esc(data.firstName)} ${esc(data.lastName)}</p>
+          <p><strong>Phone:</strong> ${esc(data.phone)}</p>
+          <p><strong>Email:</strong> ${esc(data.email || 'Not provided')}</p>
+          ${data.interestedCollege ? `<p><strong>Interested College:</strong> ${esc(data.interestedCollege)}</p>` : ''}
           <p><strong>Message:</strong></p>
-          <p>${data.message || 'No message'}</p>
+          <p style="white-space:pre-wrap">${esc(data.message || 'No message')}</p>
           <hr>
-          <p><small>Submitted at: ${data.submittedAt}</small></p>
+          <p><small>Submitted at: ${esc(data.submittedAt)}</small></p>
         `,
         });
 
@@ -72,17 +79,17 @@ export async function sendTelegramNotification(data: ContactFormData): Promise<v
         return;
     }
 
-    const leadType = data.leadType || 'Contact Us';
-    const collegeInfo = data.interestedCollege ? `\n🏫 *College:* ${data.interestedCollege}` : '';
+    const leadType = md(data.leadType || 'Contact Us');
+    const collegeInfo = data.interestedCollege ? `\n🏫 *College:* ${md(data.interestedCollege)}` : '';
 
     const message =
         `🔔 *New ${leadType} Lead*\n\n` +
         `📋 *Type:* ${leadType}\n` +
-        `👤 *Name:* ${data.firstName} ${data.lastName || ''}\n` +
-        `📞 *Phone:* ${data.phone}\n` +
-        `📧 *Email:* ${data.email || 'Not provided'}` +
+        `👤 *Name:* ${md(data.firstName)} ${md(data.lastName)}\n` +
+        `📞 *Phone:* ${md(data.phone)}\n` +
+        `📧 *Email:* ${md(data.email || 'Not provided')}` +
         collegeInfo +
-        `\n💬 *Message:* ${data.message || 'No message'}\n\n` +
+        `\n💬 *Message:* ${md(data.message || 'No message')}\n\n` +
         `🕐 ${data.submittedAt}`;
 
     const url = `https://api.telegram.org/bot${botToken}/sendMessage`;

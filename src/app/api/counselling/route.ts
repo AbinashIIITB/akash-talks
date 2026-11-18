@@ -1,15 +1,23 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
+import { randomUUID } from 'crypto';
 import { appendToGoogleSheet } from '@/lib/google-sheets';
 import { sendEmailNotification, sendTelegramNotification } from '@/lib/notifications';
 import { pushLeadToZoho } from '@/lib/zoho-crm';
 import { pushLeadToAttio } from '@/lib/attio';
 import { validateIndianMobile } from '@/lib/validation';
+import { markLeadSheetState, saveLeadToSupabase } from '@/lib/cms/leads-store';
+import { clean, formRateLimit, readFormBody } from '@/lib/leads/form-input';
 
 export async function POST(request: NextRequest) {
     try {
-        const body = await request.json();
+        const body = await readFormBody(request);
+        if (!body) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
 
-        const { fullName, phone } = body;
+        const fullName = clean.name(body.fullName);
+        const phone = typeof body.phone === 'string' ? body.phone.slice(0, 20) : '';
+
+        const limited = await formRateLimit(request, phone);
+        if (limited) return limited;
 
         if (!fullName || !phone) {
             return NextResponse.json(
@@ -27,11 +35,16 @@ export async function POST(request: NextRequest) {
         }
 
         // Split full name into first and last
-        const nameParts = fullName.trim().split(' ');
+        const nameParts = fullName.split(' ');
         const firstName = nameParts[0] || '';
         const lastName = nameParts.slice(1).join(' ') || '';
 
+        // One id + instant for the sheet row and the admin row, so the sheet sync matches them exactly.
+        const leadId = randomUUID();
+        const submittedAt = new Date();
+
         const formData = {
+            leadId,
             leadType: 'Free Counselling',
             firstName,
             lastName,
@@ -39,7 +52,7 @@ export async function POST(request: NextRequest) {
             email: '',
             message: '',
             interestedCollege: '',
-            submittedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+            submittedAt: submittedAt.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
         };
 
         // Run all operations in parallel
@@ -49,18 +62,22 @@ export async function POST(request: NextRequest) {
             sendTelegramNotification(formData),
             pushLeadToZoho(formData),
             pushLeadToAttio(formData),
+            saveLeadToSupabase(formData, request, body, { id: leadId, createdAt: submittedAt }), // best-effort: never affects the response
         ]);
 
         // Sheet is the only write that fails the request. Email, Telegram, Zoho, and Attio are best-effort.
         results.forEach((result, index) => {
             if (result.status === 'rejected') {
-                const operations = ['Google Sheets', 'Email', 'Telegram', 'Zoho CRM', 'Attio CRM'];
+                const operations = ['Google Sheets', 'Email', 'Telegram', 'Zoho CRM', 'Attio CRM', 'Supabase leads'];
                 console.error(`${operations[index]} operation failed:`, result.reason);
             }
         });
 
-        // Check if Google Sheets succeeded
-        if (results[0].status === 'rejected') {
+        // Verify at least one primary storage sink (Google Sheets or Supabase) captured the lead
+        const sheetOk = results[0].status === 'fulfilled';
+        const supabaseOk = results[5].status === 'fulfilled';
+        if (supabaseOk) after(() => markLeadSheetState(leadId, sheetOk));
+        if (!sheetOk && !supabaseOk) {
             return NextResponse.json(
                 { error: 'Failed to save your submission. Please try again.' },
                 { status: 500 }

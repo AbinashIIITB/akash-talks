@@ -5,8 +5,10 @@ import Link from "next/link"
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider"
+import { ctaBannerDefaults, type CtaBannerContent } from "@/content/cms/about.defaults"
 
-export function CursorTrackingCTA() {
+export function CursorTrackingCTA({ content = ctaBannerDefaults }: { content?: CtaBannerContent }) {
+    const c = content
     const { openDialog } = useCounsellingDialog()
     const containerRef = React.useRef<HTMLDivElement>(null)
 
@@ -108,8 +110,7 @@ export function CursorTrackingCTA() {
                         transition={{ duration: 0.5 }}
                         viewport={{ once: true }}
                     >
-                        Ready to Start Your{" "}
-                        <span className="gradient-text-yellow">Journey?</span>
+                        {c.titlePrefix}{c.titleHighlight ? <>{" "}<span className="gradient-text-yellow">{c.titleHighlight}</span></> : null}
                     </motion.h2>
 
                     <motion.p
@@ -119,7 +120,7 @@ export function CursorTrackingCTA() {
                         transition={{ duration: 0.5, delay: 0.1 }}
                         viewport={{ once: true }}
                     >
-                        Get personalized guidance from our expert counselors and take the first step towards your dream college.
+                        {c.description}
                     </motion.p>
 
                     <motion.div
@@ -134,11 +135,11 @@ export function CursorTrackingCTA() {
                             onClick={openDialog}
                             className="group h-12 md:h-14 px-8 md:px-10 text-base md:text-lg font-semibold bg-[#f6c804] text-black hover:bg-[#e5b703] rounded-full transition-all duration-300 shadow-lg shadow-[#f6c804]/25 hover:shadow-[#f6c804]/40 hover:scale-105"
                         >
-                            Book Free Consultation
+                            {c.primaryLabel}
                         </Button>
-                        <Link href="/colleges">
+                        <Link href={c.secondaryHref}>
                             <Button size="lg" variant="outline" className="group h-12 md:h-14 px-8 text-base md:text-lg font-semibold rounded-full border-white/20 text-white hover:bg-white/10 hover:border-[#f6c804]/50 transition-all duration-300">
-                                Explore Colleges
+                                {c.secondaryLabel}
                             </Button>
                         </Link>
                     </motion.div>

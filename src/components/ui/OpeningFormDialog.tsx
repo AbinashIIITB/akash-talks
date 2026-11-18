@@ -10,59 +10,22 @@ import {
     MessageCircle, Search, Building2, ChevronDown, ArrowRight
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { colleges, medicalColleges } from '@/lib/data';
+import { colleges as bundledColleges, medicalColleges as bundledMedicalColleges } from '@/lib/data';
 import { trackConversion } from '@/lib/gtag';
 import { validateIndianMobile } from '@/lib/validation';
-
-// Top 6 popular colleges for the card section
-const TOP_COLLEGES = [
-    {
-        slug: 'institute-of-engineering-management-kolkata',
-        name: 'Institute of Engineering & Management',
-        location: 'Salt Lake, Kolkata',
-        imageUrl: '/images/colleges/iem-salt-lake.webp',
-        tag: 'Top Ranked',
-    },
-    {
-        slug: 'techno-india-salt-lake',
-        name: 'Techno India Main Salt Lake',
-        location: 'Salt Lake, Kolkata',
-        imageUrl: '/images/colleges/techno-india-salt-lake.webp',
-        tag: 'Affordable',
-    },
-    {
-        slug: 'haldia-institute-of-technology',
-        name: 'Haldia Institute of Technology',
-        location: 'Haldia, West Bengal',
-        imageUrl: '/images/colleges/haldia-institute-of-technology.webp',
-        tag: 'Core Placements',
-    },
-    {
-        slug: 'rcc-institute-of-information-technology',
-        name: 'RCC Institute of Information Technology',
-        location: 'Kolkata, West Bengal',
-        imageUrl: '/images/colleges/rcc-institute-of-information-technology.webp',
-        tag: 'Semi-Government',
-    },
-    {
-        slug: 'jis-college-of-engineering',
-        name: 'JIS College of Engineering',
-        location: 'Kalyani, West Bengal',
-        imageUrl: '/images/colleges/jis-college-of-engineering.webp',
-        tag: 'Autonomous',
-    },
-    {
-        slug: 'heritage-institute-of-technology',
-        name: 'Heritage Institute of Technology',
-        location: 'Kolkata, West Bengal',
-        imageUrl: '/images/colleges/heritage-institute-of-technology.webp',
-        tag: 'Top Ranked',
-    },
-];
+import { useSiteContent } from '@/components/cms/SiteContentProvider';
+import { fillTemplate, telHref, whatsappUrl } from '@/lib/cms/site-helpers';
 
 type CollegeFilter = 'all' | 'engineering' | 'medical';
 
-export function OpeningFormDialog() {
+export type CollegeOption = { name: string; reviews: number };
+
+export function OpeningFormDialog({
+    colleges = bundledColleges,
+    medicalColleges = bundledMedicalColleges,
+}: { colleges?: CollegeOption[]; medicalColleges?: CollegeOption[] } = {}) {
+    const { forms, site } = useSiteContent();
+    const o = forms.opening;
     const pathname = usePathname();
     const isExcludedPage = /^\/(iem|uem|blog|tools|sources|editorial-policy|sitemap|admissions|iem-admission|thank-you)(\/|$)/.test(pathname);
     const [isOpen, setIsOpen] = useState(false);
@@ -106,7 +69,7 @@ export function OpeningFormDialog() {
             reviews: c.reviews,
         }));
         return [...engg, ...med];
-    }, []);
+    }, [colleges, medicalColleges]);
 
     const filteredColleges = useMemo(() => {
         return allColleges.filter(c => {
@@ -127,9 +90,9 @@ export function OpeningFormDialog() {
         e.preventDefault();
         setError('');
 
-        const phoneCheck = validateIndianMobile(formData.phone);
+        const phoneCheck = validateIndianMobile(formData.phone, forms.phoneErrors);
         if (!phoneCheck.isValid) {
-            setError(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            setError(phoneCheck.error || forms.common.invalidPhoneFallback);
             return;
         }
 
@@ -158,7 +121,7 @@ export function OpeningFormDialog() {
 
             if (!response.ok) {
                 const resData = await response.json().catch(() => null);
-                throw new Error(resData?.error || 'Failed to submit');
+                throw new Error(resData?.error || forms.common.submitFailed);
             }
 
             trackConversion({
@@ -172,7 +135,7 @@ export function OpeningFormDialog() {
             handleClose();
             window.location.href = '/thank-you';
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+            setError(err instanceof Error ? err.message : forms.common.genericError);
         } finally {
             setIsSubmitting(false);
         }
@@ -209,7 +172,7 @@ export function OpeningFormDialog() {
                                 onClick={handleClose}
                                 className="absolute top-3 right-3 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
                                 disabled={isSubmitting}
-                                aria-label="Close dialog"
+                                aria-label={o.closeAria}
                             >
                                 <X className="h-4 w-4" />
                             </button>
@@ -223,12 +186,12 @@ export function OpeningFormDialog() {
                                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f6c804] opacity-75"></span>
                                             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#f6c804]"></span>
                                         </span>
-                                        Admissions Open 2027
+                                        {o.badge}
                                     </div>
                                     <h2 className="text-xl md:text-2xl font-bold text-white leading-tight">
-                                        Register Now for <span className="text-[#f6c804]">Admission 2027</span>
+                                        {o.headingPrefix} <span className="text-[#f6c804]">{o.headingHighlight}</span>
                                     </h2>
-                                    <p className="text-zinc-400 text-sm mt-1.5">Get free counselling & admission guidance</p>
+                                    <p className="text-zinc-400 text-sm mt-1.5">{o.subtitle}</p>
                                 </div>
 
                                 {/* Content */}
@@ -240,8 +203,8 @@ export function OpeningFormDialog() {
                                             className="text-center py-8"
                                         >
                                             <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
-                                            <h3 className="text-xl font-bold text-white mb-2">Thank You!</h3>
-                                            <p className="text-zinc-400">Our counselor will contact you shortly.</p>
+                                            <h3 className="text-xl font-bold text-white mb-2">{forms.common.successTitle}</h3>
+                                            <p className="text-zinc-400">{o.successMessage}</p>
                                         </motion.div>
                                     ) : (
                                         <>
@@ -253,7 +216,7 @@ export function OpeningFormDialog() {
                                                     <input
                                                         type="text"
                                                         required
-                                                        placeholder="Full Name *"
+                                                        placeholder={o.namePlaceholder}
                                                         value={formData.fullName}
                                                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                                                         className="w-full h-11 pl-10 pr-4 rounded-lg bg-zinc-800 border border-zinc-700 text-white text-sm placeholder:text-zinc-500 focus:border-[#f6c804] focus:ring-1 focus:ring-[#f6c804] outline-none transition-all"
@@ -265,7 +228,7 @@ export function OpeningFormDialog() {
                                                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                                                     <input
                                                         type="email"
-                                                        placeholder="Email Address"
+                                                        placeholder={o.emailPlaceholder}
                                                         value={formData.email}
                                                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                                         className="w-full h-11 pl-10 pr-4 rounded-lg bg-zinc-800 border border-zinc-700 text-white text-sm placeholder:text-zinc-500 focus:border-[#f6c804] focus:ring-1 focus:ring-[#f6c804] outline-none transition-all"
@@ -278,7 +241,7 @@ export function OpeningFormDialog() {
                                                     <input
                                                         type="tel"
                                                         required
-                                                        placeholder="Phone Number *"
+                                                        placeholder={o.phonePlaceholder}
                                                         value={formData.phone}
                                                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                                         className="w-full h-11 pl-10 pr-4 rounded-lg bg-zinc-800 border border-zinc-700 text-white text-sm placeholder:text-zinc-500 focus:border-[#f6c804] focus:ring-1 focus:ring-[#f6c804] outline-none transition-all"
@@ -294,7 +257,7 @@ export function OpeningFormDialog() {
                                                         className="w-full h-11 pl-10 pr-10 rounded-lg bg-zinc-800 border border-zinc-700 text-left text-sm outline-none transition-all focus:border-[#f6c804] focus:ring-1 focus:ring-[#f6c804]"
                                                     >
                                                         <span className={formData.selectedCollege ? 'text-white' : 'text-zinc-500'}>
-                                                            {formData.selectedCollege || 'Select College (Optional)'}
+                                                            {formData.selectedCollege || o.collegePlaceholder}
                                                         </span>
                                                     </button>
                                                     <ChevronDown className={`absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 transition-transform ${showCollegeDropdown ? 'rotate-180' : ''}`} />
@@ -312,9 +275,9 @@ export function OpeningFormDialog() {
                                                                 {/* Filter Tabs */}
                                                                 <div className="flex border-b border-zinc-700">
                                                                     {([
-                                                                        ['all', 'All'],
-                                                                        ['engineering', 'Engineering'],
-                                                                        ['medical', 'Medical'],
+                                                                        ['all', o.filterAll],
+                                                                        ['engineering', o.filterEngineering],
+                                                                        ['medical', o.filterMedical],
                                                                     ] as [CollegeFilter, string][]).map(([key, label]) => (
                                                                         <button
                                                                             key={key}
@@ -336,7 +299,7 @@ export function OpeningFormDialog() {
                                                                         <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
                                                                         <input
                                                                             type="text"
-                                                                            placeholder="Search colleges..."
+                                                                            placeholder={o.searchPlaceholder}
                                                                             value={collegeSearch}
                                                                             onChange={(e) => setCollegeSearch(e.target.value)}
                                                                             className="w-full h-8 pl-8 pr-3 rounded-md bg-zinc-700 border-none text-xs text-white placeholder:text-zinc-400 outline-none"
@@ -348,7 +311,7 @@ export function OpeningFormDialog() {
                                                                 {/* List */}
                                                                 <div className="max-h-60 overflow-y-auto">
                                                                     {filteredColleges.length === 0 && (
-                                                                        <p className="text-xs text-zinc-400 text-center py-3">No colleges found</p>
+                                                                        <p className="text-xs text-zinc-400 text-center py-3">{o.noResults}</p>
                                                                     )}
                                                                     {filteredColleges.map((c) => (
                                                                         <button
@@ -367,7 +330,7 @@ export function OpeningFormDialog() {
                                                                                 ? 'bg-blue-900/30 text-blue-400'
                                                                                 : 'bg-green-900/30 text-green-400'
                                                                                 }`}>
-                                                                                {c.type === 'engineering' ? 'Engg' : 'Medical'}
+                                                                                {c.type === 'engineering' ? o.tagEngineering : o.tagMedical}
                                                                             </span>
                                                                         </button>
                                                                     ))}
@@ -388,33 +351,33 @@ export function OpeningFormDialog() {
                                                     {isSubmitting ? (
                                                         <>
                                                             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                                            Submitting...
+                                                            {forms.common.submittingLabel}
                                                         </>
                                                     ) : (
-                                                        'Register Now'
+                                                        o.submitLabel
                                                     )}
                                                 </Button>
 
                                                 {/* Call & WhatsApp Buttons */}
                                                 <div className="grid grid-cols-2 gap-3">
-                                                    <a href="tel:+919874878782" className="block">
+                                                    <a href={telHref(site.company)} className="block">
                                                         <Button
                                                             type="button"
                                                             variant="outline"
                                                             className="w-full h-10 text-xs font-semibold rounded-lg gap-1.5 border-zinc-600 text-zinc-300 hover:border-[#f6c804] hover:text-[#f6c804] transition-all"
                                                         >
                                                             <Phone className="h-3.5 w-3.5" />
-                                                            Call Us
+                                                            {o.callLabel}
                                                         </Button>
                                                     </a>
-                                                    <a href="https://wa.me/919874878782" target="_blank" rel="noopener noreferrer" className="block">
+                                                    <a href={whatsappUrl(site.company)} target="_blank" rel="noopener noreferrer" className="block">
                                                         <Button
                                                             type="button"
                                                             variant="outline"
                                                             className="w-full h-10 text-xs font-semibold rounded-lg gap-1.5 border-green-500/50 text-green-500 hover:bg-green-500/10 hover:border-green-500 transition-all"
                                                         >
                                                             <MessageCircle className="h-3.5 w-3.5" />
-                                                            WhatsApp Us
+                                                            {o.whatsappLabel}
                                                         </Button>
                                                     </a>
                                                 </div>
@@ -426,10 +389,10 @@ export function OpeningFormDialog() {
                                             {/* Top Colleges Section */}
                                             <div>
                                                 <h3 className="text-sm font-bold text-zinc-200 mb-3">
-                                                    Get admission into top colleges
+                                                    {o.topCollegesHeading}
                                                 </h3>
                                                 <div className="grid grid-cols-3 gap-2">
-                                                    {TOP_COLLEGES.map((college) => (
+                                                    {o.topColleges.map((college) => (
                                                         <Link
                                                             key={college.slug}
                                                             href={`/colleges/${college.slug}`}
@@ -463,13 +426,13 @@ export function OpeningFormDialog() {
                                                     onClick={handleClose}
                                                     className="mt-3 flex items-center justify-center gap-1.5 w-full py-2 rounded-lg text-xs font-semibold text-[#f6c804] bg-[#f6c804]/10 hover:bg-[#f6c804]/20 transition-colors"
                                                 >
-                                                    Explore All Colleges <ArrowRight className="h-3 w-3" />
+                                                    {o.exploreLabel} <ArrowRight className="h-3 w-3" />
                                                 </Link>
                                             </div>
 
                                             {/* Bottom Note */}
                                             <p className="mt-4 text-[10px] text-center text-zinc-500 leading-relaxed">
-                                                <strong>Note:</strong> We connect you with colleges and support your next steps.
+                                                <strong>{o.noteLabel}</strong> {o.noteText}
                                             </p>
                                         </>
                                     )}

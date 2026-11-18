@@ -20,6 +20,8 @@ export type LeadEvent = {
 declare global {
     interface Window {
         gtag: (...args: unknown[]) => void;
+        /** Set by the root layout only when the admin changed the Ads id or lead label. */
+        __gtagIds?: { adsId?: string; leadLabel?: string };
     }
 }
 
@@ -66,7 +68,7 @@ export function trackConversion(context?: LeadEvent | string) {
     setUserData(event);
 
     gtag("event", "conversion", {
-        send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`,
+        send_to: `${(typeof window !== "undefined" && window.__gtagIds?.adsId) || GOOGLE_ADS_ID}/${(typeof window !== "undefined" && window.__gtagIds?.leadLabel) || GOOGLE_ADS_LEAD_LABEL}`,
         value: 1.0,
         currency: "INR",
         event_callback: () => {

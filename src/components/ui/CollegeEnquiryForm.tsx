@@ -6,12 +6,16 @@ import { Input } from '@/components/ui/input';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { trackConversion } from '@/lib/gtag';
 import { validateIndianMobile } from '@/lib/validation';
+import { useSiteContent } from '@/components/cms/SiteContentProvider';
+import { fillTemplate } from '@/lib/cms/site-helpers';
 
 interface CollegeEnquiryFormProps {
     collegeName: string;
 }
 
 export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
+    const { forms } = useSiteContent();
+    const f = forms.collegeEnquiry;
     const [formData, setFormData] = useState({
         fullName: '',
         phone: '',
@@ -25,9 +29,9 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
         e.preventDefault();
         setError('');
 
-        const phoneCheck = validateIndianMobile(formData.phone);
+        const phoneCheck = validateIndianMobile(formData.phone, forms.phoneErrors);
         if (!phoneCheck.isValid) {
-            setError(phoneCheck.error || 'Please enter a valid 10-digit Indian mobile number');
+            setError(phoneCheck.error || forms.common.invalidPhoneFallback);
             return;
         }
 
@@ -55,7 +59,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
 
             if (!response.ok) {
                 const resData = await response.json().catch(() => null);
-                throw new Error(resData?.error || 'Failed to submit');
+                throw new Error(resData?.error || forms.common.submitFailed);
             }
 
             trackConversion({
@@ -68,7 +72,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
             setFormData({ fullName: '', phone: '', email: '' });
             window.location.href = '/thank-you';
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+            setError(err instanceof Error ? err.message : forms.common.genericError);
         } finally {
             setIsSubmitting(false);
         }
@@ -78,14 +82,14 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
         return (
             <div className="text-center py-8">
                 <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">Thank You!</h3>
-                <p className="text-sm text-muted-foreground">We&apos;ll contact you shortly about {collegeName}.</p>
+                <h3 className="text-lg font-semibold mb-2">{f.successTitle}</h3>
+                <p className="text-sm text-muted-foreground">{fillTemplate(f.successMessage, { college: collegeName })}</p>
                 <Button
                     variant="outline"
                     className="mt-4"
                     onClick={() => setIsSuccess(false)}
                 >
-                    Submit Another Enquiry
+                    {f.anotherLabel}
                 </Button>
             </div>
         );
@@ -95,7 +99,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
         <form data-form="college_enquiry" onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
                 <Input
-                    placeholder="Full Name"
+                    placeholder={f.namePlaceholder}
                     className="bg-muted/50"
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -105,7 +109,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
             <div className="space-y-2">
                 <Input
                     type="tel"
-                    placeholder="+91 Phone Number"
+                    placeholder={f.phonePlaceholder}
                     className="bg-muted/50"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -115,7 +119,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
             <div className="space-y-2">
                 <Input
                     type="email"
-                    placeholder="Email Address"
+                    placeholder={f.emailPlaceholder}
                     className="bg-muted/50"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -132,10 +136,10 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
                 {isSubmitting ? (
                     <>
                         <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                        Submitting...
+                        {f.submittingLabel}
                     </>
                 ) : (
-                    'Apply Now'
+                    f.submitLabel
                 )}
             </Button>
         </form>
