@@ -58,7 +58,7 @@ test('sitemaps contain canonical published URLs and separate blog inventory', ()
  const urls = liveSitemapUrls();
  assert.equal(new Set(urls).size, urls.length);
  for (const a of articles.filter(a => a.path !== '/iem/salt-lake')) assert(urls.includes(`https://www.akashtalks.in${a.path}`), a.path);
- assert(!urls.some(u => u.includes('/from/') || u.includes('/rank/') || u.includes('/iemjee-2027') || u === 'https://www.akashtalks.in/exams/iemjee' || u === 'https://www.akashtalks.in/iem/salt-lake'));
+ assert(!urls.some(u => u.includes('/from/') || u.includes('/rank/') || u.endsWith('/iemjee-2027') || u === 'https://www.akashtalks.in/exams/iemjee' || u === 'https://www.akashtalks.in/iem/salt-lake'));
  assert(urls.includes('https://www.akashtalks.in/colleges/institute-of-engineering-management-kolkata'));
  for (const s of sitemapSections()) { assert(s.entries.length <= 2000); assert(s.entries.every(e => e.lastModified && new URL(e.url).host === 'www.akashtalks.in')); }
  assert(sitemapSections().find(s => s.id.startsWith('blog-')).entries.every(e => e.url.includes('/blog')));

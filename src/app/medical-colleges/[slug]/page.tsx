@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 // Records added in the admin render on demand; slugs that exist nowhere (or are hidden) still return 404.
+export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

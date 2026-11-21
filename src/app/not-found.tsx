@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = 'force-dynamic';
+
 export default async function NotFound() {
   const c = await getContent<NotFoundContent>("not-found");
   return (

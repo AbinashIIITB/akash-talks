@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 
 // Records added in the admin render on demand; slugs that exist nowhere (or are hidden) still return 404.
+export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
 const DEFAULT_HERO_IMAGE = "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1920&auto=format&fit=crop";
