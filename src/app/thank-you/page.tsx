@@ -10,6 +10,8 @@ import { THANK_YOU_SEO } from "@/content/cms/page-seo";
 import type { ThankYouContent, Tone } from "@/content/cms/thank-you.defaults";
 import { ThankYouTracker } from "./ThankYouTracker";
 
+export const dynamic = 'force-dynamic';
+
 const KNOWN = {
     "check-circle-2": CheckCircle2, phone: Phone, "message-circle": MessageCircle, clock: Clock, "map-pin": MapPin,
     "arrow-right": ArrowRight, "shield-check": ShieldCheck, calculator: Calculator, "graduation-cap": GraduationCap,

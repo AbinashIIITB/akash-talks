@@ -6,6 +6,8 @@ import { seoOverrides } from "@/content/cms/p2a-helpers";
 import { InlineText } from "@/components/content/InlineText";
 import type { EditorialPolicyContent } from "@/content/cms/editorial-policy";
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
     const content = await getContent<EditorialPolicyContent>("editorial-policy");
     return { ...contentMetadata("/editorial-policy", LISTING_META.editorialPolicy.title, LISTING_META.editorialPolicy.description), ...buildMetadata(seoOverrides(content.seo, listingSeo(LISTING_META.editorialPolicy))) };

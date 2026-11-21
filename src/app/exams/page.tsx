@@ -6,6 +6,8 @@ import { buildMetadata } from "@/lib/cms/seo";
 import type { ExamsIndexContent } from "@/content/cms/exams-index";
 import { examDirectoryJsonLd, sitePageByPath, sitePageMetadata, SITE_URL } from "@/lib/seo";
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
     const content = await getContent<ExamsIndexContent>("exams-index");
     return { ...sitePageMetadata(sitePageByPath("/exams")), ...buildMetadata(content.seo) };

@@ -7,6 +7,8 @@ import { seoOverrides } from "@/content/cms/p2a-helpers";
 import { InlineText } from "@/components/content/InlineText";
 import type { SourcesPageContent } from "@/content/cms/sources-page";
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
     const content = await getContent<SourcesPageContent>("sources-page");
     return { ...contentMetadata("/sources", LISTING_META.sources.title, LISTING_META.sources.description), ...buildMetadata(seoOverrides(content.seo, listingSeo(LISTING_META.sources))) };

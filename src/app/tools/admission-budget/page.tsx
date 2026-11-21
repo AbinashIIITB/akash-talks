@@ -7,6 +7,8 @@ import { LISTING_META, listingSeo } from "@/content/cms/page-seo";
 import { seoOverrides } from "@/content/cms/p2a-helpers";
 import type { BudgetToolContent } from "@/content/cms/budget-tool";
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
     const content = await getContent<BudgetToolContent>("budget-tool");
     return { ...contentMetadata("/tools/admission-budget", LISTING_META.budgetTool.title, LISTING_META.budgetTool.description), ...buildMetadata(seoOverrides(content.seo, listingSeo(LISTING_META.budgetTool))) };

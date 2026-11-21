@@ -8,6 +8,8 @@ import { seoOverrides } from "@/content/cms/p2a-helpers";
 import { InlineText } from "@/components/content/InlineText";
 import type { SitemapPageContent } from "@/content/cms/sitemap-page";
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
     const content = await getContent<SitemapPageContent>("sitemap-page");
     return { ...contentMetadata("/sitemap", LISTING_META.sitemap.title, LISTING_META.sitemap.description), ...buildMetadata(seoOverrides(content.seo, listingSeo(LISTING_META.sitemap))) };
