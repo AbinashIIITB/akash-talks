@@ -35,7 +35,7 @@ export const aboutDefaults: AboutContent = {
   hero: {
     titlePrefix: 'About',
     titleHighlight: 'Akash Talks',
-    description: "We are India's trusted educational consultancy dedicated to helping students secure admissions in top engineering and management colleges. With 5+ years of experience, we've guided thousands of students towards their dream careers.",
+    description: "We are India's trusted educational consultancy dedicated to helping students secure admissions in top engineering and management colleges. With 10+ years of experience, we've guided thousands of students towards their dream careers.",
   },
   stats: {
     enabled: true,

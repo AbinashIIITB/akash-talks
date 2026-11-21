@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { clearContentCache } from './content';
+import { getDefinition } from './registry';
 import { isPlainObject } from './merge';
 import type { ContentRecord, ContentVersion } from './types';
 
@@ -73,6 +74,12 @@ function afterWrite(key: string): void {
   clearContentCache(key);
   try {
     revalidatePath('/', 'layout');
+    revalidatePath('/', 'page');
+    revalidatePath('/');
+    const def = getDefinition(key);
+    if (def?.previewPath && def.previewPath !== '/') {
+      revalidatePath(def.previewPath);
+    }
   } catch (err) {
     console.warn('[cms] revalidatePath failed', err);
   }

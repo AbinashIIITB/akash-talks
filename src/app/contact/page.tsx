@@ -7,6 +7,8 @@ import { getContents } from "@/lib/cms/content";
 import { overlaySeo } from "@/content/cms/p2a-helpers";
 import type { ContactContent } from "@/content/cms/contact.defaults";
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata(): Promise<Metadata> {
     const { contact } = await getContents(["contact"]);
     return overlaySeo(sitePageMetadata(sitePageByPath("/contact")), (contact as ContactContent).seo);

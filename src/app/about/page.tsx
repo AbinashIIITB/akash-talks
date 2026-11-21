@@ -10,6 +10,8 @@ import { getContents } from "@/lib/cms/content";
 import { overlaySeo } from "@/content/cms/p2a-helpers";
 import type { AboutContent } from "@/content/cms/about.defaults";
 
+export const dynamic = 'force-dynamic';
+
 const KNOWN = { "building-2": Building2, "graduation-cap": GraduationCap, target: Target, briefcase: Briefcase, heart: Heart, award: Award, "check-circle": CheckCircle };
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -10,6 +10,8 @@ import { overlaySeo } from "@/content/cms/p2a-helpers";
 import type { HomeContent } from "@/content/cms/home.defaults";
 import type { TestimonialsContent } from "@/content/cms/testimonials";
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata(): Promise<Metadata> {
     const { home } = await getContents(["home"]);
     return overlaySeo(sitePageMetadata(sitePageByPath("/")), (home as HomeContent).seo);

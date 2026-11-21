@@ -29,6 +29,8 @@ const baseMetadata: Metadata = {
     },
 };
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata(): Promise<Metadata> {
     const { admissions } = await getContents(['admissions']);
     return overlaySeo(baseMetadata, seoOverrides((admissions as AdmissionsContent).seo, ADMISSIONS_SEO));

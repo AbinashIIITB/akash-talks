@@ -52,7 +52,7 @@ export const homeDefaults: HomeContent = {
     showContactLinks: true,
     pills: [
       { icon: 'shield', label: 'Trusted' },
-      { icon: 'award', label: '5+ Years' },
+      { icon: 'award', label: '10+ Years' },
       { icon: 'map-pin', label: 'Nationwide' },
     ],
     scrollLabel: 'Scroll down',
