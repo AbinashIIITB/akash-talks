@@ -58,10 +58,12 @@ export async function appendToGoogleSheet(data: ContactFormData): Promise<void> 
                 signal: controller.signal,
             }).finally(() => clearTimeout(timeoutId));
 
-            if (!response.ok && response.status !== 302) {
-                const errorText = await response.text().catch(() => '');
-                console.error('Google Sheets webhook returned status:', response.status, errorText);
+            if (!response.ok) {
                 throw new Error(`Google Sheets webhook failed with status ${response.status}`);
+            }
+            const receipt = await response.json();
+            if (receipt?.ok !== true) {
+                throw new Error('Google Sheets webhook did not confirm the lead was saved');
             }
 
             console.log('Successfully synced lead to Google Sheet via webhook');

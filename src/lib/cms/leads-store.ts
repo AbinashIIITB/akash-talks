@@ -76,8 +76,8 @@ export interface SaveLeadMeta {
  * Best-effort insert of a submitted lead. No-op when Supabase is not configured; swallows "table missing"
  * (logged once) so the form keeps working before the SQL is run. Real failures reject so the route logs them.
  */
-export async function saveLeadToSupabase(lead: LeadInput, request?: Request, body?: unknown, meta?: SaveLeadMeta): Promise<void> {
-  if (!isSupabaseConfigured) return;
+export async function saveLeadToSupabase(lead: LeadInput, request?: Request, body?: unknown, meta?: SaveLeadMeta): Promise<boolean> {
+  if (!isSupabaseConfigured) return false;
   const referer = request?.headers.get('referer') || '';
   let refUrl: URL | null = null;
   try {
@@ -107,10 +107,11 @@ export async function saveLeadToSupabase(lead: LeadInput, request?: Request, bod
         warned = true;
         console.warn('[leads] not stored in Supabase:', e.message);
       }
-      return;
+      return false;
     }
     throw error;
   }
+  return true;
 }
 
 /** After a website submission: remember whether the sheet webhook accepted it. Never throws. */

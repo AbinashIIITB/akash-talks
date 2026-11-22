@@ -183,6 +183,9 @@ export function AdmissionsClient({ content = admissionsDefaults }: { content?: A
                         <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
                             {hero.description}
                         </p>
+                        <Link href="/iem/exams/iemjee" className="inline-flex items-center gap-2 text-sm font-semibold text-foreground underline underline-offset-4">
+                            IEMJEE 2027 B.Tech admission guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
 
                         {/* Trust Highlights Grid */}
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">

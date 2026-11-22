@@ -58,10 +58,10 @@ export async function POST(request: NextRequest) {
             sendTelegramNotification(formData),
             pushLeadToZoho(formData),
             pushLeadToAttio(formData),
-            saveLeadToSupabase(formData, request, body, { id: leadId, createdAt: submittedAt }), // best-effort: never affects the response
+            saveLeadToSupabase(formData, request, body, { id: leadId, createdAt: submittedAt }),
         ]);
 
-        // Sheet is the only write that fails the request. Email, Telegram, Zoho, and Attio are best-effort.
+        // The form succeeds when at least one primary store accepts the lead.
         results.forEach((result, index) => {
             if (result.status === 'rejected') {
                 const operations = ['Google Sheets', 'Email', 'Telegram', 'Zoho CRM', 'Attio CRM', 'Supabase leads'];
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
 
         // Verify at least one primary storage sink (Google Sheets or Supabase) captured the lead
         const sheetOk = results[0].status === 'fulfilled';
-        const supabaseOk = results[5].status === 'fulfilled';
+        const supabaseOk = results[5].status === 'fulfilled' && results[5].value === true;
         if (supabaseOk) after(() => markLeadSheetState(leadId, sheetOk));
         if (!sheetOk && !supabaseOk) {
             return NextResponse.json(

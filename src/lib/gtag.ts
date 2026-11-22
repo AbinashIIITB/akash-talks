@@ -3,7 +3,7 @@ import { getStoredUtm } from "@/lib/utm";
 export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "G-FF19WBVKF0";
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18090757488";
 export const GOOGLE_ADS_LEAD_LABEL =
-    process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || "NBb1CP7MopwcEPCarLJD";
+    process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || "mTBMCJ_RsbgdEPCarLJD";
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TJJV3HQM";
 
 export type LeadEvent = {
