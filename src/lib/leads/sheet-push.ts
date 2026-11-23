@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase';
 import { appendToGoogleSheet } from '@/lib/google-sheets';
 import { CmsStoreError, assertReady } from '@/lib/cms/store';
 import { leadsError } from './errors';
+import type { LeadAttribution } from './attribution';
 
 const PUSH_LIMIT = 100;
 /** Don't re-send a lead pushed this recently: the next sync will link it to its new row. */
@@ -19,12 +20,14 @@ interface PushRow {
   email: string | null;
   message: string | null;
   interested_college: string | null;
+  source_page: string | null;
+  utm: LeadAttribution | null;
   sync_key: string | null;
   pushed_to_sheet_at: string | null;
   created_at: string;
 }
 
-const COLUMNS = 'id, lead_type, first_name, last_name, full_name, phone, email, message, interested_college, sync_key, pushed_to_sheet_at, created_at';
+const COLUMNS = 'id, lead_type, first_name, last_name, full_name, phone, email, message, interested_college, source_page, utm, sync_key, pushed_to_sheet_at, created_at';
 const ist = (iso: string) => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
 async function pushOne(lead: PushRow): Promise<void> {
@@ -38,6 +41,8 @@ async function pushOne(lead: PushRow): Promise<void> {
     email: lead.email || '',
     message: lead.message || '',
     interestedCollege: lead.interested_college || '',
+    sourcePage: lead.source_page || undefined,
+    utm: lead.utm || undefined,
     submittedAt: ist(lead.created_at),
   });
   const { error } = await supabaseAdmin

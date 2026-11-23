@@ -5,6 +5,7 @@
 // sheet's own cell changed since the last sync, so edits made in the admin are not overwritten.
 import { supabaseAdmin } from '@/lib/supabase';
 import { leadsError } from './errors';
+import { extractLeadAttribution, extractLeadSourcePage, type LeadAttribution } from './attribution';
 import type { LeadStatus, ParsedSheetLead, ParseResult } from './sheet-parser';
 
 const MATCH_WINDOW_MS = 15 * 60 * 1000;
@@ -46,6 +47,8 @@ interface FullRow extends IndexRow {
   notes: string | null;
   caller: string | null;
   sheet_data: { workflow?: ParsedSheetLead['workflow'] } | null;
+  source_page: string | null;
+  utm: LeadAttribution | null;
 }
 
 type Patch = Record<string, unknown>;
@@ -69,7 +72,7 @@ async function loadFull(ids: string[]): Promise<Map<string, FullRow>> {
   for (let i = 0; i < ids.length; i += 100) {
     const { data, error } = await supabaseAdmin
       .from('leads')
-      .select('id, sync_key, phone_norm, source, created_at, pushed_to_sheet_at, sheet_hash, in_sheet, status, notes, caller, sheet_data')
+      .select('id, sync_key, phone_norm, source, created_at, pushed_to_sheet_at, sheet_hash, in_sheet, status, notes, caller, sheet_data, source_page, utm')
       .in('id', ids.slice(i, i + 100));
     if (error) throw leadsError(error);
     for (const r of (data ?? []) as FullRow[]) map.set(r.id, r);
@@ -116,9 +119,38 @@ function workflowPatch(p: ParsedSheetLead, prev: FullRow | undefined): Patch {
   return patch;
 }
 
+function sheetAttributionPatch(p: ParsedSheetLead, current?: FullRow): Patch {
+  let sourcePage = '';
+  let attribution: LeadAttribution = {};
+  for (const [name, value] of Object.entries(p.data)) {
+    const header = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (header === 'sourcepage' && /^\/(?!\/)/.test(value)) {
+      sourcePage = extractLeadSourcePage(undefined, { sourcePage: value });
+    }
+    if ((header === 'utm' || header === 'attribution') && value.length <= 8192) {
+      try {
+        const parsed: unknown = JSON.parse(value);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const utm = parsed as Record<string, unknown>;
+          attribution = { ...extractLeadAttribution(undefined, { utm, guidePath: utm.guide_path }), ...attribution };
+        }
+      } catch {
+        // Older or manually edited cells can contain non-JSON text.
+      }
+    }
+  }
+  const patch: Patch = {};
+  if (sourcePage && !current?.source_page) patch.source_page = sourcePage;
+  const existing = current?.utm ?? {};
+  const missing = Object.fromEntries(Object.entries(attribution).filter(([key]) => !existing[key as keyof LeadAttribution]));
+  if (Object.keys(missing).length) patch.utm = { ...existing, ...missing };
+  return patch;
+}
+
 function insertRow(p: ParsedSheetLead, leadSource: MergeOptions['leadSource']): Patch {
   return {
     ...sheetFields(p),
+    ...sheetAttributionPatch(p),
     source: leadSource,
     lead_type: p.leadType || 'Google Sheet',
     first_name: p.firstName,
@@ -225,7 +257,8 @@ export async function mergeSheetLeads(parsed: ParseResult, opts: MergeOptions): 
 
   const full = await loadFull(changed.map((c) => c.row.id));
   await inChunks(changed, UPDATE_CONCURRENCY, async ({ p, row, how }) => {
-    const patch = { ...sheetFields(p), ...workflowPatch(p, full.get(row.id)) };
+    const existing = full.get(row.id);
+    const patch = { ...sheetFields(p), ...workflowPatch(p, existing), ...sheetAttributionPatch(p, existing) };
     const { error } = await supabaseAdmin.from('leads').update(patch).eq('id', row.id);
     if (error) {
       result.errors.push(`Row ${p.row} (${p.tab}): ${error.message}`);

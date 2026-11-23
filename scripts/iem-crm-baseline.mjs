@@ -61,7 +61,9 @@ async function readPeriod(first, last) {
 
 function summarize(rows) {
   const website = rows.filter(({ source }) => source === "website");
+  const sheet = rows.filter(({ source }) => source === "sheet" || source === "import");
   const iem = website.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
+  const iemSheet = sheet.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
   const statusCounts = {};
   for (const state of ["New", "Contacted", "Interested", "Admitted", "Closed"]) {
     statusCounts[state] = iem.filter(({ status }) => status === state).length;
@@ -75,6 +77,10 @@ function summarize(rows) {
     websiteRowsWithGuide: website.filter((row) => !!row.guide).length,
     websiteRowsWithMedium: website.filter((row) => !!row.medium).length,
     websiteRowsWithReferrer: website.filter((row) => !!row.referrer).length,
+    sheetOrImportRowsWithGuide: sheet.filter((row) => !!row.guide).length,
+    iemOrUemSheetOrImportRows: iemSheet.length,
+    iemOrUemSheetOrImportExplicitOrganicRows: iemSheet.filter(isOrganic).length,
+    iemOrUemSheetOrImportExplicitReferralRows: iemSheet.filter(isReferral).length,
     iemOrUemWebsiteRows: iem.length,
     iemOrUemExplicitOrganicRows: iem.filter(isOrganic).length,
     iemOrUemExplicitReferralRows: iem.filter(isReferral).length,
