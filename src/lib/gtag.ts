@@ -1,6 +1,10 @@
 import { getStoredUtm } from "@/lib/utm";
 
-export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "G-FF19WBVKF0";
+// Match the AkashTalks web stream in GA4 property 559040388. A malformed build
+// variable must not replace the live measurement ID.
+export const GA4_ID = /^G-[A-Z0-9]{8,}$/.test(process.env.NEXT_PUBLIC_GA4_ID || "")
+    ? process.env.NEXT_PUBLIC_GA4_ID!
+    : "G-QJ1M0Z9R9W";
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18090757488";
 export const GOOGLE_ADS_LEAD_LABEL =
     process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || "mTBMCJ_RsbgdEPCarLJD";

@@ -10,7 +10,7 @@ import { JsonLd } from "@/lib/cms/seo";
 import { getSiteContent, buildRootMetadata, buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/cms/site-server";
 import { SiteContentProvider } from "@/components/cms/SiteContentProvider";
 import type { SiteContent } from "@/content/cms/site.defaults";
-import { GOOGLE_ADS_ID as DEFAULT_ADS_ID, GOOGLE_ADS_LEAD_LABEL as DEFAULT_LEAD_LABEL } from "@/lib/gtag";
+import { GA4_ID as DEFAULT_GA4_ID, GOOGLE_ADS_ID as DEFAULT_ADS_ID, GOOGLE_ADS_LEAD_LABEL as DEFAULT_LEAD_LABEL } from "@/lib/gtag";
 
 const inter = localFont({ src: "../fonts/inter-latin.woff2", display: "swap", weight: "100 900" });
 
@@ -36,7 +36,10 @@ export default async function RootLayout({
     getListingMedicalColleges(),
   ]);
   const site = c.site as SiteContent;
-  const { ga4Id: GA4_ID, gtmId: GTM_ID, googleAdsId: GOOGLE_ADS_ID, googleAdsLeadLabel: LEAD_LABEL } = site.analytics;
+  const { ga4Id, gtmId: GTM_ID, googleAdsId: GOOGLE_ADS_ID, googleAdsLeadLabel: LEAD_LABEL } = site.analytics;
+  // CMS placeholders such as "[SENSITIVE]" have appeared in the public HTML.
+  // Never configure gtag with an invalid measurement ID.
+  const GA4_ID = /^G-[A-Z0-9]{8,}$/.test(ga4Id?.trim() || "") ? ga4Id.trim() : DEFAULT_GA4_ID;
   // Browser conversion events read these only when the admin changed them (otherwise the script is unchanged).
   const gtagIdOverrides: Record<string, string> = {};
   if (GOOGLE_ADS_ID && GOOGLE_ADS_ID !== DEFAULT_ADS_ID) gtagIdOverrides.adsId = GOOGLE_ADS_ID;
