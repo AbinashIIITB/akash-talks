@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "verify:local": "node scripts/verify-local.mjs",
     "check:env": "node --env-file-if-exists=.env.local scripts/check-env.mjs",
+    "leads:iem-baseline": "node --env-file-if-exists=.env.local scripts/iem-crm-baseline.mjs",
     "content:expand": "node scripts/expand-library.mjs",
     "blog:pipeline": "node scripts/blog-pipeline.mjs",
     "blog:generate": "node scripts/blog-pipeline.mjs --generate",

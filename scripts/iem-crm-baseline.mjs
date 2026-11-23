@@ -1,0 +1,105 @@
+import { readFileSync } from "node:fs";
+
+const end = process.argv[2];
+if (!end || !/^\d{4}-\d{2}-\d{2}$/.test(end) || !validDate(end)) {
+  console.error("Usage: npm run leads:iem-baseline -- YYYY-MM-DD (inclusive end date in Asia/Kolkata)");
+  process.exit(1);
+}
+
+function validDate(day) {
+  const date = new Date(`${day}T00:00:00Z`);
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === day;
+}
+
+function addDays(day, count) {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + count);
+  return date.toISOString().slice(0, 10);
+}
+
+const origin = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const apiKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!origin || !apiKey) {
+  console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY using the project environment.");
+  process.exit(1);
+}
+
+const { articles } = JSON.parse(readFileSync(new URL("../src/content/admissions.json", import.meta.url), "utf8"));
+const relatedPaths = new Set(articles
+  .filter(({ title }) => /\b(?:iem|uem|iemjee|iemcet)\b/i.test(title))
+  .map(({ path }) => path));
+const isIemPath = (path) => typeof path === "string"
+  && (/^\/(?:iem|uem)(?:\/|$)/.test(path) || relatedPaths.has(path));
+const isOrganic = (row) => row.medium?.trim().toLowerCase() === "organic";
+const isReferral = (row) => row.medium?.trim().toLowerCase() === "referral";
+const pageSize = 500;
+const columns = "source,status,source_page,landing:utm->>landing_page,guide:utm->>guide_path,medium:utm->>utm_medium,referrer:utm->>referrer_host";
+
+async function readPeriod(first, last) {
+  const rows = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const filters = new URLSearchParams({
+      select: columns,
+      order: "created_at.asc,id.asc",
+      limit: String(pageSize),
+      offset: String(offset),
+    });
+    filters.append("created_at", `gte.${first}T00:00:00+05:30`);
+    filters.append("created_at", `lt.${addDays(last, 1)}T00:00:00+05:30`);
+    const url = new URL("/rest/v1/leads", origin);
+    url.search = filters.toString();
+    const response = await fetch(url, {
+      headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}` },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error(`CRM read returned HTTP ${response.status}`);
+    const page = await response.json();
+    rows.push(...page);
+    if (page.length < pageSize) return rows;
+  }
+}
+
+function summarize(rows) {
+  const website = rows.filter(({ source }) => source === "website");
+  const iem = website.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
+  const statusCounts = {};
+  for (const state of ["New", "Contacted", "Interested", "Admitted", "Closed"]) {
+    statusCounts[state] = iem.filter(({ status }) => status === state).length;
+  }
+  return {
+    allStoredRows: rows.length,
+    sheetRows: rows.filter(({ source }) => source === "sheet").length,
+    websiteRows: website.length,
+    websiteRowsWithSubmissionPage: website.filter((row) => !!row.source_page).length,
+    websiteRowsWithFirstTouch: website.filter((row) => !!row.landing).length,
+    websiteRowsWithGuide: website.filter((row) => !!row.guide).length,
+    websiteRowsWithMedium: website.filter((row) => !!row.medium).length,
+    websiteRowsWithReferrer: website.filter((row) => !!row.referrer).length,
+    iemOrUemWebsiteRows: iem.length,
+    iemOrUemExplicitOrganicRows: iem.filter(isOrganic).length,
+    iemOrUemExplicitReferralRows: iem.filter(isReferral).length,
+    iemOrUemCrmStatuses: statusCounts,
+    iemOrUemOtherStatusRows: iem.length - Object.values(statusCounts).reduce((sum, n) => sum + n, 0),
+  };
+}
+
+try {
+  const periods = [
+    { first: addDays(end, -27), last: end },
+    { first: addDays(end, -55), last: addDays(end, -28) },
+  ];
+  const report = await Promise.all(periods.map(async ({ first, last }) => ({
+    first,
+    last,
+    ...summarize(await readPeriod(first, last)),
+  })));
+  console.log(JSON.stringify({
+    timezone: "Asia/Kolkata",
+    scope: "Stored rows. Organic and referral counts require an explicit medium. CRM statuses are not qualification.",
+    current28Days: report[0],
+    previous28Days: report[1],
+  }, null, 2));
+} catch (error) {
+  console.error(`CRM baseline unavailable: ${error.message}`);
+  process.exitCode = 1;
+}
