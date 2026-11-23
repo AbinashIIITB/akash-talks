@@ -785,111 +785,132 @@ The displayed IEM admissions table includes students who have already passed Cla
 
 ---
 
-# IEMJEE and IEMCET application process and official links
+# IEMJEE 2027 Registration: Official Application and Documents
 
 Canonical: https://www.akashtalks.in/guides/iem-exam-apply
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Apply through the official examination portal, choose the correct programme and keep a copy of your submitted details.
+Start at exam.iem.edu.in and choose IEMJEE for B.Tech or B.Tech lateral entry. IEMCET serves other listed courses such as BBA and BCA.
 
-## Choose the correct course before using the shared portal
+## Use the official application
 
-IEMJEE is the B.Tech route on the central notice; IEMCET covers the listed non-B.Tech courses. Both use the group examination portal. This guide covers the shared task once, while eligibility, syllabus and course-specific counselling requirements must still match the programme on your application.
-
-
-## Find the official entry point
-
-Start at exam.iem.edu.in and use its application link. Search ads, social posts and independent counselling forms are not the institutional examination application.
+On exam.iem.edu.in, open Apply for Admission and select your exam, course, date and mode from the available options. IEM’s notice says IEMJEE has no examination fee. Akash Talks offers independent guidance alongside the official application.
 
 
-## Check the form before submission
+## Prepare the documents
 
-Review name, date of birth, contact details, selected programme, campus preference and qualifying examination information. Keep your application identifier and confirmation; avoid creating duplicate applications to correct a typo.
+The portal asks for a photograph and signature in JPEG or PNG and advises students to keep Class 10 and Class 12 marksheets ready. Check the exact upload requirements on your form. If your Class 12 result is pending, check the document instructions for your applicant category.
 
 
-## Resolve mistakes through official support
+## Before and after you submit
 
-Use the contact instructions on the live official portal for corrections or access problems. Do not share passwords or one-time codes with an intermediary. Only a published correction process establishes what can be edited.
+Check your name, contact details, exam, course, date and mode. Save the confirmation and application details. IEM’s portal says personal details can be updated after submission and that the exam date and schedule cannot be changed. Contact IEM using the portal’s support details if your case is unclear.
+
+
+## বাংলায় আবেদন
+
+B.Tech-এর জন্য exam.iem.edu.in পোর্টালে IEMJEE বেছে নিন। ছবি, স্বাক্ষর এবং দশম ও দ্বাদশ শ্রেণির মার্কশিট প্রস্তুত রাখুন। জমা দেওয়ার আগে কোর্স, পরীক্ষার তারিখ ও মোড মিলিয়ে নিন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
-- [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+
+## Where is the official IEMJEE 2027 registration form?
+
+Open Apply for Admission at exam.iem.edu.in and select IEMJEE for B.Tech.
+
+## Can I change my IEMJEE exam date after I submit the form?
+
+The IEM portal says that personal details can be updated, while the exam date and schedule cannot be changed. Contact the official helpline if you need help.
 
 ---
 
-# IEMJEE and IEMCET admit card and exam-day checklist
+# IEMJEE 2027 Admit Card: Download and Exam Day Checklist
 
 Canonical: https://www.akashtalks.in/guides/iem-exam-admit-card
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Use the official hall-ticket link and verify the candidate, date, mode and centre shown on your own document.
+Open Download Hall Ticket under Candidate Services at exam.iem.edu.in. Use the details requested by IEM and check the venue and reporting time on your own hall ticket.
 
-## Choose the correct course before using the shared portal
+## Where to download the hall ticket
 
-IEMJEE is the B.Tech route on the central notice; IEMCET covers the listed non-B.Tech courses. Both use the group examination portal. This guide covers the shared task once, while eligibility, syllabus and course-specific counselling requirements must still match the programme on your application.
-
-
-## Download from the official portal
-
-The central examination page provides a hall-ticket entry point. Use the credentials or identifiers requested there and save the downloaded document. This site does not issue admit cards.
+Open the official exam portal and choose Download Hall Ticket. Its FAQ says the hall ticket is available after online submission. If the portal does not show yours, use its official support contacts and keep your application confirmation available.
 
 
-## Check every field
+## What to check on your hall ticket
 
-Verify your name, photograph if shown, examination date, reporting time, mode, course and venue. The historical public exam window is not a substitute for the slot on your own hall ticket.
+Verify your name, selected exam and course, date, reporting time, mode and assigned venue. Use the exact address provided. The exam notice lists different Salt Lake buildings, and the New Town address is separate.
 
 
-## Prepare for the selected mode
+## Before you leave for the exam
 
-For a centre-based exam, plan travel to the exact venue and bring only the identification and materials permitted in the instructions. For an online examination, check the specified device, connection and supervision requirements.
+Download the hall ticket and follow the instructions on identification, arrival and permitted materials. For the computer-based option, check the assigned venue and instructions in the portal. Confirm unclear details with IEM before travelling.
+
+
+## বাংলায় অ্যাডমিট কার্ড
+
+অফিসিয়াল পোর্টালে Candidate Services থেকে Download Hall Ticket বেছে নিন। কার্ডে লেখা তারিখ, রিপোর্টিংয়ের সময়, পরীক্ষার মোড ও কেন্দ্রের ঠিকানা দেখে নিন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
-- [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+
+## Where can I download the IEMJEE 2027 admit card?
+
+Use Download Hall Ticket under Candidate Services at exam.iem.edu.in.
+
+## Does the nearest exam centre automatically become my venue?
+
+Use the venue named on your own hall ticket. The published list shows possible examination locations.
 
 ---
 
-# IEMJEE and IEMCET results and next steps
+# IEMJEE 2027 Result: Official Link and B.Tech Counselling Steps
 
 Canonical: https://www.akashtalks.in/guides/iem-exam-result
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Use the official result link, preserve the scorecard and check the programme-specific counselling instructions.
+To check an IEMJEE or IEMCET result, open Check Examination Result through Candidate Services at exam.iem.edu.in and follow the portal instructions.
 
-## Choose the correct course before using the shared portal
+## How to check the official result
 
-IEMJEE is the B.Tech route on the central notice; IEMCET covers the listed non-B.Tech courses. Both use the group examination portal. This guide covers the shared task once, while eligibility, syllabus and course-specific counselling requirements must still match the programme on your application.
-
-
-## Check the result at the source
-
-The official examination portal provides a result link. Open it from the portal and use your own applicant details. A third-party form cannot certify your result or allot a seat.
+Open the result link from the IEM exam portal and enter only the details it requests. Save the result and any candidate instructions for your selected exam.
 
 
-## Record what the result contains
+## When are IEMJEE 2027 results available?
 
-Save score, rank if issued, candidate details, course and any instructions. Scores and ranks from different examinations are not interchangeable; do not convert one into an invented WBJEE cutoff.
+The official pages reviewed direct candidates to a result service. Check the service for your sitting. There is no verified result turnaround on this guide. Contact the official admissions team if the expected result is missing.
 
 
-## After receiving a score
+## What to verify before accepting a seat
 
-Read the counselling notice, verify eligibility and ask for the live campus/course matrix. A result alone does not guarantee a preferred branch or scholarship. Keep all deadlines with their official source.
+Ask IEM for the current counselling instructions and confirm branch, teaching campus, eligibility, full fees and refund terms on a written offer. Keep your result and application details available. A WBJEE rank is a separate result for the state counselling process.
+
+
+## বাংলায় ফলাফল
+
+ফল দেখতে exam.iem.edu.in পোর্টালে Candidate Services থেকে Check Examination Result বেছে নিন। ভর্তির সিদ্ধান্ত নেওয়ার আগে শাখা, ক্যাম্পাস ও ফি লিখিত অফারে মিলিয়ে নিন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
-- [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+
+## Where do I check IEMJEE results?
+
+Go to exam.iem.edu.in and open Check Examination Result under Candidate Services.
+
+## Does an IEMJEE result confirm my branch or campus?
+
+Check the written offer and current counselling notice for the branch, teaching campus and institution.
 
 ---
 
@@ -1107,37 +1128,46 @@ A previous pattern is useful for preparation but does not establish the next exa
 
 ---
 
-# IEMJEE exam centres: verify the venue before travel
+# IEMJEE 2027 Exam Centres in West Bengal: Find Your Venue
 
 Canonical: https://www.akashtalks.in/iem/exams/iemjee/centres
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Examination centres belong to a particular cycle and slot. Use your hall ticket for the confirmed venue rather than assuming every city is a campus.
+IEM lists offline venues for 3 April 2027, including Kolkata and district locations. Use the exact address and reporting time on your own hall ticket before travelling.
 
-## Centres and campuses are different
+## Published offline venues in Kolkata and West Bengal
 
-A school hosting an examination is not an IEM college campus. Do not infer local admission offices, teaching facilities or course availability from a historical centre list.
-
-
-## Use the candidate-specific document
-
-Verify the city, full address, date, reporting time and mode on the hall ticket. Search-map results can point to a different branch of the same school or to a group admissions office.
+The 2027 IEM notice lists an offline sitting on 3 April, 11 am to 2 pm. Its venue list includes the Gurukul, Ashram and Management House buildings in Salt Lake and a site in New Town Action Area III. District examples include Bankura, Suri, Howrah, Durgapur and Siliguri. See the official notice for the complete list.
 
 
-## Travel checklist
+## Computer-based venues and online dates
 
-Check the route to the named entrance, realistic travel time, identification requirements and any restricted items. Keep the official contact information available in case the venue wording is unclear.
+The notice lists Salt Lake Ashram and the UEM Kolkata building in New Town as computer-based venues. Its published online date range is inconsistent. Check available dates in the booking portal and the assigned venue on the hall ticket.
 
 
-## Next-cycle list
+## Check the building before travelling
 
-No unverified 2027 city list is published here. Wait for the official list before booking travel; a previous-cycle centre may change or be unavailable for your chosen date.
+Use the hall ticket’s full address, date, mode and reporting time. A school serving as an exam centre is a test venue. The teaching campus and degree-awarding institution are confirmed separately on the admission offer.
+
+
+## বাংলায় পরীক্ষাকেন্দ্র
+
+৩ এপ্রিলের অফলাইন পরীক্ষার তালিকায় সল্টলেক, নিউ টাউন ও পশ্চিমবঙ্গের কয়েকটি জেলার কেন্দ্র আছে। নিজের অ্যাডমিট কার্ডে লেখা কেন্দ্রের পুরো ঠিকানা এবং রিপোর্টিংয়ের সময় দেখে রওনা দিন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+
+## Are IEMJEE exam centres available outside Kolkata?
+
+The official notice for the 3 April offline sitting lists district venues such as Bankura, Suri, Durgapur and Siliguri. Confirm what the booking portal offers and which venue appears on your hall ticket.
+
+## Does the IEMJEE centre decide where B.Tech classes will take place?
+
+The centre is your exam venue. Check the teaching campus on your written admission offer.
 
 ---
 
