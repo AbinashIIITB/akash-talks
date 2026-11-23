@@ -213,72 +213,47 @@ The displayed IEM course table does not state a B.Tech gap-year rule. Ask IEM ad
 
 ---
 
-# UEM Kolkata (New Town / Newtown): Admission, Courses & Fees 2027
+# UEM Kolkata New Town: B.Tech Admission, Campus and Fees
 
 Canonical: https://www.akashtalks.in/uem/kolkata
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-18
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Authoritative handbook for University of Engineering & Management (UEM Kolkata) in New Town / Newtown. Discover academic disciplines, check Class 10/12 eligibility percentages, review the 2027 fee schedule, and learn about the placement ecosystem.
+The IEM exam portal lists a New Town campus in Action Area III and an IEMJEE route for B.Tech. Verify the institution, campus and branch on your written offer.
 
-## UEM Kolkata (New Town / Newtown Campus Profile)
+## Where is the New Town campus?
 
-The University of Engineering & Management (UEM Kolkata), situated in Action Area III of New Town / Newtown, is a leading private university in West Bengal. Established by the IEM–UEM Group under the West Bengal Act XXV of 2014, the university provides an expansive academic complex designed for advanced engineering, computer applications, and business management.
-
-Situated in New Town's fast-growing IT and financial district, UEM Kolkata offers students direct connectivity to major industrial parks, software development centers, and research corridors.
-
-- Location: Plot III-B/5, Main Arterial Road, Action Area III, New Town / Newtown, Kolkata 700160.
-- UGC Status: State private university established under West Bengal Act XXV of 2014; recognized by UGC and AICTE.
-- Programs Offered: B.Tech (Core and Specialized), BCA, BBA, BBA LLB, MCA, MBA, and Ph.D.
-- Corporate Proximity: Close to Newtown Financial Hub, TCS Gitanjali Park, and Wipro SEZ.
-
-## Courses Offered and Branch Specialisations
-
-UEM Kolkata is widely known for its pioneering computing specialisations tailored to industry 4.0 requirements:
-
-B.Tech Computer Science & Engineering (with specialisations in AI, AIML, Cyber Security, Data Science, and IoT): Practical curricula featuring cloud computing, Python/TensorFlow labs, neural network simulation, and full-stack software development.
-
-Undergraduate Professional Degrees: 4-year Honours BCA and BBA programmes integrating analytics, commercial law, and modern business software.
-
-Postgraduate Programmes: 2-year MCA adhering to advanced JECA frameworks and MBA in Finance, Marketing, HR, and Business Analytics.
+The official exam portal lists the UEM Building in New Town at Plot III-B/5, Main Arterial Road, Action Area III, Kolkata 700160. The same portal lists a separate Salt Lake office. Check the location on your class, counselling or exam documents.
 
 
-## Fee Schedules: Detailed Breakdown for 2026–2027
+## IEM New Town and UEM Kolkata naming
 
-For B.Tech Engineering: First semester tuition is ₹1,40,000, followed by ₹1,15,000 per semester for the remaining seven terms, resulting in a displayed base total of ₹9,45,000. The comprehensive package quoted for the 2027 batch is ₹10,05,000.
-
-For BCA & BBA: First semester fee is ₹70,000, followed by ₹60,000 per semester for the next 7 terms, totaling ₹4,90,000.
-
-For MCA: ₹75,000 per semester across 4 semesters, totaling ₹3,00,000.
-
-For MBA: ₹1,75,000 per semester across 4 semesters, totaling ₹7,00,000.
+The exam portal calls its New Town programme section IEM New Town and labels the New Town address as the UEM Building. If a listing uses either name, check the degree-awarding institution and teaching campus on the official offer.
 
 
-## Admissions, IEMJEE & Counselling Guidance
+## B.Tech admissions at New Town
 
-Admissions are granted through the official IEMJEE entrance test, WBJEE centralised counselling, and JEE Main merit quotas. Candidates should verify their specific branch allocation, college registration codes, and fee schedules carefully.
+Start with IEMJEE in the official exam portal. Its New Town programme examples include several CSE specialisations. Confirm the current branch list, exact eligibility and counselling instructions with the institution before paying.
 
-Akash Talks provides independent admission counseling and rank assessment for UEM Kolkata from its Salt Lake Sector V office (+91 98748 78782).
+
+## UEM Kolkata B.Tech fees
+
+UEM Kolkata’s admissions page labels the ₹9.45 lakh semester fee total for listed B.Tech rows as part of its 2026 admission batch table. For 2027, get an itemised schedule for your branch, plus accommodation charges and refund terms if applicable.
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
 - [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 
-## Where is UEM Kolkata located?
+## Where is UEM Kolkata New Town?
 
-UEM Kolkata is located at Plot III-B/5, Main Arterial Road, Action Area III, New Town / Newtown, Kolkata 700160.
+The IEM exam portal lists the UEM Building on Main Arterial Road in Action Area III, New Town, Kolkata 700160.
 
-## What is the B.Tech fee at UEM Kolkata?
+## Do IEM Salt Lake and UEM New Town use the same campus?
 
-The base tuition schedule is Rs 9,45,000 (Rs 1.40L first sem + Rs 1.15L x 7 sem), and the comprehensive package quoted for 2027 is Rs 10,05,000. Hostel is billed separately.
-
-## How can I apply to UEM Kolkata?
-
-You can apply by taking the free online IEMJEE entrance test at exam.iem.edu.in, or through WBJEE centralised counseling and JEE Main institutional rounds.
+The official portal lists separate locations. Confirm your teaching campus and degree-awarding institution before accepting an offer.
 
 ---
 
@@ -786,34 +761,54 @@ The 3 April listing is for IEMJEE. Check the official portal for the date and ve
 
 ---
 
-# IEMJEE eligibility and required documents
+# IEMJEE 2027 Eligibility: Class 12 Marks, Droppers and Documents
 
 Canonical: https://www.akashtalks.in/iem/exams/iemjee/eligibility
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Eligibility depends on the programme, board subjects and campus. Check the dated admission table before relying on a general minimum.
+IEM publishes different Class 10, Class 12 and PCM marks by B.Tech branch. Check your branch and campus with IEM before applying, especially if your Class 12 result is pending or you took a gap year.
 
-## Check the exact programme
+## Marks shown in IEM’s B.Tech admissions table
 
-For engineering, Physics, Chemistry and Mathematics and branch-specific marks need verification. The Kolkata 2026 table gives different school-mark thresholds across CSE and specialisations.
+These are examples from the IEM admissions table checked on 24 November 2026. The table does not label these rows as a final 2027 offer. PCM means Physics, Chemistry and Mathematics.
 
 
-## Keep the batch label
+| B.Tech branch | Class 10 | Class 12 | PCM |
+| --- | --- | --- | --- |
+| CSE | 80% | 80% | See current branch instructions |
+| CSE (AI) and IT | 70% | 70% | 50% |
+| CSE (AI & ML) | 75% | 75% | 50% |
+| ECE, Electrical and Mechanical | 60% | 60% | 45% |
 
-Requirements in the 2026 table are a dated reference. Confirm next-intake rules, equivalence, gap years and any subject combination questions through the official admissions office.
+## Can Class 12 students or droppers apply?
+
+IEM’s displayed B.Tech booking rows distinguish applicants awaiting Class 12 results from those who have passed. Ask admissions which marks and documents are needed at application, counselling and enrolment. The reviewed notices do not establish a general B.Tech gap year limit for 2027.
 
 
 ## Documents to prepare
 
-Prepare school marksheets, pass certificates, identification, entrance result and any applicable category documents. Postgraduate and lateral applicants should also prepare prior qualification records. Submit only the documents the official process requests.
+The exam portal asks for a photo and signature upload and says to keep Class 10 and 12 marksheets ready. Confirm which documents are required at counselling before sharing anything outside the official portal. For lateral entry, verify the separate route and requirements.
+
+
+## বাংলায় যোগ্যতা
+
+IEM-এ B.Tech ভর্তির জন্য দশম ও দ্বাদশ শ্রেণির নম্বরের শর্ত শাখা অনুযায়ী আলাদা। দ্বাদশ শ্রেণির ফল এখনও বের না হলে বা এক বছর বিরতি থাকলে, আবেদন করার আগে IEM-এর ভর্তি দপ্তরে নিজের শাখা ও ক্যাম্পাসের নিয়ম জেনে নিন।
 
 
 ## Official sources
 
+- [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
-- [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+
+## Is 60% enough for IEMJEE B.Tech admission?
+
+It depends on the branch. The displayed IEM table lists 60% in both school exams and 45% in PCM for some branches, while core CSE lists 80% in both school exams. Verify the current rule for your branch.
+
+## Can droppers apply for IEMJEE 2027?
+
+The displayed IEM admissions table includes students who have already passed Class 12. Confirm any gap year limits and documents with IEM for the branch and intake you want.
 
 ---
 
@@ -992,72 +987,46 @@ After a timed practice set, separate conceptual gaps, calculation mistakes and p
 
 ---
 
-# IEMCET 2027: Entrance Exam for BCA, BBA, MCA & M.Tech
+# IEMCET 2027: Courses, Eligibility and How to Apply
 
 Canonical: https://www.akashtalks.in/iem/exams/iemcet
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-18
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Detailed handbook for the IEMCET 2027 entrance examination. Understand how IEMCET differs from IEMJEE, check programme-specific paper patterns for BCA, BBA, MCA, and M.Tech, review subject syllabus requirements, and navigate the application process.
+The IEM exam portal lists IEMCET for programmes such as BBA, BCA, BHM, BBA LLB, MCA and M.Tech. B.Tech and B.Tech lateral applicants should use IEMJEE.
 
-## What is IEMCET 2027 & How Does It Differ from IEMJEE?
+## Which courses use IEMCET 2027?
 
-The Institute of Engineering and Management Common Entrance Test (IEMCET) is the specialised entrance test designed specifically for admission into non-B.Tech undergraduate and postgraduate programmes offered by the IEM–UEM group.
-
-While IEMJEE is exclusively reserved for 4-year B.Tech engineering disciplines and tests Physics, Chemistry, and Mathematics, IEMCET evaluates candidates on course-specific aptitude foundations. It serves as the primary entrance gateway for programmes including Bachelor of Computer Applications (BCA), Bachelor of Business Administration (BBA), Bachelor of Hotel Management (BHM), Master of Computer Applications (MCA), and Master of Technology (M.Tech).
-
-- Target Courses: BCA (4y), BBA (4y), BHM (4y), BBA LLB (5y), MCA (2y), M.Tech (2y).
-- Distinct From: IEMJEE (which is strictly for B.Tech engineering candidates).
-- Application Cost: Free online registration via exam.iem.edu.in.
-- Test Modes: Online computer-based test and authorised centre sessions.
-
-## Course-Wise Paper Pattern & Syllabus
-
-Because IEMCET spans diverse academic disciplines, the examination paper is tailored to the specific degree sought by the applicant:
-
-For BCA and BBA Aspirants: The paper consists of 100 objective questions testing General English (reading comprehension, vocabulary, grammar), Basic Mathematics (numerical aptitude, basic algebra, commercial arithmetic), Logical Reasoning, and General Awareness.
-
-For MCA Aspirants: The test focuses on Computer Fundamentals, C Programming concepts, Operating Systems, Computer Networks, Data Structures, and Higher Mathematics (Discrete Mathematics, Calculus, Probability), adhering closely to state JECA standards.
-
-For M.Tech Aspirants: Candidates are evaluated on core engineering branch fundamentals mirroring the Graduate Aptitude Test in Engineering (GATE) syllabus, alongside engineering mathematics and general aptitude.
+Choose the campus and course in the official exam portal. The available programme list depends on the institution and campus. The portal specifically mentions MBA at UEM Jaipur in its IEMCET list. Check IEM Kolkata’s separate MBA application information for the Kolkata route.
 
 
-## Eligibility Criteria for IEMCET Programmes
+## How to prepare
 
-For 4-Year BCA: Candidates must have passed Class 12 with a minimum of 60% aggregate, with Mathematics, Business Mathematics, Computer Science, or Computer Application as a compulsory qualifying subject.
-
-For 4-Year BBA: Candidates require a minimum of 60% aggregate in Class 12 from any recognised stream (Science, Commerce, or Humanities). Up to a two-year study gap is officially permissible.
-
-For 2-Year MCA: A recognised Bachelor's degree (BCA, B.Sc Computer Science, or any graduate degree with Mathematics at Class 12 or graduation level) with at least 60% marks throughout.
-
-For 2-Year M.Tech: A B.Tech/B.E. degree in the relevant discipline (CSE, AIML, ECE) with at least 60% aggregate marks.
+The exam portal suggests general knowledge, aptitude and spoken English preparation for BCA and BBA, WB JECA sample papers for MCA and GATE sample papers for M.Tech. Check your programme’s current instructions for the paper structure, question count and marking.
 
 
-## Application and Admission Procedure
+## Eligibility and application
 
-Applicants register online via the central exam portal, select IEMCET as their examination category, pick their intended course, and schedule their preferred test date and slot.
+The displayed IEM BBA and BCA admissions row lists 60% in both Class 10 and Class 12. For BCA it also lists a qualifying Class 12 subject such as Mathematics, Business Mathematics, Computer Application or Computer Science. Check programme and campus requirements in the official portal before applying.
 
-Following the examination, shortlisted candidates are invited for counselling and document verification. For management and postgraduate courses (such as MBA and M.Tech), personal interview (PI) and group discussion (GD) components may be combined with the entrance score.
+
+## বাংলায় IEMCET ও IEMJEE
+
+IEMCET মূলত BCA, BBA, MCA ও M.Tech-এর মতো কোর্সের জন্য। B.Tech বা B.Tech ল্যাটারাল এন্ট্রির জন্য IEMJEE বেছে নিন। আবেদনের আগে পোর্টালে নিজের কোর্স ও ক্যাম্পাস মিলিয়ে নিন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
-- [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
 
-## Is IEMCET only for BCA and BBA courses?
+## Is IEMCET used for B.Tech?
 
-No. IEMCET covers BCA, BBA, BHM, BBA LLB, MCA, and M.Tech. IEMJEE is used separately for B.Tech engineering admissions.
+Choose IEMJEE for B.Tech and B.Tech lateral entry through the official exam portal.
 
-## Can arts or commerce students appear for IEMCET BBA?
+## Does IEMCET 2027 have one syllabus for every course?
 
-Yes. Students from any recognised stream (Arts, Science, Commerce) with at least 60% aggregate marks in Class 12 are eligible for the BBA entrance test.
-
-## Is Mathematics mandatory for IEMCET BCA?
-
-Yes. Candidates must have studied Mathematics, Business Mathematics, Computer Science, or Computer Application in Class 12 and scored at least 60% aggregate.
+The official exam portal gives different preparation guidance for BCA/BBA, MCA and M.Tech. Check the current instructions for your selected course.
 
 ---
 
@@ -45123,70 +45092,63 @@ The total 4-year academic package is ₹10,05,000 (with the base tuition schedul
 
 ---
 
-# IEM Fees Structure 2027: B.Tech, BCA, BBA, MCA & Hostel Charges
+# IEM Kolkata Fees: B.Tech Semester Schedule and 2027 Cost Checklist
 
 Canonical: https://www.akashtalks.in/iem/fees
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-18
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Detailed reference guide to fees across all academic programmes at the Institute of Engineering and Management (IEM Kolkata) and UEM. Review semester-wise fee breakdowns for B.Tech, BCA, BBA, MCA, and M.Tech, compare the published base fee against comprehensive quotes, and plan your complete educational budget.
+IEM currently displays ₹9.45 lakh in semester fees for its listed B.Tech rows. Ask for a written 2027 fee schedule for your branch and campus before budgeting or paying.
 
-## IEM Kolkata Fee Structure: Overview & Policy
+## IEM B.Tech semester fees
 
-Understanding the exact financial requirements for higher education prevents unexpected budgeting pressures during a student's degree. At IEM Kolkata and UEM, fee structures are designed on a per-semester installment basis.
-
-When researching fees, parents frequently notice two figures quoted for 4-year B.Tech engineering: ₹9,45,000 and ₹10,05,000. It is essential to understand both numbers. The official admissions schedule displays a baseline tuition schedule of ₹1,40,000 for the first semester, followed by ₹1,15,000 across the subsequent seven semesters, totaling ₹9,45,000. In practical admissions counselling, the comprehensive quote of ₹10,05,000 includes mandatory institutional add-ons such as student uniform (₹6,500), medical registration (₹1,000), laboratory consumables, internal assessment fees, and university developmental fees.
-
-- B.Tech Displayed Base Schedule: ₹1,40,000 (1st sem) + ₹1,15,000 (2nd–8th sem) = ₹9,45,000 total.
-- B.Tech Comprehensive Quote: ₹10,05,000 (all academic add-ons, uniforms, and administrative fees included).
-- Hostel & Mess Charges: ₹40,000 to ₹55,000 per semester (billed separately).
-- Uniform & Medical Charges: ₹6,500 for student uniform package + ₹1,000 for medical welfare.
-
-## Complete Fee Table Across All Programmes (Kolkata Campuses)
-
-The following table details the published fee schedule across all undergraduate and postgraduate programmes offered across the Kolkata campuses:
-
-- B.Tech (All Engineering Branches, 4 Years): 1st Sem ₹1,40,000 | Semesters 2–8: ₹1,15,000 each | Total: ₹9,45,000 (or ₹10,05,000 comprehensive quote).
-- BCA (Bachelor of Computer Applications, 4 Years): 1st Sem ₹70,000 | Semesters 2–8: ₹60,000 each | Total: ₹4,90,000.
-- BBA (Bachelor of Business Administration, 4 Years): 1st Sem ₹70,000 | Semesters 2–8: ₹60,000 each | Total: ₹4,90,000.
-- BHM (Bachelor of Hotel Management, 4 Years): 1st Sem ₹60,000 | Semesters 2–8: ₹50,000 each | Total: ₹4,10,000.
-- BBA LLB (Integrated Law, 5 Years): 1st Sem ₹60,000 | Semesters 2–10: ₹50,000 each | Total: ₹5,10,000.
-- MCA (Master of Computer Applications, 2 Years): ₹75,000 per semester for 4 semesters | Total: ₹3,00,000.
-- M.Tech (CSE, AIML, ECE, 2 Years): 1st Sem ₹77,000 | Semesters 2–4: ₹75,000 each | Total: ₹3,02,000.
-- MBA / Global Management (2 Years): ₹1,75,000 per semester for 4 semesters | Total: ₹7,00,000.
-
-## Hostel, Accommodation & Living Expenses
-
-For outstation students from Bihar, Jharkhand, North East, and other regions, accommodation represents an important annual cost component. IEM and UEM provide separate hostel facilities for boys and girls in the vicinity of Salt Lake and New Town.
-
-Hostel charges generally range from ₹40,000 to ₹55,000 per semester, which includes furnished room accommodation (double/triple sharing), three meals daily plus evening snacks, Wi-Fi connectivity, and 24/7 security. Students residing in private paying guest (PG) accommodations in Sector V or New Town typically spend ₹7,000 to ₹12,000 monthly on rent and food.
+IEM’s official admissions table shows the same semester amounts for its listed B.Tech rows. This is a published figure checked on 24 November 2026. Confirm what applies to your offer.
 
 
-## Payment Methods and Education Loan Assistance
+| Period | Displayed semester fees |
+| --- | --- |
+| Semester 1 | ₹1,40,000 |
+| Each of semesters 2–8 | ₹1,15,000 |
+| Total across eight semesters | ₹9,45,000 |
 
-Fees are payable through online payment portals (Net Banking, UPI, Credit/Debit cards) or by Demand Draft drawn in favour of the designated university account.
+## Salt Lake and UEM Kolkata New Town
 
-Both IEM and UEM are recognized by major nationalised and private banks (SBI, HDFC, PNB, ICICI) for educational loans. Upon provisional admission, the college issues an official Bonafide Certificate and Fee Structure letter required by banks to process education loan disbursements smoothly under the central Vidya Lakshmi scheme or state student credit card programmes.
+UEM Kolkata’s separately labelled 2026 admission batch table shows ₹9.45 lakh for its listed B.Tech rows as historical context. Use the written schedule from the institution and campus on your 2027 offer.
+
+
+## Published fees for BBA, BCA, MCA and M.Tech
+
+IEM lists these as programme totals in its admissions table. Confirm the campus, programme length and additional charges for your own offer.
+
+
+| Programme | Displayed semester fee total |
+| --- | --- |
+| BBA or BCA | ₹4,90,000 |
+| MCA | ₹3,00,000 |
+| Listed M.Tech programmes | ₹3,02,000 |
+
+## Costs and payment terms to confirm
+
+Ask for the total payable, any uniform, medical, exam, hostel or mess charges, and the refund schedule. Verify whether a booking amount is credited against semester fees and confirm the payment recipient with the official admission office.
+
+
+## বাংলায় ফি
+
+IEM-এর প্রকাশিত সারণিতে তালিকাভুক্ত B.Tech শাখাগুলির আট সেমেস্টারের ফি ₹৯,৪৫,০০০। ২০২৭ সালের নিজের শাখা ও ক্যাম্পাসের মোট ফি, হস্টেল খরচ এবং টাকা ফেরতের নিয়ম লিখিতভাবে জেনে নিন।
 
 
 ## Official sources
 
-- [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
 - [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
 
-## Why is there a difference between Rs 9,45,000 and Rs 10,05,000?
+## What is the four-year B.Tech fee shown by IEM Kolkata?
 
-Rs 9,45,000 is the base tuition fee schedule (Rs 1.40L first sem + Rs 1.15L x 7 sem). The comprehensive academic package of Rs 10,05,000 includes additional university charges such as uniforms (Rs 6,500), medical welfare (Rs 1,000), laboratory consumables, exam fees, and developmental charges.
+The IEM admissions table shows ₹1.40 lakh in semester one and ₹1.15 lakh each in semesters two to eight, totalling ₹9.45 lakh in listed semester fees. Confirm the full amount for your offer.
 
-## Can I pay IEM fees in installments?
+## Does this confirm UEM New Town fees for 2027?
 
-Yes. Fees are collected on a semester-by-semester installment basis at the beginning of each academic term.
-
-## Are education loans available for IEM Kolkata?
-
-Yes. Major public and private banks grant education loans for IEM. The institution provides official bonafide documents and fee estimates for loan sanction.
+UEM Kolkata’s matching figure appears in its 2026 admission batch table. Ask for the current written 2027 schedule for your branch and campus.
 
 ---
 
