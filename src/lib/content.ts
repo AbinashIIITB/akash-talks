@@ -11,7 +11,11 @@ export const findArticle = (path: string) => articles.find((item) => item.path =
 export const sourceFor = (key: string) => sources[key as keyof typeof sources];
 export const readingMinutes = (item: Article) => Math.max(1, Math.ceil(JSON.stringify(item.sections).split(/\s+/).length / 200));
 export const jsonLdText = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
-export const sectionId = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+export const sectionId = (heading: string) => heading
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
 
 export function contentMetadata(path: string, title: string, description: string, article?: Article): Metadata {
     const canonical = `${SITE_URL}${path}`;
@@ -28,10 +32,14 @@ export function contentMetadata(path: string, title: string, description: string
 
 export function articleSchema(item: Article) {
     const url = `${SITE_URL}${item.path}`;
+    const languages = item.sections.some(({ heading, paragraphs }) =>
+        /\p{Script=Bengali}/u.test(heading) || paragraphs.some((text) => /\p{Script=Bengali}/u.test(text))
+    ) ? ["en-IN", "bn-IN"] : "en-IN";
+    const isIemGuide = /^\/(iem|uem)(\/|$)/.test(item.path) || /\b(iem|uem|iemjee|iemcet)\b/i.test(item.title);
     return {
         "@context": "https://schema.org",
         "@graph": [
-            { "@type": item.path.startsWith("/blog/") ? "BlogPosting" : "Article", "@id": `${url}#article`, headline: item.title, description: item.description, url, mainEntityOfPage: { "@id": `${url}#webpage` }, inLanguage: "en-IN", datePublished: `${item.published}T00:00:00+05:30`, dateModified: `${item.updated}T00:00:00+05:30`, author: { "@type": "Organization", name: item.author, url: `${SITE_URL}/editorial-policy` }, publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } }, image: `${SITE_URL}/opengraph-image`, articleSection: item.category, citation: item.sources.map((key) => sourceFor(key).url), about: [{ "@type": "Thing", name: "IEM and UEM admissions" }] },
+            { "@type": item.path.startsWith("/blog/") ? "BlogPosting" : "Article", "@id": `${url}#article`, headline: item.title, description: item.description, url, mainEntityOfPage: { "@id": `${url}#webpage` }, inLanguage: languages, datePublished: `${item.published}T00:00:00+05:30`, dateModified: `${item.updated}T00:00:00+05:30`, author: { "@type": "Organization", name: item.author, url: `${SITE_URL}/editorial-policy` }, publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } }, image: `${SITE_URL}/opengraph-image`, articleSection: item.category, citation: item.sources.map((key) => sourceFor(key).url), ...(isIemGuide ? { about: [{ "@type": "Thing", name: "IEM and UEM admissions" }] } : {}) },
             { "@type": "WebPage", "@id": `${url}#webpage`, name: item.title, url, description: item.description, isPartOf: { "@id": `${SITE_URL}/#website` }, lastReviewed: item.updated },
             { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: item.category === "Blog" ? "Blog" : "Guides", item: `${SITE_URL}${item.category === "Blog" ? "/blog" : "/guides"}` }, { "@type": "ListItem", position: 3, name: item.title, item: url }] },
         ],

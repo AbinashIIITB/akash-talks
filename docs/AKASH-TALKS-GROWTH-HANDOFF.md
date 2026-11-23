@@ -168,6 +168,8 @@ Run a monthly repeatable panel in fresh, web-enabled sessions where available. R
 
 Check the About, Contact, editorial policy and guide bylines for consistent name, service and location. Keep official registration distinct from independent counselling. Compare visible claims to structured data. Use cited first-party facts, accessible HTML and stable canonical pages. Log citation share as cited responses / completed prompts for each engine and language. No baseline AI answer or citation rate has been verified yet.
 
+**Crawler and citation checks, 24 Nov.** Live `/robots.txt` returned 200 and allowed public URLs under the wildcard rule, blocked `/api/` and `/admin/`, and pointed to the canonical sitemap. The wildcard rule permits discovery, and this inspection does not verify access through the CDN for any individual crawler. Both optional reading files returned 200. The full library used one stale global review date despite carrying individual dates. The release now points readers to per-guide dates and live canonical pages, marks articles that contain Bengali paragraphs as English and Bengali in structured data, and provides nonempty contents anchors for Bengali headings. Unrelated guides no longer get the IEM and UEM admissions topic by default. Google’s documentation says it does not use the optional reading files for Search or its AI features. Measure citations as described above rather than treating a crawler rule, file or schema update as a visibility result. [Google AI visibility guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+
 ## 6. Codebase and access map
 
 | Work area | Read first | Verify through |
