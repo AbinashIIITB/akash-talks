@@ -30,10 +30,12 @@ const relatedPaths = new Set(articles
   .map(({ path }) => path));
 const isIemPath = (path) => typeof path === "string"
   && (/^\/(?:iem|uem)(?:\/|$)/.test(path) || relatedPaths.has(path));
+const namesIemOrUem = (value) => typeof value === "string"
+  && /\b(?:(?:iem|uem)(?:jee|cet)?|(?:institute|university) of engineering (?:and|&) management)\b|আইইএম|ইউইএম/i.test(value);
 const isOrganic = (row) => row.medium?.trim().toLowerCase() === "organic";
 const isReferral = (row) => row.medium?.trim().toLowerCase() === "referral";
 const pageSize = 500;
-const columns = "source,status,source_page,landing:utm->>landing_page,guide:utm->>guide_path,medium:utm->>utm_medium,referrer:utm->>referrer_host";
+const columns = "source,status,source_page,interested_college,landing:utm->>landing_page,guide:utm->>guide_path,medium:utm->>utm_medium,referrer:utm->>referrer_host";
 
 async function readPeriod(first, last) {
   const rows = [];
@@ -64,6 +66,7 @@ function summarize(rows) {
   const sheet = rows.filter(({ source }) => source === "sheet" || source === "import");
   const iem = website.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
   const iemSheet = sheet.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
+  const namedInterest = rows.filter((row) => namesIemOrUem(row.interested_college));
   const statusCounts = {};
   for (const state of ["New", "Contacted", "Interested", "Admitted", "Closed"]) {
     statusCounts[state] = iem.filter(({ status }) => status === state).length;
@@ -77,6 +80,9 @@ function summarize(rows) {
     websiteRowsWithGuide: website.filter((row) => !!row.guide).length,
     websiteRowsWithMedium: website.filter((row) => !!row.medium).length,
     websiteRowsWithReferrer: website.filter((row) => !!row.referrer).length,
+    rowsNamingIemOrUemInCollegeField: namedInterest.length,
+    websiteRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === 'website').length,
+    sheetOrImportRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === 'sheet' || row.source === 'import').length,
     sheetOrImportRowsWithGuide: sheet.filter((row) => !!row.guide).length,
     iemOrUemSheetOrImportRows: iemSheet.length,
     iemOrUemSheetOrImportExplicitOrganicRows: iemSheet.filter(isOrganic).length,
