@@ -2,6 +2,14 @@ import { writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:3189";
 const site = "https://www.akashtalks.in";
+const focused = process.argv.includes("--iem");
+const priorityPaths = [
+ "/iem", "/uem", "/iem/salt-lake", "/uem/kolkata", "/iem/fees", "/iem/direct-admission",
+ "/iem/exams/iemjee", "/iem/exams/iemjee/eligibility", "/iem/exams/iemjee/centres",
+ "/iem/exams/iemcet", "/guides/iem-exam-dates", "/guides/iem-exam-apply",
+ "/guides/iem-exam-admit-card", "/guides/iem-exam-result",
+ "/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide",
+];
 const report = { origin, checkedAt: new Date().toISOString(), pages: [], checks: [] };
 const get = (path, options = {}) => fetch(`${origin}${path}`, { redirect: "manual", signal: AbortSignal.timeout(20000), ...options });
 const locs = (xml) => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
@@ -12,6 +20,9 @@ const inventories = locs(await index.text()); assert(inventories.length >= 3);
 let urls = [];
 for (const sitemap of inventories) { const r = await get(new URL(sitemap).pathname); assert.equal(r.status, 200, sitemap); const text = await r.text(); assert.match(text, /<urlset/); urls.push(...locs(text)); }
 assert.equal(new Set(urls).size, urls.length);
+for (const path of priorityPaths) assert(urls.includes(site + path), `Missing priority guide in sitemap: ${path}`);
+assert(!urls.includes(site + "/iem/new-town"), "Legacy New Town URL must redirect and stay out of the sitemap");
+if (focused) urls = priorityPaths.map(path => site + path);
 const titles = new Set();
 let cursor = 0;
 async function worker() {
@@ -33,13 +44,37 @@ await Promise.all(Array.from({ length: 4 }, worker));
 report.checks.push(`Crawled ${urls.length} sitemap URLs: 200, one h1, matching canonical, unique title, parseable JSON-LD, indexable.`);
 for (const path of ['/llms.txt', '/llms-full.txt']) { const r = await get(path); assert.equal(r.status, 200); assert((await r.text()).includes('Akash Talks')); }
 const contextualContact = await get('/contact?guide=%2Fuem%2Fkolkata'); assert.equal(contextualContact.status, 200); assert((await contextualContact.text()).includes('Your enquiry:'));
+const redirects = [
+ ['/iem/new-town', '/uem/kolkata'],
+ ['/iem/exams/iemjee-2027/dates', '/guides/iem-exam-dates'],
+ ['/iem/exams/iemjee-2027/eligibility', '/iem/exams/iemjee/eligibility'],
+ ['/exams/iemjee', '/iem/exams/iemjee'],
+];
+for (const [old, target] of redirects) {
+ const r = await get(old + '?utm_source=qa_navigation');
+ assert.equal(r.status, 308, old);
+ const dest = new URL(r.headers.get('location'), origin);
+ assert.equal(dest.pathname, target, old);
+ assert.equal(dest.searchParams.get('utm_source'), 'qa_navigation', old);
+}
+report.checks.push('Priority pages are in the sitemap, the selected guide is shown on the contact form, and four legacy redirects preserve attribution.');
+
+if (focused) {
+ const eligibility = await (await get('/iem/exams/iemjee/eligibility')).text();
+ const anchor = eligibility.match(/id="([^"]*[\u0980-\u09ff][^"]*)"/)?.[1];
+ assert(anchor && eligibility.includes(`href="#${anchor}"`), "Missing Bengali section link or target");
+ assert(eligibility.includes('"inLanguage":["en-IN","bn-IN"]'), "Missing bilingual guide metadata");
+ assert(eligibility.includes("gtag('config', 'G-QJ1M0Z9R9W')"), "Akash Talks GA4 web stream is not configured in rendered HTML");
+ report.checks.push('IEMJEE eligibility includes Bengali section navigation, bilingual metadata and the expected GA4 configuration.');
+ console.log(report.checks.join('\n'));
+ process.exit(0);
+}
 const robots = await (await get('/robots.txt')).text(); assert(!robots.includes('Disallow: /_next/')); assert(robots.includes(`${site}/sitemap.xml`));
 const feed = await get('/feed.xml'); assert.equal(feed.status, 200); assert.match(feed.headers.get('content-type'), /rss\+xml/); assert.equal([...(await feed.text()).matchAll(/<item>/g)].length, 10);
 for (const path of ['/iem/not-a-guide', '/iem/from/patna/salt-lake/btech/cse/fees', '/guides/nonexistent', '/blog/nonexistent', '/sitemaps/nonexistent.xml']) { const r = await get(path); assert.equal(r.status, 404, path); if (!path.endsWith('.xml')) assert.match(await r.text(), /name="robots" content="noindex"/); }
-for (const [old, target] of [['/iem/new-town','/uem/kolkata'], ['/iem/exams/iemjee-2027/dates','/guides/iem-exam-dates'], ['/exams/iemjee','/iem/exams/iemjee'], ['/iem/salt-lake','/colleges/institute-of-engineering-management-kolkata']]) { const r = await get(old); assert.equal(r.status, 308, old); assert.equal(new URL(r.headers.get('location'), origin).pathname, target); }
 const unauthorized = await get('/api/indexnow', { method: 'POST' }); assert.equal(unauthorized.status, 401);
 const image = await get('/opengraph-image'); assert.equal(image.status, 200); assert.match(image.headers.get('content-type'), /image\/png/); const png = Buffer.from(await image.arrayBuffer()); assert.equal(png.readUInt32BE(16), 1200); assert.equal(png.readUInt32BE(20), 630);
-report.checks.push('Robots asset access, RSS, unknown-route 404/noindex, four legacy redirects, unauthorized IndexNow and 1200×630 social image passed.');
+report.checks.push('Robots asset access, RSS, unknown-route 404/noindex, unauthorized IndexNow and 1200×630 social image passed.');
 report.pages.sort((a,b)=>a.path.localeCompare(b.path));
 writeFileSync('output/local-verification.json', `${JSON.stringify(report,null,2)}\n`);
 console.log(report.checks.join('\n'));
