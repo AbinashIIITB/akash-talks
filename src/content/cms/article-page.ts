@@ -26,7 +26,7 @@ const ROWS: readonly LabelRow[] = [
   ['hubIem', '{hub} name on the /iem page', 'IEM'],
   ['hubUem', '{hub} name on the /uem page', 'UEM'],
   ['sourcesHeading', 'Sources heading', 'Official sources and verification'],
-  ['sourcesIntro', 'Sources intro', 'Sources checked on 26 October 2026. A source’s date, programme and campus limit which claims it supports. Official pages may change after review.'],
+  ['sourcesIntro', 'Sources intro', 'Check each source for the intake, programme and campus it covers. Official notices may change after review.'],
   ['discrepancy', 'Discrepancy text', 'Found a discrepancy?'],
   ['discrepancyLink', 'Discrepancy link text', 'Send the page and the official notice for correction.'],
   ['discrepancyLinkHref', 'Discrepancy link', '/contact', 'url'],
@@ -52,7 +52,7 @@ export const definition: ContentDefinition<ArticlePageContent> = {
       id: 'labels',
       title: 'Texts shared by every article',
       description:
-        'Leave "Reviewed date text" as is to keep the same date on every page, or clear it to show each article\'s own updated date. Article titles, body, sources and FAQs are edited under Articles.',
+        'Each article shows its updated date. The shared review date is used when an article has no updated date. Edit titles, sources and FAQs under Articles.',
       fields: labelFields(ROWS),
     },
   ],

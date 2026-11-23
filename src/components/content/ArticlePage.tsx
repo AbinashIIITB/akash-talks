@@ -42,9 +42,9 @@ export function ArticlePage({
     const isHub = item.path === "/iem" || item.path === "/uem";
     const related: ArticleCard[] = relatedProp ?? item.related.map(findArticle).filter((value): value is Article => Boolean(value));
     const topics = topicsProp ?? articles.filter((a) => a.path.startsWith(`${item.path}/`) && a.category !== "Blog");
-    const reviewedDate = L.reviewedDate.trim() ? L.reviewedDate : formatReviewed(item.updated, L.monthNames);
+    const reviewedDate = item.updated ? formatReviewed(item.updated, L.monthNames) : L.reviewedDate;
     const ctx = getGuideContext(item);
-    const displayFaqs = item.faqs && item.faqs.length > 0 ? item.faqs : ctx.faqs;
+    const displayFaqs = ctx.faqs;
 
     const faqSchema = displayFaqs.length > 0 ? {
         "@context": "https://schema.org",
@@ -68,7 +68,7 @@ export function ArticlePage({
                 <nav aria-label={L.breadcrumbAria} className="reading-breadcrumb"><Link href="/">{L.breadcrumbHome}</Link><span>/</span><Link href={item.category === "Blog" ? "/blog" : "/guides"}>{item.category === "Blog" ? L.breadcrumbBlog : L.breadcrumbGuides}</Link><span>/</span><span aria-current="page">{item.title}</span></nav>
                 <header className={isHub ? "reading-hero reading-hub-hero" : "reading-hero"}>
                     <div>
-                        {!isHub && (
+                        {!isHub && ctx.relevant && (
                             <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
                                 <span className="inline-flex items-center gap-1.5 rounded-full bg-adm-royal/10 px-3 py-1 font-semibold text-adm-royal border border-adm-royal/20">
                                     <GraduationCap className="h-3.5 w-3.5" /> {ctx.examBadge}
@@ -98,7 +98,7 @@ export function ArticlePage({
                         <Link href={L.budgetLinkHref} className="reading-tool-link">{`${L.budgetLink} `}<ArrowUpRight size={17} aria-hidden="true" /></Link>
                     </aside>
                     <article className="reading-article">
-                        {!isHub && (
+                        {!isHub && ctx.relevant && (
                             <div className="mb-8 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-blue-50/40 p-5 shadow-xs">
                                 <div className="flex items-center gap-2 font-semibold text-adm-navy text-sm">
                                     <Sparkles className="h-4 w-4 text-adm-royal" />
@@ -108,7 +108,7 @@ export function ArticlePage({
                                 <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-sky-100/80 pt-3 text-xs text-slate-500">
                                     <span>✓ <strong>Target Intake:</strong> 2027 Admissions Session</span>
                                     <Link href="/iem/direct-admission" className="font-semibold text-adm-royal hover:underline inline-flex items-center gap-1">
-                                        Check Direct Admission Seats <ArrowUpRight size={13} />
+                                        Understand IEM admission routes <ArrowUpRight size={13} />
                                     </Link>
                                 </div>
                             </div>
@@ -130,15 +130,15 @@ export function ArticlePage({
                     </article>
                 </div>
 
-                {!isHub && (
+                {!isHub && ctx.relevant && (
                     <section className="my-12 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:p-8">
                         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
                             <div>
                                 <h2 className="!mb-1 font-adm-display text-xl font-bold text-adm-navy md:text-2xl">
-                                    IEM & UEM 2027 Essential Portals
+                                    IEM and UEM admission guides
                                 </h2>
                                 <p className="text-xs text-slate-500">
-                                    Official fee schedules, direct admission rules, and campus comparisons for applicants.
+                                    Compare campuses, published fees and application routes.
                                 </p>
                             </div>
                             <Link href="/iem" className="text-xs font-bold text-adm-royal hover:underline inline-flex items-center gap-1">
@@ -182,7 +182,7 @@ export function ArticlePage({
                                     IEM & UEM Fees 2027
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500 leading-normal">
-                                    Full 4-year tuition packages and Gurukul hostel cost breakdown.
+                                    Published tuition and costs to confirm before paying.
                                 </p>
                             </Link>
 
@@ -195,7 +195,7 @@ export function ArticlePage({
                                     Direct Admission 2027
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500 leading-normal">
-                                    Management quota eligibility, seat availability, and application timeline.
+                                    Published B.Tech routes and what to verify with IEM.
                                 </p>
                             </Link>
                         </div>
