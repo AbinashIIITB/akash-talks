@@ -11,6 +11,7 @@
  */
 
 const STORAGE_KEY = "akashtalks_utm";
+let sessionAttribution: UtmParams | undefined;
 
 export type UtmParams = {
     gclid?: string;
@@ -35,11 +36,18 @@ const UTM_KEYS: (keyof UtmParams)[] = [
 /** Capture UTM parameters from the current URL. Call once per page load. */
 export function captureUtm(): UtmParams {
     if (typeof window === "undefined") return {};
+    if (sessionAttribution) return sessionAttribution;
 
     // Return stored values if already captured this session
     try {
         const stored = sessionStorage.getItem(STORAGE_KEY);
-        if (stored) return JSON.parse(stored) as UtmParams;
+        if (stored) {
+            const parsed: unknown = JSON.parse(stored);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+                sessionAttribution = parsed as UtmParams;
+                return sessionAttribution;
+            }
+        }
     } catch {
         // sessionStorage blocked or corrupted — continue
     }
@@ -59,6 +67,7 @@ export function captureUtm(): UtmParams {
         const referrer = new URL(document.referrer);
         if (referrer.hostname !== url.hostname) params.referrer_host = referrer.hostname;
     }
+    sessionAttribution = params;
     try {
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(params));
     } catch {
@@ -68,15 +77,9 @@ export function captureUtm(): UtmParams {
     return params;
 }
 
-/** Retrieve any stored UTM parameters from this session. */
+/** Return first touch, capturing the current page if analytics has not run yet. */
 export function getStoredUtm(): UtmParams {
-    if (typeof window === "undefined") return {};
-    try {
-        const stored = sessionStorage.getItem(STORAGE_KEY);
-        return stored ? (JSON.parse(stored) as UtmParams) : {};
-    } catch {
-        return {};
-    }
+    return captureUtm();
 }
 
 /** Check if the current session came from a Google Ads click. */

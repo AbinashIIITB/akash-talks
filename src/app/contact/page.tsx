@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { findArticle } from "@/lib/content";
+import { loadArticle } from "@/lib/cms/record-server";
 import ContactPageClient from "./ContactPageClient";
 import { sitePageByPath, sitePageMetadata } from "@/lib/seo";
 import { companyInfo } from "@/lib/data";
@@ -16,8 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ guide?: string }> }) {
     const { guide } = await searchParams;
-    const item = typeof guide === "string" ? findArticle(guide) : undefined;
-    const docs = await getContents(["contact", "site"]);
+    const guidePath = typeof guide === "string" && /^\/(?:iem|uem|guides|blog)(?:\/[a-z0-9-]+)*$/.test(guide)
+        ? guide : undefined;
+    const [item, docs] = await Promise.all([
+        guidePath ? loadArticle(guidePath) : null,
+        getContents(["contact", "site"]),
+    ]);
     // Company info: lane P1's `site.company` when present, otherwise today's data.ts values.
     const siteCompany = (docs.site as { company?: Partial<typeof companyInfo> } | undefined)?.company;
     const company = { ...companyInfo, ...(siteCompany ?? {}) };

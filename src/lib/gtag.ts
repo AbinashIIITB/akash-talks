@@ -19,6 +19,7 @@ export type LeadEvent = {
     redirectUrl?: string;
     campaign?: string;
     adGroup?: string;
+    guidePath?: string;
 };
 
 declare global {
@@ -93,6 +94,7 @@ export function trackConversion(context?: LeadEvent | string) {
         traffic_source: utm.utm_source || undefined,
         traffic_medium: utm.utm_medium || undefined,
         landing_page: utm.landing_page || undefined,
+        guide_path: event.guidePath || undefined,
     };
 
     gtag("event", "generate_lead", leadPayload);

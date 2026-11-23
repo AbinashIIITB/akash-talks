@@ -79,7 +79,7 @@ export function FloatingContact() {
                     exit={{ scale: 0 }}
                     whileHover={{ scale: 1.08, transition: { duration: 0.2 } }}
                     whileTap={{ scale: 0.95 }}
-                    onClick={openDialog}
+                    onClick={() => openDialog()}
                     className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#f6c804] text-black shadow-lg"
                     {...(floating.ariaLabel ? { "aria-label": floating.ariaLabel } : {})}
                 >

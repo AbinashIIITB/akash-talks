@@ -1,5 +1,5 @@
 /** First-touch acquisition data and the page where a lead actually submitted. */
-export const ATTRIBUTION_KEYS = [
+const ACQUISITION_KEYS = [
   'gclid',
   'fbclid',
   'utm_source',
@@ -11,7 +11,7 @@ export const ATTRIBUTION_KEYS = [
   'referrer_host',
 ] as const;
 
-export type LeadAttribution = Partial<Record<(typeof ATTRIBUTION_KEYS)[number], string>>;
+export type LeadAttribution = Partial<Record<(typeof ACQUISITION_KEYS)[number] | 'guide_path', string>>;
 
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value)
@@ -35,6 +35,12 @@ function cleanPath(value: unknown): string {
   }
 }
 
+function cleanGuidePath(value: unknown): string {
+  const raw = cleanValue(value);
+  if (!/^\/(?:iem|uem|guides|blog)(?:\/[a-z0-9-]+)*$/.test(raw)) return '';
+  return raw;
+}
+
 /** Page where the person submitted; intentionally separate from first-touch landing_page. */
 export function extractLeadSourcePage(request?: Request, body?: unknown): string {
   const explicit = cleanPath(record(body).sourcePage);
@@ -53,7 +59,7 @@ export function extractLeadAttribution(request?: Request, body?: unknown): LeadA
   const nested = record(payload.utm);
   const output: LeadAttribution = {};
 
-  for (const key of ATTRIBUTION_KEYS) {
+  for (const key of ACQUISITION_KEYS) {
     const value = key === 'landing_page' ? cleanPath(nested[key]) : cleanValue(nested[key]);
     if (value) output[key] = value;
   }
@@ -67,14 +73,14 @@ export function extractLeadAttribution(request?: Request, body?: unknown): LeadA
   }
 
   if (referrer) {
-    for (const key of ATTRIBUTION_KEYS) {
+    for (const key of ACQUISITION_KEYS) {
       if (key === 'landing_page' || key === 'referrer_host' || output[key]) continue;
       const value = cleanValue(referrer.searchParams.get(key));
       if (value) output[key] = value;
     }
   }
 
-  const legacy: Record<(typeof ATTRIBUTION_KEYS)[number], unknown> = {
+  const legacy: Record<(typeof ACQUISITION_KEYS)[number], unknown> = {
     gclid: payload.gclid,
     fbclid: payload.fbclid,
     utm_source: payload.source,
@@ -85,7 +91,7 @@ export function extractLeadAttribution(request?: Request, body?: unknown): LeadA
     landing_page: payload.landingPage,
     referrer_host: payload.referrerHost,
   };
-  for (const key of ATTRIBUTION_KEYS) {
+  for (const key of ACQUISITION_KEYS) {
     if (output[key]) continue;
     const value = key === 'landing_page' ? cleanPath(legacy[key]) : cleanValue(legacy[key]);
     if (value) output[key] = value;
@@ -101,6 +107,8 @@ export function extractLeadAttribution(request?: Request, body?: unknown): LeadA
       // Do not infer an external referrer when the request origin is unavailable.
     }
   }
+  const guidePath = cleanGuidePath(payload.guidePath);
+  if (guidePath) output.guide_path = guidePath;
   return output;
 }
 
@@ -110,7 +118,9 @@ export function formatLeadAttribution(utm?: LeadAttribution, sourcePage?: string
   if (sourcePage) lines.push(`Submission page: ${sourcePage.slice(0, 300)}`);
   const firstTouch = cleanPath(utm?.landing_page);
   if (firstTouch) lines.push(`First-touch landing page: ${firstTouch}`);
-  const campaignFields = ATTRIBUTION_KEYS
+  const guide = cleanGuidePath(utm?.guide_path);
+  if (guide) lines.push(`Counselling guide: ${guide}`);
+  const campaignFields = ACQUISITION_KEYS
     .filter((key) => key !== 'landing_page' && key !== 'referrer_host' && utm?.[key])
     .map((key) => `${key}=${utm?.[key]}`);
   if (utm?.referrer_host) campaignFields.push(`referrer_host=${utm.referrer_host}`);

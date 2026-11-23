@@ -59,7 +59,7 @@ export function GuideAdmissionsCard({ guidePath, isIemjee, isIemcet }: Props) {
         <div className="mt-6 flex flex-wrap items-center gap-3 pt-2">
           <button
             type="button"
-            onClick={openDialog}
+            onClick={() => openDialog(guidePath)}
             data-counselling-context={guidePath}
             className="inline-flex items-center gap-2 rounded-xl bg-adm-gold px-5 py-3 text-sm font-bold text-adm-navy shadow-md transition hover:bg-amber-400 active:scale-95"
           >

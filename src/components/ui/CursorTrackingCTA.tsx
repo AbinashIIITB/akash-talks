@@ -132,7 +132,7 @@ export function CursorTrackingCTA({ content = ctaBannerDefaults }: { content?: C
                     >
                         <Button
                             size="lg"
-                            onClick={openDialog}
+                            onClick={() => openDialog()}
                             className="group h-12 md:h-14 px-8 md:px-10 text-base md:text-lg font-semibold bg-[#f6c804] text-black hover:bg-[#e5b703] rounded-full transition-all duration-300 shadow-lg shadow-[#f6c804]/25 hover:shadow-[#f6c804]/40 hover:scale-105"
                         >
                             {c.primaryLabel}

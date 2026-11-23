@@ -47,6 +47,8 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
             email: formData.get('email'),
             message: `${String(formData.get('message') || '')}${guidePath ? `\nGuide: ${guidePath}` : ''}`,
             interestedCollege: guideTitle || '',
+            guidePath,
+            sourcePage: window.location.pathname,
             utm,
         };
 
@@ -69,6 +71,7 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                 email: String(data.email || ""),
                 phone: String(data.phone || ""),
                 campaign: utm.utm_campaign,
+                guidePath,
             });
             setSubmitStatus('success');
             (e.target as HTMLFormElement).reset();
@@ -93,7 +96,7 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                         </p>
                     </div>
                     <Button
-                        onClick={openDialog}
+                        onClick={() => openDialog(guidePath)}
                         className="mt-4 bg-[#f6c804] hover:bg-[#e5b703] text-black font-bold px-8 py-3 rounded-full"
                         size="lg"
                     >

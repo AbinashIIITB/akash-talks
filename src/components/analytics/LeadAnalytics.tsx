@@ -24,12 +24,12 @@ export function LeadAnalytics() {
         const started = new WeakSet<HTMLFormElement>();
 
         const onClick = (event: MouseEvent) => {
-            const anchor = (event.target as Element | null)?.closest?.("a");
-            if (!anchor) return;
-            const href = anchor.getAttribute("href") || "";
+            const linkOrButton = (event.target as Element | null)?.closest?.("a, button[data-counselling-context]");
+            if (!linkOrButton) return;
+            const href = linkOrButton.getAttribute("href") || "";
             const channel = channelFor(href);
             if (channel) trackContactClick(channel, href);
-            const guide = anchor.getAttribute("data-counselling-context");
+            const guide = linkOrButton.getAttribute("data-counselling-context");
             if (guide) trackCounsellingClick(guide);
         };
 
