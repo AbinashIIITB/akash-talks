@@ -393,6 +393,10 @@
         {
           "question": "Do IEM Salt Lake and UEM New Town use the same campus?",
           "answer": "The official portal lists separate locations. Confirm your teaching campus and degree-awarding institution before accepting an offer."
+        },
+        {
+          "question": "Is IEM New Town the same as UEM Kolkata?",
+          "answer": "The official exam portal uses IEM New Town for the programme listing and UEM Building for the New Town address. Use the written offer to confirm the teaching campus and degree-awarding institution."
         }
       ],
       "related": [
@@ -59750,7 +59754,7 @@
         "/iem/management-quota",
         "/iem/fees",
         "/iem/salt-lake",
-        "/iem/new-town",
+        "/uem/kolkata",
         "/guides/admission-documents"
       ]
     },
@@ -59830,7 +59834,7 @@
         "/iem/direct-admission",
         "/iem/fees",
         "/iem/salt-lake",
-        "/iem/new-town",
+        "/uem/kolkata",
         "/guides/kolkata-course-fees"
       ]
     },
@@ -59934,84 +59938,6 @@
         "/iem/salt-lake",
         "/uem/kolkata",
         "/iem/exams/iemjee/eligibility",
-        "/iem/direct-admission"
-      ]
-    },
-    {
-      "path": "/iem/new-town",
-      "title": "IEM New Town Campus (UEM Kolkata): Courses, Cutoff & Placements",
-      "description": "Complete guide to the IEM New Town campus (UEM Kolkata, Action Area III). Explore emerging B.Tech branches (AI, IoT, Cyber Security), fees and admissions.",
-      "category": "Campuses",
-      "published": "2026-10-26",
-      "updated": "2026-11-18",
-      "author": "Akash Talks Editorial Team",
-      "summary": "Comprehensive guide to the modern IEM New Town campus operating as University of Engineering & Management (UEM Kolkata). Explore its advanced computing specialisations in AI, Data Science, and Cyber Security, state-of-the-art campus infrastructure, fees, and admission criteria.",
-      "sections": [
-        {
-          "heading": "IEM New Town (UEM Kolkata): Modern Academic Hub",
-          "paragraphs": [
-            "The New Town campus, located at Plot III-B/5 in Action Area III, New Town, Kolkata, represents the expansive, contemporary wing of the IEM–UEM group. Operating formally as the University of Engineering & Management (UEM Kolkata), this multi-acre campus was purpose-built to deliver cutting-edge technical specialisations in futuristic fields of computing and management.",
-            "While the historic Salt Lake Gurukul campus houses classical engineering branches, the New Town campus is the home for advanced specialisations including Artificial Intelligence (AI), Machine Learning (AIML), Data Science, Internet of Things (IoT), Blockchain, Cyber Security, and Biotechnology."
-          ],
-          "bullets": [
-            "Campus Location: Plot III-B/5, Main Arterial Road, Action Area III, New Town, Kolkata 700160.",
-            "Campus Infrastructure: Multi-storey academic towers, high-performance computing clusters, central digital library, auditoriums, and sports facilities.",
-            "Key Technical Offerings: B.Tech in AI, AIML, Data Science, IoT, Cyber Security, AI&DS, Biotechnology, BCA, and MCA.",
-            "Degree Status: Awarded under University of Engineering & Management (UEM Kolkata), established by state legislative act and UGC recognized."
-          ]
-        },
-        {
-          "heading": "Specialised B.Tech Programmes at New Town",
-          "paragraphs": [
-            "The New Town campus curriculum is developed in close partnership with international tech consortiums, providing dedicated laboratories in emerging domains:",
-            "B.Tech in Artificial Intelligence & Machine Learning (AIML): Comprehensive training in neural networks, deep learning, NLP, computer vision, and Python/R frameworks.",
-            "B.Tech in Cyber Security: Dedicated ethical hacking labs, network penetration testing, cryptography, and digital forensics.",
-            "B.Tech in Internet of Things (IoT): Embedded systems design, sensor networks, cloud computing integration, and smart device robotics.",
-            "B.Tech in Data Science: Big data engineering, predictive modeling, statistical learning, and database architecture."
-          ]
-        },
-        {
-          "heading": "Eligibility and Admission Guidelines",
-          "paragraphs": [
-            "Eligibility for the New Town campus specialisations requires candidates to have completed Class 10 and Class 12 with Physics and Mathematics as mandatory subjects:",
-            "For AI and AIML: Minimum 70% to 75% aggregate in Class 10 and 12, with at least 50% in PCM.",
-            "For Data Science, IoT, Cyber Security, and Biotechnology: Minimum 60% aggregate in Class 10 and 12, with at least 45% in PCM.",
-            "Admission is granted through merit in IEMJEE, WBJEE, or JEE Main, as well as institutional merit counseling rounds."
-          ]
-        },
-        {
-          "heading": "Campus Life, Hostels & Location Advantages",
-          "paragraphs": [
-            "Located in New Town Action Area III, the campus is surrounded by major technological and educational developments including the Silicon Valley Hub, HIDCO convention centres, and premier educational institutes. Modern on-campus and affiliated hostel facilities provide comfortable residential living with dining halls, Wi-Fi, and 24/7 medical access."
-          ]
-        }
-      ],
-      "sources": [
-        "exam",
-        "iem",
-        "btech",
-        "kolkata"
-      ],
-      "faqs": [
-        {
-          "question": "Is IEM New Town the same as UEM Kolkata?",
-          "answer": "Yes. The New Town campus operates under the University of Engineering & Management (UEM Kolkata) framework and delivers the group's emerging computing specialisations and professional programmes."
-        },
-        {
-          "question": "Which courses are taught at the New Town campus?",
-          "answer": "B.Tech in AI, AIML, Data Science, IoT, Cyber Security, Biotechnology, as well as BCA, BBA, MCA, and MBA programmes."
-        },
-        {
-          "question": "What is the fee for B.Tech AI/AIML at New Town?",
-          "answer": "The base tuition schedule is Rs 9,45,000 (Rs 1.40L first sem + Rs 1.15L x 7 sem), with the comprehensive academic package quoted at Rs 10,05,000 for the 4-year programme."
-        }
-      ],
-      "related": [
-        "/iem",
-        "/iem/salt-lake",
-        "/uem/kolkata",
-        "/iem/fees",
-        "/iem/exams/iemjee",
         "/iem/direct-admission"
       ]
     },
@@ -60617,7 +60543,7 @@
         "/iem/salt-lake",
         "/uem/kolkata/fees",
         "/uem/kolkata/eligibility",
-        "/iem/new-town"
+        "/uem/kolkata"
       ],
       "sources": [
         "exam",

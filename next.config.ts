@@ -47,6 +47,7 @@ const nextConfig: NextConfig = {
       },
       { source: '/iem-admission', destination: '/admissions', permanent: true },
       { source: '/guides/direct-admission', destination: '/iem/direct-admission', permanent: true },
+      { source: '/iem/new-town', destination: '/uem/kolkata', permanent: true },
       { source: '/iem/jaipur', destination: '/uem/jaipur', permanent: true },
       { source: '/iem/new-town/fees', destination: '/uem/kolkata/fees', permanent: true },
       { source: '/iem/jaipur/fees', destination: '/uem/jaipur/fees', permanent: true },

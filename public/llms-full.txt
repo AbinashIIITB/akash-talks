@@ -216,6 +216,10 @@ The IEM exam portal lists the UEM Building on Main Arterial Road in Action Area 
 
 The official portal lists separate locations. Confirm your teaching campus and degree-awarding institution before accepting an offer.
 
+## Is IEM New Town the same as UEM Kolkata?
+
+The official exam portal uses IEM New Town for the programme listing and UEM Building for the New Town address. Use the written offer to confirm the teaching campus and degree-awarding institution.
+
 ---
 
 # UEM Jaipur: courses, campus and admission checks
@@ -45118,75 +45122,6 @@ The IEM admissions table shows ₹1.40 lakh in semester one and ₹1.15 lakh eac
 ## Does this confirm UEM New Town fees for 2027?
 
 UEM Kolkata’s matching figure appears in its 2026 admission batch table. Ask for the current written 2027 schedule for your branch and campus.
-
----
-
-# IEM New Town Campus (UEM Kolkata): Courses, Cutoff & Placements
-
-Canonical: https://www.akashtalks.in/iem/new-town
-Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-18
-
-Comprehensive guide to the modern IEM New Town campus operating as University of Engineering & Management (UEM Kolkata). Explore its advanced computing specialisations in AI, Data Science, and Cyber Security, state-of-the-art campus infrastructure, fees, and admission criteria.
-
-## IEM New Town (UEM Kolkata): Modern Academic Hub
-
-The New Town campus, located at Plot III-B/5 in Action Area III, New Town, Kolkata, represents the expansive, contemporary wing of the IEM–UEM group. Operating formally as the University of Engineering & Management (UEM Kolkata), this multi-acre campus was purpose-built to deliver cutting-edge technical specialisations in futuristic fields of computing and management.
-
-While the historic Salt Lake Gurukul campus houses classical engineering branches, the New Town campus is the home for advanced specialisations including Artificial Intelligence (AI), Machine Learning (AIML), Data Science, Internet of Things (IoT), Blockchain, Cyber Security, and Biotechnology.
-
-- Campus Location: Plot III-B/5, Main Arterial Road, Action Area III, New Town, Kolkata 700160.
-- Campus Infrastructure: Multi-storey academic towers, high-performance computing clusters, central digital library, auditoriums, and sports facilities.
-- Key Technical Offerings: B.Tech in AI, AIML, Data Science, IoT, Cyber Security, AI&DS, Biotechnology, BCA, and MCA.
-- Degree Status: Awarded under University of Engineering & Management (UEM Kolkata), established by state legislative act and UGC recognized.
-
-## Specialised B.Tech Programmes at New Town
-
-The New Town campus curriculum is developed in close partnership with international tech consortiums, providing dedicated laboratories in emerging domains:
-
-B.Tech in Artificial Intelligence & Machine Learning (AIML): Comprehensive training in neural networks, deep learning, NLP, computer vision, and Python/R frameworks.
-
-B.Tech in Cyber Security: Dedicated ethical hacking labs, network penetration testing, cryptography, and digital forensics.
-
-B.Tech in Internet of Things (IoT): Embedded systems design, sensor networks, cloud computing integration, and smart device robotics.
-
-B.Tech in Data Science: Big data engineering, predictive modeling, statistical learning, and database architecture.
-
-
-## Eligibility and Admission Guidelines
-
-Eligibility for the New Town campus specialisations requires candidates to have completed Class 10 and Class 12 with Physics and Mathematics as mandatory subjects:
-
-For AI and AIML: Minimum 70% to 75% aggregate in Class 10 and 12, with at least 50% in PCM.
-
-For Data Science, IoT, Cyber Security, and Biotechnology: Minimum 60% aggregate in Class 10 and 12, with at least 45% in PCM.
-
-Admission is granted through merit in IEMJEE, WBJEE, or JEE Main, as well as institutional merit counseling rounds.
-
-
-## Campus Life, Hostels & Location Advantages
-
-Located in New Town Action Area III, the campus is surrounded by major technological and educational developments including the Silicon Valley Hub, HIDCO convention centres, and premier educational institutes. Modern on-campus and affiliated hostel facilities provide comfortable residential living with dining halls, Wi-Fi, and 24/7 medical access.
-
-
-## Official sources
-
-- [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
-- [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
-
-## Is IEM New Town the same as UEM Kolkata?
-
-Yes. The New Town campus operates under the University of Engineering & Management (UEM Kolkata) framework and delivers the group's emerging computing specialisations and professional programmes.
-
-## Which courses are taught at the New Town campus?
-
-B.Tech in AI, AIML, Data Science, IoT, Cyber Security, Biotechnology, as well as BCA, BBA, MCA, and MBA programmes.
-
-## What is the fee for B.Tech AI/AIML at New Town?
-
-The base tuition schedule is Rs 9,45,000 (Rs 1.40L first sem + Rs 1.15L x 7 sem), with the comprehensive academic package quoted at Rs 10,05,000 for the 4-year programme.
 
 ---
 
