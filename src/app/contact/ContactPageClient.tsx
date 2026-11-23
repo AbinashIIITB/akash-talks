@@ -47,10 +47,7 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
             email: formData.get('email'),
             message: `${String(formData.get('message') || '')}${guidePath ? `\nGuide: ${guidePath}` : ''}`,
             interestedCollege: guideTitle || '',
-            ...(utm.utm_campaign ? { campaign: utm.utm_campaign } : {}),
-            ...(utm.utm_source ? { source: utm.utm_source } : {}),
-            ...(utm.gclid ? { gclid: utm.gclid } : {}),
-            ...(utm.landing_page ? { landingPage: utm.landing_page } : {}),
+            utm,
         };
 
         try {

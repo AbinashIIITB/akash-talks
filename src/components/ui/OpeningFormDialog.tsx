@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { colleges as bundledColleges, medicalColleges as bundledMedicalColleges } from '@/lib/data';
 import { trackConversion } from '@/lib/gtag';
+import { getStoredUtm } from '@/lib/utm';
 import { validateIndianMobile } from '@/lib/validation';
 import { useSiteContent } from '@/components/cms/SiteContentProvider';
 import { fillTemplate, telHref, whatsappUrl } from '@/lib/cms/site-helpers';
@@ -107,6 +108,7 @@ export function OpeningFormDialog({
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                    utm: getStoredUtm(),
                     firstName,
                     lastName,
                     phone: phoneCheck.cleanPhone || formData.phone,

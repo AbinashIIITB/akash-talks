@@ -109,10 +109,7 @@ export function AdmissionsClient({ content = admissionsDefaults }: { content?: A
                 message,
                 leadType: 'Admissions Landing Page',
                 interestedCollege: formData.selectedCampus,
-                ...(utm.utm_campaign ? { campaign: utm.utm_campaign } : {}),
-                ...(utm.utm_source ? { source: utm.utm_source } : {}),
-                ...(utm.gclid ? { gclid: utm.gclid } : {}),
-                ...(utm.landing_page ? { landingPage: utm.landing_page } : {}),
+                utm,
             };
 
             const response = await fetch('/api/contact', {

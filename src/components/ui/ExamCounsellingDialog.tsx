@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Phone, User, Loader2, CheckCircle, BookOpen, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { trackConversion } from '@/lib/gtag';
+import { getStoredUtm } from '@/lib/utm';
 import { validateIndianMobile } from '@/lib/validation';
 import { useSiteContent } from '@/components/cms/SiteContentProvider';
 import { fillTemplate, whatsappUrl } from '@/lib/cms/site-helpers';
@@ -42,6 +43,7 @@ export function ExamCounsellingDialog({ isOpen, onClose, examName, examFullName 
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                    utm: getStoredUtm(),
                     firstName: formData.fullName,
                     phone: phoneCheck.cleanPhone || formData.phone,
                     leadType: 'Exam Counselling',

@@ -51,7 +51,8 @@ let warned = false;
 
 function utmFrom(url: URL | null, body: unknown): Record<string, string> {
   const out: Record<string, string> = {};
-  const fromBody = body && typeof body === 'object' ? (body as Record<string, unknown>).utm : null;
+  const payload = body && typeof body === 'object' ? body as Record<string, unknown> : {};
+  const fromBody = payload.utm;
   if (fromBody && typeof fromBody === 'object') {
     for (const [k, v] of Object.entries(fromBody as Record<string, unknown>)) {
       if (typeof v === 'string' && v) out[k.slice(0, 40)] = v.slice(0, 200);
@@ -61,6 +62,15 @@ function utmFrom(url: URL | null, body: unknown): Record<string, string> {
     for (const [k, v] of url.searchParams) {
       if ((k.startsWith('utm_') || k === 'gclid' || k === 'fbclid') && v && !(k in out)) out[k] = v.slice(0, 200);
     }
+  }
+  // Older tabs can still submit the pre-UTM-object form payload.
+  for (const [key, value] of Object.entries({
+    utm_campaign: payload.campaign,
+    utm_source: payload.source,
+    gclid: payload.gclid,
+    landing_page: payload.landingPage,
+  })) {
+    if (typeof value === 'string' && value && !(key in out)) out[key] = value.slice(0, 200);
   }
   return out;
 }

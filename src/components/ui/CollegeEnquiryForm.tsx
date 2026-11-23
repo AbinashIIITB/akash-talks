@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { trackConversion } from '@/lib/gtag';
+import { getStoredUtm } from '@/lib/utm';
 import { validateIndianMobile } from '@/lib/validation';
 import { useSiteContent } from '@/components/cms/SiteContentProvider';
 import { fillTemplate } from '@/lib/cms/site-helpers';
@@ -47,6 +48,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                    utm: getStoredUtm(),
                     firstName,
                     lastName,
                     phone: phoneCheck.cleanPhone || formData.phone,

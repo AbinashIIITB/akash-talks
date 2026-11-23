@@ -39,10 +39,7 @@ export function CounsellingDialog() {
                 body: JSON.stringify({
                     fullName: formData.fullName,
                     phone: phoneCheck.cleanPhone || formData.phone,
-                    ...(utm.utm_campaign ? { campaign: utm.utm_campaign } : {}),
-                    ...(utm.utm_source ? { source: utm.utm_source } : {}),
-                    ...(utm.gclid ? { gclid: utm.gclid } : {}),
-                    ...(utm.landing_page ? { landingPage: utm.landing_page } : {}),
+                    utm,
                 }),
             });
 

@@ -20,6 +20,7 @@ export type UtmParams = {
     utm_content?: string;
     utm_term?: string;
     landing_page?: string;
+    referrer_host?: string;
 };
 
 const UTM_KEYS: (keyof UtmParams)[] = [
@@ -45,23 +46,23 @@ export function captureUtm(): UtmParams {
 
     const url = new URL(window.location.href);
     const params: UtmParams = {};
-    let hasAny = false;
 
     for (const key of UTM_KEYS) {
         const value = url.searchParams.get(key);
         if (value) {
             params[key] = value;
-            hasAny = true;
         }
     }
 
-    if (hasAny) {
-        params.landing_page = window.location.pathname;
-        try {
-            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(params));
-        } catch {
-            // Storage full or blocked — values still available in-memory
-        }
+    params.landing_page = url.pathname;
+    if (document.referrer) {
+        const referrer = new URL(document.referrer);
+        if (referrer.hostname !== url.hostname) params.referrer_host = referrer.hostname;
+    }
+    try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(params));
+    } catch {
+        // Storage full or blocked — values still available in-memory
     }
 
     return params;
