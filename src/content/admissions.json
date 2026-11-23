@@ -109,6 +109,21 @@
       "title": "IIT Guwahati — GATE 2026 General Aptitude syllabus",
       "url": "https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/GA_2026_Syllabus.pdf",
       "scope": "General transferable aptitude topic reference, not an official detailed IEMCET BBA/BCA blueprint."
+    },
+    "iem-contact": {
+      "title": "IEM Group — official campus and admissions office addresses",
+      "url": "https://iem.edu.in/contact-us/",
+      "scope": "Gurukul engineering campus and Ashram admissions office are distinct locations."
+    },
+    "iem-courses": {
+      "title": "IEM Group — displayed programme eligibility and fees",
+      "url": "https://iem.edu.in/courses/",
+      "scope": "Branch-level Class 10/12 requirements and displayed semester fees; confirm the applicable 2027 batch and campus in writing."
+    },
+    "iemjee-2027": {
+      "title": "IEM Group — IEMJEE 2027 official notice",
+      "url": "https://iem.edu.in/iemjee-2027/",
+      "scope": "B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years."
     }
   },
   "articles": [
@@ -278,72 +293,70 @@
     },
     {
       "path": "/iem/salt-lake",
-      "title": "IEM Salt Lake Kolkata: Gurukul Campus, Courses, Cutoffs & Fees",
-      "description": "In-depth guide to IEM Salt Lake (Gurukul Campus). Explore Sector V location, courses (CSE, IT, ECE), NIRF placement records, fees and admission process.",
+      "title": "IEM Salt Lake Gurukul: B.Tech courses, fees and admission checks",
+      "description": "Check the official Gurukul campus address, IEM B.Tech eligibility and displayed fees, IEMJEE 2027 route, and institution-wide NIRF placement data.",
       "category": "Campuses",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-23",
       "author": "Akash Talks Editorial Team",
-      "summary": "Comprehensive guide to the historic IEM Salt Lake Gurukul Campus in Sector V, Kolkata. Explore campus architecture, core engineering programmes, historical MAKAUT degree context, WBJEE cutoffs, placement trends, and practical admission pathways.",
+      "summary": "An independent checklist for West Bengal Class 12 students and droppers comparing IEM Salt Lake. Check the campus, branch-specific eligibility, written fees and official admission route before paying or travelling.",
       "sections": [
         {
-          "heading": "IEM Salt Lake (Gurukul Campus): Heritage and Profile",
+          "heading": "Find the right Salt Lake location",
           "paragraphs": [
-            "The Gurukul Campus of the Institute of Engineering and Management (IEM), situated at Y-12, Sector V, Salt Lake, Kolkata, represents the historic foundation of private engineering education in West Bengal. Established in 1989, it is widely acclaimed for its disciplined academic culture, rigorous attendance policies, and outstanding campus placement track record.",
-            "Situated directly inside Sector V—Kolkata's bustling information technology hub—the campus places engineering students alongside major global tech corporations including TCS, Wipro, Cognizant, Infosys, and IBM. The designated central admission office (Ashram Building) is located nearby at GN-34/2, Sector V."
+            "IEM lists its Gurukul College of Engineering at Y-12, Block EP, Sector V, Salt Lake, Kolkata 700091. Its group admissions office is a different building: Ashram, GN-34/2, Sector V. Confirm which building your exam or counselling appointment names before travelling.",
+            "The official IEMJEE 2027 notice also lists New Town and district examination venues. An exam venue is not evidence that your B.Tech classes will be held there. Ask IEM to confirm the institution, campus, programme and branch on the written admission offer."
           ],
           "bullets": [
-            "Campus Address: Gurukul Building, Y-12, Block EP, Sector V, Salt Lake, Kolkata 700091.",
-            "Admission Office: Ashram Building, GN-34/2, Sector V, Salt Lake, Kolkata 700091.",
-            "Core Programmes: B.Tech in CSE, IT, ECE, Electrical Engineering, and Mechanical Engineering.",
-            "Affiliation Heritage: Historically affiliated with MAKAUT (WBUT) for past cohorts; currently aligned with UEM educational framework."
+            "Gurukul engineering campus: Y-12, Block EP, Sector V, Salt Lake, Kolkata 700091.",
+            "IEM group admissions office: Ashram Building, GN-34/2, Sector V, Salt Lake, Kolkata 700091.",
+            "Use the address and reporting instructions on your current official admit card or offer letter."
           ]
         },
         {
-          "heading": "B.Tech Programmes & Branch Specialisations",
+          "heading": "B.Tech branches and Class 12 eligibility",
           "paragraphs": [
-            "IEM Salt Lake specialises in foundational and core engineering branches:",
-            "Computer Science & Engineering (Core CSE): The most sought-after programme with consistent 95%+ placement absorption across major IT and product companies.",
-            "Information Technology (IT): Highly competitive curriculum focusing on software architecture, cloud platforms, and database administration.",
-            "Electronics & Communication Engineering (ECE): Advanced laboratories in VLSI, embedded systems, signal processing, and telecommunications.",
-            "Electrical & Mechanical Engineering: Robust core engineering labs supporting industrial automation, robotics, power systems, and CAD/CAM."
+            "IEM’s displayed course table lists CSE, CSE specialisations, IT, ECE, Electrical and Mechanical B.Tech options. It does not settle the campus allocation or available seats for every branch in the 2027 intake; confirm both with IEM before choosing a course.",
+            "The same table gives different marks thresholds by branch. It lists 80% in both Class 10 and Class 12 for core CSE; 70% in both and 50% in PCM for IT; and 60% in both and 45% in PCM for ECE, Electrical and Mechanical. These are displayed programme conditions, not a guarantee of admission. Ask the official admissions team how the current rules apply to your board, category and result status.",
+            "For a gap-year applicant, do not assume the BCA/BBA gap allowance on the course table also applies to B.Tech. Ask IEM for the current B.Tech gap-year rule and acceptable documents in writing."
           ]
         },
         {
-          "heading": "Placement Track Record & NIRF Evidence",
+          "heading": "Fees: verify the batch and written offer",
           "paragraphs": [
-            "IEM Salt Lake maintains a top-tier placement record among private engineering colleges in Eastern India. Institutional data and NIRF filings show an average placement package ranging between ₹4.5 LPA and ₹5.5 LPA, with top tier performers securing packages of ₹18 LPA to ₹32 LPA in on-campus drives (and highest international packages reaching ₹72 LPA off-campus).",
-            "Mass and niche recruiters include TCS (Ninja and Digital tracks), Cognizant, Wipro, Infosys, Capgemini, PwC India, Mindtree, and Oracle."
+            "IEM’s course table displays a B.Tech semester schedule of Rs 1,40,000 for the first semester plus Rs 1,15,000 for each of semesters two to eight, totalling Rs 9,45,000. It also shows booking amounts for some branches and applicant categories. The table does not by itself confirm every charge, refund condition or campus allocation for an individual 2027 offer.",
+            "Before paying, ask the institution for a written branch- and batch-specific breakdown: tuition, one-time charges, deposits, hostel and transport if relevant, payment deadlines, and the refund policy. Compare that document with the official fee page rather than treating a counselling estimate as a final quote."
           ]
         },
         {
-          "heading": "Admission Procedures & Cutoffs for Salt Lake",
+          "heading": "Admission route, cutoffs and placement evidence",
           "paragraphs": [
-            "Admission to the Salt Lake campus is fiercely contested. Candidates can enter via:",
-            "1. WBJEE Counselling: Historically, General category closing ranks for Core CSE have closed around Rank 3,200 to 6,500, with IT and ECE closing around Rank 7,000 to 12,000.",
-            "2. IEMJEE Entrance: Free online test conducted across multiple phases.",
-            "3. Institutional / Direct Quota: Based on Class 10/12 board aggregate (minimum 80% for CSE) and entrance test ranking."
+            "The IEM Group says IEMJEE 2027 is the entrance examination for B.Tech at IEM and UEM; non-B.Tech programmes use IEMCET. Its notice lists an offline sitting on 3 April 2027 and says the exam has no fee. The online date range on that notice contains conflicting years, so verify a slot in the official portal before planning travel.",
+            "For WBJEE-based decisions, use the current WBJEEB counselling notice, seat matrix and institution/branch/category closing ranks once published. Old closing ranks are not a 2027 cutoff or seat promise.",
+            "IEM’s NIRF 2026 engineering submission reports that, among 907 four-year UG students graduating in minimum time in 2024–25, 787 were placed and the median salary of placed graduates was Rs 6,00,000. These are institution-wide self-reported figures, not a Gurukul branch placement rate, an average package, or an individual salary guarantee.",
+            "Akash Talks offers independent counselling to help compare official information and prepare questions. Registration, admission decisions, seat allocation and payments belong to the institution or its official portal."
           ]
         }
       ],
       "sources": [
-        "exam",
-        "iem",
-        "btech",
-        "kolkata"
+        "iem-contact",
+        "iem-courses",
+        "iemjee-2027",
+        "nirf",
+        "wbjee"
       ],
       "faqs": [
         {
-          "question": "Where is the IEM Salt Lake campus located?",
-          "answer": "The engineering Gurukul campus is at Y-12, Sector V, Salt Lake, Kolkata. The admission and enquiry office is at Ashram Building, GN-34/2, Sector V."
+          "question": "Where is the IEM Salt Lake engineering campus?",
+          "answer": "IEM lists Gurukul College of Engineering at Y-12, Block EP, Sector V, Salt Lake. Its group admissions office is at Ashram Building, GN-34/2, Sector V. Confirm the location on your official appointment instructions."
         },
         {
-          "question": "Which courses are offered at IEM Salt Lake?",
-          "answer": "IEM Salt Lake focuses on B.Tech in Core Computer Science & Engineering (CSE), Information Technology (IT), Electronics & Communication (ECE), Electrical Engineering (EE), and Mechanical Engineering (ME)."
+          "question": "What B.Tech fee does IEM currently display?",
+          "answer": "IEM’s course table displays Rs 9,45,000 across eight semesters for the listed B.Tech branches. Obtain a written 2027 offer for your branch, campus, extra charges and refund terms before paying."
         },
         {
-          "question": "What is the WBJEE cutoff for IEM Salt Lake CSE?",
-          "answer": "Historically, WBJEE general cutoff for Core CSE has ranged between Rank 3,200 and 6,500 in centralised counselling."
+          "question": "Can a gap-year student apply for IEM B.Tech?",
+          "answer": "The displayed IEM course table does not state a B.Tech gap-year rule. Ask IEM admissions to confirm current eligibility and documents in writing; do not apply the separate BCA/BBA gap note to B.Tech."
         }
       ],
       "related": [
