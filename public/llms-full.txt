@@ -6,143 +6,104 @@ Independent information and counselling. Not an official IEM/UEM examination aut
 
 Canonical: https://www.akashtalks.in/iem
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-18
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Comprehensive guide to the Institute of Engineering and Management (IEM Kolkata). Learn how Salt Lake and New Town campuses operate, compare B.Tech and professional course admission routes via IEMJEE and WBJEE, verify fee structures, and navigate the 2027 admissions cycle with authentic facts.
+Applying to the Institute of Engineering and Management in Kolkata? Start with the IEMJEE B.Tech route, then check the teaching campus, branch requirements and written fees for your 2027 offer.
 
-## Institute of Engineering and Management: Campus Identity & Overview
+## IEM Kolkata, Salt Lake and New Town
 
-The Institute of Engineering and Management (IEM), Kolkata, stands as the earliest private, self-financed engineering and management institution in West Bengal. When students and parents research IEM, they frequently encounter multiple campus names including IEM Salt Lake, IEM New Town, and UEM Kolkata. Understanding the administrative and academic distinctions between these entities is the first critical step in making an informed academic decision.
-
-IEM's flagship engineering campus is situated in Sector V, Salt Lake, Kolkata (Gurukul Campus at Y-12, Sector V). It has traditionally delivered engineering programmes in core disciplines including Computer Science & Engineering (CSE), Information Technology (IT), Electronics & Communication Engineering (ECE), Electrical Engineering (EE), and Mechanical Engineering (ME). Historical cohorts (such as the 2023 graduating class) were awarded degrees under Maulana Abul Kalam Azad University of Technology (MAKAUT, formerly WBUT), as evidenced by official university notifications. Today, the admissions portal reflects shared academic alignment and collaborative programmes with the University of Engineering & Management (UEM).
-
-The New Town campus, located at Plot III-B/5 in Action Area III, operates under the University of Engineering & Management (UEM) banner. It features modern academic towers with specialised digital infrastructure dedicated to emerging computing specialisations including Artificial Intelligence (AI), Machine Learning (AIML), Internet of Things (IoT), Cyber Security, Data Science, and Biotechnology, alongside undergraduate programmes in BCA, BBA, and postgraduate MBA and MCA.
-
-- IEM Salt Lake (Gurukul Campus, Y-12, Sector V): Flagship engineering location offering Core CSE, IT, ECE, Electrical, and Mechanical Engineering.
-- Ashram Admission Office (GN-34/2, Sector V, Salt Lake): The designated administrative and counselling enquiry facility for the group in Salt Lake.
-- New Town Campus (Plot III-B/5, Action Area III): Extensive campus delivering advanced computing specialisations (AI, IoT, Cyber Security, Data Science), Biotechnology, and management degrees.
-- Jaipur Campus (IEM / UEM Jaipur, Sikar Road): School of Engineering & Management serving Northern and Western India.
-
-## Admission Routes for 2027: IEMJEE, WBJEE, and JEE Main
-
-Admission to undergraduate engineering programmes at IEM is structured across three distinct merit pathways. Candidates must carefully note that no student can be admitted without satisfying both board percentage criteria and a valid entrance score.
-
-The primary institutional gateway is the IEMJEE (Institute of Engineering and Management Joint Entrance Examination). Conducted in multiple phases throughout the spring and early summer, IEMJEE assesses candidates across Physics, Chemistry, and Mathematics (for engineering) or relevant aptitude areas (for non-B.Tech). There is zero registration fee charged for taking the IEMJEE exam.
-
-In addition to IEMJEE, seats across WBJEEB-regulated branches are filled through the official West Bengal Joint Entrance Examination (WBJEE) centralised online counselling rounds. Candidates holding competitive All India Ranks in JEE Main are also eligible for merit seat allotment during designated institutional rounds.
+The official portal lists IEM Salt Lake in Sector V and uses IEM New Town for its Action Area III programme listing. The New Town address is labelled UEM Building. For IEM admission, confirm the teaching campus and institution awarding the degree on your offer.
 
 
-## Academic Eligibility and Minimum Qualifying Marks
+## Which entrance exam should I take?
 
-Eligibility criteria differ depending on the specific engineering branch and campus location. The published academic reference criteria require students to have completed Class 10 and Class 12 with mandatory subjects in Physics and Mathematics, along with Chemistry, Biotechnology, or Computer Science.
-
-For high-demand disciplines such as B.Tech Computer Science & Engineering (CSE), the institution stipulates a minimum aggregate of 80% in Class 10 and 80% in Class 12. For specialised computer disciplines like B.Tech AI and B.Tech AIML, the requirement stands at 70% to 75% aggregate with at least 50% in Physics, Chemistry, and Mathematics (PCM).
-
-Branches such as Data Science, IoT, Cyber Security, ECE, Electrical, and Mechanical require a minimum of 60% aggregate in Class 10 and Class 12 with at least 45% in PCM. Lateral entry into the third semester requires a three-year diploma with minimum 60% marks or a qualifying rank in the WB JELET entrance examination.
+The IEM exam portal lists IEMJEE for B.Tech and B.Tech lateral entry, and IEMCET for courses such as BBA, BCA, MCA and M.Tech. Check the official application instructions for your exact programme. For alternative entrance routes, verify that the current offer or official counselling list includes your branch and institution.
 
 
-## Fee Schedules: Understanding the 2026–2027 Tuition & Additional Costs
+## Class 12 and gap year eligibility
 
-Fee transparency is vital when planning higher education finances. For the 4-year B.Tech programme, the official UEM/IEM admissions page displays a tuition schedule of ₹1,40,000 for the first semester, followed by ₹1,15,000 for each of the subsequent seven semesters, culminating in a displayed total of ₹9,45,000.
-
-In practical admissions counselling for the upcoming 2027 intake, the comprehensive 4-year financial quote frequently cited is ₹10,05,000. This figure accounts for the core tuition schedule alongside standard institutional charges including the uniform package (₹6,500), student medical welfare (₹1,000), laboratory consumables, semester examination charges, and administrative development fees.
-
-Hostel accommodation, food/mess facilities, and daily transportation are billed separately. Hostel fees generally range between ₹40,000 and ₹55,000 per semester depending on room occupancy, air conditioning, and mess meal subscriptions. All prospective students must demand an itemised written fee structure from the authorised admission office before remitting any advance fee.
+The IEM admissions table shows different marks by branch. Applicants awaiting Class 12 results and applicants who have already passed appear separately in its B.Tech booking information. If you took a gap year, ask IEM to confirm the current B.Tech requirements for your branch.
 
 
-## Campus Infrastructure, Labs, and Student Life
+## What does IEM Kolkata publish for fees?
 
-The Salt Lake Gurukul campus is located right in Kolkata's primary IT hub (Sector V), placing students in immediate physical proximity to major tech employers including TCS, Wipro, Cognizant, and Infosys. The campus features specialised laboratories for microprocessors, VLSI design, advanced control systems, software engineering, and artificial intelligence.
-
-The New Town campus offers expansive modern architecture with air-conditioned amphitheatre lecture halls, international conference auditoriums, extensive digital libraries, incubation hubs, and dedicated sports infrastructure. Student clubs organise national-level technical symposiums, robotics challenges, coding hackathons, and cultural fests annually.
+The IEM admissions table shows ₹9.45 lakh in semester fees for the listed B.Tech rows. Get a written fee schedule for the intended intake and branch, including any booking payment, additional charges, hostel costs and refund conditions.
 
 
-## Independent Counselling & Guidance by Akash Talks
+## Counselling for West Bengal applicants
 
-Akash Talks provides independent educational consultancy, rank analysis, and admission preference guidance to prospective students and their guardians. Based in Sector V, Salt Lake, our counsellors help students evaluate real cutoff trends, compare campus specialisations, review genuine placement statistics, and navigate the admission paperwork cleanly.
+Akash Talks helps Class 12 students, droppers and parents compare official requirements and prepare questions in English or Bengali. Use the official portal for exam registration and rely on written terms from the institution for admission.
 
-We operate strictly as an independent guidance consultancy. We are not the official college admission office, and we urge all applicants to cross-verify formal notices, application status, and fee receipts directly via the official university portals (exam.iem.edu.in and iem.edu.in).
+
+## বাংলায় IEM ভর্তি
+
+কলকাতায় IEM-এ B.Tech ভর্তির জন্য অফিসিয়াল পোর্টালে IEMJEE দেখুন। সল্টলেক বা নিউ টাউনের কোন ক্যাম্পাসে ক্লাস হবে, কোন প্রতিষ্ঠান ডিগ্রি দেবে, আর মোট কত ফি লাগবে, তা অফার লেটারে মিলিয়ে নিন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
-- [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 
-## What is the full form of IEM?
+## What is the full form of IEM Kolkata?
 
-IEM stands for the Institute of Engineering and Management. It was established in 1989 as the first self-financed private engineering college in West Bengal.
+IEM stands for Institute of Engineering and Management. The IEM exam portal lists its Salt Lake and New Town locations separately.
 
-## Are IEM Salt Lake and IEM New Town the same campus?
+## How do I apply to IEM Kolkata for B.Tech?
 
-No. IEM Salt Lake is the flagship Gurukul campus in Sector V focusing on core branches (CSE, IT, ECE, EE, ME), whereas the New Town campus is the larger UEM facility located in Action Area III delivering emerging specialisations (AI, IoT, Cyber Security, Data Science) and professional degrees.
+Select IEMJEE in the official IEM exam portal, then check your chosen campus and course. Confirm eligibility and the next counselling step with IEM.
 
-## What is the B.Tech fee at IEM Kolkata for 4 years?
+## Where can I check IEM Kolkata B.Tech fees?
 
-The college fee table shows a base tuition schedule of ₹9,45,000 (₹1.40L first sem + ₹1.15L x 7 sem). The comprehensive academic package quoted for the 2027 batch is ₹10,05,000 including uniforms, examination, and administrative fees. Hostel and mess charges are extra.
-
-## How can I apply for admission to IEM Kolkata?
-
-You can apply by registering for the official IEMJEE examination online at exam.iem.edu.in (free of cost), or through WBJEE centralised counselling and JEE Main merit quotas.
+Use the official IEM admissions table and request an itemised quote for your branch and intake. The displayed B.Tech semester fee total is ₹9.45 lakh.
 
 ---
 
-# UEM Admission 2027: University of Engineering & Management Guide
+# UEM Admission 2027: University of Engineering and Management
 
 Canonical: https://www.akashtalks.in/uem
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-18
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Authoritative overview of the University of Engineering & Management (UEM). Understand the statutory foundation of UEM, compare the flagship Kolkata New Town campus with the expansive Jaipur campus, review programme offerings, fees, and admission criteria for 2027.
+UEM stands for University of Engineering and Management. Check the Kolkata New Town or Jaipur institution, programme and campus before choosing the official exam and application route.
 
-## About University of Engineering & Management (UEM)
+## UEM Kolkata New Town and UEM Jaipur
 
-The University of Engineering & Management (UEM) is a premier private university system established by the IEM–UEM educational trust to deliver international standard education in engineering, applied computing, management, and law. Recognized by the University Grants Commission (UGC) under Section 2(f) of the UGC Act 1956, UEM operates two major university campuses in Kolkata (West Bengal) and Jaipur (Rajasthan).
-
-Both universities share the pedagogical heritage, corporate networking, and placement ecosystem of the Institute of Engineering & Management (IEM), offering students high academic rigour, industry-aligned curricula, and strong career placement outcomes.
-
-- UEM Kolkata (New Town, Action Area III): Flagship metropolitan university campus in West Bengal offering B.Tech, BCA, BBA, MCA, MBA, and law.
-- UEM Jaipur (Sikar Road, Gurukul): 32-acre residential university campus in Rajasthan featuring modern academic blocks, sports complexes, and engineering labs.
-- Statutory Recognition: Established by state legislative acts and recognized by the UGC, AICTE, and relevant professional councils.
-
-## Comparing UEM Kolkata vs UEM Jaipur
-
-When deciding between Kolkata and Jaipur campuses, students should evaluate location advantages, fee differentials, and course specialisations:
-
-Kolkata Campus (New Town): Positioned directly in Eastern India's primary IT hub. Focuses heavily on specialised computing branches (AI, Machine Learning, Cyber Security, IoT, Data Science) with comprehensive 4-year B.Tech fee package of ₹10,05,000 (base ₹9,45,000).
-
-Jaipur Campus (Sikar Road): Offers a full 32-acre residential university environment. Delivers B.Tech CSE, AIML, Data Science with SAS, alongside core engineering (ECE, EE, Civil, Mechanical). Fees are lower, featuring semester fees of ₹70,000 for standard B.Tech (totaling ₹5,60,000 for 4 years) or ₹1,00,000 per semester for Data Science with SAS.
+The official IEM exam portal lists a New Town address in Action Area III, Kolkata, and a separate Jaipur address on Sikar Road. West Bengal applicants comparing UEM Kolkata with IEM Salt Lake should check the teaching location and degree details on the offer.
 
 
-## Admission Procedures & Entrance Exams
+## Which entrance exam applies to UEM?
 
-Admission across both UEM universities is coordinated through the unified entrance examinations:
+The portal lists IEMJEE for B.Tech and B.Tech lateral entry, and IEMCET for several other programmes. Verify the exam, branch and campus in the current application form.
 
-For B.Tech Engineering: Candidates qualify through IEMJEE (online or centre-based, free of charge), WBJEE (for Kolkata), JEE Main, or state-level engineering counselling.
 
-For Professional & Management Programmes (BCA, BBA, MCA, M.Tech): Admission is processed via the IEMCET entrance examination or national tests like CAT/MAT/JECA.
+## How to compare UEM fees
+
+The UEM Kolkata admissions page labels its published B.Tech schedule as the 2026 admission batch. Compare written offers for your year and institution, including travel or hostel costs. Use the individual campus guides below for the relevant source.
+
+
+## বাংলায় UEM কলকাতা
+
+কলকাতায় UEM-এর নিউ টাউন ঠিকানা অ্যাকশন এরিয়া ৩-এ। B.Tech-এর জন্য অফিসিয়াল পোর্টালে IEMJEE দেখুন। ভর্তি হওয়ার আগে অফারে লেখা প্রতিষ্ঠান, ক্যাম্পাস, শাখা ও ফি যাচাই করুন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
 - [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
 
-## Is UEM recognized by UGC?
+## What is the full form of UEM?
 
-Yes. Both UEM Kolkata and UEM Jaipur are state private universities established by state legislative acts and recognized by the University Grants Commission (UGC).
+UEM stands for University of Engineering and Management. Check whether a listing refers to UEM Kolkata or UEM Jaipur.
 
-## How do UEM Kolkata and UEM Jaipur fees compare?
+## Where is UEM Kolkata New Town?
 
-UEM Kolkata B.Tech base tuition is Rs 9,45,000 (Rs 10,05,000 comprehensive quote). UEM Jaipur B.Tech semester fee is Rs 70,000 per semester (Rs 5,60,000 for 4 years), with specialized Data Science at Rs 1,00,000 per semester.
+The exam portal lists the UEM Building on the Main Arterial Road in Action Area III, New Town, Kolkata.
 
-## What is the relationship between IEM and UEM?
+## Is the same fee applicable at all UEM campuses?
 
-IEM and UEM are sister institutions established by the same educational group. IEM Salt Lake is the original engineering college, while UEM Kolkata (New Town) and UEM Jaipur are autonomous universities established by the group.
+Use the written schedule for your chosen institution, branch and intake. The published UEM Kolkata 2026 schedule is a historical reference.
 
 ---
 
@@ -524,7 +485,7 @@ Save the current prospectus and written reply from the official admissions offic
 
 Canonical: https://www.akashtalks.in/iem/compare/salt-lake-vs-new-town
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
 Compare IEM Salt Lake and New Town by programme availability, location, degree details, fees and evidence rather than the shared name.
 
@@ -554,6 +515,14 @@ Place curriculum, admission route, awarding university, laboratories, commute, c
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
+
+## How do I compare IEM Salt Lake and IEM New Town for B.Tech?
+
+Compare the branch, teaching building, degree-awarding institution and total fees in each written offer. The Salt Lake location is in Sector V and the New Town location is in Action Area III.
+
+## Does an IEMJEE exam centre determine my campus?
+
+Your hall ticket identifies the exam venue. Use the written offer to confirm where classes will run and which institution will award the degree.
 
 ---
 
