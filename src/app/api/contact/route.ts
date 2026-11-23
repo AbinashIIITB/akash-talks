@@ -7,6 +7,7 @@ import { pushLeadToAttio } from '@/lib/attio';
 import { validateIndianMobile } from '@/lib/validation';
 import { markLeadSheetState, saveLeadToSupabase } from '@/lib/cms/leads-store';
 import { clean, formRateLimit, readFormBody } from '@/lib/leads/form-input';
+import { extractLeadAttribution, extractLeadSourcePage } from '@/lib/leads/attribution';
 
 export async function POST(request: NextRequest) {
     try {
@@ -48,6 +49,8 @@ export async function POST(request: NextRequest) {
             email: clean.email(body.email),
             message: clean.message(body.message),
             interestedCollege: clean.college(body.interestedCollege),
+            sourcePage: extractLeadSourcePage(request, body),
+            utm: extractLeadAttribution(request, body),
             submittedAt: submittedAt.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
         };
 

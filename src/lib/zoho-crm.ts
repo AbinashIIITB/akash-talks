@@ -1,4 +1,5 @@
 import type { ContactFormData } from '@/lib/google-sheets';
+import { formatLeadAttribution } from '@/lib/leads/attribution';
 
 const DEFAULT_ACCOUNTS_URL = 'https://accounts.zoho.in';
 const DEFAULT_API_DOMAIN = 'https://www.zohoapis.in';
@@ -83,6 +84,7 @@ export function buildZohoLeadRecord(data: ContactFormData): Record<string, strin
     if (data.submittedAt?.trim()) {
         lines.push(`Submitted: ${data.submittedAt.trim()}`);
     }
+    lines.push(...formatLeadAttribution(data.utm, data.sourcePage));
     record.Description = clip(lines.join('\n'), 2000);
 
     return record;

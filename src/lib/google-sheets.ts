@@ -1,6 +1,7 @@
 import { GoogleSpreadsheet } from 'google-spreadsheet';
 import { JWT } from 'google-auth-library';
 import { sheetSafe } from '@/lib/leads/form-input';
+import type { LeadAttribution } from '@/lib/leads/attribution';
 
 export interface ContactFormData {
     /** Admin lead id. Written to a "Lead ID" column when the sheet has one, so syncs match exactly. */
@@ -12,6 +13,8 @@ export interface ContactFormData {
     email?: string;
     message?: string;
     interestedCollege?: string;
+    sourcePage?: string;
+    utm?: LeadAttribution;
     submittedAt: string;
 }
 
@@ -47,6 +50,8 @@ export async function appendToGoogleSheet(data: ContactFormData): Promise<void> 
                 email: sheetSafe(data.email || ''),
                 message: sheetSafe(data.message || ''),
                 interestedCollege: sheetSafe(data.interestedCollege || ''),
+                sourcePage: sheetSafe(data.sourcePage || ''),
+                utm: sheetSafe(JSON.stringify(data.utm || {})),
                 submittedAt: data.submittedAt || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
                 date: data.submittedAt || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
             };
@@ -105,10 +110,22 @@ export async function appendToGoogleSheet(data: ContactFormData): Promise<void> 
 
         console.log('Found sheet:', sheet.title);
         await sheet.loadHeaderRow(2);
-        console.log('Headers:', sheet.headerValues);
+        const initialHeaders = sheet.headerValues || [];
+        const normalizedInitial = initialHeaders.map((header) => header.toLowerCase().replace(/[^a-z0-9]/g, ''));
+        const nextHeaders = [...initialHeaders];
+        if (!normalizedInitial.includes('sourcepage')) nextHeaders.push('Source Page');
+        if (!normalizedInitial.includes('utm') && !normalizedInitial.includes('attribution')) nextHeaders.push('UTM');
+        if (nextHeaders.length !== initialHeaders.length) {
+            if (nextHeaders.length > sheet.columnCount) {
+                await sheet.resize({ rowCount: sheet.rowCount, columnCount: nextHeaders.length });
+            }
+            await sheet.setHeaderRow(nextHeaders, 2);
+            await sheet.loadHeaderRow(2);
+        }
+        const headers = sheet.headerValues || [];
+        console.log('Headers:', headers);
 
         const rowData: Record<string, string | number | boolean> = {};
-        const headers = sheet.headerValues || [];
 
         if (headers.includes('Lead ID')) rowData['Lead ID'] = data.leadId || '';
         if (headers.includes('Lead Type')) rowData['Lead Type'] = data.leadType || 'Contact Us';
@@ -117,6 +134,11 @@ export async function appendToGoogleSheet(data: ContactFormData): Promise<void> 
         if (headers.includes('Phone')) rowData['Phone'] = data.phone; // RAW mode keeps it as text
         if (headers.includes('Email')) rowData['Email'] = data.email || '';
         if (headers.includes('Message')) rowData['Message'] = data.message || '';
+        const normalizedHeaders = headers.map((header) => header.toLowerCase().replace(/[^a-z0-9]/g, ''));
+        const sourcePageHeader = headers[normalizedHeaders.indexOf('sourcepage')];
+        const utmHeader = headers[normalizedHeaders.indexOf('utm')] || headers[normalizedHeaders.indexOf('attribution')];
+        if (sourcePageHeader) rowData[sourcePageHeader] = data.sourcePage || '';
+        if (utmHeader) rowData[utmHeader] = JSON.stringify(data.utm || {});
 
         if (headers.includes('Interested College')) {
             rowData['Interested College'] = data.interestedCollege || '';

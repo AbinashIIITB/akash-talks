@@ -30,6 +30,7 @@ const COLUMN_FIELDS = {
   email: 'email', emailaddress: 'email',
   message: 'message', query: 'message',
   interestedcollege: 'interestedCollege', intrestedcollege: 'interestedCollege', college: 'interestedCollege',
+  sourcepage: 'sourcePage', utm: 'utm', attribution: 'utm',
   submittedat: 'submittedAt', date: 'submittedAt', timestamp: 'submittedAt',
 };
 
@@ -63,10 +64,19 @@ function doPost(e) {
       sheet.appendRow(['Lead ID', 'Lead Type', 'First Name', 'Last Name', 'Phone', 'Email', 'Message', 'Interested College', 'Submitted At']);
       hr = sheet.getLastRow();
     }
-    const headers = sheet.getRange(hr, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const headers = sheet.getRange(hr, 1, 1, Math.max(1, sheet.getLastColumn())).getValues()[0];
+    const existing = headers.map(norm_);
+    ['Source Page', 'UTM'].forEach(function (required) {
+      if (existing.indexOf(norm_(required)) !== -1) return;
+      const col = sheet.getLastColumn() + 1;
+      sheet.getRange(hr, col).setValue(required);
+      headers.push(required);
+      existing.push(norm_(required));
+    });
     const row = headers.map(function (h) {
       const field = COLUMN_FIELDS[norm_(h)];
-      const v = field && data[field] != null ? String(data[field]) : '';
+      const raw = field && data[field] != null ? data[field] : '';
+      const v = field === 'utm' && typeof raw !== 'string' ? JSON.stringify(raw) : String(raw);
       // A cell starting with = + - @ would run as a formula: the apostrophe keeps it plain text.
       return /^[=+\-@]/.test(v) && field !== 'phone' ? "'" + v : v;
     });

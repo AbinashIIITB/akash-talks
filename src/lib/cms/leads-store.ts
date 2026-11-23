@@ -4,6 +4,7 @@ import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { CmsStoreError, CMS_TABLE_MISSING_MESSAGE, assertReady } from './store';
 import { leadsError } from '@/lib/leads/errors';
 import { LEAD_STATUSES, type LeadStatus } from '@/lib/leads/sheet-parser';
+import { extractLeadAttribution, extractLeadSourcePage, type LeadAttribution } from '@/lib/leads/attribution';
 
 export { LEAD_STATUSES, type LeadStatus };
 
@@ -15,6 +16,8 @@ export interface LeadInput {
   email?: string;
   message?: string;
   interestedCollege?: string;
+  sourcePage?: string;
+  utm?: LeadAttribution;
 }
 
 export interface LeadRow {
@@ -49,32 +52,6 @@ const LEAD_COLUMNS =
 
 let warned = false;
 
-function utmFrom(url: URL | null, body: unknown): Record<string, string> {
-  const out: Record<string, string> = {};
-  const payload = body && typeof body === 'object' ? body as Record<string, unknown> : {};
-  const fromBody = payload.utm;
-  if (fromBody && typeof fromBody === 'object') {
-    for (const [k, v] of Object.entries(fromBody as Record<string, unknown>)) {
-      if (typeof v === 'string' && v) out[k.slice(0, 40)] = v.slice(0, 200);
-    }
-  }
-  if (url) {
-    for (const [k, v] of url.searchParams) {
-      if ((k.startsWith('utm_') || k === 'gclid' || k === 'fbclid') && v && !(k in out)) out[k] = v.slice(0, 200);
-    }
-  }
-  // Older tabs can still submit the pre-UTM-object form payload.
-  for (const [key, value] of Object.entries({
-    utm_campaign: payload.campaign,
-    utm_source: payload.source,
-    gclid: payload.gclid,
-    landing_page: payload.landingPage,
-  })) {
-    if (typeof value === 'string' && value && !(key in out)) out[key] = value.slice(0, 200);
-  }
-  return out;
-}
-
 export interface SaveLeadMeta {
   /** Same id is sent to the sheet ("Lead ID" column) so the sync can match exactly. */
   id: string;
@@ -88,15 +65,7 @@ export interface SaveLeadMeta {
  */
 export async function saveLeadToSupabase(lead: LeadInput, request?: Request, body?: unknown, meta?: SaveLeadMeta): Promise<boolean> {
   if (!isSupabaseConfigured) return false;
-  const referer = request?.headers.get('referer') || '';
-  let refUrl: URL | null = null;
-  try {
-    refUrl = referer ? new URL(referer) : null;
-  } catch {
-    refUrl = null;
-  }
-  const bodySource = body && typeof body === 'object' ? (body as Record<string, unknown>).sourcePage : null;
-  const sourcePage = (typeof bodySource === 'string' && bodySource ? bodySource : refUrl ? refUrl.pathname : '').slice(0, 300);
+  const sourcePage = lead.sourcePage || extractLeadSourcePage(request, body);
   const { error } = await supabaseAdmin.from('leads').insert({
     ...(meta ? { id: meta.id, created_at: meta.createdAt.toISOString() } : {}),
     lead_type: lead.leadType,
@@ -108,7 +77,7 @@ export async function saveLeadToSupabase(lead: LeadInput, request?: Request, bod
     message: lead.message || null,
     interested_college: lead.interestedCollege || null,
     source_page: sourcePage || null,
-    utm: utmFrom(refUrl, body),
+    utm: lead.utm || extractLeadAttribution(request, body),
   });
   if (error) {
     const e = leadsError(error);

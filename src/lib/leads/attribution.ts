@@ -1,0 +1,119 @@
+/** First-touch acquisition data and the page where a lead actually submitted. */
+export const ATTRIBUTION_KEYS = [
+  'gclid',
+  'fbclid',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'landing_page',
+  'referrer_host',
+] as const;
+
+export type LeadAttribution = Partial<Record<(typeof ATTRIBUTION_KEYS)[number], string>>;
+
+function record(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+}
+
+function cleanValue(value: unknown): string {
+  return typeof value === 'string'
+    ? value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 200)
+    : '';
+}
+
+function cleanPath(value: unknown): string {
+  const raw = cleanValue(value);
+  if (!raw) return '';
+  try {
+    return new URL(raw, 'https://akashtalks.invalid').pathname.slice(0, 300);
+  } catch {
+    return '';
+  }
+}
+
+/** Page where the person submitted; intentionally separate from first-touch landing_page. */
+export function extractLeadSourcePage(request?: Request, body?: unknown): string {
+  const explicit = cleanPath(record(body).sourcePage);
+  if (explicit) return explicit;
+  try {
+    const referer = request?.headers.get('referer');
+    return referer ? cleanPath(new URL(referer).pathname) : '';
+  } catch {
+    return '';
+  }
+}
+
+/** Nested first-touch data wins; referrer query and pre-object payloads remain supported. */
+export function extractLeadAttribution(request?: Request, body?: unknown): LeadAttribution {
+  const payload = record(body);
+  const nested = record(payload.utm);
+  const output: LeadAttribution = {};
+
+  for (const key of ATTRIBUTION_KEYS) {
+    const value = key === 'landing_page' ? cleanPath(nested[key]) : cleanValue(nested[key]);
+    if (value) output[key] = value;
+  }
+
+  let referrer: URL | null = null;
+  try {
+    const value = request?.headers.get('referer');
+    if (value) referrer = new URL(value);
+  } catch {
+    referrer = null;
+  }
+
+  if (referrer) {
+    for (const key of ATTRIBUTION_KEYS) {
+      if (key === 'landing_page' || key === 'referrer_host' || output[key]) continue;
+      const value = cleanValue(referrer.searchParams.get(key));
+      if (value) output[key] = value;
+    }
+  }
+
+  const legacy: Record<(typeof ATTRIBUTION_KEYS)[number], unknown> = {
+    gclid: payload.gclid,
+    fbclid: payload.fbclid,
+    utm_source: payload.source,
+    utm_medium: payload.medium,
+    utm_campaign: payload.campaign,
+    utm_content: payload.content,
+    utm_term: payload.term,
+    landing_page: payload.landingPage,
+    referrer_host: payload.referrerHost,
+  };
+  for (const key of ATTRIBUTION_KEYS) {
+    if (output[key]) continue;
+    const value = key === 'landing_page' ? cleanPath(legacy[key]) : cleanValue(legacy[key]);
+    if (value) output[key] = value;
+  }
+
+  if (!output.referrer_host && referrer) {
+    try {
+      const requestUrl = request?.url ? new URL(request.url) : null;
+      if (requestUrl && requestUrl.hostname !== referrer.hostname) {
+        output.referrer_host = cleanValue(referrer.hostname);
+      }
+    } catch {
+      // Do not infer an external referrer when the request origin is unavailable.
+    }
+  }
+  return output;
+}
+
+/** Keep submission-page and first-touch fields distinct in CRMs without custom schemas. */
+export function formatLeadAttribution(utm?: LeadAttribution, sourcePage?: string): string[] {
+  const lines: string[] = [];
+  if (sourcePage) lines.push(`Submission page: ${sourcePage.slice(0, 300)}`);
+  const firstTouch = cleanPath(utm?.landing_page);
+  if (firstTouch) lines.push(`First-touch landing page: ${firstTouch}`);
+  const campaignFields = ATTRIBUTION_KEYS
+    .filter((key) => key !== 'landing_page' && key !== 'referrer_host' && utm?.[key])
+    .map((key) => `${key}=${utm?.[key]}`);
+  if (utm?.referrer_host) campaignFields.push(`referrer_host=${utm.referrer_host}`);
+  if (campaignFields.length) lines.push(`Acquisition: ${campaignFields.join('; ')}`);
+  return lines;
+}

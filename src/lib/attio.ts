@@ -1,4 +1,5 @@
 import type { ContactFormData } from '@/lib/google-sheets';
+import { formatLeadAttribution } from '@/lib/leads/attribution';
 
 interface AttioRecordResponse {
     data?: {
@@ -103,6 +104,7 @@ export async function pushLeadToAttio(data: ContactFormData): Promise<{ success:
             city ? `City: ${city}` : '',
             data.message ? `Details:\n${data.message}` : '',
             `Submitted: ${submittedDate}`,
+            ...formatLeadAttribution(data.utm, data.sourcePage),
         ].filter(Boolean).join('\n\n');
 
         values.description = descriptionLines;

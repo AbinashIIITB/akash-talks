@@ -9,7 +9,7 @@
     "lint": "eslint",
     "prebuild": "node scripts/cms-pull.mjs && node scripts/content-sync.mjs",
     "content:sync": "node scripts/content-sync.mjs",
-    "test": "node --test tests/content.test.mjs tests/validation.test.mjs tests/leads-sheet.test.mjs tests/quality.test.mjs",
+    "test": "node --test tests/content.test.mjs tests/validation.test.mjs tests/leads-sheet.test.mjs tests/leads-attribution.test.mjs tests/google-apps-script.test.mjs tests/quality.test.mjs",
     "typecheck": "tsc --noEmit",
     "verify:local": "node scripts/verify-local.mjs",
     "check:env": "node --env-file-if-exists=.env.local scripts/check-env.mjs",
