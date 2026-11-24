@@ -5,10 +5,19 @@ const site = "https://www.akashtalks.in";
 const focused = process.argv.includes("--iem");
 const priorityPaths = [
  "/iem", "/uem", "/iem/salt-lake", "/uem/kolkata", "/iem/fees", "/iem/direct-admission",
+ "/iem/salt-lake/fees", "/uem/kolkata/fees", "/guides/mba-iem-uem",
  "/iem/exams/iemjee", "/iem/exams/iemjee/eligibility", "/iem/exams/iemjee/centres",
  "/iem/exams/iemcet", "/guides/iem-exam-dates", "/guides/iem-exam-apply",
  "/guides/iem-exam-admit-card", "/guides/iem-exam-result",
  "/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide",
+];
+const redirects = [
+ ['/iem/new-town', '/uem/kolkata'],
+ ['/guides/direct-admission', '/iem/direct-admission'],
+ ['/iem/routes/direct-counselling', '/iem/direct-admission'],
+ ['/iem/exams/iemjee-2027/dates', '/guides/iem-exam-dates'],
+ ['/iem/exams/iemjee-2027/eligibility', '/iem/exams/iemjee/eligibility'],
+ ['/exams/iemjee', '/iem/exams/iemjee'],
 ];
 const report = { origin, checkedAt: new Date().toISOString(), pages: [], checks: [] };
 const get = (path, options = {}) => fetch(`${origin}${path}`, { redirect: "manual", signal: AbortSignal.timeout(20000), ...options });
@@ -21,8 +30,7 @@ let urls = [];
 for (const sitemap of inventories) { const r = await get(new URL(sitemap).pathname); assert.equal(r.status, 200, sitemap); const text = await r.text(); assert.match(text, /<urlset/); urls.push(...locs(text)); }
 assert.equal(new Set(urls).size, urls.length);
 for (const path of priorityPaths) assert(urls.includes(site + path), `Missing priority guide in sitemap: ${path}`);
-assert(!urls.includes(site + "/iem/new-town"), "Legacy New Town URL must redirect and stay out of the sitemap");
-assert(!urls.includes(site + "/guides/direct-admission"), "Legacy direct-admission guide must stay out of the sitemap");
+for (const [old] of redirects) assert(!urls.includes(site + old), `Redirecting URL appears in sitemap: ${old}`);
 if (focused) urls = priorityPaths.map(path => site + path);
 const titles = new Set();
 let cursor = 0;
@@ -44,15 +52,10 @@ async function worker() {
 await Promise.all(Array.from({ length: 4 }, worker));
 report.checks.push(`Crawled ${urls.length} sitemap URLs: 200, one h1, matching canonical, unique title, parseable JSON-LD, indexable.`);
 for (const path of ['/llms.txt', '/llms-full.txt']) { const r = await get(path); assert.equal(r.status, 200); assert((await r.text()).includes('Akash Talks')); }
-const contextualContact = await get('/contact?guide=%2Fuem%2Fkolkata'); assert.equal(contextualContact.status, 200); assert((await contextualContact.text()).includes('Your enquiry:'));
-const redirects = [
- ['/iem/new-town', '/uem/kolkata'],
- ['/guides/direct-admission', '/iem/direct-admission'],
- ['/iem/routes/direct-counselling', '/iem/direct-admission'],
- ['/iem/exams/iemjee-2027/dates', '/guides/iem-exam-dates'],
- ['/iem/exams/iemjee-2027/eligibility', '/iem/exams/iemjee/eligibility'],
- ['/exams/iemjee', '/iem/exams/iemjee'],
-];
+const contextualContact = await get('/contact?guide=%2Fiem%2Fexams%2Fiemjee%2Feligibility');
+assert.equal(contextualContact.status, 200);
+const contactHtml = await contextualContact.text();
+assert(/Your enquiry:[^<]*IEMJEE/i.test(contactHtml.replaceAll('<!-- -->', '')), 'Missing IEMJEE enquiry context');
 for (const [old, target] of redirects) {
  const r = await get(old + '?utm_source=qa_navigation');
  assert.equal(r.status, 308, old);
@@ -63,12 +66,14 @@ for (const [old, target] of redirects) {
 report.checks.push(`Priority pages are in the sitemap, the selected guide is shown on the contact form, and ${redirects.length} legacy redirects preserve attribution.`);
 
 if (focused) {
- const eligibility = await (await get('/iem/exams/iemjee/eligibility')).text();
- const anchor = eligibility.match(/id="([^"]*[\u0980-\u09ff][^"]*)"/)?.[1];
- assert(anchor && eligibility.includes(`href="#${anchor}"`), "Missing Bengali section link or target");
- assert(eligibility.includes('"inLanguage":["en-IN","bn-IN"]'), "Missing bilingual guide metadata");
- assert(eligibility.includes("gtag('config', 'G-QJ1M0Z9R9W')"), "Akash Talks GA4 web stream is not configured in rendered HTML");
- report.checks.push('IEMJEE eligibility includes Bengali section navigation, bilingual metadata and the expected GA4 configuration.');
+ for (const path of ['/iem/exams/iemjee/eligibility', '/iem/direct-admission', '/guides/iem-exam-apply', '/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide']) {
+  const html = await (await get(path)).text();
+  const anchor = html.match(/id="([^"]*[\u0980-\u09ff][^"]*)"/)?.[1];
+  assert(anchor && html.includes(`href="#${anchor}"`), `${path}: missing Bengali section link or target`);
+  assert(html.includes('"inLanguage":["en-IN","bn-IN"]'), `${path}: missing bilingual metadata`);
+ }
+ assert(contactHtml.includes("gtag('config', 'G-QJ1M0Z9R9W')"), "Akash Talks GA4 web stream is not configured on the contact form");
+ report.checks.push('Four guides include Bengali section links and bilingual metadata. The contact form includes the expected GA4 configuration.');
  console.log(report.checks.join('\n'));
  process.exit(0);
 }
