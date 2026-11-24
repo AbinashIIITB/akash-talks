@@ -315,11 +315,11 @@ Get a dated fee letter addressed to the student and naming the campus and course
 
 ---
 
-# UEM Kolkata fees: official reference and total-cost checklist
+# UEM Kolkata B.Tech Fees – Official Reference and 2027 Checklist
 
 Canonical: https://www.akashtalks.in/uem/kolkata/fees
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
 Check UEM Kolkata fee sources, semester payments, living costs and the documents needed before accepting a quotation.
 
@@ -1253,78 +1253,54 @@ Use historical data as context and keep alternatives across branches and college
 
 ---
 
-# IEM Kolkata through WBJEE 2027: Cutoffs, Counselling & Seat Matrix
+# IEM Salt Lake through WBJEE 2027 – Seat Matrix and Cutoff Checks
 
 Canonical: https://www.akashtalks.in/guides/iem-wbjee-route
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-02
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Comprehensive guide to securing admission at IEM Kolkata (Salt Lake) through WBJEE 2027. Includes branch-wise historical closing rank benchmarks, centralised e-counselling procedures, seat matrix allocations, and Tuition Fee Waiver (TFW) rules.
+Use the seat matrix for the current WBJEE counselling session to check whether your exact IEM Salt Lake branch is listed. Use the Board’s historic opening and closing ranks for context and confirm the campus, category and reporting conditions for your own offer.
 
-## How IEM Salt Lake Participates in WBJEE Central Counselling
+## Verify the college and programme in the seat matrix
 
-IEM Salt Lake (Institute of Engineering & Management) participates in centralized web-based e-counselling conducted by the West Bengal Joint Entrance Examinations Board (WBJEEB). As an autonomous engineering college affiliated with MAKAUT, approximately 80% to 85% of its total undergraduate engineering intake is filled directly via WBJEE General Merit Ranks (GMR).
+Start with WBJEEB’s engineering and architecture counselling documents. At this review its landing page lists the 2026 session. Use that matrix for historical context. For 2027, look for the current matrix and check the exact institute name, branch, quota and seat type before adding a choice.
 
-Candidates must carefully verify the institutional code during choice filling on the WBJEEB portal. Ensure you select 'Institute of Engineering & Management, Salt Lake' (affiliated with MAKAUT), and do not confuse it with UEM Kolkata or private polytechnic institutions.
-
-
-## Historical WBJEE Cutoff Ranks for IEM Salt Lake
-
-Cutoff ranks vary significantly by branch and round. Computer Science and Engineering (CSE) and allied specializations close earliest, while core engineering branches remain accessible at higher rank brackets.
-
-The benchmarks below represent typical General Category closing rank bands across Round 1 to Mop-Up Round based on historical WBJEE trends. These provide a reliable planning threshold for 2027 aspirants.
+Keep IEM Salt Lake and UEM Kolkata separate when checking seat listings. If you are applying through IEMJEE, use the IEM Group exam portal and follow the institution’s counselling instructions for that application.
 
 
-| B.Tech Branch | Round 1 Closing Rank Range | Round 2 / Mop-Up Closing Rank | Admission Competitiveness |
-| --- | --- | --- | --- |
-| Computer Science & Engineering (CSE) | Rank 1,800 – 3,200 | Rank 3,200 – 4,800 | Extremely High (Top Choice) |
-| CSE (Artificial Intelligence & ML) | Rank 3,000 – 4,500 | Rank 4,500 – 6,200 | Very High |
-| Information Technology (IT) | Rank 4,200 – 5,800 | Rank 5,800 – 7,500 | Very High |
-| CSE (IoT, Cyber Security & Blockchain) | Rank 5,000 – 6,800 | Rank 6,800 – 8,900 | High |
-| Electronics & Communication (ECE) | Rank 6,500 – 8,500 | Rank 8,500 – 11,500 | High |
-| Electrical Engineering (EE) | Rank 9,000 – 13,000 | Rank 13,000 – 18,500 | Moderate |
-| Mechanical Engineering (ME) | Rank 12,000 – 18,000 | Rank 18,000 – 26,000 | Moderate |
+## How to read opening and closing ranks
 
-## WBJEE Centralized e-Counselling Steps for IEM Allotment
+Open the WBJEEB rank archive for the year you want. Match the institute, full programme name, round, exam seat type, quota and category before comparing a closing rank with yours. Each row describes an allotment in that year and category. A row for a different seat type or category cannot estimate your own cutoff.
 
-Securing an IEM seat through WBJEE requires systematic execution during the online counselling window.
 
-- Online Registration: Register on wbjeeb.nic.in with your Roll Number and Application Number after GMR rank publication.
-- Strategic Choice Filling: Place IEM Salt Lake branches at the top of your preference list directly after Tier-1 government universities (like Jadavpur University).
-- Choice Locking: Always review and lock your choices before the deadline. Unlocked choices automatically freeze at the deadline.
-- Seat Allotment & Seat Acceptance Fee: If allotted IEM in Round 1, pay the provisional seat acceptance fee (₹5,000 to WBJEEB) online and download the allotment letter.
-- Physical Reporting & Upgradation: Report to the IEM Salt Lake Sector V campus for physical document verification. You may opt for 'Yes-Upgradation' if you wish to be considered for higher choices in Round 2.
+## Check eligibility, payment and reporting in the current notice
 
-## Tuition Fee Waiver (TFW) Scheme at IEM
+Confirm which rank type the programme accepts and whether any domicile, fee-waiver or category rule applies to you. Check the allotment letter and official notice for the amount due, reporting location, required documents and consequences of accepting or upgrading a seat. Ask for the written fee schedule and withdrawal conditions.
 
-WBJEEB allocates up to 5% supernumerary seats in each branch at IEM Kolkata under the Tuition Fee Waiver (TFW) scheme. TFW candidates are exempt from paying annual tuition fees, paying only development and examination charges.
 
-- Eligibility: Annual gross family income from all sources must be strictly below ₹2.50 Lakhs.
-- Domicile Requirement: Candidate must possess a valid West Bengal Domicile Certificate (Proforma a1, a2, or b).
-- Income Certificate: Must be issued by an authorized competent authority (SDO, BDO, or District Magistrate) in the prescribed format.
+## বাংলায় WBJEE থেকে IEM ভর্তি যাচাই
+
+চলতি বছরের WBJEEB সিট ম্যাট্রিক্সে কলেজের নাম, শাখা, কোটার ধরন ও ক্যাটেগরি মিলিয়ে নিন। পুরনো ক্লোজিং র‍্যাঙ্ককে শুধু সেই বছরের তথ্য হিসেবে দেখুন। অফার পেলে রিপোর্টিংয়ের ঠিকানা, নথি ও ফি অফিসিয়াল বিজ্ঞপ্তিতে যাচাই করুন।
+
 
 ## Official sources
 
 - [WBJEEB — official WBJEE portal](https://wbjeeb.nic.in/wbjee/): Counselling notices, seat matrices and opening/closing ranks for each published cycle.
+- [WBJEEB — opening and closing rank archive](https://wbjeeb.nic.in/ewbjee/): Historical seat allotment ranks by counselling session, institute, round, programme, seat type and category.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 
-## What WBJEE rank is required to get CSE at IEM Kolkata?
+## What WBJEE rank is needed for IEM Salt Lake CSE?
 
-For General category candidates, securing Computer Science and Engineering (CSE) at IEM Salt Lake typically requires a WBJEE General Merit Rank (GMR) within 3,000 to 4,800 across regular and mop-up counselling rounds. CSE specializations like AI-ML and IT usually close around ranks 5,000 to 7,500.
+Use the Board’s rank archive to find the CSE line for your round, exam seat type, quota and category. The applicable 2027 allotment will determine the closing rank.
 
-## Can outside West Bengal students get IEM Salt Lake through WBJEE?
+## Where should I check IEM Salt Lake seats for 2027?
 
-Yes. Students from other states can participate in WBJEE counselling and are treated under the All-India Open/General category. Since IEM is a private self-financing autonomous institution, non-domicile students are eligible for all branch allotments based on merit.
+Use the current WBJEEB engineering seat matrix for the WBJEE route. Use the official IEMJEE portal for IEM Group applications.
 
-## Does IEM accept JEE Main scores for B.Tech admission?
+## Does an older tuition fee waiver entry apply to my offer?
 
-Yes. In addition to WBJEE ranks, WBJEEB conducts dedicated seat allotment rounds for JEE Main rank holders for up to 10% of engineering seats in private institutions. Candidates can also apply directly with a JEE Main percentile through institutional counselling.
-
-## What documents are required for physical reporting at IEM after WBJEE allotment?
-
-Candidates must carry the WBJEE Provisional Allotment Letter, WBJEE Rank Card, 10th Admit Card (age proof), 10th and 12th Marksheets, Domicile Certificate (if applicable), Category/TFW Certificate (if applicable), and passport-size photographs.
+Use the published seat matrix and counselling rules for your current round to check the fee waiver seat and eligibility conditions.
 
 ---
 
@@ -3523,13 +3499,13 @@ Review name, contact information, programme, mode and selected date carefully be
 
 ---
 
-# UEM Kolkata course fees: the official 2026 table explained
+# UEM Kolkata 2026 Fees by Course – Archived Official Table
 
 Canonical: https://www.akashtalks.in/guides/kolkata-course-fees
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Compare the displayed 2026 programme totals for B.Tech, BBA, BCA, law, hospitality, MCA, MBA and M.Tech with their duration and scope.
+This archive explains UEM Kolkata’s 2026 table for B.Tech, BBA, BCA, law, hospitality, MCA, MBA and M.Tech. Use the campus fees checklist for a new intake and compare it with the written offer.
 
 ## A dated table
 

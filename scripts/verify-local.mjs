@@ -57,6 +57,7 @@ const priorityPaths = [
  "/guides/iemjee-online-exam-from-home-requirements-and-rules",
  "/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules",
  "/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide",
+ "/guides/iem-wbjee-route", "/guides/kolkata-course-fees", "/iem/exams/iemjee/sample-paper",
 ];
 const redirects = [
  ['/iem/new-town', '/uem/kolkata'],
@@ -65,6 +66,8 @@ const redirects = [
  ['/iem/exams/iemjee-2027/dates', '/guides/iem-exam-dates'],
  ['/iem/exams/iemjee-2027/eligibility', '/iem/exams/iemjee/eligibility'],
  ['/exams/iemjee', '/iem/exams/iemjee'],
+ ['/iem/routes/wbjee', '/guides/iem-wbjee-route'],
+ ['/iem/exams/iemjee-2027/sample-paper', '/iem/exams/iemjee/sample-paper'],
  ...Object.entries(JSON.parse(readFileSync(new URL('../src/content/guide-redirects.json', import.meta.url), 'utf8'))),
 ];
 const report = { origin, checkedAt: new Date().toISOString(), pages: [], checks: [] };
@@ -148,6 +151,7 @@ if (focused) {
   '/guides/iemjee-spot-round-counselling-b-tech-vacancy-guide',
   '/guides/iemjee-online-exam-from-home-requirements-and-rules',
   '/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules',
+  '/guides/iem-wbjee-route',
  ];
  for (const path of bilingualGuides) {
   const html = await (await get(path)).text();
@@ -182,6 +186,7 @@ if (focused) {
   ['/guides/iemjee-spot-round-counselling-b-tech-vacancy-guide', 'https://iem.edu.in/iemjee-2027/'],
   ['/guides/iemjee-online-exam-from-home-requirements-and-rules', 'https://iem.edu.in/iemjee-2027/'],
   ['/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules', 'https://iem.edu.in/iemjee-2027/'],
+  ['/guides/iem-wbjee-route', 'https://wbjeeb.nic.in/ewbjee/'],
  ];
  for (const [path, source] of decisionSources) {
   const html = await (await get(path)).text();
