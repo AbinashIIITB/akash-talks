@@ -223,10 +223,11 @@ export function engineeringSeo(college: College): EntitySeo {
     const where = place(college.location, college.state);
     const courses = (college.coursesDetails?.map((course) => course.name) || college.courses).slice(0, 8);
     const courseLabel = college.courses.slice(0, 3).join(", ");
-    const title = `${college.name} Admission 2027: Fees, Cutoff & Placements`;
-    const description = clip(
-        `${college.name}, ${where}. Fees ${college.fees}. Courses: ${courseLabel}. Direct admission counseling by Akash Talks.`
-    );
+    const isIemSaltLake = college.slug === "institute-of-engineering-management-kolkata";
+    const title = isIemSaltLake ? "IEM Kolkata Salt Lake B.Tech Admission 2027: IEMJEE, Fees & Placements" : `${college.name} Admission 2027: Fees, Cutoff & Placements`;
+    const description = isIemSaltLake
+        ? "Compare IEM Salt Lake B.Tech admission routes, branch eligibility, listed CSE fees and cohort placement data. Find official IEMJEE 2027 registration."
+        : clip(`${college.name}, ${where}. Fees ${college.fees}. Courses: ${courseLabel}. Direct admission counseling by Akash Talks.`);
     const keywords = uniq([
         college.name,
         `${college.name} admission`,

@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:3189";
 const site = "https://www.akashtalks.in";
 const focused = process.argv.includes("--iem");
+const iemCollegeProfile = "/colleges/institute-of-engineering-management-kolkata";
 const priorityPaths = [
+ iemCollegeProfile,
  "/iem", "/uem", "/iem/salt-lake", "/uem/kolkata", "/iem/fees", "/iem/direct-admission",
  "/iem/salt-lake/fees", "/uem/kolkata/fees", "/guides/mba-iem-uem",
  "/iem/exams/iemjee", "/iem/exams/iemjee/eligibility", "/iem/exams/iemjee/centres",
@@ -74,6 +76,13 @@ if (focused) {
  }
  assert(contactHtml.includes("gtag('config', 'G-QJ1M0Z9R9W')"), "Akash Talks GA4 web stream is not configured on the contact form");
  report.checks.push('Four guides include Bengali section links and bilingual metadata. The contact form includes the expected GA4 configuration.');
+ const profile = await (await get(iemCollegeProfile)).text();
+ for (const href of ["https://exam.iem.edu.in/", "/iem/exams/iemjee/eligibility", "/iem/salt-lake/fees", "https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf"]) {
+  assert(profile.includes(`href="${href}"`), `IEM College profile missing resource: ${href}`);
+ }
+ assert(profile.includes('lang="bn-IN"'), 'IEM College profile missing Bengali admissions guidance');
+ assert(profile.includes('Median annual salary among placed graduates') && !profile.includes('95%+'), 'IEM College profile has stale placement figures');
+ report.checks.push('IEM College profile includes Bengali guidance, official resources, and the placement figures from IEM’s NIRF submission.');
  console.log(report.checks.join('\n'));
  process.exit(0);
 }

@@ -92,6 +92,10 @@ export default async function CollegeDetailPage(props: PageProps) {
     const firstName = college.name.split(' ')[0];
     const shortName = college.name.split('(')[0].trim();
     const heroIsDefault = L.heroImage === DEFAULT_HERO_IMAGE;
+    const isIemSaltLake = college.slug === "institute-of-engineering-management-kolkata";
+    const enquiryText = isIemSaltLake
+        ? "Ask Akash Talks about IEM B.Tech eligibility, campuses or fees. Apply through IEM’s official portal."
+        : fill(L.enquiryText, { name: college.name });
 
     // Build dynamic sections based on available data - using iconName strings for Client Component
     const allSections = [
@@ -163,7 +167,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                                     <MapPin className="h-4 w-4 md:h-5 md:w-5 text-[#f6c804]" /> {college.location}
                                 </span>
                                 <span className="flex items-center gap-1.5 md:gap-2 text-emerald-400">
-                                    <CheckCircle2 className="h-4 w-4 md:h-5 md:w-5 text-emerald-400" /> Verified Admissions Profile
+                                    <CheckCircle2 className="h-4 w-4 md:h-5 md:w-5 text-emerald-400" /> {isIemSaltLake ? 'Independent admissions guide' : 'Verified Admissions Profile'}
                                 </span>
                                 {college.established && (
                                     <span className="hidden md:flex items-center gap-2">
@@ -182,6 +186,22 @@ export default async function CollegeDetailPage(props: PageProps) {
                     { name: L.breadcrumbParent, href: "/colleges" },
                     { name: college.name },
                 ]} />
+                {isIemSaltLake && (
+                    <section aria-labelledby="iem-btech-admissions" className="mb-8 rounded-2xl border bg-card p-5 md:p-6">
+                        <h2 id="iem-btech-admissions" className="text-2xl font-bold">IEM Salt Lake B.Tech admission 2027</h2>
+                        <p className="mt-2 text-muted-foreground">IEM lists IEMJEE counselling for B.Tech. Check your branch requirements, teaching campus and written fees before accepting a seat.</p>
+                        <p lang="bn-IN" className="mt-2 text-muted-foreground">দ্বাদশ শ্রেণিতে পড়ছেন বা ড্রপার? বি.টেকের জন্য IEMJEE-এর নিয়ম, শাখার যোগ্যতা ও সল্টলেকের ফি দেখে নিন। আবেদন করুন IEM-এর অফিসিয়াল পোর্টালে।</p>
+                        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold underline underline-offset-4">
+                            <li><a href="https://exam.iem.edu.in/">Official IEMJEE application</a></li>
+                            <li><Link href="/iem/exams/iemjee/eligibility">Class 12 and dropper eligibility</Link></li>
+                            <li><Link href="/iem/salt-lake/fees">Salt Lake fees and charges</Link></li>
+                            <li><Link href="/iem/compare/salt-lake-vs-new-town">Salt Lake vs New Town</Link></li>
+                            <li><a href="https://iem.edu.in/courses/">IEM course and fee table</a></li>
+                            <li><a href="https://wbjeeb.nic.in/seat-matrix/">WBJEE Board seat matrix</a></li>
+                            <li><a href="https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf">IEM’s NIRF 2026 engineering submission</a></li>
+                        </ul>
+                    </section>
+                )}
                 {/* Mobile Table of Contents - Floating button with drawer */}
                 <FloatingMobileTOC sections={sections} className="lg:hidden" labels={{ title: L.tocQuickNav, hint: L.tocQuickNavHint, close: L.tocClose }} />
 
@@ -190,7 +210,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                     <div className="border border-[#f6c804]/20 rounded-2xl p-6 bg-card shadow-lg relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-1 bg-[#f6c804]" />
                         <h3 className="text-xl font-bold mb-2">{L.enquiryTitle}</h3>
-                        <p className="text-sm text-muted-foreground mb-6">{fill(L.enquiryText, { name: college.name })}</p>
+                        <p className="text-sm text-muted-foreground mb-6">{enquiryText}</p>
 
                         <CollegeEnquiryForm collegeName={college.name} />
 
@@ -689,7 +709,7 @@ export default async function CollegeDetailPage(props: PageProps) {
                             <div className="border border-[#f6c804]/20 rounded-2xl p-6 bg-card shadow-lg relative overflow-hidden">
                                 <div className="absolute top-0 left-0 w-full h-1 bg-[#f6c804]" />
                                 <h3 className="text-xl font-bold mb-2">{L.enquiryTitle}</h3>
-                                <p className="text-sm text-muted-foreground mb-6">{fill(L.enquiryText, { name: college.name })}</p>
+                                <p className="text-sm text-muted-foreground mb-6">{enquiryText}</p>
 
                                 <CollegeEnquiryForm collegeName={college.name} />
 
