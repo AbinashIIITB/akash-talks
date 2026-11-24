@@ -9,6 +9,7 @@ import { JsonLd } from "@/lib/cms/seo";
 import type { SeoFields } from "@/lib/cms/types";
 import { GuideAdmissionsCard } from "./GuideAdmissionsCard";
 import { getGuideContext } from "@/lib/guide-elevate";
+import { getGuideEnquiry } from "@/lib/guide-enquiry";
 
 type ArticleCard = Pick<Article, "path" | "category" | "title" | "description">;
 type ArticleLike = Article & { seo?: SeoFields };
@@ -45,6 +46,7 @@ export function ArticlePage({
     const reviewedDate = item.updated ? formatReviewed(item.updated, L.monthNames) : L.reviewedDate;
     const ctx = getGuideContext(item);
     const displayFaqs = ctx.faqs;
+    const enquiry = getGuideEnquiry(item.path);
     const mbaPortal = item.path === "/guides/mba-iem-uem" ? sources["iem-mba-2027"]?.url : undefined;
 
     const faqSchema = displayFaqs.length > 0 ? {
@@ -84,6 +86,19 @@ export function ArticlePage({
                         )}
                         <h1>{item.title}</h1>
                         <p className="reading-deck">{item.summary}</p>
+                        {enquiry && (
+                            <div className="mt-5">
+                                <Link
+                                    className="reading-button"
+                                    data-counselling-context={item.path}
+                                    href={`/contact?guide=${encodeURIComponent(item.path)}#enquiry`}
+                                >
+                                    {enquiry.button} <ArrowUpRight size={17} aria-hidden="true" />
+                                </Link>
+                                <p className="mt-2 text-sm text-slate-600">Independent counselling from Akash Talks</p>
+                                {enquiry.bengali && <p lang="bn-IN" className="mt-1 text-sm text-slate-600">{enquiry.bengali}</p>}
+                            </div>
+                        )}
                         <p className="reading-byline"><Link href="/editorial-policy">{item.author}</Link><span>{`${L.reviewedPrefix} `}<time dateTime={item.updated}>{reviewedDate}</time></span><span>{fill(L.readTime, { minutes: readingMinutes(item) })}</span></p>
                     </div>
                     {isHub && <Image src={L.hubImage} width={760} height={500} alt={L.hubImageAlt} className="reading-campus-image" sizes="(max-width: 767px) 100vw, 45vw" priority />}

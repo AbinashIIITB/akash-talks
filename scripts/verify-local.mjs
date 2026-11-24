@@ -100,6 +100,20 @@ if (focused) {
  }
  assert(contactHtml.includes("gtag('config', 'G-QJ1M0Z9R9W')"), "Akash Talks GA4 web stream is not configured on the contact form");
  report.checks.push(`${bilingualGuides.length} guides include Bengali section links and bilingual metadata. The contact form includes the expected GA4 configuration.`);
+ const enquiryRoutes = [
+  ['/iem/exams/iemjee', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
+  ['/guides/mba-iem-uem', 'Ask about IEM MBA', 'IEM Kolkata MBA counselling enquiry'],
+ ];
+ for (const [guide, label, heading] of enquiryRoutes) {
+  const contactPath = `/contact?guide=${encodeURIComponent(guide)}`;
+  const guideHtml = await (await get(guide)).text();
+  assert(guideHtml.includes(`href="${contactPath}#enquiry"`) && guideHtml.includes(label), `${guide}: missing direct enquiry link`);
+  const enquiry = await get(contactPath);
+  assert.equal(enquiry.status, 200, contactPath);
+  const html = await enquiry.text();
+  assert(html.includes('id="enquiry"') && html.includes(heading), `${guide}: missing course-specific form destination`);
+ }
+ report.checks.push('The IEMJEE B.Tech and IEM MBA guides link directly to their course-specific enquiry form.');
  const decisionSources = [
   ['/guides/iemjee-counselling-seat-acceptance-fee-payment-guide', 'https://iem.edu.in/admissions/'],
   ['/guides/iemjee-2027-refund-rules-switching-to-govt-colleges', 'https://iem.edu.in/terms-and-conditions/'],

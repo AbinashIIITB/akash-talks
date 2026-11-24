@@ -13,11 +13,13 @@ import { useSiteContent } from "@/components/cms/SiteContentProvider";
 import { trackConversion } from "@/lib/gtag";
 import { getStoredUtm } from "@/lib/utm";
 import { validateIndianMobile } from "@/lib/validation";
+import { getGuideEnquiry } from "@/lib/guide-enquiry";
 
 type ContactCompany = { phones: string[]; email: string; states: string[]; officeTiming?: string; address: { line1: string; line2: string; city: string; pincode: string } };
 
 export default function ContactPageClient({ guideTitle, guidePath, content = contactDefaults, company = companyInfo }: { guideTitle?: string; guidePath?: string; content?: ContactContent; company?: ContactCompany }) {
     const { hero, info, form } = content;
+    const enquiry = getGuideEnquiry(guidePath);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
@@ -93,7 +95,7 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                         <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{hero.title}</h1>
                         {guideTitle && <p className="text-sm font-medium">{hero.enquiryLabel} {guideTitle}</p>}
                         <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                            {hero.subtitle}
+                            {enquiry?.introduction ?? hero.subtitle}
                         </p>
                     </div>
                     <Button
@@ -171,9 +173,9 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                     </div>
 
                     {/* Contact Form */}
-                    <div className="space-y-6 bg-card border rounded-xl p-8 shadow-sm">
+                    <div id="enquiry" className={`scroll-mt-24 space-y-6 bg-card border rounded-xl p-8 shadow-sm ${enquiry ? "order-first lg:order-none" : ""}`}>
                         <div className="space-y-2 text-center lg:text-left">
-                            <h2 className="text-2xl font-bold">{form.title}</h2>
+                            <h2 className="text-2xl font-bold">{enquiry?.heading ?? form.title}</h2>
                             <p className="text-sm text-muted-foreground">{form.note}</p>
                         </div>
 
