@@ -1,8 +1,7 @@
 /**
  * UTM and Google Ads click-ID capture.
  *
- * On the first page view of a session, reads `gclid`, `utm_source`,
- * `utm_medium`, `utm_campaign`, `utm_content`, and `utm_term` from
+ * On the first page view of a session, reads click IDs and UTM fields from
  * the URL search parameters and persists them in sessionStorage.
  *
  * Subsequent calls return the stored values so that conversion events
@@ -15,6 +14,10 @@ let sessionAttribution: UtmParams | undefined;
 
 export type UtmParams = {
     gclid?: string;
+    gbraid?: string;
+    wbraid?: string;
+    msclkid?: string;
+    fbclid?: string;
     utm_source?: string;
     utm_medium?: string;
     utm_campaign?: string;
@@ -26,6 +29,10 @@ export type UtmParams = {
 
 const UTM_KEYS: (keyof UtmParams)[] = [
     "gclid",
+    "gbraid",
+    "wbraid",
+    "msclkid",
+    "fbclid",
     "utm_source",
     "utm_medium",
     "utm_campaign",

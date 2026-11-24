@@ -64,6 +64,26 @@ test('supports referrer query strings and legacy top-level form payloads', () =>
   assert.equal(extractLeadSourcePage(request, {}), '/iem/exams/iemjee');
 });
 
+test('retains paid click identifiers from first touch across navigation', () => {
+  const source = fs.readFileSync(path.resolve(root, 'src/lib/utm.ts'), 'utf8');
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const browser = { location: new URL('https://akashtalks.in/iem/exams/iemjee?gbraid=app-click&wbraid=web-click&msclkid=bing-click') };
+  const browserExports = {};
+  new Function('exports', 'window', 'document', 'sessionStorage', outputText)(
+    browserExports, browser, { referrer: 'https://www.google.co.in/' }, { getItem: () => null, setItem: () => {} },
+  );
+  browserExports.captureUtm();
+  browser.location = new URL('https://akashtalks.in/contact');
+  const body = { sourcePage: '/contact', utm: browserExports.getStoredUtm() };
+  assert.deepEqual(extractLeadAttribution(undefined, body), {
+    gbraid: 'app-click', wbraid: 'web-click', msclkid: 'bing-click',
+    landing_page: '/iem/exams/iemjee', referrer_host: 'www.google.co.in',
+  });
+  assert.equal(extractLeadSourcePage(undefined, body), '/contact');
+});
+
 test('ignores unknown attribution fields and sanitizes unsafe paths and values', () => {
   const output = extractLeadAttribution(undefined, {
     utm: { utm_source: '  google\nads ', admin_token: 'secret', landing_page: 'https://evil.test/path?q=1' },

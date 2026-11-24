@@ -1,6 +1,9 @@
 /** First-touch acquisition data and the page where a lead actually submitted. */
 const ACQUISITION_KEYS = [
   'gclid',
+  'gbraid',
+  'wbraid',
+  'msclkid',
   'fbclid',
   'utm_source',
   'utm_medium',
@@ -82,6 +85,9 @@ export function extractLeadAttribution(request?: Request, body?: unknown): LeadA
 
   const legacy: Record<(typeof ACQUISITION_KEYS)[number], unknown> = {
     gclid: payload.gclid,
+    gbraid: payload.gbraid,
+    wbraid: payload.wbraid,
+    msclkid: payload.msclkid,
     fbclid: payload.fbclid,
     utm_source: payload.source,
     utm_medium: payload.medium,

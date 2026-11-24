@@ -32,10 +32,23 @@ const isIemPath = (path) => typeof path === "string"
   && (/^\/(?:iem|uem)(?:\/|$)/.test(path) || relatedPaths.has(path));
 const namesIemOrUem = (value) => typeof value === "string"
   && /\b(?:(?:iem|uem)(?:jee|cet)?|(?:institute|university) of engineering (?:and|&) management)\b|আইইএম|ইউইএম/i.test(value);
-const isOrganic = (row) => row.medium?.trim().toLowerCase() === "organic";
+const clickIdFields = ["gclid", "gbraid", "wbraid", "msclkid", "fbclid"];
+const taggedFields = ["utm_source", "utm_campaign", "utm_content", "utm_term"];
+const hasGoogleOrMicrosoftAdClickId = (row) => Boolean(row.gclid || row.gbraid || row.wbraid || row.msclkid);
+const hasOrganicMedium = (row) => row.medium?.trim().toLowerCase() === "organic";
+const isOrganic = (row) => hasOrganicMedium(row) && !hasGoogleOrMicrosoftAdClickId(row);
 const isReferral = (row) => row.medium?.trim().toLowerCase() === "referral";
+const searchReferrer = /^(?:www\.)?(?:google\.(?:com|co\.in)|bing\.com|duckduckgo\.com)$/i;
+const isSearchReferrerCandidate = (row) => Boolean(row.landing)
+  && !row.medium?.trim()
+  && ![...clickIdFields, ...taggedFields].some((field) => row[field]?.trim())
+  && searchReferrer.test(row.referrer?.trim() || "");
 const pageSize = 500;
-const columns = "source,status,source_page,interested_college,landing:utm->>landing_page,guide:utm->>guide_path,medium:utm->>utm_medium,referrer:utm->>referrer_host";
+const columns = [
+  "source", "status", "source_page", "interested_college", "landing:utm->>landing_page",
+  "guide:utm->>guide_path", "medium:utm->>utm_medium", "referrer:utm->>referrer_host",
+  ...[...clickIdFields, ...taggedFields].map((field) => `${field}:utm->>${field}`),
+].join(",");
 
 async function readPeriod(first, last) {
   const rows = [];
@@ -87,9 +100,12 @@ function summarize(rows) {
     iemOrUemSheetOrImportRows: iemSheet.length,
     iemOrUemSheetOrImportExplicitOrganicRows: iemSheet.filter(isOrganic).length,
     iemOrUemSheetOrImportExplicitReferralRows: iemSheet.filter(isReferral).length,
+    iemOrUemSheetOrImportUntaggedSearchReferrerCandidates: iemSheet.filter(isSearchReferrerCandidate).length,
     iemOrUemWebsiteRows: iem.length,
     iemOrUemExplicitOrganicRows: iem.filter(isOrganic).length,
     iemOrUemExplicitReferralRows: iem.filter(isReferral).length,
+    iemOrUemWebsiteUntaggedSearchReferrerCandidates: iem.filter(isSearchReferrerCandidate).length,
+    rowsWithOrganicMediumAndAdClickId: rows.filter((row) => hasOrganicMedium(row) && hasGoogleOrMicrosoftAdClickId(row)).length,
     iemOrUemCrmStatuses: statusCounts,
     iemOrUemOtherStatusRows: iem.length - Object.values(statusCounts).reduce((sum, n) => sum + n, 0),
   };
@@ -107,7 +123,7 @@ try {
   })));
   console.log(JSON.stringify({
     timezone: "Asia/Kolkata",
-    scope: "Stored rows. Organic and referral counts require an explicit medium. CRM statuses are not qualification.",
+    scope: "Stored rows. Explicit organic excludes Google and Microsoft Ads click IDs. Untagged search referrers are candidates, not confirmed organic. CRM statuses are not qualification.",
     current28Days: report[0],
     previous28Days: report[1],
   }, null, 2));
