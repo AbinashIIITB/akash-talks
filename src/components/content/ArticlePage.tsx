@@ -45,6 +45,7 @@ export function ArticlePage({
     const reviewedDate = item.updated ? formatReviewed(item.updated, L.monthNames) : L.reviewedDate;
     const ctx = getGuideContext(item);
     const displayFaqs = ctx.faqs;
+    const mbaPortal = item.path === "/guides/mba-iem-uem" ? sources["iem-mba-2027"]?.url : undefined;
 
     const faqSchema = displayFaqs.length > 0 ? {
         "@context": "https://schema.org",
@@ -126,7 +127,7 @@ export function ArticlePage({
                         )}
                         <section id="sources"><h2>{L.sourcesHeading}</h2><p>{L.sourcesIntro}</p><ol className="reading-sources">{item.sources.map((key) => { const source = sources[key]; if (!source) return null; return <li key={key}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<ArrowUpRight size={14} aria-hidden="true" /></a><p>{source.scope}</p></li>; })}</ol><p>{`${L.discrepancy} `}<Link href={L.discrepancyLinkHref}>{L.discrepancyLink}</Link></p></section>
                         {displayFaqs.length > 0 && <section id="faqs"><h2>{L.faqHeading}</h2>{displayFaqs.map((faq) => <div key={faq.question} className="reading-faq"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>}
-                        <section className="reading-next"><BookOpen size={24} aria-hidden="true" /><div><h2>{L.nextHeading}</h2><p>{L.nextText}</p><Link className="reading-button" data-counselling-context={item.path} href={`/contact?guide=${encodeURIComponent(item.path)}`}>{`${L.nextButton} `}<ArrowUpRight size={17} aria-hidden="true" /></Link><Link className="reading-text-link" href={L.portalLinkHref} target="_blank" rel="noopener noreferrer">{L.portalLink}</Link></div></section>
+                        <section className="reading-next"><BookOpen size={24} aria-hidden="true" /><div><h2>{L.nextHeading}</h2><p>{L.nextText}</p><Link className="reading-button" data-counselling-context={item.path} href={`/contact?guide=${encodeURIComponent(item.path)}`}>{`${L.nextButton} `}<ArrowUpRight size={17} aria-hidden="true" /></Link><Link className="reading-text-link" href={mbaPortal ?? L.portalLinkHref} target="_blank" rel="noopener noreferrer">{mbaPortal ? "Open the official IEM Kolkata MBA application" : L.portalLink}</Link></div></section>
                     </article>
                 </div>
 

@@ -2616,54 +2616,56 @@ This row comes from the UEM Kolkata 2026 batch table, not a universal offer at a
 
 ---
 
-# MBA at IEM and UEM: course and admission checklist
+# IEM Kolkata MBA Admission 2027–29: Eligibility, Fees and How to Apply
 
 Canonical: https://www.akashtalks.in/guides/mba-iem-uem
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-24
 
-Compare MBA curriculum, campus availability, entry requirements and costs before accepting an IEM or UEM offer.
+IEM Kolkata’s dedicated MBA page lists applications for the 2027–29 batch. It describes graduate eligibility and CAT, MAT or XAT scores. Confirm the final criteria and fees for your chosen programme with IEM.
 
-## What you are choosing
+## Where to apply for IEM Kolkata MBA
 
-Postgraduate management education. This guide helps you inspect a specific course offer; it does not imply that every IEM or UEM campus teaches this programme.
-
-
-## Curriculum questions
-
-Compare specialisations, teaching format, internships, class profile and role-level placement evidence. Check the current accepted entrance tests and selection stages.
+Use the dedicated IEM Kolkata MBA application page linked below. It lists the 2027–29 intake and describes MBA, MBA in General Management and Executive MBA. Confirm which route applies to the programme you want.
 
 
-## Important comparison
+## Eligibility and accepted exams
 
-Do not assume the IEMCET undergraduate route applies to every MBA campus. The admissions table also names management entrance routes; confirm the specific institution’s requirements.
-
-
-## Admission and cost checks
-
-Use the current programme-specific eligibility row, entrance route and official campus listing. Request the semester fee schedule, living costs and any course-specific equipment or training charges. A future batch needs its own written offer.
+The 2027–29 MBA page lists a bachelor’s degree with at least 55% aggregate and a valid CAT, MAT or XAT score. The broader IEM admissions page shows additional school marks and different score wording. Ask IEM to confirm your full eligibility and selection steps before applying.
 
 
-## Take this to counselling
+## Fees and written terms
 
-Bring your marksheets, prior qualification if relevant, score and a shortlist of alternatives to MBA. Ask for the exact degree name, campus, joining year and curriculum document before deciding.
-
-
-## Kolkata 2026 table: a dated reference
-
-This row comes from the UEM Kolkata 2026 batch table, not a universal offer at all campuses or for 2027. X/XII means Class 10/Class 12. Confirm the exact programme, subjects and current eligibility in writing.
+The general IEM table displays ₹7 lakh across four semesters for MBA and MBA in General Management. Ask IEM for a written 2027–29 fee schedule, including any booking payment, accommodation and refund terms. The table alone does not establish the cost of Executive MBA.
 
 
-| Field | Displayed 2026 reference |
-| --- | --- |
-| X / XII / other minimum | 55% / 55% / graduation 55%; official introductory blocks conflict |
-| Listed route | CAT / MAT in fee table |
-| Displayed programme total | ₹7,00,000 |
+## IEMJEE and IEMCET are separate
+
+Use IEMJEE for the B.Tech route. The exam portal lists IEMCET for selected non-B.Tech courses and mentions MBA at UEM Jaipur in that list. Use IEM Kolkata’s dedicated MBA information for the Kolkata intake.
+
+
+## বাংলায় IEM MBA ভর্তি
+
+কলকাতায় IEM MBA ২০২৭–২৯-এর জন্য প্রতিষ্ঠানের MBA পোর্টাল দেখুন। আবেদন করার আগে স্নাতকের নম্বর, গ্রহণযোগ্য পরীক্ষার স্কোর, নির্বাচনের ধাপ ও মোট ফি IEM-এর কাছে লিখিতভাবে যাচাই করুন।
+
 
 ## Official sources
 
-- [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
+- [IEM Kolkata MBA 2027–29 application and eligibility](https://mba.iem.edu.in/apply/): Programme-specific IEM Kolkata intake and the eligibility information advertised on the MBA application page.
+- [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
+
+## Does IEM Kolkata MBA use IEMJEE?
+
+IEMJEE serves B.Tech applicants. Use the dedicated IEM Kolkata MBA page for the MBA 2027–29 programme.
+
+## Which entrance scores does the IEM Kolkata MBA page list?
+
+The 2027–29 MBA page lists CAT, MAT or XAT. The general admissions table lists CAT and MAT, so confirm which scores IEM accepts for your exact programme.
+
+## What MBA fee does IEM publish?
+
+The general table displays ₹7 lakh over four semesters for MBA and MBA in General Management. Confirm the fee for the 2027–29 offer in writing.
 
 ---
 
