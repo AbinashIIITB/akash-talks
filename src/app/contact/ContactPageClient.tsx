@@ -14,12 +14,14 @@ import { trackConversion } from "@/lib/gtag";
 import { getStoredUtm } from "@/lib/utm";
 import { validateIndianMobile } from "@/lib/validation";
 import { getGuideEnquiry } from "@/lib/guide-enquiry";
+import { telHref } from "@/lib/cms/site-helpers";
 
 type ContactCompany = { phones: string[]; email: string; states: string[]; officeTiming?: string; address: { line1: string; line2: string; city: string; pincode: string } };
 
 export default function ContactPageClient({ guideTitle, guidePath, content = contactDefaults, company = companyInfo }: { guideTitle?: string; guidePath?: string; content?: ContactContent; company?: ContactCompany }) {
     const { hero, info, form } = content;
     const enquiry = getGuideEnquiry(guidePath);
+    const phones = company.phones.filter(phone => phone.trim()).slice(0, 2);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
@@ -132,7 +134,7 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                             <div>
                                 <h3 className="text-lg font-bold">{info.emailTitle}</h3>
                                 <p className="text-muted-foreground">
-                                    {company.email}
+                                    {company.email && <a className="underline underline-offset-4 hover:text-foreground" href={`mailto:${company.email}`}>{company.email}</a>}
                                 </p>
                             </div>
                         </div>
@@ -142,10 +144,18 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                             </div>
                             <div>
                                 <h3 className="text-lg font-bold">{info.callTitle}</h3>
-                                <p className="text-muted-foreground">
-                                    {company.phones[0]}<br />
-                                    {company.phones[1]}
-                                </p>
+                                <ul className="space-y-1 text-muted-foreground">
+                                    {phones.map(phone => {
+                                        const number = phone.replace(/[\s().-]/g, "");
+                                        return (
+                                            <li key={phone}>
+                                                {/^\+?\d{7,15}$/.test(number) ? (
+                                                    <a className="underline underline-offset-4 hover:text-foreground" href={telHref({ callNumber: number })}>{phone}</a>
+                                                ) : phone}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
                             </div>
                         </div>
                         <div className="flex items-start space-x-4">
@@ -174,7 +184,7 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                     </div>
 
                     {/* Contact Form */}
-                    <div id="enquiry" className={`scroll-mt-24 space-y-6 bg-card border rounded-xl p-8 shadow-sm ${enquiry ? "order-first lg:order-none" : ""}`}>
+                    <div id="enquiry" tabIndex={-1} className={`scroll-mt-24 space-y-6 bg-card border rounded-xl p-8 shadow-sm ${enquiry ? "order-first lg:order-none" : ""}`}>
                         <div className="space-y-2 text-center lg:text-left">
                             <h2 className="text-2xl font-bold">{enquiry?.heading ?? form.title}</h2>
                             <p className="text-sm text-muted-foreground">{form.note}</p>

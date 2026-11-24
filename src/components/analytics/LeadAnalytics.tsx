@@ -28,7 +28,7 @@ export function LeadAnalytics() {
             if (!linkOrButton) return;
             const href = linkOrButton.getAttribute("href") || "";
             const channel = channelFor(href);
-            if (channel) trackContactClick(channel, href);
+            if (channel) trackContactClick(channel);
             const guide = linkOrButton.getAttribute("data-counselling-context");
             if (guide) trackCounsellingClick(guide);
         };

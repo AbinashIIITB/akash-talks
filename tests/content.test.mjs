@@ -112,8 +112,14 @@ test('ad engagement stays distinct from successful lead conversions', async () =
  try {
   analytics.trackContentView('/uem/kolkata');
   analytics.trackCounsellingClick('/uem/kolkata');
-  analytics.trackContactClick('phone', 'tel:+919874878782');
+  analytics.trackContactClick('phone');
+  analytics.trackContactClick('email');
+  analytics.trackContactClick('whatsapp');
   assert.equal(events[0][2].content_group, 'uem');
+  const contactEvents = events.filter(event => event[1] === 'contact_click');
+  assert.deepEqual(contactEvents.map(event => event[2].channel), ['phone', 'email', 'whatsapp']);
+  assert(contactEvents.every(event => !Object.hasOwn(event[2], 'link_url')));
+  assert(global.window.dataLayer.filter(event => event.event === 'contact_click').every(event => !Object.hasOwn(event, 'link_url')));
   assert(!events.some(event => event[1] === 'conversion' || event[1] === 'generate_lead'));
   const leadId = 'a0350abe-47ca-4cfb-a929-8ad871a5754d';
   let completed = false;

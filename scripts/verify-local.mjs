@@ -170,8 +170,9 @@ if (focused) {
   const html = await enquiry.text();
   assert(html.includes('id="enquiry"') && html.includes(heading), `${guide}: missing course-specific form destination`);
   assert(html.includes('Independent Counselling in Kolkata') && html.includes('Admission offers come from the institution.'), `${guide}: missing independent counselling identity`);
+  assert(/href="tel:\+?\d{7,15}"/.test(html) && /href="mailto:[^"]+"/.test(html), `${guide}: missing tap-to-call or email link`);
  }
- report.checks.push('The IEMJEE B.Tech and IEM MBA guides link directly to their course-specific enquiry form.');
+ report.checks.push('Both IEM guides link to their course-specific enquiry form with callable phone and email links.');
  const decisionSources = [
   ['/guides/iemjee-counselling-seat-acceptance-fee-payment-guide', 'https://iem.edu.in/admissions/'],
   ['/guides/iemjee-2027-refund-rules-switching-to-govt-colleges', 'https://iem.edu.in/terms-and-conditions/'],

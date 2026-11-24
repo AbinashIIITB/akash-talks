@@ -130,20 +130,14 @@ export async function trackConversion(context?: LeadEvent | string) {
     if (event.redirectUrl) window.location.href = event.redirectUrl;
 }
 
-/** GA4 only. Phone and WhatsApp clicks are not Ads conversions. */
-export function trackContactClick(channel: "phone" | "whatsapp" | "email", href: string) {
-    gtag("event", "contact_click", {
+/** Measure contact intent in GA4 without sending the address or phone in the link. */
+export function trackContactClick(channel: "phone" | "whatsapp" | "email") {
+    const payload = {
         channel,
-        link_url: href,
         page_path: window.location.pathname,
-        intake_year: "2027",
-    });
-    pushToDataLayer({
-        event: "contact_click",
-        channel,
-        link_url: href,
-        page_path: window.location.pathname,
-    });
+    };
+    gtag("event", "contact_click", { ...payload, intake_year: "2027" });
+    pushToDataLayer({ event: "contact_click", ...payload });
 }
 
 export function trackFormStart(formName: string) {
