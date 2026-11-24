@@ -1425,6 +1425,7 @@
       ],
       "related": [
         "/iem/exams/iemjee",
+        "/iem/exams/iemcet",
         "/guides/iem-exam-dates",
         "/iem/exams/iemjee/eligibility",
         "/guides/iem-exam-counselling",
@@ -1579,6 +1580,8 @@
       ],
       "related": [
         "/iem/exams/iemjee",
+        "/iem/exams/iemcet/syllabus",
+        "/guides/iem-exam-result",
         "/guides/iem-exam-dates",
         "/iem/fees",
         "/iem",

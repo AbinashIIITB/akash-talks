@@ -107,7 +107,8 @@ test('IndexNow reports authorization and upstream failure without claiming index
 test('ad engagement stays distinct from successful lead conversions', () => {
  const analytics = load('src/lib/gtag.ts');
  const events = [];
- global.window = { gtag: (...args) => events.push(args), location: { pathname: '/uem/kolkata' } };
+ global.window = { gtag: (...args) => events.push(args), location: new URL('https://www.akashtalks.in/uem/kolkata') };
+ global.document = { referrer: '' };
  try {
   analytics.trackContentView('/uem/kolkata');
   analytics.trackCounsellingClick('/uem/kolkata');
@@ -117,7 +118,7 @@ test('ad engagement stays distinct from successful lead conversions', () => {
   analytics.trackConversion({ leadType: 'Contact', college: 'UEM Kolkata' });
   assert.equal(events.filter(event => event[1] === 'conversion').length, 1);
   assert.equal(events.filter(event => event[1] === 'generate_lead').length, 1);
- } finally { delete global.window; }
+ } finally { delete global.window; delete global.document; }
 });
 
 test('large guide library pagination preserves complete coverage without huge rendered pages', () => {
