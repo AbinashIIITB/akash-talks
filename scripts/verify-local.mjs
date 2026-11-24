@@ -39,9 +39,10 @@ const cmsDraftPaths = new Set([
  ].map(slug => `/guides/${slug}`),
 ]);
 const oldFeeQuote = /10,05,000|10\.05 lakh/i;
+const oldNewTownLink = /href="(?:https:\/\/www\.akashtalks\.in)?\/iem\/new-town(?:[?#][^"]*)?"/;
 const priorityPaths = [
  iemCollegeProfile,
- "/iem", "/uem", "/iem/salt-lake", "/uem/kolkata", "/iem/fees", "/iem/direct-admission",
+ "/iem", "/uem", "/iem/salt-lake", "/uem/kolkata", "/iem/fees", "/iem/direct-admission", "/sitemap",
  "/iem/management-quota",
  "/iem/salt-lake/fees", "/uem/kolkata/fees", "/guides/mba-iem-uem",
  "/iem/exams/iemjee", "/iem/exams/iemjee/eligibility", "/iem/exams/iemjee/centres",
@@ -91,6 +92,9 @@ async function worker() {
   const url = urls[cursor++]; const path = new URL(url).pathname;
   const response = await get(path); assert.equal(response.status, 200, `${path}: redirected or failed`);
   const html = await response.text();
+  if (path === "/iem" || path === "/uem/kolkata" || path === "/sitemap") {
+   assert(!oldNewTownLink.test(html), `${path}: links to the legacy New Town URL`);
+  }
   const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/);
   assert(canonical, `Missing canonical: ${path}`); assert.equal(decode(canonical[1]), url, `Canonical mismatch: ${path}`);
   const h1s = [...html.matchAll(/<h1(?:\s[^>]*)?>/g)].length; assert.equal(h1s, 1, `Expected one h1: ${path}`);
