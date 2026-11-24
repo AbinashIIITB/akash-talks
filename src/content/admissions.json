@@ -1305,15 +1305,37 @@
         {
           "heading": "Application checklist for Class 12 students and droppers",
           "table": {
-            "columns": ["Step", "What to check", "বাংলায় কী মিলিয়ে নেবেন"],
+            "columns": [
+              "Step",
+              "What to check",
+              "বাংলায় কী মিলিয়ে নেবেন"
+            ],
             "rows": [
-              ["Choose the exam", "Use the official IEM exam portal and select IEMJEE for first-year B.Tech.", "প্রথম বর্ষের বি.টেকের জন্য অফিসিয়াল পোর্টালে IEMJEE বেছে নিন।"],
-              ["Prepare your documents", "Keep your Class 10 and 12 marksheets ready and prepare your photo and signature in JPEG or PNG. Ask IEM what to enter if your Class 12 result is pending.", "দশম ও দ্বাদশের মার্কশিট, ছবি ও স্বাক্ষর প্রস্তুত রাখুন। দ্বাদশের ফল না বেরোলে ফর্মে কী লিখবেন, IEM-কে জিজ্ঞেস করুন।"],
-              ["Before submitting", "Confirm the course, date and mode on the application screen. Check branch eligibility and teaching campus separately. The portal says the exam date and schedule cannot be changed after submission.", "জমা দেওয়ার আগে কোর্স, তারিখ ও পরীক্ষার মোড মিলিয়ে নিন। শাখার যোগ্যতা ও পড়ার ক্যাম্পাস আলাদা করে যাচাই করুন।"],
-              ["After submitting", "Keep the application confirmation. Use the admit card for your allotted venue and reporting instructions.", "আবেদনের কনফার্মেশন রেখে দিন। নির্ধারিত পরীক্ষাকেন্দ্র ও রিপোর্টিংয়ের নির্দেশ অ্যাডমিট কার্ডে দেখুন।"]
+              [
+                "Choose the exam",
+                "Use the official IEM exam portal and select IEMJEE for first-year B.Tech.",
+                "প্রথম বর্ষের বি.টেকের জন্য অফিসিয়াল পোর্টালে IEMJEE বেছে নিন।"
+              ],
+              [
+                "Prepare your documents",
+                "Keep your Class 10 and 12 marksheets ready and prepare your photo and signature in JPEG or PNG. Ask IEM what to enter if your Class 12 result is pending.",
+                "দশম ও দ্বাদশের মার্কশিট, ছবি ও স্বাক্ষর প্রস্তুত রাখুন। দ্বাদশের ফল না বেরোলে ফর্মে কী লিখবেন, IEM-কে জিজ্ঞেস করুন।"
+              ],
+              [
+                "Before submitting",
+                "Confirm the course, date and mode on the application screen. Check branch eligibility and teaching campus separately. The portal says the exam date and schedule cannot be changed after submission.",
+                "জমা দেওয়ার আগে কোর্স, তারিখ ও পরীক্ষার মোড মিলিয়ে নিন। শাখার যোগ্যতা ও পড়ার ক্যাম্পাস আলাদা করে যাচাই করুন।"
+              ],
+              [
+                "After submitting",
+                "Keep the application confirmation. Use the admit card for your allotted venue and reporting instructions.",
+                "আবেদনের কনফার্মেশন রেখে দিন। নির্ধারিত পরীক্ষাকেন্দ্র ও রিপোর্টিংয়ের নির্দেশ অ্যাডমিট কার্ডে দেখুন।"
+              ]
             ]
           },
-          "paragraphs": ["Use this checklist before submitting the official form. If you are reapplying after a gap year, check your current branch requirements with IEM."]
+          "paragraphs": [
+            "Use this checklist before submitting the official form. If you are reapplying after a gap year, check your current branch requirements with IEM."
+          ]
         }
       ],
       "sources": [
@@ -60400,92 +60422,63 @@
     {
       "faqs": [
         {
-          "answer": "No, they are different institutions. IEM Salt Lake is affiliated with MAKAUT, whereas UEM Kolkata operates as a separate university in New Town.",
-          "question": "Is IEM Salt Lake the same as UEM Kolkata?"
+          "question": "Does my IEMJEE exam centre identify where I will study?",
+          "answer": "Your admit card identifies the exam venue. Ask for the teaching campus in the written offer for your branch."
         },
         {
-          "answer": "IEMJEE is the entrance exam specifically for B.Tech programs at IEM and UEM campuses, while IEMCET is the designated exam for other courses like BBA, BCA, and MBA.",
-          "question": "What is the difference between IEMJEE and IEMCET?"
+          "question": "How can I compare an IEM offer with a UEM Kolkata offer?",
+          "answer": "Compare the named branch, teaching campus, degree-awarding institution, total costs and the acceptance deadline on each offer."
         },
         {
-          "answer": "While we provide figures from the 2026 tables and 2027 estimates, you should always confirm the final amount with the college admissions office at the time of your specific intake.",
-          "question": "How do I know the exact fee for my course?"
-        },
-        {
-          "answer": "No, the 2027 calendar for IEMJEE and IEMCET has not been published yet. Please monitor the official college websites or reach out to us for updates.",
-          "question": "Are the 2027 exam dates out?"
-        },
-        {
-          "answer": "No, we do not claim to offer guaranteed seats or placements. We are an independent counselling service providing information to help you navigate the official processes.",
-          "question": "Can Akash Talks guarantee my admission?"
+          "question": "Does Akash Talks allot seats?",
+          "answer": "The institution handles selection and offers. Akash Talks provides independent counselling guidance."
         }
       ],
       "path": "/guides/iemjee-counselling-choice-filling-iem-vs-uem-strategy",
-      "title": "IEMJEE counselling choice filling IEM vs UEM Strategy",
+      "title": "IEMJEE Counselling Choices 2027 – IEM Salt Lake or UEM New Town?",
       "author": "Akash Talks Editorial Team",
       "related": [
         "/guides/iem-exam-counselling",
-        "/guides/recognition-checks",
-        "/iem/exams/iemjee/eligibility",
-        "/iem/exams/iemjee/syllabus",
-        "/iem/exams/iemjee/pattern"
+        "/iem/salt-lake",
+        "/uem/kolkata",
+        "/iem/salt-lake/fees",
+        "/uem/kolkata/fees"
       ],
       "sources": [
         "exam",
-        "jee"
+        "iemjee-2027",
+        "iem",
+        "btech",
+        "kolkata"
       ],
-      "summary": "IEMJEE counselling allows students to choose between IEM Salt Lake and UEM campuses based on their rank. You must strategically prioritize your preferred campus and branch during the choice filling window to secure your desired seat. Since IEM and UEM operate under different affiliations, understanding your career goals is essential for making the right selection.",
-      "updated": "2026-11-19",
+      "summary": "Rank only the campus and branch combinations you would accept. Use the 2027 counselling instructions to check how preferences work, then ask for the teaching campus, degree-awarding institution and full fee schedule in writing.",
+      "updated": "2026-11-24",
       "category": "Exams",
       "published": "2026-11-19",
-      "description": "Master IEMJEE counselling choice filling between IEM Salt Lake and UEM New Town with our strategic guide for students and parents.",
+      "description": "Compare the branch, teaching campus, degree, fees and deadline before accepting an IEMJEE B.Tech offer in Kolkata.",
       "sections": [
         {
-          "heading": "Understanding the IEM and UEM Campus Distinction",
+          "heading": "What to compare in the offer",
           "paragraphs": [
-            "When you participate in IEMJEE counselling, it is vital to understand that you are not just selecting a college, but choosing between distinct academic environments. IEM Salt Lake is affiliated with MAKAUT, while the New Town campus operates under the University of Engineering and Management (UEM) Kolkata.",
-            "Knowing this difference is the first step in your choice filling strategy. Because these institutions have different administrative structures, your choice will impact your degree awarding body and campus experience."
+            "Copy the exact institution and branch names from the offer. Ask where classes and labs for that branch will take place and which institution awards the degree. The exam venue on your admit card identifies where you sit the test. Use the offer to identify your teaching campus."
           ]
         },
         {
-          "heading": "Strategic Choice Filling for IEMJEE",
+          "heading": "How to put preferences in order",
           "paragraphs": [
-            "Choice filling is a critical phase in the admission process. If your rank qualifies you for multiple options, you must list your preferences in order of actual priority rather than predicted cutoff trends.",
-            "Follow these steps to organize your choices effectively:",
-            "Review your preferred branches across both IEM and UEM campuses.",
-            "List your top-choice branch and campus at the very top of your preference list.",
-            "Ensure you include all secondary options to maintain a safety net in the counselling process.",
-            "Double-check your list before the final submission deadline as changes are often restricted after the window closes."
+            "If the official counselling window asks you to rank choices, put your preferred branch and campus first. Decide ahead of time which combinations you would decline. Before locking choices, check the rules for upgrades, whether accepting a seat affects later rounds and how to obtain a copy of the locked list."
           ]
         },
         {
-          "heading": "Evaluating Financial Commitments for 2027",
+          "heading": "Compare the payment deadlines",
           "paragraphs": [
-            "Financial planning is a major part of the admission decision. While the college admissions page currently lists the IEM B.Tech fee at Rs 9,45,000, our Akash Talks internal quote for 2027 is Rs 10,05,000 for the four-year program.",
-            "Remember that hostel and mess fees are always charged separately. Always verify the current invoice provided by the college during the admission process to ensure you have the most accurate figures for your budget.",
-            "Other course fees, such as BBA/BCA at Rs 4,90,000, BBA LLB at Rs 5,10,000, BHM at Rs 4,10,000, MCA at Rs 3,00,000, and M.Tech at Rs 3,02,000, should also be reviewed against the latest updates."
+            "The IEM admissions table currently lists ₹9,45,000 across eight semesters for core B.Tech CSE. Use the branch and intake named in each written offer to compare the full costs, including hostel and mess where applicable. Ask how any booking amount is credited and when the next instalment is due before paying."
           ]
         },
         {
-          "heading": "Navigating the 2027 Admission Timeline",
+          "heading": "বাংলায় ক্যাম্পাস ও শাখা বাছাই",
           "paragraphs": [
-            "The 2027 IEMJEE and IEMCET calendar has not been published yet. You must remain vigilant by checking official channels frequently to avoid missing the application window.",
-            "Historically, the application window opened on 8 December and closed on 30 May in previous cycles. Since these dates change annually, do not rely on past data for your planning.",
-            "Contact us at Akash Talks in Sector V, Salt Lake, if you need help tracking these updates or understanding how to check for the latest official notifications."
-          ]
-        },
-        {
-          "heading": "Guidance for West Bengal Students",
-          "paragraphs": [
-            "Local students often face unique pressure when balancing the reputation of IEM Salt Lake against the modern facilities at UEM New Town. Our role at Akash Talks is to provide a neutral perspective so you can make an informed decision based on your specific career objectives.",
-            "We recommend visiting both campuses if possible to understand the environment. Our office in Sector V is available for parents and students who need clarity on the counselling process or help navigating the complexities of the allotment system."
-          ]
-        },
-        {
-          "heading": "Next Steps for Your Admission Journey",
-          "paragraphs": [
-            "Securing a seat requires careful attention to detail and timely action. Start by gathering your documents and ensuring you understand the distinction between IEMJEE for B.Tech and IEMCET for other programs.",
-            "If you are feeling overwhelmed by the choice filling process, feel free to reach out to us. You can contact Akash Talks via phone or WhatsApp at +91 98748 78782 for a free counselling call. We are here to provide information and guidance without any pressure, helping you navigate your options effectively."
+            "অফার লেটারে প্রতিষ্ঠানের নাম, শাখা, ক্লাসের ক্যাম্পাস ও ডিগ্রি প্রদানকারী প্রতিষ্ঠানের নাম মিলিয়ে নিন। ফি, বুকিংয়ের টাকা কীভাবে সমন্বয় হবে এবং টাকা জমা দেওয়ার শেষ দিন লিখিতভাবে জেনে পছন্দের তালিকা জমা দিন।"
           ]
         }
       ]
@@ -60678,142 +60671,62 @@
     {
       "faqs": [
         {
-          "answer": "No, a high IEMJEE rank cannot override mandatory Class 12 eligibility rules. You must meet the baseline percentage requirements set by the college during physical document verification to confirm your admission.",
-          "question": "Can a high IEMJEE score compensate for low Class 12 PCM marks?"
+          "question": "Is there a single IEMJEE board percentage requirement for all B.Tech branches?",
+          "answer": "IEM publishes separate entries by branch. Check the Class 10, Class 12 and PCM fields for the branch named in your offer."
         },
         {
-          "answer": "The specific minimum board percentage criteria for the upcoming batch are not published yet in the facts provided. Candidates must check official college admission handbooks or verify directly with the college admission office.",
-          "question": "What is the IEMJEE minimum board percentage requirement for B.Tech?"
+          "question": "Will a high IEMJEE score override a board marks requirement?",
+          "answer": "Check the published board marks rules independently of the entrance result. Ask the admissions office to confirm eligibility before paying."
         },
         {
-          "answer": "While IEMJEE is used for B.Tech admissions, non-engineering programmes like BBA and BCA require candidates to sit for the IEMCET examination.",
-          "question": "Which exam is required for BBA and BCA admissions at IEM?"
-        },
-        {
-          "answer": "Akash Talks quotes the IEM B.Tech fee for 2027 at Rs 10,05,000 for 4 years with hostel and mess extra, while the college admissions page lists an older figure of Rs 9,45,000. Candidates should confirm final fee invoices directly with the college.",
-          "question": "What are the IEM B.Tech fees quoted for 2027?"
-        },
-        {
-          "answer": "No, the official 2027 calendar is not published yet. For context, the last known application window ran from 8 December 2025 to 30 May 2026.",
-          "question": "Are the IEMJEE 2027 application dates announced?"
+          "question": "Can I use the IEM marks table for UEM New Town?",
+          "answer": "Use UEM Kolkata’s own admissions information and the rules for the intake and branch shown in the written offer."
         }
       ],
       "path": "/guides/iemjee-minimum-board-percentage-requirement-guide",
-      "title": "IEMJEE Minimum Board Percentage Requirement Guide",
+      "title": "IEMJEE B.Tech 2027 Eligibility – Class 10, Class 12 and PCM Marks",
       "author": "Akash Talks Editorial Team",
       "related": [
         "/iem/exams/iemjee/eligibility",
-        "/guides/iemjee-chemistry-theoretical-and-percentage-yield-concepts",
-        "/guides/iemjee-chemistry-theoretical-and-percentage-yield-worked-example",
-        "/guides/iemjee-chemistry-theoretical-and-percentage-yield-practice",
-        "/guides/iemjee-chemistry-theoretical-and-percentage-yield-mistakes"
+        "/iem/exams/iemjee",
+        "/iem/salt-lake/fees",
+        "/uem/kolkata/fees",
+        "/guides/admission-gap-year"
       ],
       "sources": [
+        "iem",
+        "iemjee-2027",
         "exam",
-        "jee"
+        "kolkata"
       ],
-      "summary": "A high rank in the entrance examination cannot compensate for failing to meet mandatory Class 12 board mark requirements during physical document verification. Both IEM Salt Lake and UEM Kolkata strictly enforce baseline academic eligibility before confirming B.Tech seat allotments. If your Physics, Chemistry, and Mathematics marks fall short of university norms, your IEMJEE score will not prevent allotment cancellation.",
-      "updated": "2026-11-20",
+      "summary": "IEM publishes separate thresholds by branch. Its admissions table lists 80% in Class 10 and Class 12 for core CSE, with different requirements for AI, AI and ML, IT and other branches. Confirm the rule for your branch, campus and 2027 intake before paying.",
+      "updated": "2026-11-24",
       "category": "Exams",
       "published": "2026-11-20",
-      "description": "Learn if high IEMJEE scores compensate for borderline Class 12 PCM marks during document verification at IEM Salt Lake and UEM campuses.",
+      "description": "Check IEM’s branch-wise board marks, how PCM requirements differ, and what Class 12 appearing students and droppers should verify.",
       "sections": [
         {
-          "heading": "Understanding the IEMJEE Minimum Board Percentage Requirement",
+          "heading": "Which marks does IEM list by branch?",
           "paragraphs": [
-            "Every year, thousands of engineering aspirants appearing for Class 12 board examinations target B.Tech admissions at the Institute of Engineering & Management (IEM) and University of Engineering & Management (UEM). A common point of confusion among students and parents is how board exam marks interact with entrance examination performance.",
-            "Entrance exams like IEMJEE evaluate competitive merit to establish a rank list for seat selection. However, your Class 12 aggregate and individual subject scores act as the mandatory baseline eligibility threshold. While a good entrance score helps you get a call for counselling, physical document verification requires you to fulfill the institution's baseline board mark criteria.",
-            "If an applicant fails to meet the exact percentage cutoff specified by the institution or university body for Physics, Chemistry, and Mathematics (PCM), their entrance rank cannot save their seat. Document verification officers inspect original marksheets to ensure compliance before authorizing final registration."
-          ],
-          "bullets": [
-            "IEMJEE ranks determine seat allocation priority among eligible candidates.",
-            "Class 12 board scores establish mandatory academic eligibility prior to final enrollment.",
-            "High test performance cannot waive minimum mark criteria established by affiliated universities.",
-            "Specific percentage requirements must be verified directly with the college admission office."
+            "The IEM admissions table lists 80% in Class 10 and Class 12 for core CSE. For CSE (AI) and IT, it lists 70% in each class and 50% in PCM. For CSE (AI and ML), it lists 75% in each class and 50% in PCM. Several other listed branches have different thresholds. Check the row for the full branch name."
           ]
         },
         {
-          "heading": "Does a Top Entrance Rank Override Borderline PCM Marks?",
+          "heading": "If your marks are borderline",
           "paragraphs": [
-            "A frequent myth among West Bengal students is that scoring high marks or a top rank in IEMJEE offsets a poor showing in Class 12 Physics, Chemistry, or Mathematics. This assumption often leads to disappointment during the physical document verification stage in Sector V or New Town.",
-            "Admission officers strictly follow university guidelines. For IEM Salt Lake, which is affiliated with Maulana Abul Kalam Azad University of Technology (MAKAUT), and UEM Kolkata in New Town, board verification is a pass/fail prerequisite. High competitive test scores only matter once the primary academic condition is satisfied.",
-            "If your calculated PCM aggregate is even slightly below the mandatory percentage, the online system or verification officer will flag the dossier. In such instances, provisional allotments are cancelled immediately, and the candidate is rendered ineligible for engineering registration for that academic cycle."
-          ],
-          "bullets": [
-            "Document verification desks inspect individual theory and practical pass statuses.",
-            "Provisional admission letters remain conditional until board marksheets are validated.",
-            "Failing to fulfill board eligibility leads to immediate forfeiture of allocated seats.",
-            "Always confirm exact percentage calculation methodologies with official admission handbooks."
+            "Check how the college calculates the overall percentage and the PCM percentage for your board and subject combination. Ask how pending results, improvement marks or a gap year are handled. Use the relevant institute’s rules for the specific offer. Exam registration and admission verification are separate steps."
           ]
         },
         {
-          "heading": "Tie-Breaker Rules and How Board Marks Impact Ranks",
+          "heading": "Before document verification",
           "paragraphs": [
-            "Class 12 board percentages also play a critical role when two or more candidates secure identical scores in the entrance test. Tie-breaker rules are applied during rank generation and seat allotment to rank candidates fairly.",
-            "When candidates score equal marks in IEMJEE, individual subject marks from Class 12 board exams—typically Mathematics performance followed by Physics and Chemistry—are evaluated to break the tie. Higher board marks give candidates an advantage when competing for popular streams like Computer Science and Engineering (CSE).",
-            "Understanding this mechanism highlights why maintaining a strong focus on Class 12 board preparations is vital. Doing well in both board exams and entrance tests creates a safe pathway toward securing your preferred engineering branch."
-          ],
-          "bullets": [
-            "Equal entrance scores are resolved using subject-wise Class 12 board performance.",
-            "Mathematics scores in Class 12 usually serve as the primary tie-breaking criterion.",
-            "Strong board fundamentals protect your merit position in tie-breaker scenarios.",
-            "Official tie-breaker protocols should be cross-verified during counselling registration."
+            "Keep your Class 10 and 12 marksheets, IEMJEE application details and offer available. If your Class 12 result is pending, ask what provisional proof is accepted and when final marks must be submitted. Confirm the branch, campus and fee schedule before paying a booking amount."
           ]
         },
         {
-          "heading": "Campus Affiliations, Course Options, and Fee Structures",
+          "heading": "বাংলায় নম্বরের শর্ত",
           "paragraphs": [
-            "Candidates should carefully note campus affiliations and exam requirements before submitting applications. IEM Salt Lake operates under MAKAUT affiliation, whereas UEM Kolkata (New Town campus) and UEM Jaipur function as autonomous universities. IEMJEE is the designated B.Tech exam for all three campuses, while non-engineering courses require the IEMCET exam.",
-            "For B.Tech programmes, the fee structure differs slightly depending on official quotes and college documentation. Akash Talks quotes the IEM B.Tech fee for 2027 at Rs 10,05,000 for 4 years (hostel and mess charges extra), whereas the college admissions page shows an older figure of Rs 9,45,000. Students should verify final figures on their fee invoices.",
-            "Apart from B.Tech, other non-engineering and postgraduate programmes follow specific fee tables. For instance, IEM BBA and BCA fees stand at Rs 4,90,000 according to the 2026 table (subject to final 2027 invoice confirmation). The 5-year IEM BBA LLB programme is listed at Rs 5,10,000, IEM BHM at Rs 4,10,000, MCA at Rs 3,00,000 over four semesters, M.Tech at Rs 3,02,000, and MBA at Rs 7,00,000 (accepting CAT or MAT scores)."
-          ],
-          "bullets": [
-            "IEM Salt Lake: MAKAUT-affiliated; UEM Kolkata (New Town) & UEM Jaipur: Autonomous.",
-            "IEMJEE applies to B.Tech across Salt Lake, New Town, and Jaipur campuses.",
-            "IEMCET applies to non-engineering degree courses such as BBA, BCA, BHM, and Law.",
-            "Check fee invoices directly with the college for official confirmation."
-          ]
-        },
-        {
-          "heading": "West Bengal Student Checklist for Verification Day",
-          "paragraphs": [
-            "For students passing out from WBCHSE, CBSE, or ISC boards in West Bengal, document verification takes place at designated campus venues in Salt Lake Sector V or New Town. Preparing your paperwork systematically prevents last-minute stress.",
-            "Verify that your marksheet displays pass marks in both theory and practical components separately where applicable. Discrepancies between self-reported online application marks and original physical marksheets can cause delays or verification rejections.",
-            "Because 2027 academic calendars and exact exam dates are not published yet, keeping track of official application windows is crucial. For reference, the last known application window ran from 8 December 2025 to 30 May 2026."
-          ],
-          "bullets": [
-            "Original Class 10 and Class 12 marksheets along with pass certificates.",
-            "IEMJEE rank card and provisional seat allotment allotment letter.",
-            "Government-issued photo identification (Aadhaar, Passport, or Voter ID).",
-            "Category certificates or gap-year affidavits if applicable."
-          ]
-        },
-        {
-          "heading": "Practical Next Steps to Secure Your Engineering Admission",
-          "paragraphs": [
-            "Planning your engineering admission requires a clear timeline and accurate information. Start by verifying your board examination preparation to ensure you easily comfortably cross baseline academic eligibility.",
-            "Monitor official portal announcements for published exam dates, guidelines, and syllabus updates. While awaiting official 2027 calendar releases, focus on completing both board and competitive syllabus coverage.",
-            "Work through official sample papers, check eligibility worksheets for your target branch (such as CSE or specialization tracks), and calculate expected board percentages carefully to avoid verification issues later."
-          ],
-          "bullets": [
-            "Calculate your expected PCM board aggregate conservative estimates.",
-            "Track official site releases for 2027 exam schedules and application links.",
-            "Verify campus choices (IEM Salt Lake vs UEM New Town) based on preferred affiliations.",
-            "Keep backup academic options ready if board percentages are close to eligibility cutoffs."
-          ]
-        },
-        {
-          "heading": "How Akash Talks Helps You Navigate Your Admission Journey",
-          "paragraphs": [
-            "Akash Talks is an independent admission guidance service located in Sector V, Salt Lake, Kolkata, and is not the official college admission office. We assist Class 12 students and parents in navigating complex admission rules, eligibility trapdoors, and documentation requirements across West Bengal colleges.",
-            "If you are concerned about your Class 12 board PCM percentage, tie-breaker rules, or deciding between IEM Salt Lake and UEM Kolkata campuses, our team offers clear, personalized guidance to help you plan safely.",
-            "Reach out for a free counselling session to review your eligibility, understand fee structures, and evaluate your entrance options without pressure. You can contact Akash Talks directly at Sector V, Salt Lake, Kolkata, or call/WhatsApp +91 98748 78782."
-          ],
-          "bullets": [
-            "Independent, unbiased analysis of board marks versus entrance eligibility.",
-            "Clear guidance on fee structures, campus affiliations, and documentation requirements.",
-            "Personalized support in Sector V, Salt Lake, Kolkata.",
-            "Direct helpline and WhatsApp support available at +91 98748 78782."
+            "সব শাখায় একই নম্বর লাগে না। IEM-এর ভর্তি তালিকায় মূল CSE-তে দশম ও দ্বাদশে ৮০% করে দেখানো আছে। নিজের শাখায় মোট নম্বর ও PCM-এর শর্ত আলাদা করে মিলিয়ে নিন। ফল প্রকাশ না হলে বা গ্যাপ ইয়ার থাকলে কলেজের কাছে লিখিতভাবে জেনে নিন।"
           ]
         }
       ]
@@ -60821,127 +60734,63 @@
     {
       "faqs": [
         {
-          "answer": "IEMJEE spot round counselling is the final admission stage held to fill vacant B.Tech seats at IEM and UEM campuses after regular counselling rounds are completed.",
-          "question": "What is the IEMJEE spot round counselling?"
+          "question": "Is the 3 April IEMJEE sitting a spot round?",
+          "answer": "IEM lists it as an offline exam sitting. Confirm any late counselling schedule separately with the official admissions office."
         },
         {
-          "answer": "Unallotted candidates, late IEMJEE applicants, candidates who missed previous payment deadlines, and students seeking branch transfers can participate subject to seat availability.",
-          "question": "Who is eligible to participate in IEMJEE mop-up rounds?"
+          "question": "Can a candidate who missed earlier counselling apply?",
+          "answer": "Ask the admissions office to confirm which candidate categories the specific notice accepts and whether new registration is required."
         },
         {
-          "answer": "The IEM B.Tech fee listed on the college admissions page is Rs 9,45,000, while the updated quote provided by Akash Talks is Rs 10,05,000 for 4 years, with hostel and mess charges billed separately.",
-          "question": "What is the fee for B.Tech at IEM Salt Lake?"
-        },
-        {
-          "answer": "No, the official 2027 calendar is not published yet. For reference, the previous application window ran from 8 December 2025 to 30 May 2026.",
-          "question": "Are IEMJEE 2027 spot round dates published?"
-        },
-        {
-          "answer": "The IEMJEE exam is required for B.Tech admissions across IEM Salt Lake, UEM Kolkata (New Town), and UEM Jaipur. Other courses use the IEMCET exam.",
-          "question": "Which exam is required for B.Tech at IEM and UEM?"
+          "question": "Does a reported vacancy reserve a seat?",
+          "answer": "Ask the institution for a written offer and the acceptance deadline for that branch and campus."
         }
       ],
       "path": "/guides/iemjee-spot-round-counselling-b-tech-vacancy-guide",
-      "title": "IEMJEE Spot Round Counselling: B.Tech Vacancy Guide",
+      "title": "IEMJEE Spot Round 2027 – Check B.Tech Vacancies Before Paying",
       "author": "Akash Talks Editorial Team",
       "related": [
-        "/iem/exams/iemjee/lateral-entry",
         "/guides/iem-exam-counselling",
-        "/blog/wbjee-vs-iemjee-admission-strategy",
-        "/iem/exams/iemjee",
-        "/iem/exams/iemjee/eligibility"
+        "/iem/exams/iemjee/eligibility",
+        "/guides/iemjee-counselling-seat-acceptance-fee-payment-guide",
+        "/guides/iemjee-2027-refund-rules-switching-to-govt-colleges",
+        "/iem/salt-lake/fees"
       ],
       "sources": [
         "exam",
-        "jee"
+        "iemjee-2027",
+        "iem",
+        "iem-terms",
+        "wbjee"
       ],
-      "summary": "IEMJEE spot round counselling is the final seat allocation phase designed to fill leftover B.Tech seats at IEM and UEM campuses before the academic session begins. Candidates who missed early counselling, registered late, or seek branch upgrades can participate in these mop-up sessions. Allocation depends on real-time seat availability created by seat cancellations after state-level counselling rounds. Having all required verification documents and fee arrangements ready is critical for securing a spot seat.",
-      "updated": "2026-11-20",
+      "summary": "Treat a late B.Tech vacancy as confirmed once the official admissions office lists or confirms the branch, campus and reporting window. Ask whether your candidate category can participate and get payment and refund conditions in writing.",
+      "updated": "2026-11-24",
       "category": "Exams",
       "published": "2026-11-20",
-      "description": "Learn how IEMJEE spot round counselling and mop-up rounds allocate leftover B.Tech seats at IEM and UEM campuses before classes begin.",
+      "description": "How West Bengal B.Tech applicants can verify a late vacancy, the reporting notice, and payment and refund rules for an IEM or UEM offer.",
       "sections": [
         {
-          "heading": "Understanding IEMJEE Spot Round Counselling and Mop-Up Allocations",
+          "heading": "Is an IEMJEE spot round confirmed?",
           "paragraphs": [
-            "IEMJEE spot round counselling serves as the final admission window for candidates seeking B.Tech seats at the Institute of Engineering & Management (IEM) and University of Engineering & Management (UEM). After regular counselling phases conclude, a number of seats across various engineering branches remain vacant due to candidates withdrawing or shifting to state-level allocations. Mop-up rounds are organized specifically to fill these leftover vacancies systematically.",
-            "The IEMJEE exam is the primary entrance test for B.Tech admissions across three distinct campuses: IEM Salt Lake in Kolkata, which is affiliated with MAKAUT; UEM Kolkata located in New Town; and UEM Jaipur in Rajasthan. Candidates seeking entry into non-engineering programs like BCA or MCA sit for the IEMCET exam instead, but B.Tech allocations are strictly governed by IEMJEE performance and vacancy availability.",
-            "Spot counselling operates on a dynamic, real-time basis. Seats freed up by late cancellations are offered immediately to present candidates according to merit, eligibility, and prompt documentation verification. Understanding this mechanism helps candidates plan their final admission steps effectively without missing crucial physical reporting dates."
-          ],
-          "bullets": [
-            "Spot counselling fills seats left vacant after standard IEMJEE counselling phases.",
-            "Covers B.Tech admissions for IEM Salt Lake (MAKAUT), UEM Kolkata (New Town), and UEM Jaipur.",
-            "Operates on physical or direct online seat allotment based on real-time vacancy updates.",
-            "Requires quick decision-making and immediate fee preparation upon seat offer."
+            "The 2027 exam notice lists an offline test on 3 April. It does not establish a spot-round schedule or guarantee a late vacancy. Use the exam portal and the admissions office to confirm whether a late round exists for the branch and campus you want."
           ]
         },
         {
-          "heading": "Who Can Participate in IEMJEE Mop-Up and Spot Rounds",
+          "heading": "Check the vacancy and who can apply",
           "paragraphs": [
-            "Mop-up rounds are open to a broad group of engineering aspirants who are still searching for a B.Tech seat late in the admission season. Eligibility is structured to ensure that genuine candidates receive a fair opportunity to secure admission before the academic session commences.",
-            "Candidates who appeared for the IEMJEE exam but were not allotted a seat in earlier rounds are primary participants. Additionally, students who missed their initial allotment calls or failed to pay the seat acceptance fee in time can re-enter during spot rounds to claim remaining seats. Candidates seeking a branch transfer within the campus may also apply if vacant seats exist in their desired specialization.",
-            "Late applicants who registered during extended IEMJEE exam windows can also participate. Exact seat counts, rank cutoffs, and branch-wise availability for spot rounds are not published in advance by the institute, as vacancies change daily. Candidates must verify live seat status directly with the admission office on the reporting day."
-          ],
-          "bullets": [
-            "Unallotted candidates from earlier IEMJEE merit lists.",
-            "Candidates who missed seat acceptance deadlines in regular rounds.",
-            "Students registered during late IEMJEE exam phases.",
-            "Enrolled students seeking branch upgrades subject to seat availability."
+            "Ask which candidates can report, where and when they must report, and whether separate registration is required. Confirm the branch, teaching campus and degree on the offer. If you already hold another seat, check the effect of accepting the late offer before withdrawing."
           ]
         },
         {
-          "heading": "Step-by-Step Procedure for IEMJEE Spot Seat Allocation",
+          "heading": "Check the invoice before transferring money",
           "paragraphs": [
-            "Navigating a spot round requires fast action and precise execution. Unlike regular counselling rounds where choices can be saved and edited online over several days, spot rounds usually take place over a short window at specified reporting centres or dedicated virtual portals.",
-            "First, candidates must register their interest for the mop-up round through the official portal or by physically reporting to the campus. Once registered, candidate credentials and Class 12 marks are verified against the minimum eligibility criteria.",
-            "Next, the admission authority displays the live branch-wise seat vacancy matrix. Candidates are called based on their merit standing to choose from the available seats. Once a candidate selects a seat, they must immediately undergo document verification and pay the requisite initial admission fee to confirm the seat, preventing it from passing to the next candidate."
-          ],
-          "bullets": [
-            "Check official notifications for spot round schedules and reporting venue details.",
-            "Register for the spot round and submit verified academic documents.",
-            "Review live seat availability across B.Tech specializations at Salt Lake and New Town.",
-            "Select an available branch based on merit priority when called.",
-            "Pay the required fee payment on the spot to issue the seat confirmation letter."
+            "The IEM admissions table lists ₹9,45,000 for core B.Tech CSE across eight semesters. Check the written fee schedule for your offered branch and intake. Ask for the amount due now, how any advance counts towards fees, and the written withdrawal conditions. Use the institution’s verified payment instructions."
           ]
         },
         {
-          "heading": "IEM B.Tech Fee Structure and Financial Readiness for Spot Admissions",
+          "heading": "বাংলায় শেষ পর্যায়ের ভর্তি",
           "paragraphs": [
-            "Being financially prepared is crucial during spot counselling, as seat allocation requires immediate confirmation payment. The IEM B.Tech fee figure displayed on the college admissions page stands at Rs 9,45,000. However, the updated fee structure quoted by Akash Talks for the full 4-year B.Tech program is Rs 10,05,000, with hostel accommodation and mess charges billed separately. Candidates should confirm the exact invoice breakdown with the college accounts department at the time of allotment.",
-            "For candidates considering other pathways or non-engineering programs through IEMCET, fee structures vary by discipline. The IEM BBA and BCA programs carry a fee of Rs 4,90,000 based on the 2026 table, which should be confirmed against the 2027 invoice. The 5-year BBA LLB program fee is Rs 5,10,000, while the BHM program is Rs 4,10,000. For postgraduate courses, the IEM MCA fee is Rs 3,00,000 over four semesters, the IEM MBA fee is Rs 7,00,000 (with CAT or MAT scores accepted), and the IEM M.Tech fee is Rs 3,02,000.",
-            "The official IEMJEE and IEMCET 2027 calendar has not been published yet. For context, the last known application window ran from 8 December 2025 to 30 May 2026. Applicants must monitor official channels for upcoming dates and ensure funds are accessible for instant transfer during spot allotment."
-          ]
-        },
-        {
-          "heading": "West Bengal Admission Context: Balancing WBJEE and IEMJEE Spot Allocations",
-          "paragraphs": [
-            "For students in West Bengal, managing admission timelines between WBJEE state counselling and IEMJEE spot rounds requires careful planning. Many students wait for WBJEE decentralized counselling rounds before deciding whether to take a seat at IEM Salt Lake or UEM Kolkata.",
-            "Because IEM Salt Lake operates under MAKAUT affiliation while UEM Kolkata functions as a private university in New Town, seat retention rules and exit policies differ. Candidates holding a tentative seat in state counselling must track IEMJEE mop-up schedules closely so they do not miss spot opportunities while waiting for state-level releases.",
-            "Local students residing in Kolkata, Howrah, and nearby districts can visit the Sector V campus directly during spot counselling events. Being physically present allows parents and students to clarify branch choices, examine fee payment schedules, and complete document checks in a single visit."
-          ]
-        },
-        {
-          "heading": "Practical Checklist for Unallotted and Late B.Tech Applicants",
-          "paragraphs": [
-            "If you are participating in upcoming IEMJEE spot rounds, staying organized gives you a distinct advantage. Because spot seats are allotted rapidly, missing a single original document can lead to seat forfeiture.",
-            "Prepare an admission folder containing original certificates along with multiple photocopies. Having digital soft copies stored on a phone or cloud drive is equally helpful for quick verification.",
-            "Keep electronic payment methods active, including net banking, UPI, or demand drafts, as physical cash may not be accepted for high-value seat confirmation deposits."
-          ],
-          "bullets": [
-            "Class 10 and Class 12 mark sheets and passing certificates (originals and copies).",
-            "IEMJEE rank card and admit card.",
-            "Government-issued photo ID proof (Aadhaar Card, Passport, or Voter ID).",
-            "Category or domicile certificates if applicable.",
-            "Recent passport-sized photographs.",
-            "Active banking options for immediate seat fee deposit."
-          ]
-        },
-        {
-          "heading": "How Akash Talks Supports Your Admission Planning",
-          "paragraphs": [
-            "Navigating spot rounds, mop-up eligibility, and fee calculations can feel overwhelming for students and parents during the final weeks before college starts. Akash Talks is an independent admission advisory service located in Sector V, Salt Lake, Kolkata. We are not the official college administration, and we do not represent IEM or UEM directly.",
-            "Our role is to provide clear, unbiased guidance on admission routes, helping you compare course options, understand fee structures, and prepare for entrance requirements without pressure. We do not offer guaranteed admissions or reserve official seats.",
-            "If you need objective advice on whether to participate in IEMJEE spot rounds or explore alternative options, feel free to reach out to us for a free counselling call. You can contact Akash Talks at our Sector V office or reach us via phone or WhatsApp at +91 98748 78782."
+            "কলেজের অফিসিয়াল দপ্তর থেকে শাখা, ক্যাম্পাস, খালি আসন ও রিপোর্ট করার সময় লিখিতভাবে মিলিয়ে নিন। অন্য কলেজে আসন থাকলে সেটি ছাড়ার আগে নতুন অফার, জমার টাকা এবং টাকা ফেরতের শর্ত দেখুন।"
           ]
         }
       ]
