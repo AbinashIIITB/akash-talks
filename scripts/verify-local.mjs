@@ -11,6 +11,7 @@ const priorityPaths = [
  "/iem/exams/iemjee", "/iem/exams/iemjee/eligibility", "/iem/exams/iemjee/centres",
  "/iem/exams/iemcet", "/guides/iem-exam-dates", "/guides/iem-exam-apply",
  "/guides/iem-exam-admit-card", "/guides/iem-exam-result",
+ "/guides/admission-gap-year", "/blog/salt-lake-new-town-commute",
  "/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide",
 ];
 const redirects = [
@@ -68,14 +69,19 @@ for (const [old, target] of redirects) {
 report.checks.push(`Priority pages are in the sitemap, the selected guide is shown on the contact form, and ${redirects.length} legacy redirects preserve attribution.`);
 
 if (focused) {
- for (const path of ['/iem/exams/iemjee/eligibility', '/iem/direct-admission', '/guides/iem-exam-apply', '/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide']) {
+ const bilingualGuides = [
+  '/iem/exams/iemjee/eligibility', '/iem/direct-admission', '/guides/iem-exam-apply',
+  '/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide',
+  '/guides/admission-gap-year', '/blog/salt-lake-new-town-commute',
+ ];
+ for (const path of bilingualGuides) {
   const html = await (await get(path)).text();
   const anchor = html.match(/id="([^"]*[\u0980-\u09ff][^"]*)"/)?.[1];
   assert(anchor && html.includes(`href="#${anchor}"`), `${path}: missing Bengali section link or target`);
   assert(html.includes('"inLanguage":["en-IN","bn-IN"]'), `${path}: missing bilingual metadata`);
  }
  assert(contactHtml.includes("gtag('config', 'G-QJ1M0Z9R9W')"), "Akash Talks GA4 web stream is not configured on the contact form");
- report.checks.push('Four guides include Bengali section links and bilingual metadata. The contact form includes the expected GA4 configuration.');
+ report.checks.push(`${bilingualGuides.length} guides include Bengali section links and bilingual metadata. The contact form includes the expected GA4 configuration.`);
  const profile = await (await get(iemCollegeProfile)).text();
  for (const href of ["https://exam.iem.edu.in/", "/iem/exams/iemjee/eligibility", "/iem/salt-lake/fees", "https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf"]) {
   assert(profile.includes(`href="${href}"`), `IEM College profile missing resource: ${href}`);
