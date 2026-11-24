@@ -125,6 +125,16 @@
       "url": "https://iem.edu.in/terms-and-conditions/",
       "scope": "General website terms for payments, cancellation and security deposits. Confirm the written terms applicable to the actual offer."
     },
+    "pm-vidyalaxmi": {
+      "title": "Ministry of Education — PM-Vidyalaxmi scheme",
+      "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/PIB2071134.pdf",
+      "scope": "Scheme overview and institution eligibility scope; verify the current eligible institution list and lender terms."
+    },
+    "iem-credit-framework": {
+      "title": "IEM-UEM Office of the Dean — credit framework policy",
+      "url": "https://dean.iem.edu.in/policies/cbcs-credit-framework-policy.pdf",
+      "scope": "Course credit requirements refer to the university attendance policy. Placement criteria are separate."
+    },
     "iem-branch-notice": {
       "title": "IEM Group — archived notice for change of branch",
       "url": "https://iem.edu.in/notice/notice-for-change-of-branch/",
@@ -60551,7 +60561,7 @@
         {
           "heading": "When the field cannot be edited",
           "paragraphs": [
-            "Tell the official help desk your application number and which field needs correction. Ask whether they can edit it and when to download an updated hall ticket. Send documents only through a channel the institution confirms for that request. Wait for instructions before making a second application."
+            "The official portal says only personal details can be updated after submission and the exam date and schedule cannot be changed through that update. For a locked or incorrect field, tell the official help desk your application number and ask what to do before making a second application. If the office corrects a detail on the hall ticket, ask when to download it again."
           ]
         },
         {
