@@ -13,6 +13,9 @@ const priorityPaths = [
  "/iem/exams/iemcet", "/guides/iem-exam-dates", "/guides/iem-exam-apply",
  "/guides/iem-exam-admit-card", "/guides/iem-exam-result",
  "/guides/admission-gap-year", "/blog/salt-lake-new-town-commute",
+ "/guides/iemjee-counselling-seat-acceptance-fee-payment-guide",
+ "/guides/iemjee-2027-refund-rules-switching-to-govt-colleges",
+ "/guides/iem-kolkata-branch-change-rules-internal-sliding-guide",
  "/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide",
 ];
 const redirects = [
@@ -74,6 +77,9 @@ if (focused) {
   '/iem/exams/iemjee/eligibility', '/iem/direct-admission', '/guides/iem-exam-apply',
   '/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide',
   '/guides/admission-gap-year', '/blog/salt-lake-new-town-commute', '/iem/management-quota',
+  '/guides/iemjee-counselling-seat-acceptance-fee-payment-guide',
+  '/guides/iemjee-2027-refund-rules-switching-to-govt-colleges',
+  '/guides/iem-kolkata-branch-change-rules-internal-sliding-guide',
  ];
  for (const path of bilingualGuides) {
   const html = await (await get(path)).text();
@@ -83,6 +89,17 @@ if (focused) {
  }
  assert(contactHtml.includes("gtag('config', 'G-QJ1M0Z9R9W')"), "Akash Talks GA4 web stream is not configured on the contact form");
  report.checks.push(`${bilingualGuides.length} guides include Bengali section links and bilingual metadata. The contact form includes the expected GA4 configuration.`);
+ const decisionSources = [
+  ['/guides/iemjee-counselling-seat-acceptance-fee-payment-guide', 'https://iem.edu.in/admissions/'],
+  ['/guides/iemjee-2027-refund-rules-switching-to-govt-colleges', 'https://iem.edu.in/terms-and-conditions/'],
+  ['/guides/iem-kolkata-branch-change-rules-internal-sliding-guide', 'https://iem.edu.in/notice/notice-for-change-of-branch/'],
+ ];
+ for (const [path, source] of decisionSources) {
+  const html = await (await get(path)).text();
+  assert(html.includes(`href="${source}"`), `${path}: missing official decision source`);
+  assert(!/10,05,000|10\.05 lakh/i.test(html), `${path}: unsupported fee quote is still present`);
+ }
+ report.checks.push('Seat acceptance, refund and branch change guides link to their official decision sources and omit the unsupported fee quote.');
  const profile = await (await get(iemCollegeProfile)).text();
  for (const href of ["https://exam.iem.edu.in/", "/iem/exams/iemjee/eligibility", "/iem/salt-lake/fees", "https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf"]) {
   assert(profile.includes(`href="${href}"`), `IEM College profile missing resource: ${href}`);

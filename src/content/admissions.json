@@ -120,6 +120,16 @@
       "url": "https://iem.edu.in/courses/",
       "scope": "Branch-level Class 10/12 requirements and displayed semester fees; confirm the applicable 2027 batch and campus in writing."
     },
+    "iem-terms": {
+      "title": "IEM Group — general admission terms",
+      "url": "https://iem.edu.in/terms-and-conditions/",
+      "scope": "General website terms for payments, cancellation and security deposits. Confirm the written terms applicable to the actual offer."
+    },
+    "iem-branch-notice": {
+      "title": "IEM Group — archived notice for change of branch",
+      "url": "https://iem.edu.in/notice/notice-for-change-of-branch/",
+      "scope": "Historical notice archive. Ask the academic office for instructions applicable to the 2027 intake."
+    },
     "iemjee-2027": {
       "title": "IEM Group — IEMJEE 2027 official notice",
       "url": "https://iem.edu.in/iemjee-2027/",
@@ -60254,28 +60264,20 @@
     {
       "faqs": [
         {
-          "answer": "No, branch change cannot be guaranteed by anyone. It depends entirely on whether seats fall vacant in the CSE department after year one and your CGPA rank compared to other applicants.",
-          "question": "Can I guarantee a branch change to CSE after 1st year at IEM?"
+          "answer": "Ask the academic office for your batch’s current notice and any eligibility, vacancy and approval conditions. Accept the original branch only if it works for you.",
+          "question": "Can I count on moving to CSE after first year?"
         },
         {
-          "answer": "B.Tech applicants must take the IEMJEE entrance exam or apply through WBJEE counseling. IEMCET is meant for non-B.Tech courses like BBA, BCA, and MCA.",
-          "question": "Which entrance exam should I take for B.Tech at IEM Salt Lake?"
+          "answer": "Ask both academic offices whether a separate campus-transfer process applies to your offer and degree. Get their written confirmation before making a decision.",
+          "question": "Can I switch from UEM New Town to IEM Salt Lake?"
         },
         {
-          "answer": "The published figure on the college admissions page shows Rs 9,45,000, while the updated Akash Talks quote for 2027 is Rs 10,05,000 for 4 years. Hostel and mess costs are extra.",
-          "question": "What is the 4-year B.Tech fee at IEM Kolkata?"
-        },
-        {
-          "answer": "No, the official 2027 IEMJEE exam dates are not published yet. For context, the last known application window opened on 8 December 2025 and closed on 30 May 2026.",
-          "question": "Are the 2027 IEMJEE application dates released?"
-        },
-        {
-          "answer": "No, internal sliding is restricted to the specific campus you are enrolled in. You cannot transfer between IEM Salt Lake and UEM Kolkata New Town through internal sliding.",
-          "question": "Can I slide from UEM New Town to IEM Salt Lake after year one?"
+          "answer": "It lists IEMJEE counselling and ₹9,45,000 in semester fees. Compare your own written offer for campus, batch, branch and all charges.",
+          "question": "What does the IEM table list for core CSE?"
         }
       ],
       "path": "/guides/iem-kolkata-branch-change-rules-internal-sliding-guide",
-      "title": "IEM Kolkata branch change rules: Internal sliding guide",
+      "title": "IEM Kolkata B.Tech Branch Change: What to Verify for 2027",
       "author": "Akash Talks Editorial Team",
       "related": [
         "/guides/admission-gap-year",
@@ -60286,113 +60288,47 @@
       ],
       "sources": [
         "exam",
-        "jee"
+        "jee",
+        "iem",
+        "iem-courses",
+        "iemjee-2027",
+        "iem-branch-notice",
+        "wbjee"
       ],
-      "summary": "Changing your branch after the first year at IEM or UEM depends on seat vacancies and student performance across the first two semesters. While internal sliding from streams like Electrical Engineering or Mechanical Engineering into Computer Science and Engineering is technically allowed under university norms, vacant CSE seats are extremely rare. Students should aim to secure their desired branch directly during initial admission rather than relying on post-admission branch changes.",
-      "updated": "2026-11-18",
+      "summary": "Check the written branch-change and campus-transfer rules for your B.Tech intake before accepting an offer.",
+      "updated": "2026-11-24",
       "category": "Exams",
       "published": "2026-11-18",
-      "description": "Understand IEM Kolkata branch change rules, internal sliding from EE or ME to CSE, CGPA criteria, B.Tech fees, and IEMJEE application details.",
+      "description": "Check the written branch-change and campus-transfer rules for your B.Tech intake before accepting an offer.",
       "sections": [
         {
-          "heading": "Understanding IEM Kolkata Branch Change Rules and Internal Sliding",
+          "heading": "Ask for the rules for your batch",
           "paragraphs": [
-            "Many students entering engineering colleges consider branch change or internal sliding after their first year as a backup option. At Institute of Engineering and Management (IEM) Salt Lake and University of Engineering and Management (UEM) Kolkata, internal sliding rules follow university regulations set by MAKAUT for IEM Salt Lake and internal university guidelines for UEM campuses.",
-            "To be eligible for an internal sliding request after semester 2, students must typically clear all first-year subjects without backlogs and maintain a strong Cumulative Grade Point Average (CGPA). However, the exact CGPA cutoffs and available vacant seats are not officially published in advance. Cutoffs fluctuate every year depending on how many seats open up in higher-demand branches.",
-            "The primary condition for any branch transfer is seat availability. A branch change can only occur if an existing student drops out or transfers, leaving a seat vacant in the receiving department. Because Computer Science and Engineering (CSE) and its specializations remain in extremely high demand, dropout rates in these streams are virtually zero."
-          ],
-          "bullets": [
-            "Branch changes are considered only after the completion of the second semester (end of Year 1).",
-            "Students must clear all first-year papers on the first attempt with no active backlogs.",
-            "Academic merit across Year 1 determines priority when filling available vacant seats.",
-            "Approval depends entirely on official departmental vacancy at the end of the academic year."
+            "IEM has published a branch-change notice in the past. An archived notice cannot establish how a 2027 entrant would be treated. Ask the academic office whether a branch-change process is available for your batch, and request the current written notice."
           ]
         },
         {
-          "heading": "Is Sliding from EE or ME to CSE Realistic at IEM and UEM?",
+          "heading": "Compare your offered branch with your preferred branch",
           "paragraphs": [
-            "A common query among applicants who receive offers in Electrical Engineering (EE) or Mechanical Engineering (ME) is whether they can switch to CSE after year one. While the theoretical provision for internal sliding exists, relying on it as your primary strategy to get into CSE is highly risky.",
-            "In practice, almost all admitted CSE students continue their enrollment, resulting in zero or near-zero vacant seats in CSE for the second year. Even if one or two seats become vacant, competition among top performers across all non-CSE branches for those few seats is intense.",
-            "If your primary goal is to study software engineering or computer science, taking up a core branch like EE or ME solely with the plan of changing branches later is not recommended. It is always safer to secure a computer science or information technology seat during the initial admission rounds."
-          ],
-          "bullets": [
-            "Vacant seats in CSE, CSE (AI & ML), and IT departments are extremely limited after year one.",
-            "Core branch students must rank among the absolute top CGPA scorers to stand a chance.",
-            "No college can guarantee a branch change at the time of initial admission.",
-            "Candidates should evaluate their genuine interest in EE or ME before accepting admission in those branches."
+            "If your offer is for Electrical or Mechanical, consider whether you would be willing to complete that degree. Ask whether a change to CSE is allowed for your batch, which seats and branches it covers, and what eligibility, deadlines and approvals apply."
           ]
         },
         {
-          "heading": "Campuses, Exams, and Fee Structures for IEM and UEM",
+          "heading": "Verify campus transfers separately",
           "paragraphs": [
-            "Understanding where you will study and what fees you will pay is an essential step when planning your admission. IEM Salt Lake operates as an autonomous institution affiliated with MAKAUT. UEM Kolkata is located in New Town, operating as an independent private university. UEM Jaipur functions under UEM Jaipur in Rajasthan.",
-            "Fee structures vary slightly depending on official statements and counseling updates. For the 4-year B.Tech programme, the IEM B.Tech fee shown on the college admissions page is Rs 9,45,000. However, the updated fee quote from Akash Talks for the 2027 batch is Rs 10,05,000 for 4 years, with hostel and mess charges charged extra. Applicants should verify the final figure on their official fee invoice during counseling.",
-            "Fee figures for other professional courses offered across the group include Rs 4,90,000 for BBA and BCA (based on the 2026 admissions table; confirm 2027 invoice), Rs 5,10,000 for the 5-year BBA LLB programme, Rs 4,10,000 for BHM, Rs 3,00,000 for MCA over four semesters, Rs 7,00,000 for MBA (where CAT or MAT scores are accepted), and Rs 3,02,000 for M.Tech."
-          ],
-          "bullets": [
-            "IEM Salt Lake: Affiliated with MAKAUT, located in Sector V, Salt Lake, Kolkata.",
-            "IEM New Town Campus: Operates under UEM Kolkata in New Town.",
-            "Jaipur Campus: Operates under UEM Jaipur.",
-            "IEM B.Tech Fee (Akash Talks quote): Rs 10,05,000 for 4 years (hostel/mess extra).",
-            "IEM B.Tech Fee (College Admissions Page): Rs 9,45,000 (older published figure).",
-            "BBA / BCA Fee: Rs 4,90,000 | BBA LLB Fee: Rs 5,10,000 | BHM Fee: Rs 4,10,000.",
-            "MCA Fee: Rs 3,00,000 | MBA Fee: Rs 7,00,000 | M.Tech Fee: Rs 3,02,000."
+            "IEM Salt Lake and UEM Kolkata New Town are different locations. Ask which institution awards the degree on the offer and whether the process under discussion applies to your current campus. Request a written reply if you are considering a transfer to another campus."
           ]
         },
         {
-          "heading": "Entrance Exam Breakdown: IEMJEE vs IEMCET for 2027 Admissions",
+          "heading": "Recheck offers and fees before deciding",
           "paragraphs": [
-            "To get admitted into engineering or management streams, students must take the correct entrance examination. The IEMJEE exam is the dedicated entrance test for B.Tech courses across Salt Lake, New Town, and Jaipur campuses.",
-            "For non-B.Tech programmes such as BBA, BCA, BHM, MCA, and MBA, candidates must appear for the IEMCET examination. For state-level engineering candidates in West Bengal, WBJEE scores are also considered for admission into IEM Salt Lake.",
-            "The official IEMJEE and IEMCET 2027 examination calendar has not been published yet. For reference, the last known application window for the previous academic cycle ran from 8 December 2025 to 30 May 2026. Prospective applicants must monitor official updates closely to track application deadlines."
-          ],
-          "bullets": [
-            "IEMJEE: Required entrance exam for B.Tech applicants (Salt Lake, New Town, Jaipur).",
-            "IEMCET: Required entrance exam for BBA, BCA, BHM, MCA, and other non-B.Tech courses.",
-            "2027 Calendar Status: Official dates are not out yet.",
-            "Previous Application Window: 8 December 2025 to 30 May 2026."
+            "IEM lists IEMJEE counselling for B.Tech and ₹9,45,000 in semester fees for core CSE. Ask for your 2027 fee schedule in writing. If you are comparing a WBJEE offer, consult the board’s seat matrix and allotment instructions for that year."
           ]
         },
         {
-          "heading": "West Bengal Student Perspective: IEM Salt Lake vs UEM New Town",
+          "heading": "বাংলায় শাখা বদলের নিয়ম যাচাই",
           "paragraphs": [
-            "Students from West Bengal often face a choice between IEM Salt Lake and UEM Kolkata in New Town. IEM Salt Lake is one of the oldest private engineering colleges in West Bengal, offering degree certificates under MAKAUT. UEM Kolkata in New Town is a university campus offering direct degree awards under UEM.",
-            "If branch sliding is your main concern, remember that sliding rules are strictly campus-specific. You cannot transfer from an EE branch at UEM New Town to a CSE branch at IEM Salt Lake after year one, as they are separate academic entities.",
-            "Parents and candidates should thoroughly evaluate their priorities—whether they prefer a MAKAUT-affiliated degree at Salt Lake or a unitary university setup at New Town—before locking in their entrance choices during IEMJEE or WBJEE counseling."
-          ],
-          "bullets": [
-            "Cross-campus transfers between IEM Salt Lake and UEM New Town are not permitted via internal sliding.",
-            "MAKAUT curriculum applies to IEM Salt Lake B.Tech students.",
-            "UEM university curriculum applies to UEM Kolkata New Town students.",
-            "Check seat availability and stream options separately for each campus before counseling."
-          ]
-        },
-        {
-          "heading": "Practical Action Plan for Freshers Seeking Branch Upgradation",
-          "paragraphs": [
-            "If you have already taken admission in a core branch like EE or ME and intend to attempt an internal branch change at the end of your first year, you need a clear, disciplined strategy from day one.",
-            "Focus on scoring maximum marks in your first and second-semester examinations. Since internal sliding lists are prepared purely on academic merit among applicants, maintaining a top rank in your batch is mandatory.",
-            "Keep in touch with your department head and the academic administration office to track official notifications regarding vacant seat calls at the end of the second semester."
-          ],
-          "bullets": [
-            "Attend all theory lectures and laboratory sessions regularly to keep grades high.",
-            "Clear every subject in semester 1 and semester 2 without any backlog or supplementary exams.",
-            "Submit your branch change application form immediately when the college releases the vacancy notice.",
-            "Prepare a backup plan in case no vacant seats open up in your target CSE specialization."
-          ]
-        },
-        {
-          "heading": "Get Unbiased Admission Guidance with Akash Talks",
-          "paragraphs": [
-            "Choosing the right engineering branch and understanding complex admission policies can be overwhelming for students and parents. Akash Talks is an independent admission counseling service based in Sector V, Salt Lake, Kolkata. We are not the college, and we offer objective guidance to help family members make informed decisions.",
-            "Whether you need help choosing between IEMJEE and WBJEE routes, understanding fee structures, or evaluating stream choices realistically, our team is here to assist. We offer free, non-pressured guidance sessions to help you evaluate your options before you pay admission fees.",
-            "To discuss your 2027 admission queries, plan your entrance strategy, or clarify branch sliding rules, visit our office in Sector V, Salt Lake, Kolkata, or call/WhatsApp us directly at +91 98748 78782."
-          ],
-          "bullets": [
-            "Independent counseling: Objective guidance tailored to your academic profile.",
-            "Location: Sector V, Salt Lake, Kolkata.",
-            "Contact Number / WhatsApp: +91 98748 78782.",
-            "Free introductory call: Get clear answers without any obligation or sales pressure."
+            "প্রথম বছরে শাখা বদল হবে ধরে কোনও আসন নেবেন না। আপনার ব্যাচে নিয়ম চালু আছে কি না এবং কোন শাখা বা ক্যাম্পাসে প্রযোজ্য তা একাডেমিক দপ্তর থেকে লিখিতভাবে জেনে নিন। যে শাখায় অফার পেয়েছেন সেখানে পড়তে রাজি কি না আগে ভাবুন।"
           ]
         }
       ]
@@ -60400,24 +60336,20 @@
     {
       "faqs": [
         {
-          "answer": "Refund policies are determined by the college and are subject to specific timeframes and terms. You should consult our college fee refund checklist guide and contact the admissions office directly for their current policy.",
-          "question": "Is the seat acceptance fee refundable if I get a better college?"
+          "answer": "IEM’s published admissions table shows ₹50,000 for Class 12 appearing candidates and ₹1,40,000 for passouts in the B.Tech core CSE row. Verify the amount for your branch, campus and 2027 offer.",
+          "question": "How much is the IEM B.Tech booking payment?"
         },
         {
-          "answer": "The official calendar for 2027 has not been published yet. Please monitor the official college website or our updates for the latest schedule.",
-          "question": "When will the 2027 IEMJEE application dates be released?"
+          "answer": "Check the current withdrawal terms for your exact offer. Ask the admissions office in writing how it treats the booking amount, tuition and deposits if you withdraw.",
+          "question": "Can I get my seat booking payment back?"
         },
         {
-          "answer": "IEMJEE is the specific entrance exam for B.Tech programmes across Salt Lake, New Town, and Jaipur campuses. IEMCET is the entrance exam used for other courses like BBA, BCA, and MBA.",
-          "question": "What is the difference between IEMJEE and IEMCET?"
-        },
-        {
-          "answer": "Deadlines are usually strict to maintain the integrity of the counselling process. Missing the deadline often results in the forfeiture of your seat allocation.",
-          "question": "Can I pay the seat acceptance fee after the deadline?"
+          "answer": "Ask the official admissions office for written confirmation of an extension before the deadline. Use the date and instructions in the current offer.",
+          "question": "Can I pay after the deadline?"
         }
       ],
       "path": "/guides/iemjee-counselling-seat-acceptance-fee-payment-guide",
-      "title": "IEMJEE counselling seat acceptance fee: Payment Guide",
+      "title": "IEMJEE Seat Acceptance Fee 2027: Booking, Payment and Refund Checks",
       "author": "Akash Talks Editorial Team",
       "related": [
         "/guides/iem-exam-counselling",
@@ -60428,64 +60360,39 @@
       ],
       "sources": [
         "exam",
-        "jee"
+        "jee",
+        "iem",
+        "iem-courses",
+        "iemjee-2027"
       ],
-      "summary": "The IEMJEE counselling seat acceptance fee is a mandatory deposit required to secure your allotment while you await other exam outcomes. Payment windows are strictly time-bound, and failing to meet them leads to forfeiture of your reserved seat. Always verify the current fee structure directly with the college admissions office before making any transaction.",
-      "updated": "2026-11-18",
+      "summary": "Check the written amount, deadline, payment recipient and refund terms before accepting an IEM B.Tech seat.",
+      "updated": "2026-11-24",
       "category": "Exams",
       "published": "2026-11-18",
-      "description": "Understand IEMJEE counselling seat acceptance fee payment, retention policies, and cancellation deadlines to secure your spot before national results.",
+      "description": "Check the written amount, deadline, payment recipient and refund terms before accepting an IEM B.Tech seat.",
       "sections": [
         {
-          "heading": "Understanding the Seat Acceptance Fee Process",
+          "heading": "Check the amount and deadline in your offer",
           "paragraphs": [
-            "When you receive an admission offer via IEMJEE or IEMCET, the college typically grants a specific window to pay a seat acceptance fee. This payment serves as your formal confirmation that you intend to join the programme.",
-            "It is crucial for parents to understand that this fee is not just an administrative formality but a financial commitment. If you do not pay within the designated time frame, the college assumes you are no longer interested in the seat and may offer it to the next candidate on the waiting list."
-          ],
-          "bullets": [
-            "Confirm the exact deadline provided in your individual allotment letter.",
-            "Use official payment portals only to ensure your transaction is recorded.",
-            "Keep digital and printed copies of all payment receipts for your records.",
-            "Check if the payment is fully adjustable against the total course fee."
+            "Use the official offer for your branch and campus. Confirm the booking amount, payment deadline and what happens if you need extra time. If you are waiting for a WBJEE allotment, compare the actual dates before you decide."
           ]
         },
         {
-          "heading": "Fee Structures for IEM and UEM Programmes",
+          "heading": "What IEM publishes about booking amounts",
           "paragraphs": [
-            "Fees vary significantly depending on the course and the specific campus. For B.Tech programmes, there is a distinction between the fee quoted in our records and the figures currently displayed on the college website.",
-            "Always confirm the final invoice amount for your specific intake year, as these figures are subject to change by the college administration."
-          ],
-          "bullets": [
-            "IEM B.Tech (2027 estimate): Rs 10,05,000 for 4 years (hostel/mess extra).",
-            "IEM B.Tech (College website listed): Rs 9,45,000.",
-            "IEM BBA / BCA: Rs 4,90,000.",
-            "IEM BBA LLB: Rs 5,10,000 for the 5-year programme.",
-            "IEM BHM: Rs 4,10,000.",
-            "IEM MBA: Rs 7,00,000 (CAT/MAT accepted).",
-            "IEM M.Tech: Rs 3,02,000.",
-            "IEM MCA: Rs 3,00,000 over four semesters."
+            "IEM’s admissions table lists ₹50,000 for Class 12 appearing students and ₹1,40,000 for passouts in its B.Tech CSE row. It separately lists ₹9,45,000 in semester fees for core CSE. Verify the exact 2027 amount and how any booking payment will be applied to your account."
           ]
         },
         {
-          "heading": "Managing Deadlines While Awaiting National Exam Results",
+          "heading": "Verify the payment recipient and withdrawal terms",
           "paragraphs": [
-            "Many students in West Bengal appear for both IEMJEE and national-level entrance exams. This creates a dilemma where you might need to pay the IEM seat acceptance fee before your national results are declared.",
-            "We recommend having a clear conversation with your family about the cost of holding a seat. If you decide to forfeit your seat later, ensure you are familiar with the college refund policy, which can be found in our detailed guide on the refund checklist."
+            "Use contact details from the official admission portal to verify the payee and payment method. Before paying, ask which charges are refundable, which deadlines apply and how withdrawal is acknowledged. Keep your application confirmation, written terms and payment receipt together."
           ]
         },
         {
-          "heading": "Important Considerations for Kolkata Students",
+          "heading": "বাংলায় আসন বুকিংয়ের আগে যা যাচাই করবেন",
           "paragraphs": [
-            "For local students in West Bengal, the proximity of the Sector V, Salt Lake campus makes IEM a top choice. However, the pressure to secure a seat can lead to impulsive financial decisions.",
-            "Take the time to verify whether the campus you are applying to is the MAKAUT-affiliated Salt Lake campus or the UEM New Town campus. Each may have different administrative processes regarding seat retention and fee payments."
-          ]
-        },
-        {
-          "heading": "Next Steps for Admission Counselling",
-          "paragraphs": [
-            "Navigating the admission cycle can be overwhelming, especially when balancing multiple exams and deadlines. Our goal at Akash Talks is to provide clarity so you can make informed decisions without unnecessary stress.",
-            "If you are confused about the payment timeline or need help understanding the official admission process, feel free to reach out. We offer free counselling sessions to help you weigh your options based on your rank and career goals.",
-            "You can contact us at our office in Sector V, Salt Lake, Kolkata, or message us on WhatsApp at +91 98748 78782 for guidance."
+            "অফারপত্রে শাখা ও ক্যাম্পাস দেখে বুকিংয়ের অঙ্ক যাচাই করুন। টাকা দেওয়ার আগে সেমেস্টারের ফিতে বুকিংয়ের টাকা কীভাবে সমন্বয় হবে এবং আসন বাতিল করলে কত টাকা ফেরত পাওয়া যাবে তা লিখিতভাবে জেনে নিন।"
           ]
         }
       ]
@@ -61646,28 +61553,20 @@
     {
       "faqs": [
         {
-          "answer": "Yes, candidates who secure a government college seat can request a fee refund by submitting a formal written withdrawal application along with their new allotment proof. The refund amount depends on how quickly the application is submitted relative to official session cutoffs.",
-          "question": "Can I get a refund if I switch to a government college after IEMJEE 2027 admission?"
+          "answer": "A new allotment does not establish a refund. Ask for the applicable written withdrawal terms and a decision that identifies each charge separately.",
+          "question": "Does a WBJEE allotment guarantee an IEM refund?"
         },
         {
-          "answer": "The Akash Talks quoted fee for IEM B.Tech (2027) is Rs 10,05,000 for 4 years, with hostel and mess extra. The older figure shown on the college admissions page is Rs 9,45,000, so candidates should confirm their exact 2027 invoice figure with the college.",
-          "question": "What is the fee for B.Tech through IEMJEE 2027?"
+          "answer": "IEM lists ₹9,45,000 in semester fees for core CSE. Confirm the exact branch, campus and 2027 fee schedule with the admissions office.",
+          "question": "What is the published IEM core CSE fee reference?"
         },
         {
-          "answer": "IEMJEE is the entrance exam required for B.Tech admissions at IEM Salt Lake (MAKAUT-affiliated), UEM Kolkata in New Town, and UEM Jaipur. Non-engineering courses use the IEMCET entrance test.",
-          "question": "Which exam is required for B.Tech at IEM Salt Lake and UEM Kolkata?"
-        },
-        {
-          "answer": "No, official calendar dates for IEMJEE 2027 are not published yet. For comparison, the last known application window ran from 8 December 2025 to 30 May 2026.",
-          "question": "Are the exam dates for IEMJEE 2027 announced yet?"
-        },
-        {
-          "answer": "You can visit Akash Talks at Sector V, Salt Lake, Kolkata, or contact them via phone or WhatsApp at +91 98748 78782 for independent admission guidance.",
-          "question": "How can I contact Akash Talks for admission guidance in Kolkata?"
+          "answer": "Keep the official offer, receipts, your withdrawal request and the institution’s written acknowledgement. Ask which additional documents matter for your intake.",
+          "question": "What should I keep after requesting withdrawal?"
         }
       ],
       "path": "/guides/iemjee-2027-refund-rules-switching-to-govt-colleges",
-      "title": "IEMJEE 2027 Refund Rules: Switching to Govt Colleges",
+      "title": "IEMJEE 2027 Refund and Withdrawal Checks Before Switching Colleges",
       "author": "Akash Talks Editorial Team",
       "related": [
         "/iem/exams/iemjee",
@@ -61678,103 +61577,41 @@
       ],
       "sources": [
         "exam",
-        "jee"
+        "jee",
+        "iem",
+        "iem-courses",
+        "iemjee-2027",
+        "iem-terms",
+        "wbjee"
       ],
-      "summary": "If you take admission through IEMJEE 2027 or IEMCET and later secure a seat in a government college via WBJEE counselling, you can request a fee refund from the institute. Your refund amount depends on institutional policies and how quickly you submit your formal written withdrawal application relative to the official start of classes. Always review your fee payment receipt and official fee letter carefully to ensure a smooth withdrawal process.",
-      "updated": "2026-11-21",
+      "summary": "Compare the written IEM booking, withdrawal and refund terms before switching to a WBJEE or other college seat.",
+      "updated": "2026-11-24",
       "category": "Exams",
       "published": "2026-11-21",
-      "description": "Learn IEMJEE 2027 refund rules for IEM and UEM admissions. Financial guide for students switching to WBJEE government seats after paying seat fees.",
+      "description": "Compare the written IEM booking, withdrawal and refund terms before switching to a WBJEE or other college seat.",
       "sections": [
         {
-          "heading": "Understanding IEMJEE 2027 Seat Booking and Financial Exposure",
+          "heading": "Get the withdrawal terms before booking",
           "paragraphs": [
-            "Every admission season in West Bengal, thousands of Class 12 engineering aspirants face a common dilemma: securing a private seat early or waiting for government college seats through WBJEE counselling. To ensure they do not lose a academic year, many students take entrance tests like IEMJEE 2027 and pay initial admission fees to reserve their branch at the Institute of Engineering and Management (IEM) or University of Engineering and Management (UEM).",
-            "Understanding total course costs is essential before making any advance financial commitments. For B.Tech aspirants, the Akash Talks quoted fee for IEM B.Tech (2027) is Rs 10,05,000 for 4 years, with hostel and mess charges extra (based on an October 2026 operational note). Meanwhile, an older figure of Rs 9,45,000 is still shown on the college admissions page, making it crucial for candidates to verify their official fee invoice before payment.",
-            "For non-engineering programmes admitted via IEMCET, standard course fee structures listed on the 2026 admissions tables provide a baseline for budget planning, though applicants must confirm final 2027 figures directly upon receiving their fee letter.",
-            "Knowing how much capital is tied up in provisional admission allows families to evaluate the financial risk if a candidate later qualifies for a state-funded seat in a government institution."
-          ],
-          "bullets": [
-            "IEM B.Tech Fee (Akash Talks Quote 2027): Rs 10,05,000 for 4 years (hostel and mess extra).",
-            "IEM B.Tech Fee (College Admissions Page): Rs 9,45,000 (older published figure).",
-            "IEM BBA / BCA Fee: Rs 4,90,000 based on the 2026 admissions table.",
-            "IEM BBA LLB Fee: Rs 5,10,000 for the 5-year programme.",
-            "IEM BHM Fee: Rs 4,10,000 (2026 table).",
-            "IEM MCA Fee: Rs 3,00,000 over four semesters.",
-            "IEM MBA Fee: Rs 7,00,000 (accepting CAT or MAT scores).",
-            "IEM M.Tech Fee: Rs 3,02,000 according to 2026 reference tables."
+            "IEM’s general website terms say paid fees are non-refundable and describe a separate rule for the security deposit after adjustments. Ask the admissions office for the written terms applicable to your programme, campus, intake and payment, especially if you expect a WBJEE decision later."
           ]
         },
         {
-          "heading": "Entrance Exams and Campus Affiliations Explained",
+          "heading": "Separate each charge on the offer",
           "paragraphs": [
-            "To navigate admissions and subsequent refund claims properly, students must understand which exam governs their chosen course and campus. The IEMJEE exam is conducted specifically for B.Tech admissions across IEM Salt Lake, UEM Kolkata in New Town, and UEM Jaipur. For management, computer applications, and other non-engineering streams, candidates must appear for the IEMCET examination.",
-            "Affiliation structure also varies across campuses. IEM Salt Lake is affiliated with Maulana Abul Kalam Azad University of Technology (MAKAUT). In contrast, the New Town campus operates under the University of Engineering & Management (UEM Kolkata), and the Jaipur campus functions under UEM Jaipur. Refund rules, administrative offices, and withdrawal submission channels depend directly on the specific campus where your fee was deposited.",
-            "Regarding calendars, the official schedule and exam windows for IEMJEE 2027 and IEMCET 2027 are not published yet. For context, the last known application window ran from 8 December 2025 to 30 May 2026. Applicants must monitor official channels for verified dates."
-          ],
-          "bullets": [
-            "IEMJEE: B.Tech entrance exam for IEM Salt Lake, UEM Kolkata (New Town), and UEM Jaipur.",
-            "IEMCET: Entrance exam for non-B.Tech programmes (BCA, BBA, MCA, M.Tech).",
-            "IEM Salt Lake: Affiliated with MAKAUT.",
-            "UEM Kolkata: Independent university campus located in New Town.",
-            "Exam Schedule: Dates for 2027 are not published yet."
+            "IEM’s admissions table lists ₹9,45,000 in semester fees for core CSE and shows different booking amounts for Class 12 appearing and passout students. Verify whether your payment is a booking charge, a tuition instalment or a security deposit. Ask in writing how any booking amount is applied to semester fees."
           ]
         },
         {
-          "heading": "Step-by-Step Refund Process When Upgrading to a Government College",
+          "heading": "If you receive a second allotment",
           "paragraphs": [
-            "If you secure a seat in a government engineering college through WBJEE or central counselling after paying your fees at IEM or UEM, you must act swiftly to initiate the fee refund process. Timely submission of physical and digital application documents is critical to ensuring your request is processed without unnecessary administrative delay.",
-            "Begin by locating your original fee payment receipt and provisional admission letter. You will need to write a formal seat cancellation letter addressed to the admission office, clearly stating that you are withdrawing your seat due to securing a government college seat.",
-            "Submit your written cancellation request alongside proof of your new allotment letter from the government institution. Keep stamped acknowledgment copies of every document you submit to the administrative office."
-          ],
-          "bullets": [
-            "Gather Documents: Collect original payment receipts, admission offer letters, and ID proofs.",
-            "Draft Application: Write an explicit refund application giving your student ID and payment transaction numbers.",
-            "Attach Proof: Enclose a copy of your government college seat allotment letter from WBJEE counselling.",
-            "Obtain Receipt: Secure a stamped physical acknowledgment receipt from the campus admissions office.",
-            "Track Processing: Stay in active communication with the accounts department to verify refund status."
+            "Confirm the new seat and its deadline through the authority that issued it. Ask the original institution how to withdraw, when it records the request, and which documents it needs. Keep your receipts and copies of the written decision. A new allotment alone does not establish the refund amount."
           ]
         },
         {
-          "heading": "Essential Advice for West Bengal and Kolkata Students",
+          "heading": "বাংলায় টাকা ফেরতের নিয়ম যাচাই",
           "paragraphs": [
-            "For candidates living in Kolkata and surrounding districts of West Bengal, balancing institutional exams like IEMJEE 2027 with state counselling involves careful financial timing. Since WBJEE counselling rounds often extend into late summer, provisional seat fees at private institutes may remain locked for several weeks.",
-            "Before depositing any seat-blocking money, students and parents should verify the official refund deadline dates set by the institution. Ensure that all financial transfers are made through verifiable banking channels to enable seamless electronic refunds if you later decide to move to a government college.",
-            "Always review the exact fee structure provided in your written fee letter. While older tables list IEM B.Tech fees at Rs 9,45,000, current Akash Talks quotes indicate Rs 10,05,000 for 4 years (excluding hostel and mess). Knowing exact outlay figures helps families maintain adequate liquidity during the transition period."
-          ],
-          "bullets": [
-            "Compare timeline overlaps between WBJEE counselling rounds and IEM seat confirmation deadlines.",
-            "Keep electronic transaction proofs for initial seat confirmation payments.",
-            "Avoid cash deposits without immediate official stamped receipts from the account desk.",
-            "Double-check bank account details provided in your cancellation form to prevent transfer failures."
-          ]
-        },
-        {
-          "heading": "Pre-Payment Checklist to Safeguard Your College Funds",
-          "paragraphs": [
-            "Preventing financial stress during the admission season requires strict compliance with administrative verification steps before making any tuition payments. Taking proactive safeguards ensures that your rights as an applicant remain protected under regulatory refund framework standards.",
-            "Always read the fine print on the institutional payment slip regarding processing fees, non-refundable administrative fees, and cut-off dates for full or partial tuition refunds.",
-            "Maintain a dedicated file containing all application forms, IEMJEE scorecards, payment transaction confirmations, and official communications from the institute."
-          ],
-          "bullets": [
-            "Verify 2027 Fee Invoice: Confirm total course fees on the official fee letter before paying.",
-            "Check Withdrawal Cutoffs: Confirm the last date for submitting withdrawal requests with minimal deductions.",
-            "Confirm Banking Details: Ensure bank account details match the candidate or parent name for refund processing.",
-            "Save Written Proof: Retain written confirmations of all payment deposits and receipt notices."
-          ]
-        },
-        {
-          "heading": "How Independent Counselling at Akash Talks Supports Your Decision",
-          "paragraphs": [
-            "Navigating engineering admissions, entrance exam registrations, fee schedules, and refund procedures can feel overwhelming for Class 12 students and parents. Akash Talks provides independent admission counselling to help families make clear, confident educational decisions without sales pressure.",
-            "Located in Sector V, Salt Lake, Kolkata, Akash Talks offers objective guidance on evaluating WBJEE ranks alongside IEMJEE 2027 and IEMCET options. Whether you need help understanding fee structures, checking application steps, or deciding when to reserve or release a college seat, an unbiased consultation can prevent costly mistakes.",
-            "Reach out to Akash Talks in Sector V, Salt Lake, Kolkata by calling or messaging via WhatsApp at +91 98748 78782 for personalized support tailored to your academic and financial preferences."
-          ],
-          "bullets": [
-            "Unbiased advice on balancing state counselling with institutional entrance exams.",
-            "Clarity on fee structures, course affiliations, and campus details across Kolkata.",
-            "Step-by-step assistance in evaluating admission risk before committing funds.",
-            "Direct contact: Sector V, Salt Lake, Kolkata | Phone/WhatsApp: +91 98748 78782."
+            "অন্য কলেজের অফার এলে আগের ভর্তি বাতিলের পদ্ধতি এবং ফেরতের শর্ত IEM-এর ভর্তি দপ্তর থেকে লিখিতভাবে জেনে নিন। বুকিংয়ের টাকা, সেমেস্টারের ফি এবং সিকিউরিটি ডিপোজিট আলাদা করে যাচাই করুন। রসিদ এবং আবেদন জমা দেওয়ার প্রমাণ রেখে দিন।"
           ]
         }
       ]
