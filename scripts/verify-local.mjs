@@ -2,8 +2,43 @@ import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:3189";
 const site = "https://www.akashtalks.in";
-const focused = process.argv.includes("--iem");
+const publishedCms = process.argv.includes("--published-cms");
+const focused = process.argv.includes("--iem") || publishedCms;
 const iemCollegeProfile = "/colleges/institute-of-engineering-management-kolkata";
+const aptitudeGuide = "/guides/iemjee-syllabus-aptitude-prep-guide-for-2027";
+const cmsDraftPaths = new Set([
+ "/iem/exams/iemjee",
+ aptitudeGuide,
+ ...[
+  "iem-admission-through-iemjee-or-wbjee-a-decision-guide",
+  "iemjee-2027-b-tech-laptop-specs-and-software-guide",
+  "iemjee-counselling-seat-acceptance-fee-payment-guide",
+  "iemjee-2027-refund-rules-switching-to-govt-colleges",
+  "iem-kolkata-branch-change-rules-internal-sliding-guide",
+  "iemjee-counselling-choice-filling-iem-vs-uem-strategy",
+  "iemjee-minimum-board-percentage-requirement-guide",
+  "iemjee-spot-round-counselling-b-tech-vacancy-guide",
+  "iemjee-online-exam-from-home-requirements-and-rules",
+  "can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules",
+  "iemjee-difficulty-level-compared-to-wbjee-a-guide",
+  "iemjee-2027-how-10th-and-12th-marks-impact-placements",
+  "iemjee-syllabus-role-of-english-and-communication",
+  "iemjee-registration-2027-how-to-fix-application-errors",
+  "iemjee-syllabus-class-11-vs-class-12-pcm-split",
+  "iemjee-counselling-choosing-between-uem-kolkata-and-jaipur",
+  "iemjee-2027-tie-breaking-and-class-12-marks-rules",
+  "iemjee-counselling-2027-cse-seat-allotment-at-iem-salt-lake",
+  "iemjee-2027-vidya-lakshmi-loan-guide-for-iem-and-uem-admissions",
+  "iemjee-registration-2027-nios-and-open-schooling-guide",
+  "iemjee-2027-iem-salt-lake-hostels-pgs-and-commute",
+  "iemjee-2027-is-phase-1-easier-to-crack",
+  "iemjee-registration-2027-photo-and-signature-rules",
+  "iemjee-2027-are-scientific-calculators-allowed",
+  "iemjee-2027-how-75-attendance-affects-placements",
+  "iemjee-counselling-managing-pending-class-12-results",
+ ].map(slug => `/guides/${slug}`),
+]);
+const oldFeeQuote = /10,05,000|10\.05 lakh/i;
 const priorityPaths = [
  iemCollegeProfile,
  "/iem", "/uem", "/iem/salt-lake", "/uem/kolkata", "/iem/fees", "/iem/direct-admission",
@@ -42,9 +77,10 @@ const inventories = locs(await index.text()); assert(inventories.length >= 3);
 let urls = [];
 for (const sitemap of inventories) { const r = await get(new URL(sitemap).pathname); assert.equal(r.status, 200, sitemap); const text = await r.text(); assert.match(text, /<urlset/); urls.push(...locs(text)); }
 assert.equal(new Set(urls).size, urls.length);
-for (const path of priorityPaths) assert(urls.includes(site + path), `Missing priority guide in sitemap: ${path}`);
+const requiredPaths = publishedCms ? new Set([...priorityPaths, ...cmsDraftPaths]) : priorityPaths;
+for (const path of requiredPaths) assert(urls.includes(site + path), `Missing priority guide in sitemap: ${path}`);
 for (const [old] of redirects) assert(!urls.includes(site + old), `Redirecting URL appears in sitemap: ${old}`);
-if (focused) urls = priorityPaths.map(path => site + path);
+if (focused) urls = Array.from(requiredPaths, path => site + path);
 const titles = new Set();
 let cursor = 0;
 async function worker() {
@@ -58,13 +94,34 @@ async function worker() {
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1]; assert(title, `Missing title: ${path}`); assert(!titles.has(title), `Duplicate title: ${path}`); titles.add(title);
   assert(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(html), `Sitemap URL noindexed: ${path}`);
   const scripts = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)];
-  assert(scripts.length, `Missing JSON-LD: ${path}`); scripts.forEach(m => JSON.parse(m[1]));
+  assert(scripts.length, `Missing JSON-LD: ${path}`);
+  const structuredData = scripts.map(m => JSON.parse(m[1]));
+  if (publishedCms && cmsDraftPaths.has(path)) {
+   const nodes = structuredData.flatMap(data => Array.isArray(data?.["@graph"]) ? data["@graph"] : []);
+   const article = nodes.find(node => node?.["@id"] === `${url}#article`);
+   assert(typeof article?.dateModified === "string" && article.dateModified.slice(0, 10) >= "2026-11-24", `${path}: corrected article revision is not public`);
+   assert(!oldFeeQuote.test(html), `${path}: unsupported fee quote is still present`);
+   if (path === aptitudeGuide) {
+    assert(title.includes("Does IEMJEE 2027 B.Tech Have a Separate Aptitude Section?"), `${path}: old aptitude guide is still public`);
+    assert(html.includes('href="https://iem.edu.in/iemjee-2027/"'), `${path}: missing official exam notice`);
+   }
+  }
   report.pages.push({ path, status: response.status, canonical: url, h1s, jsonLdBlocks: scripts.length });
  }
 }
 await Promise.all(Array.from({ length: 4 }, worker));
 report.checks.push(`Crawled ${urls.length} sitemap URLs: 200, one h1, matching canonical, unique title, parseable JSON-LD, indexable.`);
-for (const path of ['/llms.txt', '/llms-full.txt']) { const r = await get(path); assert.equal(r.status, 200); assert((await r.text()).includes('Akash Talks')); }
+for (const path of ['/llms.txt', '/llms-full.txt']) {
+ const r = await get(path);
+ assert.equal(r.status, 200);
+ const content = await r.text();
+ assert(content.includes('Akash Talks'));
+ if (publishedCms && path === '/llms-full.txt') {
+  assert(!oldFeeQuote.test(content), 'The generated reading file still contains the unsupported fee quote');
+  assert(content.includes('Does IEMJEE 2027 B.Tech Have a Separate Aptitude Section?'), 'The generated reading file still needs the corrected aptitude guide');
+ }
+}
+if (publishedCms) report.checks.push(`Verified the ${cmsDraftPaths.size} revised CMS articles and the regenerated full reading file.`);
 const contextualContact = await get('/contact?guide=%2Fiem%2Fexams%2Fiemjee%2Feligibility');
 assert.equal(contextualContact.status, 200);
 const contactHtml = await contextualContact.text();
@@ -128,7 +185,7 @@ if (focused) {
  for (const [path, source] of decisionSources) {
   const html = await (await get(path)).text();
   assert(html.includes(`href="${source}"`), `${path}: missing official decision source`);
-  assert(!/10,05,000|10\.05 lakh/i.test(html), `${path}: unsupported fee quote is still present`);
+  assert(!oldFeeQuote.test(html), `${path}: unsupported fee quote is still present`);
  }
  report.checks.push(`${decisionSources.length} admissions decision guides link to their official sources and omit the unsupported fee quote.`);
  const profile = await (await get(iemCollegeProfile)).text();
