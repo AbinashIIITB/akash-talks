@@ -7,6 +7,7 @@ const iemCollegeProfile = "/colleges/institute-of-engineering-management-kolkata
 const priorityPaths = [
  iemCollegeProfile,
  "/iem", "/uem", "/iem/salt-lake", "/uem/kolkata", "/iem/fees", "/iem/direct-admission",
+ "/iem/management-quota",
  "/iem/salt-lake/fees", "/uem/kolkata/fees", "/guides/mba-iem-uem",
  "/iem/exams/iemjee", "/iem/exams/iemjee/eligibility", "/iem/exams/iemjee/centres",
  "/iem/exams/iemcet", "/guides/iem-exam-dates", "/guides/iem-exam-apply",
@@ -72,7 +73,7 @@ if (focused) {
  const bilingualGuides = [
   '/iem/exams/iemjee/eligibility', '/iem/direct-admission', '/guides/iem-exam-apply',
   '/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide',
-  '/guides/admission-gap-year', '/blog/salt-lake-new-town-commute',
+  '/guides/admission-gap-year', '/blog/salt-lake-new-town-commute', '/iem/management-quota',
  ];
  for (const path of bilingualGuides) {
   const html = await (await get(path)).text();
