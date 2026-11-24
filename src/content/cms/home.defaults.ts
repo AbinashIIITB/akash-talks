@@ -72,7 +72,7 @@ export const homeDefaults: HomeContent = {
     enabled: true,
     title: 'Featured',
     highlight: 'Institutions',
-    subtitle: 'Explore some of the top-ranked colleges partnering with us across India.',
+    subtitle: 'Compare courses, campuses and published fees in our college directory.',
     count: 6,
     viewAllLabel: 'View All 95+ Colleges',
     viewAllHref: '/colleges',

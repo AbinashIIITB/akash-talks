@@ -112,6 +112,7 @@ if (focused) {
   assert.equal(enquiry.status, 200, contactPath);
   const html = await enquiry.text();
   assert(html.includes('id="enquiry"') && html.includes(heading), `${guide}: missing course-specific form destination`);
+  assert(html.includes('Independent Counselling in Kolkata') && html.includes('Admission offers come from the institution.'), `${guide}: missing independent counselling identity`);
  }
  report.checks.push('The IEMJEE B.Tech and IEM MBA guides link directly to their course-specific enquiry form.');
  const decisionSources = [

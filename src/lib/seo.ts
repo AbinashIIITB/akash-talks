@@ -659,9 +659,9 @@ export const sitePages: SitePageSeo[] = [
     sitePage({
         name: "Contact",
         path: "/contact",
-        title: "Contact Akash Talks | Kolkata Admission Office",
+        title: "Contact Akash Talks | Independent Counselling in Kolkata",
         description: clip(
-            "Call or visit Akash Talks in Sector V, Salt Lake, Kolkata for B.Tech and MBBS admission counseling. Phone +91 98748 78782."
+            "Contact Akash Talks in Sector V, Salt Lake, Kolkata for independent B.Tech and MBBS admission counselling. Phone +91 98748 78782."
         ),
         keywords: [
             "Akash Talks contact",
@@ -669,7 +669,7 @@ export const sitePages: SitePageSeo[] = [
             "Sector V education consultant",
         ],
         canonical: `${SITE_URL}/contact`,
-        h1: "Contact Us",
+        h1: "Contact Akash Talks",
         schema: "Inherits the sitewide Organization graph, including PostalAddress and GeoCoordinates for the Kolkata office.",
     }),
     sitePage({

@@ -35,7 +35,7 @@ export const aboutDefaults: AboutContent = {
   hero: {
     titlePrefix: 'About',
     titleHighlight: 'Akash Talks',
-    description: "We are India's trusted educational consultancy dedicated to helping students secure admissions in top engineering and management colleges. With 10+ years of experience, we've guided thousands of students towards their dream careers.",
+    description: "Akash Talks provides independent college admission counselling from Sector V, Salt Lake, Kolkata. We help students and parents compare courses, understand entrance exams and check application requirements. IEM and UEM make their own admission decisions and issue their own offers.",
   },
   stats: {
     enabled: true,

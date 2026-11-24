@@ -97,6 +97,7 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                         <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                             {enquiry?.introduction ?? hero.subtitle}
                         </p>
+                        {enquiry && <p className="text-sm text-muted-foreground">Akash Talks provides independent counselling. Admission offers come from the institution.</p>}
                     </div>
                     <Button
                         onClick={() => openDialog(guidePath)}
