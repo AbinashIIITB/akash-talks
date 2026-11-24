@@ -48,6 +48,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: '/iem-admission', destination: '/admissions', permanent: true },
+      { source: '/iem/admissions', destination: '/iem', permanent: true },
       { source: '/guides/direct-admission', destination: '/iem/direct-admission', permanent: true },
       { source: '/iem/new-town', destination: '/uem/kolkata', permanent: true },
       { source: '/iem/jaipur', destination: '/uem/jaipur', permanent: true },

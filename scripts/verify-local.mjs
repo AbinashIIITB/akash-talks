@@ -61,6 +61,7 @@ const priorityPaths = [
  "/guides/iem-wbjee-route", "/guides/kolkata-course-fees", "/iem/exams/iemjee/sample-paper",
 ];
 const redirects = [
+ ['/IEM/Admissions', '/iem'],
  ['/iem/new-town', '/uem/kolkata'],
  ['/guides/direct-admission', '/iem/direct-admission'],
  ['/iem/routes/direct-counselling', '/iem/direct-admission'],
