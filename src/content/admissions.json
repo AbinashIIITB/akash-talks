@@ -1291,6 +1291,19 @@
           "paragraphs": [
             "B.Tech-এর জন্য exam.iem.edu.in পোর্টালে IEMJEE বেছে নিন। ছবি, স্বাক্ষর এবং দশম ও দ্বাদশ শ্রেণির মার্কশিট প্রস্তুত রাখুন। জমা দেওয়ার আগে কোর্স, পরীক্ষার তারিখ ও মোড মিলিয়ে নিন।"
           ]
+        },
+        {
+          "heading": "Application checklist for Class 12 students and droppers",
+          "table": {
+            "columns": ["Step", "What to check", "বাংলায় কী মিলিয়ে নেবেন"],
+            "rows": [
+              ["Choose the exam", "Use the official IEM exam portal and select IEMJEE for first-year B.Tech.", "প্রথম বর্ষের বি.টেকের জন্য অফিসিয়াল পোর্টালে IEMJEE বেছে নিন।"],
+              ["Prepare your documents", "Keep your Class 10 and 12 marksheets ready and prepare your photo and signature in JPEG or PNG. Ask IEM what to enter if your Class 12 result is pending.", "দশম ও দ্বাদশের মার্কশিট, ছবি ও স্বাক্ষর প্রস্তুত রাখুন। দ্বাদশের ফল না বেরোলে ফর্মে কী লিখবেন, IEM-কে জিজ্ঞেস করুন।"],
+              ["Before submitting", "Confirm the course, date and mode on the application screen. Check branch eligibility and teaching campus separately. The portal says the exam date and schedule cannot be changed after submission.", "জমা দেওয়ার আগে কোর্স, তারিখ ও পরীক্ষার মোড মিলিয়ে নিন। শাখার যোগ্যতা ও পড়ার ক্যাম্পাস আলাদা করে যাচাই করুন।"],
+              ["After submitting", "Keep the application confirmation. Use the admit card for your allotted venue and reporting instructions.", "আবেদনের কনফার্মেশন রেখে দিন। নির্ধারিত পরীক্ষাকেন্দ্র ও রিপোর্টিংয়ের নির্দেশ অ্যাডমিট কার্ডে দেখুন।"]
+            ]
+          },
+          "paragraphs": ["Use this checklist before submitting the official form. If you are reapplying after a gap year, check your current branch requirements with IEM."]
         }
       ],
       "sources": [

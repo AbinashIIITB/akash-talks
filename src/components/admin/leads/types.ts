@@ -1,3 +1,5 @@
+import type { BTechQualification } from '@/lib/leads/qualification';
+
 export const STATUSES = ['New', 'Contacted', 'Interested', 'Admitted', 'Closed'] as const;
 export type Status = (typeof STATUSES)[number];
 
@@ -14,6 +16,7 @@ export interface Lead {
   source_page: string | null;
   utm: Record<string, string> | null;
   status: Status;
+  btech_qualification?: BTechQualification | null;
   notes: string | null;
   caller: string | null;
   updated_by: string | null;
@@ -27,6 +30,8 @@ export interface Lead {
   created_at: string;
   updated_at: string | null;
 }
+
+export type LeadEdits = { notes?: string; caller?: string; btechQualification?: BTechQualification | null };
 
 export interface Facets {
   types: string[];

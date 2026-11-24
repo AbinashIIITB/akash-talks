@@ -11,7 +11,7 @@ import { LeadsOverview } from '@/components/admin/leads/LeadsOverview';
 import { LeadsTable } from '@/components/admin/leads/LeadsTable';
 import { ShareLeadModal } from '@/components/admin/leads/ShareLeadModal';
 import { SyncPanel } from '@/components/admin/leads/SyncPanel';
-import { EMPTY_FILTERS, api, type Filters, type Lead, type ListResponse, type Status, type SyncStatus } from '@/components/admin/leads/types';
+import { EMPTY_FILTERS, api, type Filters, type Lead, type LeadEdits, type ListResponse, type Status, type SyncStatus } from '@/components/admin/leads/types';
 
 const PAGE_SIZE = 50;
 const REFRESH_MS = 60_000;
@@ -139,7 +139,7 @@ function LeadsScreen() {
     setSharing((s) => (s && s.id === lead.id ? lead : s));
   }
 
-  async function patchLead(lead: Lead, patch: { status?: Status; notes?: string; caller?: string }): Promise<boolean> {
+  async function patchLead(lead: Lead, patch: LeadEdits & { status?: Status }): Promise<boolean> {
     const res = await api<{ lead: Lead }>('/api/admin/leads', { method: 'PATCH', body: JSON.stringify({ id: lead.id, ...patch }) });
     if (!res.ok) {
       push('error', res.body.error || 'Could not save.');

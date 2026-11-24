@@ -52,9 +52,10 @@ const columns = [
 
 async function readPeriod(first, last) {
   const rows = [];
+  let qualificationAvailable = true;
   for (let offset = 0; ; offset += pageSize) {
     const filters = new URLSearchParams({
-      select: columns,
+      select: qualificationAvailable ? `${columns},btech_qualification` : columns,
       order: "created_at.asc,id.asc",
       limit: String(pageSize),
       offset: String(offset),
@@ -62,24 +63,36 @@ async function readPeriod(first, last) {
     filters.append("created_at", `gte.${first}T00:00:00+05:30`);
     filters.append("created_at", `lt.${addDays(last, 1)}T00:00:00+05:30`);
     const url = new URL("/rest/v1/leads", origin);
-    url.search = filters.toString();
-    const response = await fetch(url, {
-      headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}` },
-      signal: AbortSignal.timeout(15000),
-    });
+    const readPage = () => {
+      url.search = filters.toString();
+      return fetch(url, {
+        headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}` },
+        signal: AbortSignal.timeout(15000),
+      });
+    };
+    let response = await readPage();
+    if (offset === 0 && [400, 404].includes(response.status)) {
+      const error = await response.json().catch(() => ({}));
+      if (["42703", "PGRST204"].includes(error.code) && /\bbtech_qualification\b/.test(error.message ?? "")) {
+        qualificationAvailable = false;
+        filters.set("select", columns);
+        response = await readPage();
+      }
+    }
     if (!response.ok) throw new Error(`CRM read returned HTTP ${response.status}`);
     const page = await response.json();
     rows.push(...page);
-    if (page.length < pageSize) return rows;
+    if (page.length < pageSize) return { rows, qualificationAvailable };
   }
 }
 
-function summarize(rows) {
+function summarize({ rows, qualificationAvailable }) {
   const website = rows.filter(({ source }) => source === "website");
   const sheet = rows.filter(({ source }) => source === "sheet" || source === "import");
   const iem = website.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
   const iemSheet = sheet.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
   const namedInterest = rows.filter((row) => namesIemOrUem(row.interested_college));
+  const qualified = rows.filter((row) => row.btech_qualification === "qualified");
   const statusCounts = {};
   for (const state of ["New", "Contacted", "Interested", "Admitted", "Closed"]) {
     statusCounts[state] = iem.filter(({ status }) => status === state).length;
@@ -106,6 +119,17 @@ function summarize(rows) {
     iemOrUemExplicitReferralRows: iem.filter(isReferral).length,
     iemOrUemWebsiteUntaggedSearchReferrerCandidates: iem.filter(isSearchReferrerCandidate).length,
     rowsWithOrganicMediumAndAdClickId: rows.filter((row) => hasOrganicMedium(row) && hasGoogleOrMicrosoftAdClickId(row)).length,
+    iemBTechReview: qualificationAvailable ? {
+      qualified: qualified.length,
+      qualifiedExplicitOrganic: qualified.filter(isOrganic).length,
+      qualifiedUntaggedSearchCandidates: qualified.filter(isSearchReferrerCandidate).length,
+      qualifiedExplicitReferral: qualified.filter(isReferral).length,
+      wrongFit: rows.filter((row) => row.btech_qualification === "wrong_fit").length,
+      duplicates: rows.filter((row) => row.btech_qualification === "duplicate").length,
+      unreachable: rows.filter((row) => row.btech_qualification === "unreachable").length,
+      qa: rows.filter((row) => row.btech_qualification === "qa").length,
+      allRowsUnreviewed: rows.filter((row) => !row.btech_qualification).length,
+    } : null,
     iemOrUemCrmStatuses: statusCounts,
     iemOrUemOtherStatusRows: iem.length - Object.values(statusCounts).reduce((sum, n) => sum + n, 0),
   };
@@ -123,7 +147,7 @@ try {
   })));
   console.log(JSON.stringify({
     timezone: "Asia/Kolkata",
-    scope: "Stored rows. Explicit organic excludes Google and Microsoft Ads click IDs. Untagged search referrers are candidates, not confirmed organic. CRM statuses are not qualification.",
+    scope: "Stored rows by enquiry date. Explicit organic excludes Google and Microsoft Ads click IDs. Untagged search referrers are candidates. Only staff-reviewed rows count as qualified. Null review data means the migration is unavailable.",
     current28Days: report[0],
     previous28Days: report[1],
   }, null, 2));
