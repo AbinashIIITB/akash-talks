@@ -56,7 +56,7 @@ export function extractLeadSourcePage(request?: Request, body?: unknown): string
   }
 }
 
-/** Nested first-touch data wins; referrer query and pre-object payloads remain supported. */
+/** Keep a captured first touch intact; fall back for clients without a landing page. */
 export function extractLeadAttribution(request?: Request, body?: unknown): LeadAttribution {
   const payload = record(body);
   const nested = record(payload.utm);
@@ -66,6 +66,12 @@ export function extractLeadAttribution(request?: Request, body?: unknown): LeadA
     const value = key === 'landing_page' ? cleanPath(nested[key]) : cleanValue(nested[key]);
     if (value) output[key] = value;
   }
+
+  const guidePath = cleanGuidePath(payload.guidePath);
+  if (guidePath) output.guide_path = guidePath;
+  // Missing tags on a captured landing are meaningful. Later pages can carry
+  // different tracking tags, which would turn an untagged visit into a paid or referral lead.
+  if (output.landing_page) return output;
 
   let referrer: URL | null = null;
   try {
@@ -113,8 +119,6 @@ export function extractLeadAttribution(request?: Request, body?: unknown): LeadA
       // Do not infer an external referrer when the request origin is unavailable.
     }
   }
-  const guidePath = cleanGuidePath(payload.guidePath);
-  if (guidePath) output.guide_path = guidePath;
   return output;
 }
 

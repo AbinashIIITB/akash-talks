@@ -64,6 +64,29 @@ test('supports referrer query strings and legacy top-level form payloads', () =>
   assert.equal(extractLeadSourcePage(request, {}), '/iem/exams/iemjee');
 });
 
+test('does not add later campaign tags to an untagged first touch', () => {
+  const request = new Request('https://akashtalks.in/api/contact', {
+    headers: {
+      referer: 'https://akashtalks.in/contact?utm_source=internal&utm_medium=cpc&utm_campaign=contact&gclid=later-click',
+    },
+  });
+  const body = {
+    sourcePage: '/contact',
+    guidePath: '/iem/exams/iemjee',
+    campaign: 'legacy_later_campaign',
+    utm: {
+      landing_page: '/iem/exams/iemjee',
+      referrer_host: 'www.google.co.in',
+    },
+  };
+  assert.deepEqual(extractLeadAttribution(request, body), {
+    landing_page: '/iem/exams/iemjee',
+    referrer_host: 'www.google.co.in',
+    guide_path: '/iem/exams/iemjee',
+  });
+  assert.equal(extractLeadSourcePage(request, body), '/contact');
+});
+
 test('retains paid click identifiers from first touch across navigation', () => {
   const source = fs.readFileSync(path.resolve(root, 'src/lib/utm.ts'), 'utf8');
   const { outputText } = ts.transpileModule(source, {
