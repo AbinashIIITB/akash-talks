@@ -12,6 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const ROOT = new URL('../', import.meta.url);
 const FILE = new URL('src/content/admissions.json', ROOT);
+const guideRedirects = JSON.parse(readFileSync(new URL('src/content/guide-redirects.json', ROOT), 'utf8'));
 const PATH_RE = /^\/(iem|uem|guides|blog)(\/[a-z0-9-]+)*$/;
 
 function skip(message) {
@@ -120,7 +121,7 @@ const articles = catalogue.articles.map((bundled) => {
   return toPublicShape(merge(toAdminShape(bundled), row.data));
 });
 for (const [id, row] of articleRows) {
-  if (seen.has(id) || row.status === 'hidden' || !row.data) continue;
+  if (seen.has(id) || Object.hasOwn(guideRedirects, id) || row.status === 'hidden' || !row.data) continue;
   const record = toPublicShape(row.data);
   if (!PATH_RE.test(record.path) || record.path !== id || !record.title || record.sections.length === 0) {
     console.warn(`cms-pull: skipping incomplete article row ${id}`);

@@ -45050,383 +45050,71 @@ UEM Kolkata’s matching figure appears in its 2026 admission batch table. Ask f
 
 ---
 
-# IEMJEE Online Exam From Home Requirements & Rules
+# Can You Take IEMJEE 2027 from Home? Check Your Exam Venue
 
 Canonical: https://www.akashtalks.in/guides/iemjee-online-exam-from-home-requirements-and-rules
 Author: Akash Talks Editorial Team
-Published: 2026-11-18; reviewed: 2026-11-18
+Published: 2026-11-18; reviewed: 2026-11-24
 
-To sit for the IEMJEE home proctored test, candidates must use a functional laptop or desktop equipped with a working webcam, microphone, updated web browser, and dependable internet connectivity. AI proctoring engines constantly track eye movements, background voices, unauthorized screens, and active background applications. Any sudden screen navigation, secondary faces in the frame, or persistent audio interference can trigger instant session termination and exam disqualification.
+The IEMJEE 2027 notice lists venues for the computer-based test. Check the venue on your hall ticket and ask the official help desk if your confirmation says something different.
 
-## Mandatory Hardware and System Requirements
+## Where does the computer-based test take place?
 
-Taking the IEMJEE entrance test from home demands strict technical readiness before your exam window opens. You cannot take this test on an Android smartphone, iPhone, iPad, or Android tablet. The proctoring system requires full browser lock and peripheral permissions that standard mobile operating systems do not support.
+The 2027 notice lists Ashram Building in Salt Lake and UEM Kolkata Building in New Town for its computer-based schedule. Use your application and hall ticket to confirm the assigned session.
 
-Your workstation must be a dedicated laptop or desktop computer operating on a genuine version of Windows or macOS. Chromebooks and Linux distributions often experience security certificate clashes with proprietary AI proctoring platforms. Verify your hardware early so you do not run into compatibility blockers minutes before your test begins.
 
-Your computer must be free from external monitor setups. Secondary screens, display splitters, and docking stations must be fully unplugged. Running a dual-display setup is identified as an immediate breach of test security by the proctoring software.
+## Check the assigned venue before travelling
 
-- Operating System: Genuine Windows 10 or 11 (64-bit), or macOS 10.15 Catalina and above.
-- Processor and Memory: Intel Core i3 or equivalent processor with at least 4 GB RAM (8 GB recommended for stable performance).
-- Screen Resolution: Minimum 1024 x 768 pixels, set to standard 100 percent display scaling.
-- Input Devices: Standard physical keyboard and mouse or built-in trackpad. External Bluetooth accessories must remain stable.
-- Browser: Latest stable version of Google Chrome or Mozilla Firefox with cookies, pop-ups, and JavaScript fully enabled.
+Go to Candidate Services on the official portal and download your hall ticket. Match your name, mode, date, start time and full venue. For the separately listed 3 April offline sitting, use the hall ticket to identify your centre. If the address is missing or inconsistent, contact the admission help desk.
 
-## Audio, Webcam, and Surveillance Guidelines
 
-Visual and audio continuous monitoring forms the core of remote proctoring. The test interface mandates continuous access to your webcam and microphone from the instant you pass the identity verification stage until your final answer submission. If either device goes offline, your exam freezes automatically.
+## বাংলায় পরীক্ষার কেন্দ্র যাচাই
 
-Your webcam must record at a minimum resolution of 720p at 30 frames per second. It must be positioned directly in front of you at eye level. Adjust the angle so that your full face, neck, shoulders, and the immediate desk area remain continuously visible. Do not lean out of view or rest your chin on your hands in a way that obscures your mouth or facial profile.
-
-Microphones must remain unmuted throughout the session. Headsets, wired earphones, neckbands, airpods, and Bluetooth buds are strictly forbidden. The system checks for connected audio peripherals and will block test launching if personal listening devices are detected. Your laptop's built-in microphone or a simple desk-mounted mic must capture the ambient room audio.
-
-- Maintain direct front-facing posture; looking sideways repeatedly flags suspicious behavior.
-- Ensure your face is lit from the front; avoid placing lamps or bright windows behind your chair.
-- Keep ears exposed; long hair must be tucked behind ears to prove no hidden earpieces are used.
-- Remove caps, hats, dark sunglasses, or face coverings during the examination.
-
-## Automated Disqualification Triggers to Avoid
-
-The AI proctoring algorithm operates alongside human invigilators to flag unauthorized activities in real time. It monitors keyboard shortcuts, background processes, external devices, and audio levels. A series of minor warnings or a single severe violation will lead to automated lockout and result cancellation.
-
-The secure browser interface locks your screen to the exam portal. If you try to open another tab, minimize the window, click outside the exam interface, or invoke keys like Alt+Tab, Ctrl+C, or Print Screen, the software records an infraction. After a preset threshold of automated warnings, your session terminates irreversibly.
-
-Audio triggers are equally sensitive. The software flags background voices, whispering, electronic notifications, and television audio. Even if family members are talking in an adjacent corridor, the system may classify the audio as unauthorized collaboration.
-
-- Multi-Face Detection: Anyone entering the webcam frame triggers an immediate severe violation.
-- Absence from Frame: Leaving your seat for any reason, including restroom breaks, leads to auto-lockout.
-- Background Processes: Applications like Zoom, Microsoft Teams, AnyDesk, TeamViewer, Skype, Discord, or torrent clients must be killed in Task Manager.
-- Virtual Machines: Running the exam inside VMware, VirtualBox, or Sandbox environments causes instant disqualification.
-- Use of Mobile Phones: Touching, checking, or holding a mobile phone near the desk cancels the test.
-
-## Network Continuity and West Bengal Weather Readiness
-
-For candidates appearing from Kolkata, Howrah, North and South 24 Parganas, or elsewhere in West Bengal, infrastructure consistency is a critical factor. Unscheduled load-shedding, voltage drops, or seasonal storms can disrupt local broadband routers without warning.
-
-Do not rely solely on an unbacked Wi-Fi connection. A sudden router reboot takes two to three minutes, which can disconnect your secure session and register an unmonitored window on the proctor's log. Connect your Wi-Fi router to an inexpensive mini-UPS or keep an uninterrupted mobile hotspot paired and ready on your computer.
-
-Ensure your laptop battery is in good health and connected directly to AC power via a surge protector. If your primary local broadband drops, tether to a phone with an active 4G or 5G data plan. Keep the phone plugged into a wall charger outside your arm's reach so that proctor cameras do not flag you for handling a mobile device during network recovery.
-
-- Minimum stable internet bandwidth: 2 Mbps continuous upload and download speed.
-- Turn off auto-updates on Windows, macOS, and cloud backup drives (Google Drive, OneDrive) before testing.
-- Notify household members to avoid streaming video or downloading heavy files during your test window.
-- If power drops, switch immediately to mobile hotspot without minimizing the browser window.
-
-## IEM vs UEM Structure, Campuses, and Tuition Reference
-
-Candidates preparing for remote entrance tests should be clear about which examination applies to their chosen course and campus. IEMJEE is strictly the B.Tech entrance exam for IEM Salt Lake (which is affiliated with MAKAUT), UEM Kolkata located in New Town, and UEM Jaipur. If you are applying for non-engineering undergraduate or postgraduate degrees, the corresponding exam is IEMCET.
-
-Understanding your academic path also means understanding the approved tuition parameters. According to an Akash Talks quotation based on an owner operations note from October 2026, the IEM B.Tech fee for 2027 stands at Rs 10,05,000 for four years, with hostel and mess charges billed separately. However, the older figure displayed on the college admissions page still shows Rs 9,45,000. Families should evaluate both figures during planning.
-
-For students sitting for IEMCET across alternate disciplines, the 2026 admissions fee table lists IEM BBA and BCA at Rs 4,90,000 (subject to confirmation on the 2027 invoice), IEM BBA LLB at Rs 5,10,000 for the five-year programme, IEM BHM at Rs 4,10,000, and IEM MCA at Rs 3,00,000 over four semesters. For postgraduate management and technology, IEM MBA is listed at Rs 7,00,000 (accepting CAT or MAT scores), and IEM M.Tech is listed at Rs 3,02,000. Official dates for the 2027 calendar are not published yet; the last known application window ran from 8 December 2025 to 30 May 2026.
-
-
-## Pre-Exam Setup Checklist and Practical Next Steps
-
-Preparation is more than just completing mock papers; your physical workspace directly influences your test outcome. Select an isolated room where you can shut the door. Clear your desk of all notebooks, loose sheets, pens, and paper unless the official admit instructions specifically authorize rough scratch sheets.
-
-Perform a comprehensive system audit 24 hours prior to your scheduled exam slot. Reboot your computer to clear lingering background processes, update your primary browser, test your camera angle, and verify that your microphone picks up your voice clearly without crackling.
-
-If you encounter technical issues during login or if your test disconnects unexpectedly, stay calm. Take a clear photograph of your computer screen using your smartphone to capture the error code, and contact the official exam support desk immediately using the credentials provided on your admit card.
-
-Choosing between engineering streams, evaluating MAKAUT versus university curriculums, and sorting through fee details can feel overwhelming for students and parents alike. Akash Talks is an independent educational counselling service situated in Sector V, Salt Lake, Kolkata. We do not represent the college, and we offer transparent, zero-pressure guidance to help you make informed decisions. You can reach out directly via call or WhatsApp at +91 98748 78782 for balanced admission advice.
-
-- Clean your webcam lens with a microfiber cloth to prevent blurred facial detection.
-- Sit with your back against a plain wall so there is no movement behind you.
-- Place your government-issued photo ID card on your desk for verification before launching the software.
-- Close all communication tools, cloud drives, and browser extensions prior to starting the test.
-
-## Official sources
-
-- [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
-
-## Can I appear for the IEMJEE home proctored test on an iPad or smartphone?
-
-No, the IEMJEE home proctored test cannot be taken on smartphones, iPads, or tablets. Candidates must use a genuine laptop or desktop running Windows or macOS with a functional webcam and microphone.
-
-## What happens if my internet connection drops during the online test?
-
-If your network disconnects briefly, reconnect immediately using your backup connection or mobile hotspot. Do not close the test window, and contact the official technical helpline if the portal fails to resume automatically.
-
-## Are earphones or headphones allowed during the remote IEMJEE exam?
-
-No, wired headsets, wireless Bluetooth neckbands, earbuds, and headphones are strictly banned. You must use the built-in speakers and microphone of your laptop or desktop system.
-
-## What courses require IEMJEE versus IEMCET?
-
-IEMJEE is required for B.Tech admissions at IEM Salt Lake, UEM Kolkata (New Town), and UEM Jaipur. IEMCET is the dedicated entrance exam for other courses like BBA, BCA, BHM, MCA, and MBA.
-
-## Has the application schedule for the 2027 entrance exam been released?
-
-The official 2027 calendar is not published yet. For context, the last known application window for the previous cycle opened on 8 December 2025 and concluded on 30 May 2026.
-
----
-
-# IEMJEE Online Exam From Home 
-
-Canonical: https://www.akashtalks.in/guides/iemjee-online-exam-from-home-requirements-and-rules-2
-Author: Akash Talks Editorial Team
-Published: 2026-11-18; reviewed: 2026-11-18
-
-To take the IEMJEE home proctored test, you must have a desktop or laptop running Windows or macOS, an active webcam, a microphone, and an uninterrupted internet connection. The AI proctoring platform monitors candidate identity, screen changes, background audio, and eye movements in real time. Any instance of tab switching, secondary display use, missing facial feed, or unrecognized voices triggers automated flags that can terminate your test session.
-
-## Hardware and Operating System Specifications
-
-The IEMJEE remote entrance exam is delivered through a secure browser environment designed to operate on personal computers. Smartphones, tablets, iPads, and convertible devices running in mobile mode are strictly unsupported and will fail the pre-exam compatibility diagnostic.
-
-Your computer must be fully updated before test day to avoid spontaneous operating system restarts or background patching during the assessment. Ensure your machine is plugged directly into a wall charger throughout the test duration, as battery saving profiles can throttle processor speed and freeze the video feed.
-
-Verify your device meets the following baseline technical standards well before your allotted slot:
-
-- Operating System: Windows 10 or Windows 11 (64-bit), or macOS 10.15 (Catalina) and above.
-- Processor and Memory: Minimum Intel Core i3 (or equivalent AMD/Apple Silicon) with at least 4 GB RAM (8 GB recommended).
-- Webcam: Built-in or external USB webcam with a minimum resolution of 720p (1280x720) capable of continuous 30 fps streaming.
-- Microphone: Integrated or external continuous-capture microphone (headsets and earphones are prohibited).
-- Screen Resolution: Recommended 1366x768 or higher on a single physical display.
-- Browser: Latest stable version of Google Chrome with permissions granted for camera and audio access.
-
-## Internet Stability and Power Backup Protocols
-
-Remote AI proctoring engines maintain continuous two-way communication with testing servers. They stream your video feed, capture periodic screen snapshots, and monitor real-time answer logs. A brief loss of connectivity can freeze your session or flag your attempt as abandoned.
-
-Relying solely on unpredictable mobile data hotspots is a major risk factor for candidates. Mobile connections can experience severe latency spikes, packet drops, or sudden disconnects caused by incoming phone calls or carrier throttling.
-
-Implement these steps to secure uninterrupted data transmission during your exam:
-
-- Primary Connection: Use a broadband or fiber Wi-Fi link with minimum sustained upload and download speeds of 2 Mbps to 5 Mbps.
-- Router Power Backup: Keep your Wi-Fi router connected to a mini-UPS to prevent connection drops during brief power switchovers.
-- Emergency Secondary Hotspot: Configure your mobile phone's hotspot beforehand with auto-connect enabled, keeping the phone silenced in another room or out of arm's reach.
-- Bandwidth Reservation: Ask family members to avoid video streaming, torrenting, or heavy downloads on the shared network while your exam is running.
-- VPN Disablement: Turn off all corporate, personal, or browser-level VPNs, proxy servers, and ad-blockers, as they prevent proctoring server handshakes.
-
-## Webcam Setup, Room Lighting and Desk Environment
-
-The automated proctoring software continuously runs facial recognition algorithms to verify your identity. If your face leaves the visual boundary, becomes obscured by shadows, or fails detection benchmarks, the system issues warning banners that escalate toward automated lockouts.
-
-Your testing space must simulate a physical examination hall. Sit upright at a clean desk or table facing your screen squarely. Taking the test from a bed, couch, or poorly illuminated corner invites immediate algorithmic warnings.
-
-Follow these room and posture guidelines to ensure compliance:
-
-- Directional Lighting: Position the light source in front of you or above your monitor; never sit with a bright window, lamp, or glass door directly behind you.
-- Framing and Visibility: Ensure your head, neck, and shoulders are fully visible in the webcam preview box at all times.
-- Clear Desk Policy: Keep your workstation free of loose notebooks, textbooks, calculators, secondary phones, tablets, or loose papers.
-- Eye Gaze Discipline: Look directly at your screen; frequent downward or sideways glancing triggers automated suspicious behavior logs.
-- Dress Code: Wear standard, modest everyday attire without wide-brimmed hats, caps, hoodies, or tinted sunglasses.
-
-## Automated Disqualification Triggers and Proctoring Rules
-
-The AI proctor operates with zero human leniency during automated rule checks. When specific security thresholds are breached, the test platform records timestamped infractions. Accumulated infractions lead to immediate session closure or post-exam score cancellation by the admission board.
-
-Both visual anomalies and audio disturbances are classified as misconduct. Modern proctoring tools incorporate ambient audio analysis that filters out keyboard clicks while flagging human speech, whispering, and audio cues from secondary devices.
-
-The following actions will prompt an immediate warning, automated logout, or result invalidation:
-
-- Tab and Window Switching: Moving away from the active test window, opening new tabs, or accessing search engines.
-- Dual Display Detection: Connecting an external monitor, projector, or HDMI mirroring device.
-- Audio Activity: Whispering, talking aloud, or having another person speaking in the room.
-- Multiple Faces: Any second face detected inside the webcam frame, even momentarily in the background.
-- Absence from Frame: Leaving your seat for any reason, including restroom breaks, before formally submitting the paper.
-- Peripheral Violations: Wearing Bluetooth earbuds, wireless neckbands, smartwatches, or over-ear headphones.
-- Background Applications: Active remote-desktop tools (AnyDesk, TeamViewer), communication apps (Discord, Zoom, Skype), or screen recorders.
-
-## Crucial Guidelines for West Bengal and Kolkata Students
-
-Students appearing for the IEMJEE from Kolkata and districts across West Bengal face specific infrastructural challenges that require proactive planning. Monsoon downpours, seasonal squalls (Kalbaishakhi), and local grid maintenance can cause sudden load shedding or fluctuating broadband signals.
-
-If you live in an apartment complex or locality prone to brief power outages, confirm that your computer's battery holds a charge for at least two hours. Pairing a laptop with an inverter-backed home router provides the most reliable setup against unexpected power cuts.
-
-In dense residential areas or joint family homes, ambient noise is a frequent problem. Street vendors, construction sounds, television sets, and family conversations can trigger sensitive audio proctoring alerts. Choose an interior room, close the windows, and clearly notify household members of your exact exam schedule to prevent accidental room entries during your session.
-
-
-## Understanding Courses, Campuses, and Published Fee Structures
-
-Understanding which entrance test applies to your intended path is critical before setting up your exam profile. IEMJEE is the specific entrance examination for B.Tech programmes across the Salt Lake, New Town, and Jaipur campuses. All other undergraduate and postgraduate streams require the IEMCET examination.
-
-Campus affiliations differ across locations. IEM Salt Lake operates under MAKAUT affiliation. The New Town campus sits under UEM Kolkata, while the Jaipur campus sits under UEM Jaipur. Clarifying your chosen campus ensures you focus on the right admission pathway and counselling process.
-
-Fee structures published by the institutions reflect differences depending on documentation year and updates:
-
-For B.Tech programmes, the fee published on the older college admissions page stands at Rs 9,45,000. However, the current Akash Talks operational quote for the 2027 cycle lists the 4-year B.Tech fee at Rs 10,05,000, with hostel and mess charges billed separately as per October 2026 operations notes.
-
-Other courses follow their approved admissions fee schedule: BBA and BCA require Rs 4,90,000 (as per the 2026 admissions table; verify your final 2027 invoice); BBA LLB is Rs 5,10,000 for the full 5-year curriculum; BHM is Rs 4,10,000; MCA is Rs 3,00,000 across four semesters; M.Tech is Rs 3,02,000; and the MBA programme is Rs 7,00,000, accepting CAT or MAT scores.
-
-
-## Pre-Exam System Checklist and Next Steps
-
-Official dates for the IEMJEE and IEMCET 2027 calendar have not been published yet. For context, the last known application window spanned from 8 December 2025 to 30 May 2026. Keep monitoring official releases to know your exact examination date and time slot.
-
-Do not leave technical validation to the morning of your exam. Complete a full operational rehearsal 24 to 48 hours prior to test day using the exact equipment, desk, and network connection you plan to utilize.
-
-Follow this concrete step-by-step preparation checklist:
-
-- Update Google Chrome to the most recent release and clear cached browser data.
-- Test your webcam and microphone functionality via browser permission settings.
-- Disable auto-updating software, cloud syncing services, and antivirus pop-ups.
-- Ensure your government photo ID (Aadhaar card, Passport, or Class 12 Admit Card) is kept within reach on your desk for webcam identity verification.
-- Shut down all messaging applications, screen sharing utilities, and background processes in Task Manager or Activity Monitor.
-- Bookmark your official login URL and ensure your credentials work without password resets on test morning.
-
-## Independent Guidance with Akash Talks
-
-Navigating home proctored entrance rules, balancing board preparations, and choosing between campuses can feel overwhelming. Akash Talks operates as an independent admission counselling service based in Sector V, Salt Lake, Kolkata. We are not the college admission office, and we never make misleading claims about guaranteed admission, reserved quota seats, or placement promises.
-
-Our team assists students and parents with unbiased course comparisons, fee structure breakdowns, and end-to-end procedural clarity for admissions through IEMJEE and IEMCET. We help you review syllabus priorities, verify technical readiness, and prepare your documentation for post-exam counselling rounds.
-
-If you want neutral guidance without pressure, connect with an expert counsellor directly. Visit our office in Salt Lake Sector V or contact us via phone or WhatsApp at +91 98748 78782 to schedule your free consultation.
+কম্পিউটারে পরীক্ষা হলেও প্রবেশপত্রে দেওয়া কেন্দ্র ও সময় দেখে নিন। বাড়ি থেকে পরীক্ষা দেওয়া যাবে ধরে নেবেন না। ঠিকানা বা সময় না মিললে অফিসিয়াল হেল্পডেস্কে জেনে নিন।
 
 
 ## Official sources
 
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
 
-## Can I take the IEMJEE online exam from my smartphone or tablet?
+## Does online mean I can use my own laptop at home?
 
-No, the IEMJEE home proctored examination cannot be taken on mobile phones, tablets, or iPads. You must use a desktop or laptop running an updated version of Windows or macOS with a functional webcam and microphone.
-
-## What happens if my internet disconnects during the home proctored test?
-
-Brief network interruptions may pause your test interface while the system attempts reconnection, but prolonged dropouts can terminate your session. If your test drops completely, reconnect immediately using a backup hotspot and reach out to the technical support contact listed on your admit slip.
-
-## Are headphones or Bluetooth earbuds allowed during the IEMJEE remote exam?
-
-No, all wired headphones, over-ear headsets, wireless neckbands, and Bluetooth earbuds are strictly prohibited. You must use your computer's built-in speakers and microphone so the proctoring software can verify there are no hidden audio prompts.
-
-## How does the AI proctor detect multiple monitors or tab switching?
-
-The examination browser software detects active video output ports and captures your operating system display settings before launch. Any attempt to change active tabs, open background windows, or connect secondary HDMI displays triggers an immediate security alert and risks exam termination.
-
-## When will the official exam dates for IEMJEE 2027 be announced?
-
-The official 2027 schedule is not published yet. For comparison, the last known application window ran from 8 December 2025 to 30 May 2026; candidates should monitor official notifications for updated slot releases.
+The computer-based schedule shows named venues. Follow the assigned mode and location on the hall ticket.
 
 ---
 
-# Can I give IEMJEE twice? Multiple Attempts and Best Score Rules
+# Can You Take IEMJEE 2027 Twice? Check Retake and Score Rules
 
 Canonical: https://www.akashtalks.in/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules
 Author: Akash Talks Editorial Team
-Published: 2026-11-18; reviewed: 2026-11-18
+Published: 2026-11-18; reviewed: 2026-11-24
 
-Yes, you can give IEMJEE multiple times by appearing in different exam phases held throughout the admission cycle. This multi-phase system is designed to help students improve their scores and secure a better rank for competitive branches like Computer Science Engineering. Typically, the best score from your various attempts is considered for the final merit list and counseling process.
+IEM lists multiple exam slots and an offline sitting. Before booking another sitting, ask the official help desk whether repeat attempts are allowed and which result counselling will use.
 
-## Understanding the Multi-Phase Structure of IEMJEE 2027
+## Choice of slot and repeat attempts
 
-The Institute of Engineering & Management (IEM) and the University of Engineering & Management (UEM) typically conduct their entrance examination, IEMJEE, in several phases. This modular approach allows students to choose a time slot that best fits their board exam schedule. If you are a Class 12 student wondering if you can sit for the exam again, the answer is generally yes, provided you register for a different phase or 'slab' of the exam.
+The notice lets applicants choose an available slot and lists an offline exam on 3 April 2027. The existence of more than one slot does not establish an entitlement to repeat a test or use the best score.
 
-The 2027 calendar for these exams has not been published yet. However, looking at previous years, the application window is usually quite broad. For reference, the last known application window stretched from 8 December 2025 to 30 May 2026. Because the exam is conducted online, the university can offer multiple dates across several months, giving you the flexibility to retake the test if your first attempt did not meet your expectations.
 
-It is important to distinguish between the two types of exams. IEMJEE is the specific entrance test for B.Tech courses at the Salt Lake, New Town, and Jaipur campuses. If you are looking at other professional courses like BBA, BCA, or MBA, you will need to appear for the IEMCET. Both exams follow a multi-phase pattern, but the syllabus and eligibility criteria differ significantly based on the course you choose.
+## Questions to ask before making a second application
 
-- Phase 1: Usually held early in the session for early applicants.
-- Phase 2 & 3: Conducted mid-session, often coinciding with or just after board exams.
-- Final Phases: Held closer to the end of the admission cycle in May or June.
-- Registration: Requires a fresh selection of date and time for each attempt.
+Provide your existing application number and ask whether you can reschedule or sit again, whether to use the existing application and which result would count. Keep the written response and check Candidate Services for the assigned hall ticket and result.
 
-## Why Students Retake IEMJEE for B.Tech CSE
 
-The demand for Computer Science and Engineering (CSE) at IEM Salt Lake and UEM Kolkata is exceptionally high. Since seats are limited, the rank you achieve in IEMJEE determines your eligibility for the top branches. If your first attempt results in a rank that only qualifies you for branches like Mechanical or Civil, giving the exam a second time can be a strategic move to secure a CSE or IT seat.
+## বাংলায় আবার পরীক্ষা দেওয়ার নিয়ম
 
-Retaking the exam allows you to become familiar with the online interface and the difficulty level of the questions. Many students find that the anxiety of the first attempt lowers their performance. By the second or third time, they are more relaxed and can manage their time better, leading to a significant jump in their percentile.
+একাধিক স্লট থাকলেই দুবার পরীক্ষা দেওয়া বা বেশি নম্বরটি গণনা হবে ধরে নেবেন না। আবেদন নম্বর দিয়ে অফিসিয়াল দপ্তরে জেনে নিন নতুন আবেদন দরকার কি না এবং কোন ফল ব্যবহার হবে।
 
-Akash Talks often sees students who use the first phase as a 'mock' run. They treat it as a real-time practice session to identify their weak areas in Physics, Chemistry, and Mathematics. Once they know which topics need more attention, they spend a month or two on focused preparation before appearing for a later phase to maximize their score.
-
-- Securing High-Demand Branches: CSE, IT, and CSE-specializations require top-tier ranks.
-- Familiarity: Understanding the specific question style of IEMJEE.
-- Time Management: Practicing how to navigate between sections effectively.
-- Score Improvement: Taking advantage of the 'best-of-attempts' policy.
-
-## IEM and UEM B.Tech Fee Structure for 2027
-
-Financial planning is a crucial part of the admission process for any student in West Bengal. It is important to note that the fee structure can vary slightly depending on the source of information and the specific year of admission. You must be prepared for the total investment required for a four-year engineering degree.
-
-According to an Akash Talks quote for the 2027 batch, the IEM B.Tech fee is Rs 10,05,000 for the full 4-year duration. This figure covers tuition and academic costs, but please note that hostel and mess charges are extra. Interestingly, the older figure still shown on the official college admissions page is Rs 9,45,000. We recommend students and parents keep both figures in mind when budgeting, as administrative and lab fees can sometimes lead to updates in the final invoice.
-
-For those considering other campuses or courses, the fees are structured differently. The IEM BBA / BCA fee stands at Rs 4,90,000 according to the 2026 table, though you should confirm the 2027 invoice once it is released. If you are looking at the 5-year BBA LLB programme, the fee is Rs 5,10,000. These figures provide a baseline, but always verify with the latest college notifications before making payments.
-
-- IEM B.Tech (Akash Talks 2027 Quote): Rs 10,05,000
-- IEM B.Tech (College Page Figure): Rs 9,45,000
-- Hostel and Mess: Extra charges not included in the tuition fee.
-- BBA / BCA: Rs 4,90,000 (2026 Table reference)
-- BBA LLB (5-Year): Rs 5,10,000
-
-## Fees for Postgraduate and Other Professional Courses
-
-While many students focus on B.Tech, IEM and UEM also offer popular postgraduate and niche undergraduate programs. These courses also require clearing the IEMCET or other national-level exams like CAT or MAT for management roles. The fee structures for these are generally lower than the flagship B.Tech program but still require careful planning.
-
-For students aiming for an MBA, the fee is Rs 7,00,000, and the college accepts CAT or MAT scores for the admission process. If you are pursuing an MCA, the fee is Rs 3,00,000 over four semesters. These programs are highly rated for their placement records in the Sector V IT hub, making them a viable option for graduates from various backgrounds.
-
-Other courses include the IEM BHM (Hotel Management) at Rs 4,10,000 and the M.Tech program at Rs 3,02,000. Whether you are appearing for IEMJEE or IEMCET, understanding these costs upfront helps you decide if you need to appear for multiple exam phases to qualify for scholarships or specific fee-waiver schemes that might be available for top rankers.
-
-- MBA: Rs 7,00,000 (Accepts CAT/MAT)
-- MCA: Rs 3,00,000 (Over 4 semesters)
-- BHM: Rs 4,10,000
-- M.Tech: Rs 3,02,000
-
-## Campus Comparison: IEM Salt Lake vs. UEM Kolkata
-
-One of the most common questions we receive at Akash Talks is the difference between the various campuses. IEM Salt Lake is the legacy campus located in Sector V. It is affiliated with MAKAUT (formerly WBUT), which is the state university for technical education in West Bengal. This campus is often the first choice for students due to its long-standing reputation.
-
-UEM Kolkata, located in New Town, is a private university under the UEM group. While it shares the same placement cell and management as IEM, it operates as an autonomous university. This means it has its own curriculum and examination system. Similarly, UEM Jaipur is a separate entity located in Rajasthan, which also accepts IEMJEE scores for its B.Tech programs.
-
-When you appear for IEMJEE multiple times, you can use your best score to apply to any of these campuses. However, the cutoff for IEM Salt Lake CSE is typically the most competitive. If you don't get your desired branch at Salt Lake in your first attempt, you might consider a second attempt to reach that threshold or look at UEM New Town as a strong alternative.
-
-- IEM Salt Lake: Sector V, MAKAUT-affiliated, highly competitive.
-- UEM Kolkata: New Town, Private University status, modern infrastructure.
-- UEM Jaipur: Located in Rajasthan, offers a different regional exposure.
-- Placement: Centralized placement cell for all campuses.
-
-## Preparation Strategy: Using Akash Talks Resources
-
-To succeed in your second or third attempt at IEMJEE, you need more than just general study; you need targeted practice. The exam focuses heavily on the Class 11 and 12 syllabus, with a particular emphasis on conceptual clarity in Physics and Mathematics. We have developed several guides to help you master these specific topics.
-
-For Physics, we recommend reviewing our guides on 'Latent heat and phase change: Concepts' and the accompanying 'Worked Examples' to handle thermal physics questions. Understanding 'Impulse and momentum change' and 'Pressure and hydrostatic depth' is also vital, as these are recurring themes in the IEMJEE question papers. Don't forget to check our resources on 'Buoyancy and displaced fluid' to round out your mechanics preparation.
-
-In Mathematics, students often struggle with coordinate geometry and complex numbers. Our guides on 'Slope and equations of lines' and 'Complex conjugates and division' provide step-by-step solutions to common exam problems. We also offer detailed walkthroughs for 'Stationary points and extrema' and 'Sum and product of quadratic roots', which are essential for the algebra and calculus sections of the test.
-
-- Physics focus: Latent heat, Impulse, and Hydrostatic pressure.
-- Math focus: Quadratic roots, Complex conjugates, and Stationary points.
-- Practice: Use official practice resources for IEMJEE and IEMCET preparation.
-- Statistics: Review 'Mean and population variance' for data-based questions.
-
-## Practical Next Steps for 2027 Aspirants
-
-If you have decided that you want to give IEMJEE more than once, your first step is to monitor the official portal for the 2027 registration dates. Since the dates are not out yet, you should use this time to organize your documents and begin a baseline mock test to see where you currently stand.
-
-Once the portal opens, register for an early phase. This gives you the 'safety net' of having subsequent phases available if you need to improve. Keep a close eye on the email communications from the university, as they often announce new exam slots or extensions to the application window. If you are confused about which campus or branch to choose after your results, seeking external advice can save you from making a rushed decision.
-
-At Akash Talks, we provide independent counseling from our office in Sector V, Salt Lake, Kolkata. We help students navigate the complexities of the admission process, from understanding the difference between MAKAUT and UEM to analyzing which branch fits their career goals. You can reach out via phone or WhatsApp at +91 98748 78782 for a free counseling call.
-
-- Step 1: Check the official website for 2027 calendar updates.
-- Step 2: Register for the earliest possible phase to allow for retakes.
-- Step 3: Use Akash Talks guides to strengthen weak subject areas.
-- Step 4: Contact us for a free, no-pressure counseling session in Sector V.
 
 ## Official sources
 
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
 
-## Can I give IEMJEE twice in the same year?
+## Does IEMJEE automatically count the best score?
 
-Yes, you can appear for IEMJEE multiple times by registering for different phases or slabs during the admission cycle to improve your rank.
-
-## Which score is considered if I take IEMJEE multiple times?
-
-Typically, the best score out of all your attempts is considered for the merit list and the subsequent counseling process.
-
-## Is there an extra fee for a second IEMJEE attempt?
-
-Usually, each attempt requires a fresh registration, but since the 2027 guidelines are not published yet, you should check the official portal for specific retake fee rules.
-
-## What is the difference between IEMJEE and IEMCET?
-
-IEMJEE is specifically for B.Tech admissions at Salt Lake, New Town, and Jaipur, while IEMCET is for other courses like BBA, BCA, and MBA.
-
-## Are the IEMJEE 2027 exam dates out?
-
-No, the 2027 calendar has not been published yet; the last known application window was from December 2025 to May 2026.
+Ask the official help desk to confirm the score rule for your application and intake. The current schedule does not specify a best-score policy.
 
 ---
 
@@ -45721,85 +45409,38 @@ Both exams prohibit the use of calculators. The interface and scratch paper rule
 
 ---
 
-# IEMJEE difficulty level compared to WBJEE: A Guide
+# IEMJEE vs WBJEE Difficulty – How to Prepare for Both
 
 Canonical: https://www.akashtalks.in/guides/iemjee-difficulty-level-compared-to-wbjee-a-guide
 Author: Akash Talks Editorial Team
-Published: 2026-11-19; reviewed: 2026-11-19
+Published: 2026-11-19; reviewed: 2026-11-24
 
-The IEMJEE difficulty level is generally considered more manageable than the highly competitive WBJEE and JEE Main exams. While WBJEE focuses on rapid problem-solving and deep conceptual application, IEMJEE prioritizes fundamental understanding and accuracy. Students balancing board exams often find IEMJEE a more approachable pathway for admission into IEM and UEM campuses.
+Prepare PCM for both tests and practise in each test’s published format. Use timed practice to measure where you lose marks and check each route’s separate admission requirements.
 
-## Understanding the IEMJEE Difficulty Level
+## Reading the two formats
 
-Many students ask how the IEMJEE difficulty level compares to the state-level WBJEE. While WBJEE is designed to filter students through high-pressure, complex problems, IEMJEE is structured to assess your grasp of core Class 12 concepts.
-
-The focus of IEMJEE is on testing the clarity of your basics. You will find that the question style is more direct and aligned with standard board exam curricula compared to the advanced, multi-step problems frequently seen in JEE Main.
-
-However, do not mistake 'approachable' for 'easy'. Because the competition for seats is high, even a slight lack of focus can impact your standing. Consistency remains key regardless of the relative difficulty.
+IEM’s 2027 computer-based B.Tech notice describes 30 questions per PCM subject, a two-hour test and a one-mark deduction for an incorrect answer. WBJEEB supplies its own bulletin and old papers. Use its current bulletin for the year you apply.
 
 
-## Time Management: IEMJEE vs WBJEE
+## Compare your mock results
 
-Speed is the defining factor in WBJEE, where the sheer volume of questions and the time limit create significant pressure. In contrast, IEMJEE allows for a slightly more measured approach to each section.
-
-For IEMJEE, you should aim to master your speed during practice sessions without sacrificing accuracy. Since you are likely juggling board exam preparations simultaneously, you need a strategy that covers both without burnout.
-
-We recommend allocating specific hours for board theory and separate slots for entrance-style problem-solving. This dual approach ensures you are prepared for the board's descriptive answers and the entrance exam's objective questions.
-
-- Prioritize core concepts in Physics and Mathematics.
-- Practice solving previous years' questions under timed conditions.
-- Focus on accuracy first; speed will naturally improve with regular practice.
-
-## Exam Structure and Course Alignment
-
-It is important to know which exam applies to your chosen course. IEMJEE is the designated entrance test for B.Tech programs across IEM Salt Lake, UEM Kolkata (New Town), and UEM Jaipur.
-
-For non-engineering courses, the institution uses IEMCET. Understanding this distinction early prevents confusion during the application phase.
-
-Always verify the current status of the application window. As of now, the 2027 calendar has not been published; stay updated by checking official portals frequently.
+Attempt one practice set per format, then log time spent, wrong answers and topics skipped. Start with common PCM weaknesses and reserve separate timed sessions for the two formats. The published formats do not tell you how easy a paper will be or guarantee a rank.
 
 
-## Fee Structures and Financial Planning
+## বাংলায় দুই পরীক্ষার প্রস্তুতি
 
-Transparency in financial planning is essential for any student. For the IEM B.Tech program, the 2027 fee is quoted as Rs 10,05,000 for four years, though the college admissions page still shows an older figure of Rs 9,45,000.
+PCM-এর সাধারণ অধ্যায়গুলো আগে পড়ুন। IEMJEE ও WBJEE-এর জন্য আলাদা সময় বেঁধে অনুশীলন করুন এবং সংশ্লিষ্ট পরীক্ষার সর্বশেষ নির্দেশিকা দেখে নম্বর কাটার নিয়ম মিলিয়ে নিন।
 
-Other programs have distinct fee structures. For instance, the BBA/BCA fee is Rs 4,90,000, while the BBA LLB program is Rs 5,10,000 for the five-year duration. The BHM fee is Rs 4,10,000.
-
-Post-graduate programs also have fixed rates, with the MBA at Rs 7,00,000, M.Tech at Rs 3,02,000, and MCA at Rs 3,00,000 over four semesters. Always confirm these figures against the latest invoice provided by the college.
-
-
-## Practical Next Steps for Students
-
-If you are a student in West Bengal planning your future, start by organizing your study materials. Focus on your board curriculum first, as it forms the bedrock for both IEMJEE and other entrance exams.
-
-Use our resources to track your progress and clear specific conceptual doubts. Remember that preparation is a marathon, not a sprint; consistent effort beats last-minute cramming.
-
-If you feel overwhelmed by the admission process or need clarity on the exam requirements, feel free to reach out to us. We are located in Sector V, Salt Lake, Kolkata, and are happy to assist.
-
-- Check the official website regularly for 2027 exam dates.
-- Complete your syllabus for Class 12 board exams thoroughly.
-- Reach out to us at +91 98748 78782 for a free, pressure-free counselling call.
 
 ## Official sources
 
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
+- [WBJEEB — official WBJEE portal](https://wbjeeb.nic.in/wbjee/): Counselling notices, seat matrices and opening/closing ranks for each published cycle.
 
-## Is IEMJEE harder than WBJEE?
+## Which test is easier?
 
-Generally, the IEMJEE difficulty level is considered lower than WBJEE. WBJEE is known for its high-speed demand and complex problem-solving, while IEMJEE focuses more on conceptual clarity.
-
-## How do I apply for IEMJEE 2027?
-
-The 2027 application dates are not out yet. You should monitor the official college admissions page for the announcement of the application window.
-
-## Does Akash Talks guarantee admission?
-
-No, we are an independent admission counsellor. We do not represent the college, and we do not guarantee seats or admissions.
-
-## What is the fee for B.Tech at IEM?
-
-The 2027 B.Tech fee is Rs 10,05,000 for 4 years, though the college website currently lists an older figure of Rs 9,45,000. Hostel and mess charges are extra.
+Difficulty depends on the paper and your preparation. Compare your timed accuracy under both published formats.
 
 ---
 
@@ -45902,550 +45543,140 @@ Ask the institution for a written offer and the acceptance deadline for that bra
 
 ---
 
-# IEMJEE 2027: How 10th & 12th Marks Impact Placements
+# IEM Board Marks and B.Tech Placements – Admission and Hiring Rules
 
 Canonical: https://www.akashtalks.in/guides/iemjee-2027-how-10th-and-12th-marks-impact-placements
 Author: Akash Talks Editorial Team
-Published: 2026-11-20; reviewed: 2026-11-20
+Published: 2026-11-20; reviewed: 2026-11-24
 
-Your Class 10 and Class 12 board percentages play a vital role when visiting companies filter students during campus placement drives at IEM Salt Lake and UEM Kolkata. While clearing entrance tests like IEMJEE 2027 grants college admission, IT and core engineering recruiters set their own academic eligibility benchmarks. Understanding these recruitment criteria early helps Class 12 students from West Bengal prepare effectively before starting their B.Tech journey.
+Check the college’s published board-mark requirements for admission. Later, use each employer’s recruitment notice to find its academic or backlog criteria.
 
-## Understanding Recruitment Eligibility Standards at IEM and UEM
+## Board marks for admission
 
-When top IT services companies, core engineering firms, and product development startups visit IEM Salt Lake or UEM Kolkata for campus recruitment, they establish specific academic criteria. Securing admission to an engineering or management program is only the first step. To sit for campus recruitment drives in your final year, you must satisfy the eligibility filters set independently by each visiting corporate recruiter.
-
-Most corporate recruiters require a clean academic record without active backlogs, but they also evaluate past performance in secondary and higher secondary examinations. Automated recruitment portals screen applicant resumes based on aggregate scores in Class 10 and Class 12 before candidates can attempt online aptitude tests or participate in technical interview rounds.
-
-While specific eligibility cutoffs vary from company to company and are not published in advance by the college, recruiters frequently look for academic consistency. Students who maintain steady performance from Class 10 through Class 12 and across their B.Tech semester exams face far fewer eligibility hurdles when corporate hiring teams open their registration portals.
+IEM lists branch-specific marks in its admissions table. Identify your branch and confirm how your board aggregate and PCM marks will be calculated. Keep your school certificates available for verification.
 
 
-## IEMJEE 2027 Admission Criteria vs Company Placement Shortlists
+## What placement data can tell you
 
-Appearing for IEMJEE 2027 is the primary gateway to secure a B.Tech seat at IEM Salt Lake, UEM Kolkata in New Town, or UEM Jaipur. The IEMJEE exam tests your problem-solving abilities in Physics, Chemistry, and Mathematics to determine entrance merit. However, clearing the entrance test and getting admitted does not mean corporate placement criteria are waived.
-
-Admission criteria and corporate placement screening are entirely separate processes. IEMJEE scores grant you entry into the academic program, but visiting recruiters evaluate your entire academic history when shortlisting candidates four years later. If a company sets a mandatory 60 percent or 65 percent criteria across Class 10, Class 12, and B.Tech semesters, students who do not meet those numbers will be filtered out by the employer's portal regardless of their IEMJEE rank.
-
-Understanding this distinction early gives Class 12 students in West Bengal a clear advantage. Ensuring strong board exam preparation alongside IEMJEE entrance test preparation protects your future employment eligibility right from day one.
+IEM’s 2026 NIRF submission reports 787 placements among 907 students graduating on time from four-year undergraduate programmes in 2024–25 and a ₹6 lakh median annual salary among placed graduates. The report aggregates programmes and does not establish an employer’s screening threshold.
 
 
-## IEM and UEM Campus Affiliations and Fee Structure Overview
+## বাংলায় ভর্তি ও প্লেসমেন্ট
 
-Before applying through IEMJEE 2027, students and parents should understand the institutional setup and fee structures across campuses. IEM Salt Lake is affiliated with Maulana Abul Kalam Azad University of Technology (MAKAUT). The New Town campus operates under University of Engineering & Management (UEM Kolkata), while the Jaipur campus sits under UEM Jaipur.
-
-For four-year B.Tech programmes, the fee shown on the college admissions page is Rs 9,45,000, while the updated Akash Talks quote for 2027 stands at Rs 10,05,000 for 4 years, with hostel and mess charges charged extra. Candidates should review both figures when planning their education budget.
-
-For non-engineering programmes, admission is granted through the IEMCET entrance test. According to the admissions table, the BBA and BCA fee is Rs 4,90,000 (subject to confirmation on the 2027 invoice). The 5-year BBA LLB programme fee is Rs 5,10,000, while the BHM Hotel Management programme costs Rs 4,10,000. For postgraduate courses, the MCA fee is Rs 3,00,000 over four semesters, M.Tech costs Rs 3,02,000, and the MBA programme fee stands at Rs 7,00,000, with valid CAT or MAT scores also accepted.
-
-
-## Placement Considerations for WBCHSE, CBSE, and ISC Board Students
-
-Students passing out from the West Bengal Council of Higher Secondary Education (WBCHSE), CBSE, and ISC boards often ask whether corporate recruiters treat board percentages differently. In campus recruitment drives, visiting companies generally apply uniform percentage cutoffs across all recognized Indian education boards without board-specific normalization.
-
-If a visiting recruiter sets a general screening cutoff, an automated system checks whether your overall percentage meets that threshold. For West Bengal board students, scoring consistently across all subjects in Higher Secondary (10+2) is crucial to avoid falling short during placement screening.
-
-If your Class 10 or Class 12 marks are relatively low, building a high semester Grade Point Average (CGPA) during your degree at IEM or UEM is critical. While a strong CGPA cannot alter past board results, it demonstrates academic improvement and ensures you meet companies that assess overall college performance.
-
-
-## IEMJEE 2027 Calendar and Exam Mapping
-
-The official examination calendar for IEMJEE 2027 and IEMCET 2027 has not been published yet. For comparison and guidance, the last known application window for the previous academic session ran from 8 December 2025 to 30 May 2026. Aspirants should monitor official college notices or check with counsellors for confirmed updates.
-
-It is essential to register for the correct exam based on your chosen course. IEMJEE is strictly the B.Tech admission examination for IEM Salt Lake, UEM Kolkata in New Town, and UEM Jaipur. For all non-engineering streams—including BBA, BCA, BBA LLB, BHM, MCA, and MBA—candidates must take the IEMCET exam.
-
-
-## Practical Action Plan for Class 12 Candidates
-
-To maximize both your chances of admission through IEMJEE 2027 and your future campus placement eligibility, follow these practical steps during Class 12:
-
-Focus on Class 12 board marks alongside entrance exam preparation, aim for high aggregate percentages to clear corporate filters later.
-
-Solve IEMJEE sample papers regularly, focusing on speed and accuracy in Physics, Chemistry, and Mathematics concepts from Class 11 and Class 12 syllabi.
-
-Keep track of official registration announcements so you can submit your IEMJEE 2027 application without missing important deadlines.
-
-Organize all mark sheets, pass certificates, and official documents systematically to avoid verification issues during counselling and admission.
-
-Maintain an active study routine during your degree to keep your semester CGPA high and clear all subjects in the first attempt.
-
-- Focus on Class 12 board marks alongside entrance exam preparation, aim for high aggregate percentages to clear corporate filters later.
-- Solve IEMJEE sample papers regularly, focusing on speed and accuracy in Physics, Chemistry, and Mathematics concepts from Class 11 and Class 12 syllabi.
-- Keep track of official registration announcements so you can submit your IEMJEE 2027 application without missing important deadlines.
-- Organize all mark sheets, pass certificates, and official documents systematically to avoid verification issues during counselling and admission.
-- Maintain an active study routine during your degree to keep your semester CGPA high and clear all subjects in the first attempt.
-
-## How Akash Talks Guides West Bengal Students and Parents
-
-Choosing between IEM Salt Lake, UEM Kolkata in New Town, and UEM Jaipur while keeping track of fees, entrance exams, and placement eligibility can be confusing for families. Akash Talks is an independent admission counselling service based in Sector V, Salt Lake, Kolkata. We provide clear, objective guidance to help students and parents make informed education choices.
-
-We explain the exact difference between IEMJEE 2027 and IEMCET exams, guide you through application procedures, and share transparent fee details without any sales pressure or false promises of guaranteed admission. To discuss your options, get fee clarifications, or plan your application steps, contact Akash Talks by phone or WhatsApp at +91 98748 78782 for a free counselling call.
+ভর্তির জন্য শাখা অনুযায়ী নম্বর মিলিয়ে নিন। চাকরির ক্ষেত্রে নিয়োগকারীর বিজ্ঞপ্তিতে দশম, দ্বাদশ, CGPA ও ব্যাকলগের নিয়ম আলাদা করে দেখুন।
 
 
 ## Official sources
 
+- [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
+- [IEM — NIRF 2026 engineering institutional submission](https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf): Self-reported institutional data; UG four-year outcomes for 2024–25, not branch guarantees.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
 
-## Do Class 10 and 12 marks affect IEM and UEM campus placements?
+## Do all employers require the same Class 10 and Class 12 marks?
 
-Yes, many visiting recruiters set minimum percentage cutoffs in Class 10 and Class 12 to filter candidates during initial shortlisting for campus placement drives.
-
-## Are IEMJEE 2027 exam dates published?
-
-No, the IEMJEE 2027 exam dates are not published yet. The last known application window ran from 8 December 2025 to 30 May 2026.
-
-## Which entrance exam is required for B.Tech at IEM and UEM?
-
-IEMJEE is the mandatory entrance exam for B.Tech courses at IEM Salt Lake, UEM Kolkata in New Town, and UEM Jaipur.
-
-## What is the B.Tech fee structure for IEM?
-
-The IEM B.Tech fee on the college admissions page shows Rs 9,45,000, while the Akash Talks quote for 2027 is Rs 10,05,000 for 4 years, with hostel and mess extra.
-
-## What exam is needed for BBA and BCA admissions?
-
-BBA, BCA, and other non-engineering professional courses require candidates to appear for the IEMCET examination.
-
-## How can students contact Akash Talks for guidance?
-
-Students and parents can call or WhatsApp Akash Talks at +91 98748 78782 or visit their counselling centre in Sector V, Salt Lake, Kolkata.
+Check each employer’s eligibility notice with the placement cell. The institute-wide outcomes do not specify a common recruitment cutoff.
 
 ---
 
-# IEMJEE Syllabus: Role of English & Communication
+# Is English in the IEMJEE 2027 B.Tech Syllabus?
 
 Canonical: https://www.akashtalks.in/guides/iemjee-syllabus-role-of-english-and-communication
 Author: Akash Talks Editorial Team
-Published: 2026-11-20; reviewed: 2026-11-20
+Published: 2026-11-20; reviewed: 2026-11-24
 
-The IEMJEE syllabus evaluates English and communication skills alongside core subjects like Physics, Chemistry, and Mathematics for B.Tech aspirants. Standard engineering coursework, technical presentation demands, and campus placement evaluations require solid verbal and written English proficiency. Developing these language abilities helps students maximize their entrance exam performance and smoothly adapt to professional engineering studies.
+The official notice describes three PCM sections for the computer-based B.Tech exam. Use English practice to understand question wording and instructions, and check the notice for your assigned mode.
 
-## Why Language Testing is Included in the IEMJEE Syllabus
+## What the B.Tech notice lists
 
-When students review the IEMJEE syllabus for B.Tech admissions, they often wonder why language and communication skills are evaluated alongside science subjects. Engineering education is not limited to solving equations and writing computer code. It requires absorbing complex academic papers, collaborating on group projects, and presenting technical ideas clearly.
-
-The Institute of Engineering and Management (IEM) and University of Engineering and Management (UEM) structure their entrance evaluations to ensure candidates possess the baseline verbal proficiency needed to succeed in an English-medium professional degree program. Evaluating language skills early helps identify students who can keep pace with demanding university lectures from day one.
-
-Global engineering standards demand clear communication across multidisciplinary teams. Demonstrating strong English comprehension in the entrance test signals to the academic committee that an applicant is prepared for modern engineering coursework.
+The IEMJEE 2027 computer-based B.Tech syllabus describes Physics, Chemistry and Mathematics. It does not list a separate English section for that format. Check the latest instructions for your sitting and consult the relevant notice for other courses.
 
 
-## Core English Components Tested in the IEMJEE Entrance Examination
+## Practise reading question wording
 
-The English and verbal aptitude segment of the entrance test focuses on practical language usage rather than abstract literary analysis. Questions are designed to assess how efficiently a student processes written information and applies foundational grammatical rules under timed exam conditions.
-
-Aspirants should focus on core areas that test clarity, precision, and logical verbal reasoning during their preparation phase.
-
-- Reading Comprehension: Reading short technical or general passages and answering questions based on main ideas, inferences, and context.
-- Vocabulary and Usage: Understanding synonyms, antonyms, idioms, and correct word choice within professional and academic settings.
-- Grammar and Sentence Structure: Identifying subject-verb agreement errors, modifier placement, tense inconsistencies, and prepositions.
-- Verbal Reasoning: Arranging jumbled sentences into coherent paragraphs and completing logical sentence patterns.
-
-## Connecting Language Proficiency to Professional Engineering Success
-
-Language proficiency directly influences performance throughout the four-year B.Tech program. Engineering students at IEM Salt Lake (affiliated with MAKAUT) and UEM Kolkata (New Town campus) undergo rigorous academic modules that require continuous documentation and verbal reporting.
-
-From writing laboratory manuals and project proposals to delivering technical seminars in the final year, students constantly use academic English. Strong verbal clarity also proves critical during campus placement drives, where recruiter interactions, group discussions, and personal interviews rely heavily on communicative confidence.
-
-Building language skills before entering college reduces academic stress. It allows students to dedicate their energy to core engineering subjects like computer science, electronics, or mechanical engineering without struggling against language barriers.
+Review common instructions such as choosing an incorrect statement, comparing quantities and checking a unit. Maintain a short bilingual list of terms that caused errors in mock papers so you can read them accurately under time limits.
 
 
-## Guidance for West Bengal Students Transitioning from Vernacular Backgrounds
+## বাংলায় ইংরেজির ভূমিকা
 
-Many high-performing engineering aspirants across West Bengal complete their Class 10 and Class 12 education through the WBBSE and WBCHSE vernacular medium boards. Transitioning to an English-medium B.Tech curriculum at IEM or UEM can initially feel challenging, but systematic preparation eliminates this obstacle.
-
-Language assessment in competitive engineering exams is objective and standardized. Vernacular medium students do not need complex vocabulary or stylistic flair; they simply require structural accuracy and steady reading practice.
-
-Setting aside thirty minutes daily to read English newspapers, technical articles, or standard entrance preparation books helps build familiarity. Practice solving previous language worksheets to improve speed and boost confidence before the exam day.
-
-
-## Strategic Preparation: Balancing Science, Mathematics, and Verbal Sections
-
-While Physics, Chemistry, and Mathematics form the major portion of the IEMJEE syllabus, neglecting the English section is a common mistake among candidates. Because verbal questions can often be answered quickly, performing well in this section provides high accuracy in less time.
-
-Integrating language practice into your regular study calendar maintains steady momentum without detracting from intensive problem-solving in Physics and Mathematics.
-
-- Solve daily short passages to maintain reading speed and accuracy under timed conditions.
-- Maintain a notebook dedicated to error logs, noting recurring grammatical mistakes made during mock tests.
-- Use flashcards to learn high-frequency academic vocabulary and common prepositions.
-- Attempt full-length mock papers to master time allocation between science problems and verbal questions.
-
-## Overview of IEM B.Tech Fees, Related Programs, and Schedule Status
-
-Understanding fee structures and application timelines helps families plan their higher education decisions without last-minute financial pressure.
-
-The IEM B.Tech fee structure quoted by Akash Talks for 2027 is Rs 10,05,000 for the full 4-year duration, with hostel and mess charges billed extra (based on owner operations notes, Oct 2026). However, the older IEM B.Tech fee figure still displayed on the college admissions page shows Rs 9,45,000. Parents should note both numbers and verify final invoices during official admission counseling.
-
-For non-engineering courses where the IEMCET exam applies, fee structures based on the 2026 admissions table include: IEM BBA and BCA at Rs 4,90,000; IEM BBA LLB at Rs 5,10,000 for the 5-year programme; IEM BHM at Rs 4,10,000; IEM MCA at Rs 3,00,000 over four semesters; IEM MBA at Rs 7,00,000 (CAT or MAT accepted); and IEM M.Tech at Rs 3,02,000.
-
-The official IEMJEE and IEMCET 2027 calendar has not been published yet. The last known application window ran from 8 December 2025 to 30 May 2026. Official dates must be verified on the institutional portals once released.
-
-
-## Practical Next Steps for IEMJEE 2027 Candidates
-
-Preparing for college admission involves both academic preparation and structured administrative planning. Follow these practical steps to keep your engineering admission journey organized.
-
-- Review the official syllabus structure for IEMJEE B.Tech to map out subject weightage.
-- Set up a weekly preparation timetable allocating dedicated slots for English reading practice alongside PCM topics.
-- Collect required identity documents, academic transcripts, and photographs for online application submission.
-- Monitor official portal announcements for published exam dates, application forms, and schedule updates.
-- Consult an independent academic counsellor to evaluate campus choices, fee structures, and course preferences.
-
-## Unbiased Admission Support from Akash Talks in Salt Lake
-
-Akash Talks operates as an independent admission counselling service situated in Sector V, Salt Lake, Kolkata. We are not the official college administration, nor do we represent ourselves as an internal university desk.
-
-Our goal is to assist Class 12 students and parents throughout West Bengal in understanding entrance exam patterns, comparing fee details across IEM Salt Lake, UEM Kolkata (New Town), and UEM Jaipur, and navigating selection procedures calmly.
-
-We offer free, zero-pressure counselling calls to discuss your academic options, eligibility questions, and preparation strategies transparently. Contact Akash Talks at Sector V, Salt Lake, Kolkata via Phone or WhatsApp at +91 98748 78782 for balanced guidance on your path forward.
+অফিসিয়াল কম্পিউটার-ভিত্তিক B.Tech সিলেবাসে পদার্থবিদ্যা, রসায়ন ও গণিত রয়েছে। প্রশ্নের নির্দেশ ও একক বোঝার অনুশীলন করুন এবং নিজের পরীক্ষার নির্দেশিকা মিলিয়ে নিন।
 
 
 ## Official sources
 
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
 
-## Is English tested in the IEMJEE syllabus for B.Tech?
+## Should I prepare a separate B.Tech English section?
 
-Yes, English and verbal communication skills are tested alongside science subjects to ensure candidates have the language capabilities necessary for professional engineering education.
-
-## What is the IEM B.Tech fee for 2027?
-
-The IEM B.Tech fee quote provided by Akash Talks is Rs 10,05,000 for 4 years (hostel/mess extra), while the older figure listed on the college admissions page shows Rs 9,45,000. Applicants should confirm the active billing schedule with the college.
-
-## Which exam is required for B.Tech vs other undergraduate courses at IEM/UEM?
-
-IEMJEE is required for B.Tech admissions at the Salt Lake, New Town, and Jaipur campuses. Other non-engineering courses, such as BBA or BCA, utilize the IEMCET exam.
-
-## Are the official IEMJEE 2027 application dates published yet?
-
-No, the official calendar for IEMJEE 2027 is not published yet. The previous application window opened on 8 December 2025 and closed on 30 May 2026.
-
-## How can students from vernacular mediums prepare for the English section?
-
-Vernacular medium students can prepare effectively by focusing on daily reading comprehension practice, reviewing basic grammar rules, and solving timed mock questions regularly.
+The published computer-based B.Tech table specifies PCM. Prioritise those subjects and use reading practice to understand instructions and questions.
 
 ---
 
-# IEMJEE 2027: Can You Appear in Multiple Phases?
-
-Canonical: https://www.akashtalks.in/guides/iemjee-2027-can-you-appear-in-multiple-phases
-Author: Akash Talks Editorial Team
-Published: 2026-11-20; reviewed: 2026-11-20
-
-Yes, candidates can typically appear for IEMJEE in multiple phases if the institution provides multiple exam windows during the admission cycle. Taking additional attempts can provide you with a chance to improve your performance and secure a better rank for campus selection. Always monitor the official website to confirm if multiple sessions are available for the 2027 academic year.
-
-## Understanding the IEMJEE 2027 Phase System
-
-Many students ask if they can retake the IEMJEE to improve their chances of getting into their preferred campus. Unlike some national-level exams, the structure of IEMJEE phases is determined by the university and can change annually. It is essential to understand that each phase is a distinct opportunity to prove your academic readiness.
-
-If the university announces multiple phases for 2027, you may be able to register for more than one. This allows you to gain experience with the test pattern and potentially achieve a higher score. Remember that the goal is to consistently perform well, as your best performance is what matters most for your admission journey.
-
-
-## Strategic Benefits of Multiple Attempts
-
-Taking the exam in multiple phases is a strategic choice for students aiming for specific campuses like IEM Salt Lake or UEM. By participating in an earlier phase, you get a clear look at the difficulty level and the types of questions asked. This exposure helps you identify your weak areas and work on them before the next phase.
-
-You should treat each attempt with the same level of seriousness. Do not rely solely on a 'trial' attempt; instead, prepare thoroughly for every session. This approach minimizes anxiety and increases your confidence, which is vital when competing for limited seats.
-
-- Use your first attempt to analyze your time management skills.
-- Create an error log to track mistakes from your first phase.
-- Focus on core concepts in Mathematics, Physics, and Chemistry.
-- Review official practice resources to align with the current syllabus.
-
-## Exam Differences: IEMJEE vs. IEMCET
-
-It is important to know which exam you need to take based on your desired course. IEMJEE is specifically for B.Tech aspirants looking for seats at IEM Salt Lake, UEM New Town, or UEM Jaipur. If you are applying for other courses, you will likely need to sit for the IEMCET.
-
-IEMCET serves as the entrance exam for BCA, BBA, MCA, and M.Tech programs. The registration process and the number of phases for these exams may differ from the B.Tech route. Always check the specific exam guidelines for your chosen program to avoid confusion during the application phase.
-
-
-## Fee Structure and Financial Planning
-
-When planning your admission, you must be aware of the financial commitment involved. For the B.Tech program, there is a difference in figures often discussed; the college admissions page shows Rs 9,45,000, while the Akash Talks quote for the 4-year duration is Rs 10,05,000, excluding hostel and mess charges.
-
-Other programs also have specific fees that you should verify before applying. For instance, the BBA/BCA fee is Rs 4,90,000, BBA LLB is Rs 5,10,000, and the M.Tech fee is Rs 3,02,000 based on the 2026 tables. Always confirm the latest 2027 invoice amounts directly with the admissions office.
-
-
-## Guidance for West Bengal Students
-
-For students in Kolkata and across West Bengal, navigating the admission process can feel overwhelming. Balancing board exams with entrance test preparation requires a structured schedule. Many local students prefer IEM due to its proximity and academic reputation, making the competition for specific campuses quite high.
-
-We recommend that you stay updated with the official 2027 calendar, as dates are not yet published. Historically, the application window may open late in the year. Being proactive and having your documents ready will give you a significant advantage when the process officially kicks off.
-
-
-## Practical Next Steps for Your Application
-
-Preparation is the key to success. Start by reviewing the syllabus and gathering your study materials early. If you are unsure about the phase structure or how to improve your rank, seeking personalized advice is a smart move.
-
-At Akash Talks, we provide independent counselling to help students navigate their options. You can visit us in Sector V, Salt Lake, or reach out via WhatsApp at +91 98748 78782 for a free counselling call. We are here to answer your questions without any pressure to commit.
-
-
-## Official sources
-
-- [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
-
-## Can I retake IEMJEE 2027 if I am not satisfied with my first score?
-
-Yes, if the university conducts multiple phases for the 2027 exam, you are generally permitted to register for subsequent phases to improve your rank.
-
-## Are the dates for IEMJEE 2027 released yet?
-
-No, the exam calendar for 2027 has not been published yet. You should monitor the official college website for updates on application windows.
-
-## Is IEMJEE the same exam for all courses?
-
-No, IEMJEE is exclusively for B.Tech programs. Other courses like BBA, BCA, MCA, and M.Tech require you to appear for the IEMCET.
-
-## How can I get more information about the admission process?
-
-You can check the official admissions page or contact Akash Talks at +91 98748 78782 for independent counselling and guidance.
-
----
-
-# IEMJEE Registration 2027: How to Fix Application Errors
+# How to Correct an IEMJEE 2027 Application Error
 
 Canonical: https://www.akashtalks.in/guides/iemjee-registration-2027-how-to-fix-application-errors
 Author: Akash Talks Editorial Team
-Published: 2026-11-21; reviewed: 2026-11-21
+Published: 2026-11-21; reviewed: 2026-11-24
 
-If you made a mistake in your IEMJEE registration after submitting your form or payment, do not re-register immediately. Most minor typographical errors, date of birth misprints, or branch selection slips can be corrected by contacting the admissions desk via helpline or email with your official registration ID. For critical identity fields, submitting a formal correction request along with government identity proof is the recommended standard procedure.
+Use Candidate Services to review the application. If a field is wrong or locked, contact the official help desk with your application number and ask for the supported correction process.
 
-## Understanding Common IEMJEE Application Errors
+## Review the application before requesting a change
 
-Completing the IEMJEE registration form under tight deadlines often leads to mistakes. Students frequently type their name differently from their Class 10 admit card, select an incorrect date of birth from drop-down menus, or pick the wrong branch preference during initial portal navigation.
-
-Another common issue is choosing the wrong campus or exam stream. Applicants sometimes confuse IEMJEE, which is the dedicated exam for B.Tech admissions across IEM Salt Lake, New Town, and UEM Jaipur, with IEMCET, which handles non-engineering undergraduate and postgraduate programmes.
-
-Making an error in your registered phone number or email address can also block critical communications, such as admit card links, exam date notifications, and seat allotment updates. Identifying what type of error occurred helps determine whether a quick online edit or formal helpdesk ticket is required.
-
-- Spelling mismatches in applicant name or parent name compared to Class 10/12 board documents.
-- Incorrect date of birth or category selection during form filling.
-- Selection of unintended stream (e.g., submitting for IEMCET instead of IEMJEE B.Tech).
-- Wrong branch preference ranking or misselecting campus location.
-- Typographical errors in mobile number, email ID, or permanent address.
-
-## How to Correct Name, DOB, and Contact Details Post-Payment
-
-Once payment is processed or the application form is submitted, the online editing portal may lock certain personal fields to maintain data integrity. You should never create a duplicate application without explicit portal instructions, as multiple submissions with identical mobile numbers can cause system flags.
-
-First, log into the applicant dashboard on the official site to check if an active correction window or edit button is enabled. If the fields for your name, date of birth, or email address are grayed out, prepare an official correction request email immediately.
-
-Draft a clear message stating your registered application number, full name, phone number, and the specific correction needed. Attach self-attested supporting documents such as your Class 10 admit card or Aadhaar card to verify the correct details, and request an official acknowledgment.
-
-- Step 1: Log in to the official registration dashboard and check for an active application correction option.
-- Step 2: Take a clear screenshot of the submitted form highlighting the specific errors in name, DOB, or contact info.
-- Step 3: Gather official proof (Class 10 admit card, mark sheet, or government ID) showing correct spelling and birth date.
-- Step 4: Send a formal email to the official admission helpdesk listing your Application ID, registered contact details, and precise corrections.
-- Step 5: Retain all email response records and helpline reference numbers for verification during counselling.
-
-## Correcting Branch Preference and Campus Selections
-
-Branch preference adjustments are among the most frequent requests by engineering aspirants in West Bengal. If you accidentally placed a secondary specialization above your primary choice during IEMJEE registration, you can usually request a preference update prior to counselling.
-
-It is essential to understand the campus structures when verifying your application choices. IEM Salt Lake is affiliated with MAKAUT, whereas the New Town campus sits under UEM Kolkata, and the Jaipur campus operates under UEM Jaipur. Ensure that your application accurately reflects your target institution.
-
-If the online registration form does not allow manual reordering of branch preferences after submission, raise a ticket with the admission office or clarify your actual preference during the physical or online document verification process.
-
-- Verify whether your choice corresponds to IEM Salt Lake (MAKAUT) or UEM Kolkata (New Town campus).
-- Submit a written branch change request via the official portal portal or designated email channel before exam seat allocation.
-- Keep a printout of your original choice list alongside your requested modification list.
-- Confirm your final branch hierarchy during the formal counselling and seat allotment session.
-
-## Overview of IEM and UEM Fee Structures and Programmes
-
-Understanding programme fees and entry exams helps applicants avoid selecting incorrect courses during registration. IEMJEE is required for B.Tech admission, while IEMCET is designed for management, media, computer applications, and basic sciences.
-
-For B.Tech applicants, the IEM B.Tech fee structure quoted by Akash Talks is Rs 10,05,000 for 4 years (as per owner operations note, Oct 2026), with hostel and mess charges charged extra. Meanwhile, the older figure listed on the college admissions page shows Rs 9,45,000. Students should review both figures and confirm the final fee invoice upon admission.
-
-Other professional programmes follow specific admissions table fee schedules from the 2026 academic data (which should be re-confirmed for 2027 invoices): BBA and BCA fees stand at Rs 4,90,000; BBA LLB for the 5-year programme is Rs 5,10,000; BHM is Rs 4,10,000; MCA is Rs 3,00,000 over four semesters; M.Tech is Rs 3,02,000; and MBA is Rs 7,00,000 (with CAT or MAT scores accepted).
-
-- IEM B.Tech (4 Years): Rs 10,05,000 (Akash Talks quote) / Rs 9,45,000 (College page figure). Hostel/mess extra.
-- IEM BBA / BCA: Rs 4,90,000 (2026 table, confirm 2027 invoice).
-- IEM BBA LLB (5 Years): Rs 5,10,000 (2026 table).
-- IEM BHM: Rs 4,10,000 (2026 table).
-- IEM MCA (4 Semesters): Rs 3,00,000 (2026 table).
-- IEM MBA: Rs 7,00,000 (CAT/MAT accepted, 2026 table).
-- IEM M.Tech: Rs 3,02,000 (2026 table).
-
-## Key Dates and Examination Guidelines for 2027 Applicants
-
-The official IEMJEE and IEMCET 2027 application calendar has not been published yet. Candidates should monitor official updates to ensure timely application submissions and form correction windows.
-
-For historic context, the last known application window ran from 8 December 2025 to 30 May 2026. Remember that official dates for the 2027 session are not out yet, so rely only on verified releases.
-
-Applicants preparing for the test should also review exam mechanics and syllabus concepts, such as quadratic discriminant rules, set operations, or derivative rules, while keeping track of test centre locations across West Bengal.
+Open Review Details under Candidate Services. Compare your name and date of birth with the document required by IEM. Check the registered email, course and venue before relying on the hall ticket.
 
 
-## Practical Next Steps for West Bengal Students and Parents
+## When the field cannot be edited
 
-For students and parents in Kolkata, Howrah, and across West Bengal navigating college applications, administrative mistakes can feel stressful. Taking systematic, documented steps ensures your candidate profile remains valid throughout the admission cycle.
+Tell the official help desk your application number and which field needs correction. Ask whether they can edit it and when to download an updated hall ticket. Send documents only through a channel the institution confirms for that request. Wait for instructions before making a second application.
 
-Always cross-check your board registration credentials against your IEMJEE submission before the test date. Keep digital scans of your Class 10 board admit card, Class 12 mark sheets, and government ID ready for verification.
 
-If you encounter repeated errors or system issues on the registration portal, keeping an administrative record of all email communications and support desk receipts provides clear evidence of your correction attempts.
+## বাংলায় আবেদন সংশোধন
 
-- Maintain a dedicated folder with all portal registration acknowledgments and payment receipts.
-- Cross-verify spelling of names against Class 10 documents before sending correction requests.
-- Document all email correspondence, including auto-replies and support tickets.
-- Track upcoming exam schedule notifications on the official portal.
-
-## Independent Admission Guidance with Akash Talks
-
-Navigating engineering entrance forms, verifying branch choices, and understanding fee breakdowns can be confusing for Class 12 students and parents. Akash Talks operates as an independent admission counselling service in Sector V, Salt Lake, Kolkata, providing objective guidance on IEM and UEM admissions.
-
-Akash Talks is not the college and does not offer guaranteed admissions or seats. Instead, our team assists parents and students with step-by-step clarity on application procedures, eligibility criteria, campus comparisons, and cost planning.
-
-If you need help resolving IEMJEE registration errors or want clear guidance on how to get admission through IEMJEE or IEMCET exams, book a free counselling session with Akash Talks. Contact us at our Sector V office in Salt Lake, Kolkata, or call/WhatsApp us directly at +91 98748 78782 for zero-pressure admission advice.
+Candidate Services থেকে আবেদনের তথ্য দেখে নিন। ভুল থাকলে আবেদন নম্বর ও কোন তথ্য বদলাতে হবে তা অফিসিয়াল হেল্পডেস্কে জানান। সংশোধনের পরে প্রবেশপত্র আবার মিলিয়ে নিন।
 
 
 ## Official sources
 
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
 
-## Can I edit my IEMJEE registration details after payment?
+## Is there an edit window for every IEMJEE application?
 
-If the online dashboard locks your form after payment, you can request manual corrections by emailing the official helpdesk with your application ID and supporting identity documents.
-
-## What should I do if my name on the IEMJEE form does not match my Class 10 admit card?
-
-Send an immediate correction email to the admissions office attaching a self-attested copy of your Class 10 admit card or board certificate to ensure matching records prior to exam day.
-
-## Which entrance exam do I take for B.Tech versus BBA or BCA courses?
-
-IEMJEE is required for B.Tech programmes across IEM Salt Lake, New Town, and Jaipur, while IEMCET is designated for non-engineering courses like BBA, BCA, and MCA.
-
-## What is the fee for the B.Tech programme at IEM Salt Lake?
-
-The IEM B.Tech fee quote from Akash Talks is Rs 10,05,000 for 4 years (hostel and mess extra), while the older figure shown on the college admissions page is Rs 9,45,000.
-
-## Are the IEMJEE 2027 application dates currently released?
-
-No, the official 2027 calendar dates are not published yet. The last known application window ran from 8 December 2025 to 30 May 2026.
-
-## How can I get independent guidance on IEMJEE registration issues in Kolkata?
-
-You can reach Akash Talks, an independent admission counsellor in Sector V, Salt Lake, Kolkata, by calling or messaging +91 98748 78782 for clear guidance without pressure.
+Use Review Details first. Ask the help desk which changes are possible for your application and whether a deadline applies.
 
 ---
 
-# IEMJEE Syllabus: Class 11 vs Class 12 PCM Split
+# IEMJEE 2027 Class 11 and 12 PCM – How to Plan Revision
 
 Canonical: https://www.akashtalks.in/guides/iemjee-syllabus-class-11-vs-class-12-pcm-split
 Author: Akash Talks Editorial Team
-Published: 2026-11-21; reviewed: 2026-11-21
+Published: 2026-11-21; reviewed: 2026-11-24
 
-The IEMJEE syllabus covers both Class 11 and Class 12 Physics, Chemistry, and Mathematics, but Class 12 topics generally carry a higher practical weight in the exam hall. Class 12 topics such as Calculus, Electromagnetism, and Organic Chemistry form the core scoring zone, while Class 11 mechanics and foundational concepts serve as crucial prerequisite knowledge. Balancing your revision by securing Class 12 first and selectively strengthening Class 11 will give you the most efficient score return.
+IEM’s computer-based B.Tech notice gives a subject split across PCM and no fixed Class 11 versus Class 12 weighting. Build your revision plan around practice errors and cover both years.
 
-## Understanding the IEMJEE Syllabus Weight: Class 11 vs Class 12
+## Subject split in the published notice
 
-When preparing for the IEMJEE B.Tech entrance exam, time management is the single biggest challenge for higher secondary students. Most students prepare alongside their board exams or state entrances like WBJEE, leaving little time to revise the vast syllabus of both years. Because of this, knowing where to direct your energy can significantly improve your performance.
+The 2027 computer-based B.Tech description gives equal question counts to Physics, Chemistry and Mathematics. The notice does not give official percentages by class or by chapter. Check the official instructions for your test mode.
 
-Technically, the syllabus encompasses the full senior secondary curriculum across Physics, Chemistry, and Mathematics. However, in practice, questions directly testing Class 12 units tend to appear with greater density and frequency. Class 12 chapters are generally fresher in your mind, making them faster to consolidate into high-scoring sections.
 
-Class 11 cannot be ignored entirely because it supplies the foundational mechanics, bonding concepts, and algebraic tools required to solve Class 12 problems. Treating Class 12 as your primary scoring engine and Class 11 as targeted support is the most effective approach for IEMJEE.
+## Plan revision from mock results
 
-- Class 12 chapters generally offer direct, formula-based scoring opportunities across all three subjects.
-- Class 11 mechanics and physical chemistry require longer solving steps that can slow down your pace.
-- Prioritising Class 12 aligns directly with board revision, giving you dual benefits without doubling your study hours.
+Make one list of weak topics per subject. Pair prerequisites with later topics, such as basic algebra with calculus or bonding with organic reaction questions. Use mixed timed practice weekly and revise the topics that repeatedly cost you marks.
 
-## Mathematics Breakdown: Calculus Dominance vs Algebra Foundations
 
-In Mathematics, Class 12 clearly demands the bulk of your revision time. The heavy presence of Calculus makes mastering differentiation, integration, and differential equations mandatory for any serious IEMJEE aspirant. Topics like continuity, the derivative product rule, quotient rule, and chain rule frequently appear in routine questions.
+## বাংলায় একাদশ ও দ্বাদশের প্রস্তুতি
 
-Class 11 provides critical ground support through Coordinate Geometry, Trigonometry, and basic Algebra like the quadratic discriminant. If your Class 11 coordinate geometry is weak, you may struggle with tangent and normal applications in Class 12. Therefore, revise Class 11 algebra strictly to the extent required by calculus and basic coordinate systems.
+একাদশ ও দ্বাদশের নির্দিষ্ট অনুপাত ধরে অধ্যায় বাদ দেবেন না। তিনটি বিষয়েই মক টেস্টের ভুল লিখে রাখুন এবং যে ধারণাগুলি বারবার ভুল হচ্ছে সেগুলি আগে ঠিক করুন।
 
-Vectors and Three-Dimensional Geometry from Class 12 are high-yield, straightforward areas that require far less conceptual gymnastics than Class 11 conic sections. Scoring well in IEMJEE maths depends heavily on sweeping these direct Class 12 units quickly.
-
-- Class 12 Priorities: Limits, Continuity, Derivatives, Definite Integrals, Vectors, and 3D Geometry.
-- Class 11 Support Areas: Quadratic Equations, Straight Lines, Circles, and basic Trigonometric identities.
-- Revision Split: Dedicate approximately 60 percent of your revision hours to Class 12 and 40 percent to essential Class 11 algebra.
-
-## Physics Split: Mechanics Depth vs Class 12 Scoring Units
-
-Physics often creates anxiety because Class 11 Mechanics is broad, concept-heavy, and mathematically demanding. However, exam question papers for private university entrances like IEMJEE usually lean heavily on direct applications from Class 12. Units like Current Electricity, Magnetism, Optics, and Modern Physics offer predictable question types that can be solved quickly.
-
-You should not spend weeks bogged down in complicated Rotational Motion or Work-Power-Energy problems at the expense of Modern Physics. The modern physics section alone provides some of the easiest marks in the entire paper, relying mostly on straightforward formula substitution and basic atomic theory.
-
-Revise Class 11 physics selectively. Focus on Kinematics, Newton's Laws of Motion, and basic Thermodynamics, while dedicating the majority of your timed practice to Class 12 circuits, electromagnetic induction, and ray optics.
-
-- High-Yield Class 12 Units: Modern Physics, Current Electricity, Electrostatics, and Wave/Ray Optics.
-- Essential Class 11 Units: Kinematics, Laws of Motion, and basic Heat & Thermodynamics.
-- Efficiency Tip: Formula sheets work wonders for Class 12 physics; keep daily summaries of semiconductor devices and nuclear physics.
-
-## Chemistry Allocation: Organic Continuity and Physical Chemistry Formulations
-
-Chemistry is where students can build the quickest safety net. Unlike Physics and Mathematics, Chemistry has a seamless flow between years, especially in Organic Chemistry. You cannot tackle Class 12 reaction mechanisms without understanding Class 11 general organic chemistry, electronic displacement effects, and isomerism.
-
-Class 12 Organic Chemistry (Haloalkanes, Alcohols, Aldehydes, Ketones, and Amines) represents a major portion of the syllabus. Physical Chemistry in Class 12, covering Solutions, Electrochemistry, and Chemical Kinetics, provides highly predictable numerical problems that should be practised regularly.
-
-Class 11 Inorganic Chemistry chapters like Chemical Bonding and Periodic Trends must be revised thoroughly, as they directly dictate how quickly you can navigate the inorganic questions in the paper.
-
-- Class 11 Must-Do: Chemical Bonding, Periodic Table, and General Organic Chemistry basics.
-- Class 12 Must-Do: Solutions, Chemical Kinetics, Coordination Compounds, and named organic reactions.
-- Time Investment: Split your chemistry preparation evenly (50-50) because foundational concepts from Class 11 directly alter Class 12 scores.
-
-## West Bengal Board and HS Aspirants: Navigating the Syllabus Shift
-
-For students studying under the West Bengal Council of Higher Secondary Education (WBCHSE) or ICSE/CBSE schools in Kolkata and surrounding districts, managing entrance exams alongside school practicals is tough. WBCHSE students often find that entrance test styles require faster mental arithmetic than the descriptive board questions.
-
-Because IEM Salt Lake is affiliated with MAKAUT and popular across the state, competition among local students is steady. West Bengal students should leverage their current Class 12 board preparations directly for IEMJEE, ensuring that every chapter revised for boards is backed up by 20 to 30 multiple-choice questions.
-
-Remember that the exam is also the pathway for UEM campuses. While IEM Salt Lake operates under MAKAUT, New Town sits under UEM Kolkata, and the Jaipur campus sits under UEM Jaipur. Your preparation strategy remains identical regardless of which campus you are targeting.
-
-- Convert descriptive Class 12 board answers into fast MCQ problem-solving steps.
-- Keep local transit and test centre locations in mind when scheduling multiple entrance papers.
-- Coordinate your WBJEE formula preparation with IEMJEE Class 12 revision to avoid duplicate work.
-
-## Campus Structure, Entrance Roles, and Fee Clarifications
-
-It is essential to know which entrance paper matches your target degree and campus. IEMJEE is strictly the B.Tech entrance exam for IEM Salt Lake, UEM Kolkata (New Town), and UEM Jaipur. If you are targeting non-engineering degrees such as BCA, BBA, or MCA, the designated entrance test is IEMCET.
-
-Fee structures must also be accounted for clearly during admission planning. For the 4-year IEM B.Tech programme, the fee quoted by Akash Talks is Rs 10,05,000 (hostel and mess extra, based on owner ops note, Oct 2026). In contrast, the older figure still displayed on the college admissions page is Rs 9,45,000. Families must factor in both quotes when planning finances.
-
-For other programmes listed in the college admissions table (2026 table), fees are: BBA / BCA at Rs 4,90,000 (confirm 2027 invoice); BBA LLB at Rs 5,10,000 for the 5-year programme; BHM at Rs 4,10,000; MCA at Rs 3,00,000 over four semesters; MBA at Rs 7,00,000 (CAT or MAT accepted); and M.Tech at Rs 3,02,000. Cutoffs, seat matrices, and placement statistics are not published yet and must be confirmed directly with the college.
-
-- IEM B.Tech 4-Year Fee: Rs 10,05,000 (Akash Talks quote) vs Rs 9,45,000 (older figure on college page).
-- Exam Roles: IEMJEE is for B.Tech; IEMCET is for other undergraduate and postgraduate degrees.
-- Campuses: IEM Salt Lake (MAKAUT-affiliated), UEM Kolkata in New Town, and UEM Jaipur in Jaipur.
-
-## Practical Next Steps: Structuring Your Revision Schedule
-
-The IEMJEE and IEMCET 2027 calendar has not been published yet. For reference, the last known application window ran from 8 December 2025 to 30 May 2026. Because official dates are not out yet, you should structure your study plan around standard board milestones.
-
-Begin by running through full-length Class 12 revision tests right away. Once your Class 12 concepts are stable, carve out two hours every weekend to revise high-yield Class 11 units like Kinematics, Chemical Bonding, and Quadratic Equations.
-
-If you need independent guidance on how to navigate the entrance registration, rank counselling, and branch selection, speaking with an experienced counsellor can clear your confusion without pressure.
-
-- Step 1: Focus 60% of daily revision on Class 12 topics to lock in high-probability marks.
-- Step 2: Allocate weekend slots strictly to Class 11 foundations (Bonding, Mechanics basics, Algebra).
-- Step 3: Track official notifications for the 2027 application dates, keeping the previous window in mind.
-- Step 4: Connect with Akash Talks in Sector V, Salt Lake, Kolkata, via phone or WhatsApp at +91 98748 78782 for a free counselling conversation.
 
 ## Official sources
 
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
 
-## Is IEMJEE syllabus more from Class 11 or Class 12?
+## Should I skip Class 11 topics?
 
-While questions appear from both years, Class 12 topics carry higher practical weight and offer faster scoring opportunities in Physics, Chemistry, and Mathematics.
-
-## Can I qualify for IEMJEE by preparing only Class 12?
-
-Preparing only Class 12 makes it difficult to secure a strong rank because Class 11 contains essential foundational concepts in Mechanics, Organic Chemistry, and Algebra.
-
-## Are the 2027 IEMJEE application dates out?
-
-The 2027 calendar is not published yet; the last known application window ran from 8 December 2025 to 30 May 2026.
-
-## Which exam is needed for B.Tech at IEM Salt Lake?
-
-IEMJEE is the entrance exam required for B.Tech at IEM Salt Lake, UEM Kolkata, and UEM Jaipur, while IEMCET is used for non-engineering courses.
-
-## What is the fee for B.Tech at IEM?
-
-The IEM B.Tech fee is Rs 10,05,000 for 4 years (Akash Talks quote, hostel/mess extra), while the older figure still shown on the college website is Rs 9,45,000.
+Cover the shared PCM foundations from both years and use the official syllabus and practice results to set the order of revision.
 
 ---
 

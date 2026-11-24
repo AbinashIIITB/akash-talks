@@ -10,6 +10,7 @@
 import { cache } from 'react';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { getCollectionDef } from '@/collections';
+import guideRedirects from '@/content/guide-redirects.json';
 import type { CollectionDefinition, CollectionKey, RecordStatus, StoredRecordRow } from './records-types';
 import { deepMerge, isPlainObject } from './merge';
 import { isDraftMode } from './draft';
@@ -185,7 +186,7 @@ export function mergeCollection(def: CollectionDefinition, rows: Map<string, Rec
     if (merged) out.push(merged);
   }
   for (const [id, row] of rows) {
-    if (byId.has(id)) continue;
+    if (byId.has(id) || (def.key === 'articles' && Object.hasOwn(guideRedirects, id))) continue;
     const merged = resolveRecord(undefined, row, draft);
     if (merged) out.push(merged);
   }
@@ -258,7 +259,8 @@ export async function getRecordIds(key: CollectionKey): Promise<string[]> {
       if (entry.rows.get(id)?.status !== 'hidden') ids.push(id);
     }
     for (const [id, row] of entry.rows) {
-      if (!byId.has(id) && row.status === 'published' && row.data) ids.push(id);
+      if (byId.has(id) || (key === 'articles' && Object.hasOwn(guideRedirects, id))) continue;
+      if (row.status === 'published' && row.data) ids.push(id);
     }
     return ids;
   } catch (err) {

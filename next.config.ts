@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import guideRedirects from "./src/content/guide-redirects.json";
 
 const nextConfig: NextConfig = {
   // SEO: Consistent URL format (no trailing slashes)
@@ -6,6 +7,7 @@ const nextConfig: NextConfig = {
   // SEO: Redirect non-www to www for domain consolidation
   async redirects() {
     return [
+      ...Object.entries(guideRedirects).map(([source, destination]) => ({ source, destination, permanent: true })),
       { source: '/iem/exams/iemjee/dates', destination: '/guides/iem-exam-dates', permanent: true },
       { source: '/iem/exams/iemjee-2027/dates', destination: '/guides/iem-exam-dates', permanent: true },
       { source: '/iem/exams/iemcet/dates', destination: '/guides/iem-exam-dates', permanent: true },

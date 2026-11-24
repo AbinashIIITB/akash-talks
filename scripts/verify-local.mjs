@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:3189";
 const site = "https://www.akashtalks.in";
@@ -19,6 +19,8 @@ const priorityPaths = [
  "/guides/iemjee-counselling-choice-filling-iem-vs-uem-strategy",
  "/guides/iemjee-minimum-board-percentage-requirement-guide",
  "/guides/iemjee-spot-round-counselling-b-tech-vacancy-guide",
+ "/guides/iemjee-online-exam-from-home-requirements-and-rules",
+ "/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules",
  "/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide",
 ];
 const redirects = [
@@ -28,6 +30,7 @@ const redirects = [
  ['/iem/exams/iemjee-2027/dates', '/guides/iem-exam-dates'],
  ['/iem/exams/iemjee-2027/eligibility', '/iem/exams/iemjee/eligibility'],
  ['/exams/iemjee', '/iem/exams/iemjee'],
+ ...Object.entries(JSON.parse(readFileSync(new URL('../src/content/guide-redirects.json', import.meta.url), 'utf8'))),
 ];
 const report = { origin, checkedAt: new Date().toISOString(), pages: [], checks: [] };
 const get = (path, options = {}) => fetch(`${origin}${path}`, { redirect: "manual", signal: AbortSignal.timeout(20000), ...options });
@@ -86,6 +89,8 @@ if (focused) {
   '/guides/iemjee-counselling-choice-filling-iem-vs-uem-strategy',
   '/guides/iemjee-minimum-board-percentage-requirement-guide',
   '/guides/iemjee-spot-round-counselling-b-tech-vacancy-guide',
+  '/guides/iemjee-online-exam-from-home-requirements-and-rules',
+  '/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules',
  ];
  for (const path of bilingualGuides) {
   const html = await (await get(path)).text();
@@ -102,6 +107,8 @@ if (focused) {
   ['/guides/iemjee-counselling-choice-filling-iem-vs-uem-strategy', 'https://iem.edu.in/admissions/'],
   ['/guides/iemjee-minimum-board-percentage-requirement-guide', 'https://iem.edu.in/admissions/'],
   ['/guides/iemjee-spot-round-counselling-b-tech-vacancy-guide', 'https://iem.edu.in/iemjee-2027/'],
+  ['/guides/iemjee-online-exam-from-home-requirements-and-rules', 'https://iem.edu.in/iemjee-2027/'],
+  ['/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules', 'https://iem.edu.in/iemjee-2027/'],
  ];
  for (const [path, source] of decisionSources) {
   const html = await (await get(path)).text();
