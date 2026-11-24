@@ -65,7 +65,8 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                 throw new Error(result.error || form.serverError);
             }
 
-            trackConversion({
+            await trackConversion({
+                leadId: result.leadId,
                 leadType: "Contact",
                 college: guideTitle,
                 email: String(data.email || ""),

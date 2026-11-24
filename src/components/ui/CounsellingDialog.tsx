@@ -45,12 +45,13 @@ export function CounsellingDialog() {
                 }),
             });
 
+            const resData = await response.json().catch(() => null);
             if (!response.ok) {
-                const resData = await response.json().catch(() => null);
                 throw new Error(resData?.error || forms.common.submitFailed);
             }
 
-            trackConversion({
+            await trackConversion({
+                leadId: resData?.leadId,
                 leadType: "Counselling",
                 phone: phoneCheck.cleanPhone || formData.phone,
                 campaign: utm.utm_campaign,

@@ -11,6 +11,7 @@ export const GOOGLE_ADS_LEAD_LABEL =
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TJJV3HQM";
 
 export type LeadEvent = {
+    leadId?: string;
     leadType?: string;
     college?: string;
     exam?: string;
@@ -68,18 +69,9 @@ function setUserData(event: LeadEvent) {
 }
 
 /** Ads conversion plus GA4 generate_lead. Call only after a form is stored. */
-export function trackConversion(context?: LeadEvent | string) {
+export async function trackConversion(context?: LeadEvent | string) {
     const event: LeadEvent = typeof context === "string" ? { redirectUrl: context } : context || {};
-    setUserData(event);
-
-    gtag("event", "conversion", {
-        send_to: `${(typeof window !== "undefined" && window.__gtagIds?.adsId) || GOOGLE_ADS_ID}/${(typeof window !== "undefined" && window.__gtagIds?.leadLabel) || GOOGLE_ADS_LEAD_LABEL}`,
-        value: 1.0,
-        currency: "INR",
-        event_callback: () => {
-            if (event.redirectUrl) window.location.href = event.redirectUrl;
-        },
-    });
+    if (typeof window === "undefined") return;
 
     const utm = getStoredUtm();
     const leadPayload = {
@@ -97,8 +89,45 @@ export function trackConversion(context?: LeadEvent | string) {
         guide_path: event.guidePath || undefined,
     };
 
-    gtag("event", "generate_lead", leadPayload);
+    let processed: Promise<void> | undefined;
+    if (typeof window.gtag === "function") {
+        const timeout = 1000;
+        processed = new Promise<void>((resolve) => {
+            const pending = new Set(["ads", "analytics"]);
+            const timer = setTimeout(resolve, timeout);
+            const complete = (destination: string) => {
+                pending.delete(destination);
+                if (pending.size === 0) {
+                    clearTimeout(timer);
+                    resolve();
+                }
+            };
+
+            try {
+                setUserData(event);
+                gtag("event", "conversion", {
+                    send_to: `${window.__gtagIds?.adsId || GOOGLE_ADS_ID}/${window.__gtagIds?.leadLabel || GOOGLE_ADS_LEAD_LABEL}`,
+                    transaction_id: event.leadId,
+                    value: 1.0,
+                    currency: "INR",
+                    event_callback: () => complete("ads"),
+                    event_timeout: timeout,
+                });
+                gtag("event", "generate_lead", {
+                    ...leadPayload,
+                    event_callback: () => complete("analytics"),
+                    event_timeout: timeout,
+                });
+            } catch {
+                // A third-party tag error must not undo a successful submission.
+                clearTimeout(timer);
+                resolve();
+            }
+        });
+    }
     pushToDataLayer({ event: "generate_lead", ...leadPayload });
+    await processed;
+    if (event.redirectUrl) window.location.href = event.redirectUrl;
 }
 
 /** GA4 only. Phone and WhatsApp clicks are not Ads conversions. */

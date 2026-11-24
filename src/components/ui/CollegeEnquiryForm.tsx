@@ -59,12 +59,13 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
                 }),
             });
 
+            const resData = await response.json().catch(() => null);
             if (!response.ok) {
-                const resData = await response.json().catch(() => null);
                 throw new Error(resData?.error || forms.common.submitFailed);
             }
 
-            trackConversion({
+            await trackConversion({
+                leadId: resData?.leadId,
                 leadType: "College Query",
                 college: collegeName,
                 email: formData.email,

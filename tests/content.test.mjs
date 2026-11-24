@@ -104,7 +104,7 @@ test('IndexNow reports authorization and upstream failure without claiming index
  }
 });
 
-test('ad engagement stays distinct from successful lead conversions', () => {
+test('ad engagement stays distinct from successful lead conversions', async () => {
  const analytics = load('src/lib/gtag.ts');
  const events = [];
  global.window = { gtag: (...args) => events.push(args), location: new URL('https://www.akashtalks.in/uem/kolkata') };
@@ -115,9 +115,31 @@ test('ad engagement stays distinct from successful lead conversions', () => {
   analytics.trackContactClick('phone', 'tel:+919874878782');
   assert.equal(events[0][2].content_group, 'uem');
   assert(!events.some(event => event[1] === 'conversion' || event[1] === 'generate_lead'));
-  analytics.trackConversion({ leadType: 'Contact', college: 'UEM Kolkata' });
-  assert.equal(events.filter(event => event[1] === 'conversion').length, 1);
-  assert.equal(events.filter(event => event[1] === 'generate_lead').length, 1);
+  const leadId = 'a0350abe-47ca-4cfb-a929-8ad871a5754d';
+  let completed = false;
+  const processing = analytics.trackConversion({ leadId, leadType: 'Contact', college: 'UEM Kolkata' })
+   .then(() => { completed = true; });
+  const ads = events.filter(event => event[1] === 'conversion');
+  const ga4 = events.filter(event => event[1] === 'generate_lead');
+  assert.equal(ads.length, 1);
+  assert.equal(ga4.length, 1);
+  assert.equal(ads[0][2].transaction_id, leadId);
+  ads[0][2].event_callback();
+  await Promise.resolve();
+  assert.equal(completed, false);
+  ga4[0][2].event_callback();
+  await processing;
+  assert.equal(completed, true);
+ } finally { delete global.window; delete global.document; }
+});
+
+test('a blocked Google tag cannot hold a saved form on the page', async () => {
+ const analytics = load('src/lib/gtag.ts');
+ global.window = { gtag() {}, location: { href: 'https://www.akashtalks.in/contact' } };
+ global.document = { referrer: '' };
+ try {
+  await analytics.trackConversion({ redirectUrl: '/thank-you' });
+  assert.equal(window.location.href, '/thank-you');
  } finally { delete global.window; delete global.document; }
 });
 

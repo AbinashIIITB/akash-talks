@@ -92,3 +92,79 @@ test('ignores unknown attribution fields and sanitizes unsafe paths and values',
   assert.deepEqual(output, { utm_source: 'google ads', landing_page: '/path' });
   assert.equal(extractLeadSourcePage(undefined, { sourcePage: 'https://evil.test/contact?private=1' }), '/contact');
 });
+
+for (const [route, name] of [['contact', { firstName: 'QA' }], ['counselling', { fullName: 'QA Lead' }]]) {
+  test(`${route} returns the shared lead ID only when a primary store accepts the enquiry`, async () => {
+    let sheetAccepts = false;
+    let crmAccepts = false;
+    let sheetLead;
+    let crmReceipt;
+    const pending = [];
+    const sheetStates = [];
+    const dependencies = {
+      'next/server': { NextResponse: Response, after: (task) => pending.push(task) },
+      'crypto': await import('node:crypto'),
+      '@/lib/google-sheets': { appendToGoogleSheet: async (lead) => {
+        sheetLead = lead;
+        if (!sheetAccepts) throw new Error('Test sheet failure');
+      } },
+      '@/lib/notifications': { sendEmailNotification: async () => {}, sendTelegramNotification: async () => {} },
+      '@/lib/zoho-crm': { pushLeadToZoho: async () => {} },
+      '@/lib/attio': { pushLeadToAttio: async () => {} },
+      '@/lib/validation': { validateIndianMobile: (phone) => ({ isValid: phone === '9123456789' }) },
+      '@/lib/cms/leads-store': {
+        saveLeadToSupabase: async (lead, _request, _body, meta) => {
+          crmReceipt = { lead, id: meta.id };
+          return crmAccepts;
+        },
+        markLeadSheetState: async (id, inSheet) => sheetStates.push({ id, inSheet }),
+      },
+      '@/lib/leads/form-input': {
+        clean: { name: String, leadType: (_, fallback) => fallback, email: String, message: String, college: String },
+        formRateLimit: async () => null,
+        readFormBody: (request) => request.json(),
+      },
+      '@/lib/leads/attribution': module.exports,
+    };
+    const routeSource = fs.readFileSync(path.resolve(root, `src/app/api/${route}/route.ts`), 'utf8');
+    const { outputText } = ts.transpileModule(routeSource, {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    });
+    const routeExports = {};
+    new Function('require', 'exports', 'console', outputText)((id) => dependencies[id], routeExports, { error() {} });
+    const submit = (phone) => routeExports.POST(new Request(`https://akashtalks.in/api/${route}`, {
+      method: 'POST',
+      body: JSON.stringify({
+        ...name, phone, sourcePage: '/contact', guidePath: '/iem/exams/iemjee/eligibility',
+        utm: { utm_medium: 'referral', landing_page: '/iem/exams/iemjee' },
+      }),
+    }));
+
+    assert.equal((await submit('bad-phone')).status, 400);
+    assert.equal(sheetLead, undefined);
+    const failed = await submit('9123456789');
+    assert.equal(failed.status, 500);
+    assert.equal((await failed.json()).leadId, undefined);
+
+    crmAccepts = true;
+    const stored = await submit('9123456789');
+    assert.equal(stored.status, 200);
+    const { leadId } = await stored.json();
+    assert.equal(leadId, sheetLead.leadId);
+    assert.equal(leadId, crmReceipt.id);
+    assert.equal(crmReceipt.lead.sourcePage, '/contact');
+    assert.deepEqual(crmReceipt.lead.utm, {
+      utm_medium: 'referral', landing_page: '/iem/exams/iemjee', guide_path: '/iem/exams/iemjee/eligibility',
+    });
+    assert.equal(pending.length, 1);
+    await pending.pop()();
+    assert.deepEqual(sheetStates, [{ id: leadId, inSheet: false }]);
+
+    crmAccepts = false;
+    sheetAccepts = true;
+    const sheetOnly = await submit('9123456789');
+    assert.equal(sheetOnly.status, 200);
+    assert.equal((await sheetOnly.json()).leadId, sheetLead.leadId);
+    assert.equal(pending.length, 0);
+  });
+}
