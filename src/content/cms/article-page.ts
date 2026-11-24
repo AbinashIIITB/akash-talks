@@ -46,7 +46,7 @@ export const definition: ContentDefinition<ArticlePageContent> = {
   key: 'article-page',
   title: 'Article / guide template',
   group: 'Templates',
-  previewPath: '/guides/direct-admission',
+  previewPath: '/iem/direct-admission',
   sections: [
     {
       id: 'labels',

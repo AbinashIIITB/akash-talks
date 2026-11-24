@@ -1316,120 +1316,6 @@ Candidates must carry the WBJEE Provisional Allotment Letter, WBJEE Rank Card, 1
 
 ---
 
-# IEM Kolkata Direct Admission 2027: Fees, Eligibility & Management Quota
-
-Canonical: https://www.akashtalks.in/guides/direct-admission
-Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-02
-
-Verified guide to direct admission and management quota at IEM Kolkata (Salt Lake) for the 2027 batch. Includes official 4-year B.Tech fee breakdown, Class 12 eligibility marks, MAKAUT institutional seat guidelines, and anti-fraud verification protocols.
-
-## What Direct Admission Means at IEM Kolkata
-
-Direct admission at the Institute of Engineering & Management (IEM) refers to institutional preference seats and management quota admissions authorized under West Bengal Higher Education regulations. Under state and MAKAUT norms, private, self-financing engineering colleges are permitted to allocate a defined percentage of seats (typically up to 10% to 15% of total sanctioned intake) directly based on 10+2 merit and entrance qualification.
-
-It is critical to distinguish between campuses: IEM Salt Lake (Sector V) is an autonomous institution affiliated with Maulana Abul Kalam Azad University of Technology (MAKAUT). UEM Kolkata (New Town Action Area III) is a separate private state university established under a separate state legislative act. Direct admission criteria, fee invoices, and degree-awarding bodies differ between the two institutions.
-
-- IEM Salt Lake: Autonomous institute affiliated with MAKAUT; degree awarded by MAKAUT.
-- UEM Kolkata (New Town): Independent state private university; degree awarded by UEM.
-- IEM Jaipur: Rajasthan campus under UEM Jaipur with its own REAP and institutional quotas.
-
-## Eligibility Criteria for B.Tech Direct Admission 2027
-
-While government-mandated baseline eligibility requires a 45% aggregate in 10+2 (40% for reserved categories), IEM Salt Lake maintains strict institutional cutoffs for direct admission, especially in competitive branches like Computer Science and Engineering (CSE) and Information Technology (IT).
-
-Candidates must have completed their Higher Secondary (10+2) examination from a recognized central or state education board (CBSE, ISC, WBCHSE, or equivalent) with Physics and Mathematics as compulsory subjects.
-
-- Academic Merit: Minimum 60% aggregate marks in Physics, Mathematics, and Chemistry/Biotechnology/Computer Science in Class 12.
-- Language Requirement: Passed English in 10+2 with at least 30% marks.
-- Entrance Rank: Valid rank card in WBJEE 2027, JEE Main 2027, or IEMJEE 2027 is strongly preferred and used to evaluate applicant merit.
-- Age Benchmark: Minimum 17 years completed as of 31st December 2027.
-
-## IEM Kolkata B.Tech 4-Year Complete Fee Breakdown
-
-The total 4-year tuition fee for B.Tech at IEM Salt Lake for the 2027 batch is ₹10,05,000 (Ten Lakh Five Thousand Rupees). This fee is collected semester-wise across eight semesters. Living expenses (hostel and food) are billed separately.
-
-The fee schedule below reflects official institutional figures checked from published admission notices. No unverified surcharge or unwritten capitation fee should be paid.
-
-
-| Expense Component | Frequency | Official Amount (₹) | Payment Schedule / Notes |
-| --- | --- | --- | --- |
-| 1st Semester Tuition Fee | One-time at admission | ₹1,40,000 | Payable upon seat allotment confirmation |
-| 2nd to 8th Semester Tuition | Per Semester (7 terms) | ₹1,15,000 each | Payable at the beginning of each semester |
-| Total 4-Year B.Tech Tuition | Entire 4-Year Course | ₹10,05,000 | Combined course tuition across 8 semesters |
-| Hostel Accommodation Fee | Per Year | ₹70,000 – ₹90,000 | Optional; separate hostels for boys and girls |
-| Mess & Fooding Charges | Per Year | ₹48,000 – ₹55,000 | Optional; covers 3 meals and evening snacks |
-| Refundable Caution Deposit | One-time | ₹20,000 | Refundable at course completion after clearance |
-| University Registration & Exam | Per Semester | As per MAKAUT | Payable directly to MAKAUT examination portal |
-
-## Admission Routes Compared: WBJEE vs IEMJEE vs Direct Management Quota
-
-Students seeking B.Tech seats at IEM Kolkata have three distinct application pathways. Understanding these differences ensures you choose the right route based on your board marks, entrance score, and timeline.
-
-
-| Feature | WBJEE Central Counselling | IEMJEE Group Exam | Direct Management Quota |
-| --- | --- | --- | --- |
-| Seat Allocation Quota | 80% – 85% of total intake | Group institutional seats | 10% – 15% institutional quota |
-| Eligibility Requirement | WBJEE GMR Rank + 45% PCM | IEMJEE Score + 60% PCM | 60% PCM + Valid WBJEE/JEE/IEMJEE |
-| Tuition Fee | Standard MAKAUT-regulated fee | Standard institutional fee | Standard course fee (₹10,05,000 total) |
-| Application Window | June – July (post-result) | Phase-wise (Dec to May) | Pre-booking & post-counselling rounds |
-| Tuition Fee Waiver (TFW) | Eligible (top WB ranks) | Not applicable | Not applicable |
-| Campus Choice | Allotted through portal | Salt Lake, New Town, Jaipur | Salt Lake or New Town by mutual consent |
-
-## Step-by-Step Verification Protocol for Direct Admission
-
-Direct admission must always follow an auditable, legal institutional procedure. Never bypass official verification channels or transfer money to private accounts.
-
-- Step 1: Academic Profile Assessment — Submit your 10th and 12th marks along with your entrance rank (WBJEE / JEE Main / IEMJEE) to Akash Talks for an eligibility and cutoff match.
-- Step 2: Campus Visit & Document Screening — Visit the Sector V campus (Gurukul, Ashram, or Management House) for physical verification of original marksheets, birth certificate, and ID proof.
-- Step 3: Written Provisional Allotment Letter — Obtain an official seat allotment letter on IEM letterhead specifying candidate name, roll number, course (e.g. B.Tech CSE), campus (Salt Lake), batch (2027-2031), and fee schedule.
-- Step 4: Official Bank Transfer — Remit tuition fees strictly through Demand Draft, NEFT, RTGS, or the official payment gateway in the name of 'Institute of Engineering & Management'. Always retain your bank receipt.
-- Step 5: Registration Confirmation — Receive your official counter-signed admission slip and student ID verification.
-
-## Red Flags and Anti-Fraud Warnings for Parents
-
-Every admission cycle, unauthorized agents exploit student anxiety by demanding illegal cash donations or promising guaranteed seats in non-existent branches. Keep these strict precautions in mind.
-
-- No Cash Donations: IEM does not collect cash donations or unreceipted capitation fees. Any third party requesting cash is illegitimate.
-- Never Surrender Original Documents: Colleges only inspect originals and retain photocopies until final university registration. Never hand over original marksheets to an agent.
-- Recognize Real Campuses: IEM teaching campuses are in Salt Lake (Sector V), New Town (Action Area III), and Jaipur (Sikar Road). Cities like Bankura, Malda, Siliguri, and Durgapur are offline exam centers, not separate engineering colleges.
-- Verify Offer Authenticity: Confirm any admission offer directly through the official IEM admissions helpline or through accredited counselling partners.
-
-## Official sources
-
-- [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
-- [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [WBJEEB — official WBJEE portal](https://wbjeeb.nic.in/wbjee/): Counselling notices, seat matrices and opening/closing ranks for each published cycle.
-- [AICTE — official website](https://www.aicte-india.org/): Programme and institution approval verification, where applicable.
-- [University Grants Commission — official website](https://www.ugc.gov.in/): University recognition checks; recognition is distinct from programme-specific approval.
-
-## Can I get direct admission in IEM Kolkata without WBJEE?
-
-Yes. IEM Kolkata reserves a designated institutional management quota for candidates with strong Class 12 board marks (minimum 60% aggregate in PCM). While a WBJEE, JEE Main, or IEMJEE score is strongly evaluated during screening, candidates can secure admission through direct institutional counselling before or after centralised rounds.
-
-## What is the direct admission fee for B.Tech at IEM Salt Lake?
-
-The total 4-year tuition fee for B.Tech at IEM Salt Lake is ₹10,05,000 (₹1.40 Lakh for the first semester, followed by ₹1.15 Lakh per semester for semesters 2 through 8). Hostel (approx ₹70,000–₹90,000/year) and mess (₹48,000–₹55,000/year) are billed separately.
-
-## Is donation or capitation fee required for IEM Kolkata direct admission?
-
-No. Transparent institutional admissions at IEM Salt Lake follow official fee structures without unauthorized donations or capitation fees. All payments must be made directly into the college's official bank account via Demand Draft or electronic transfer.
-
-## What is the difference between IEM Salt Lake and UEM Kolkata?
-
-IEM Salt Lake is an autonomous engineering college affiliated with MAKAUT located in Sector V, Kolkata. UEM Kolkata is a separate state private university located in New Town Action Area III. While run by the same educational group, their degree awarding bodies, syllabus structures, and administrative offices are distinct.
-
-## What minimum Class 12 percentage is required for IEM direct admission?
-
-IEM Salt Lake typically requires a minimum of 60% aggregate in Physics, Mathematics, and Chemistry/Computer Science in Class 12 for B.Tech branches. Core branches like CSE, CSE-AIML, and IT prioritize applicants with 70%+ board aggregate.
-
-## When should I apply for IEM direct admission for the 2027 batch?
-
-Direct admission enquiries and pre-registrations generally open in December–January and continue through the release of board results and WBJEE counselling (May–July). Because institutional quota seats are limited, early counselling is recommended to secure preferred branch choices.
-
----
-
 # IEM and UEM hostel costs: build a complete budget
 
 Canonical: https://www.akashtalks.in/guides/hostel-budget
@@ -45002,6 +44888,13 @@ The displayed schedule for core CSE is INR 1,40,000 in semester one and INR 1,15
 ## Check the institution and campus
 
 Compare IEM Salt Lake in Sector V with the New Town campus listed by the exam portal. Check the exact institution awarding the degree, the teaching campus and the branch named in the offer. Akash Talks provides independent counselling. IEM issues official admission offers.
+
+
+## বাংলায় IEM সরাসরি ভর্তি ও ফি
+
+IEM-এর প্রকাশিত তথ্য অনুযায়ী B.Tech ভর্তির একটি পথ IEMJEE কাউন্সেলিং। ২০২৭ সালের সরাসরি ভর্তির আসন বা নিশ্চয়তার কথা পর্যালোচিত প্রতিষ্ঠানের ভর্তি বিজ্ঞপ্তিতে পাওয়া যায়নি। ক্লাস ১২-এর ছাত্রছাত্রী ও ড্রপাররা পছন্দের শাখার নম্বর, বিষয় ও ক্যাম্পাসের শর্ত IEM-এর ভর্তি দপ্তরে যাচাই করুন।
+
+IEM-এর টেবিলে Core CSE-এর আট সেমেস্টারের মোট ফি ₹৯,৪৫,০০০ দেখানো হয়েছে। টাকা দেওয়ার আগে ভর্তি দপ্তর থেকে ক্যাম্পাস, শাখা, অতিরিক্ত খরচ ও টাকা ফেরতের নিয়ম লেখা অফারপত্র চান। ব্যক্তিগত অ্যাকাউন্টে টাকা পাঠানোর অনুরোধ এলে প্রতিষ্ঠানের প্রকাশিত নম্বর দিয়ে যাচাই করুন।
 
 
 ## Official sources

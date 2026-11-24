@@ -68,7 +68,7 @@ const nextConfig: NextConfig = {
       { source: '/iem/routes/wbjee', destination: '/guides/iem-wbjee-route', permanent: true },
       { source: '/iem/routes/jee-main', destination: '/guides/iem-cutoff', permanent: true },
       { source: '/iem/routes/reap', destination: '/uem/jaipur', permanent: true },
-      { source: '/iem/routes/direct-counselling', destination: '/guides/direct-admission', permanent: true },
+      { source: '/iem/routes/direct-counselling', destination: '/iem/direct-admission', permanent: true },
       { source: '/iem/routes/lateral-entry', destination: '/iem/exams/iemjee/lateral-entry', permanent: true },
       { source: '/iem/centers/:city', destination: '/iem/exams/iemjee/centres', permanent: true },
       { source: '/exams/iemjee', destination: '/iem/exams/iemjee', permanent: true },

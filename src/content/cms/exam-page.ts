@@ -103,7 +103,7 @@ const guideCardFields: Field[] = [
 
 const guideCards: ExamGuideCard[] = [
   {
-    href: '/guides/direct-admission',
+    href: '/iem/direct-admission',
     badge: 'Admissions',
     tone: 'gold',
     title: 'IEM Kolkata Direct Admission 2027',

@@ -76,7 +76,7 @@ export const collection: CollectionDefinition<ArticleRecord> = {
       fields: [
         strings('sources', 'Source keys', { help: 'Keys from the Sources collection (for example "exam", "iem"). They render in "Official sources and verification".' }),
         faqList(),
-        strings('related', 'Related article paths', { help: 'Paths such as /guides/direct-admission, shown under "Continue your research".' }),
+        strings('related', 'Related article paths', { help: 'Paths such as /iem/direct-admission, shown under "Continue your research".' }),
       ],
     },
     seoSection,

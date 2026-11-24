@@ -22,6 +22,7 @@ for (const sitemap of inventories) { const r = await get(new URL(sitemap).pathna
 assert.equal(new Set(urls).size, urls.length);
 for (const path of priorityPaths) assert(urls.includes(site + path), `Missing priority guide in sitemap: ${path}`);
 assert(!urls.includes(site + "/iem/new-town"), "Legacy New Town URL must redirect and stay out of the sitemap");
+assert(!urls.includes(site + "/guides/direct-admission"), "Legacy direct-admission guide must stay out of the sitemap");
 if (focused) urls = priorityPaths.map(path => site + path);
 const titles = new Set();
 let cursor = 0;
@@ -46,6 +47,8 @@ for (const path of ['/llms.txt', '/llms-full.txt']) { const r = await get(path);
 const contextualContact = await get('/contact?guide=%2Fuem%2Fkolkata'); assert.equal(contextualContact.status, 200); assert((await contextualContact.text()).includes('Your enquiry:'));
 const redirects = [
  ['/iem/new-town', '/uem/kolkata'],
+ ['/guides/direct-admission', '/iem/direct-admission'],
+ ['/iem/routes/direct-counselling', '/iem/direct-admission'],
  ['/iem/exams/iemjee-2027/dates', '/guides/iem-exam-dates'],
  ['/iem/exams/iemjee-2027/eligibility', '/iem/exams/iemjee/eligibility'],
  ['/exams/iemjee', '/iem/exams/iemjee'],
@@ -57,7 +60,7 @@ for (const [old, target] of redirects) {
  assert.equal(dest.pathname, target, old);
  assert.equal(dest.searchParams.get('utm_source'), 'qa_navigation', old);
 }
-report.checks.push('Priority pages are in the sitemap, the selected guide is shown on the contact form, and four legacy redirects preserve attribution.');
+report.checks.push(`Priority pages are in the sitemap, the selected guide is shown on the contact form, and ${redirects.length} legacy redirects preserve attribution.`);
 
 if (focused) {
  const eligibility = await (await get('/iem/exams/iemjee/eligibility')).text();
