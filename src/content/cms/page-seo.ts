@@ -30,10 +30,10 @@ export const THANK_YOU_SEO: SeoFields = {
 };
 
 export const ADMISSIONS_SEO: SeoFields = {
-  title: 'IEM Kolkata Admission 2027: B.Tech Direct Seats, Fees & Cutoffs | Akash Talks',
-  description: 'Apply for direct B.Tech admission at IEM Kolkata (Salt Lake). Transparent 4-year fee structure (₹10,05,000), eligibility criteria, MAKAUT seat quota, and verified counselling.',
+  title: 'IEM Kolkata B.Tech Admission 2027: IEMJEE, Fees & Eligibility',
+  description: 'IEM Kolkata B.Tech admission guidance for 2027: check IEMJEE, branch-wise eligibility, campus and published fees. Confirm seat and fee terms with IEM.',
   og: {
-    title: 'IEM Kolkata Admission 2027: B.Tech Direct Seats, Fees & Cutoffs | Akash Talks',
-    description: 'Official seat booking guidance, MAKAUT quota vs institutional quota, 4-year fee breakdown (₹10,05,000), and branch cutoffs for IEM Kolkata.',
+    title: 'IEM Kolkata B.Tech Admission 2027: IEMJEE, Fees & Eligibility | Akash Talks',
+    description: 'Independent IEM B.Tech guidance. Review IEMJEE, branch-specific marks, campus and the published fee schedule; confirm current terms with IEM.',
   },
 };
