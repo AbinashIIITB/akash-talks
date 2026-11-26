@@ -91,9 +91,9 @@
       "scope": "Undated webpage with merit tiers; conflicts with older PDF and does not settle renewal or 2027 awards."
     },
     "nta-syllabus": {
-      "title": "NTA — explicitly labelled JEE Main 2026 syllabus",
-      "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/10/202510311323551056.pdf",
-      "scope": "Historical PCM syllabus reference. Lessons and exercises are independently authored, not official IEMJEE papers or verified 2027 paper predictions."
+      "title": "NTA — JEE Main 2027 Paper 1 syllabus (PCM)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+      "scope": "Current official JEE Main 2027 PCM syllabus. IEM states that the IEMJEE B.Tech syllabus follows the JEE Main pattern; these independently authored lessons are not official IEMJEE questions or verified exam predictions."
     },
     "ncert": {
       "title": "NCERT — official textbook catalogue",
