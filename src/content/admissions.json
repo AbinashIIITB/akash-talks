@@ -250,13 +250,13 @@
       ],
       "related": [
         "/iem/exams/iemjee",
+        "/guides/iem-exam-dates",
         "/iem/salt-lake/fees",
         "/iem/exams/iemjee/centres",
         "/iem/exams/iemjee/eligibility",
         "/iem/salt-lake",
         "/uem/kolkata",
-        "/iem/fees",
-        "/iem/direct-admission",
+        "/guides/iem-exam-counselling",
         "/iem/exams/iemcet",
         "/iem/compare/salt-lake-vs-new-town",
         "/guides/mba-iem-uem"
@@ -548,8 +548,8 @@
     },
     {
       "path": "/iem/salt-lake/fees",
-      "title": "IEM Salt Lake B.Tech Fees: Published Schedule & 2027 Checklist",
-      "description": "See the B.Tech semester fees currently displayed by IEM, Salt Lake cost items to confirm, and what to request in writing for 2027.",
+      "title": "IEM Kolkata B.Tech Fees for 4 Years: Salt Lake Guide",
+      "description": "IEM lists ₹9.45 lakh across eight B.Tech semesters. See the breakdown and confirm the 2027 Salt Lake fee, booking credit and extra charges with IEM.",
       "category": "Fees",
       "published": "2026-10-26",
       "updated": "2026-11-26",
@@ -609,6 +609,12 @@
           ]
         },
         {
+          "heading": "Does the booking amount count toward the first semester?",
+          "paragraphs": [
+            "IEM's table lists the booking amount separately from the semester fees. Ask IEM for an itemised schedule showing the amount due now, how much of it will be credited to semester one, the balance after that credit, and the written cancellation and refund terms. Use that schedule to avoid counting the booking amount twice in your four-year budget."
+          ]
+        },
+        {
           "heading": "Before accepting a fee quote",
           "paragraphs": [
             "Get a dated fee letter naming the student, 2027 intake, degree-awarding institution, teaching campus, branch, complete semester schedule and refund terms. Confirm payment instructions through the institution's own admissions page. Akash Talks is an independent guide and cannot issue an institutional fee quote."
@@ -617,7 +623,7 @@
         {
           "heading": "IEM B.Tech fees in Bengali",
           "paragraphs": [
-            "IEM-এর admissions page-এ তালিকাভুক্ত B.Tech শাখাগুলির জন্য প্রথম সেমেস্টার ₹১,৪০,০০ এবং পরের সাতটি সেমেস্টারে প্রতিটি ₹১,১৫,০০০ - মোট ₹৯,৪৫,০০০ দেখানো হয়েছে? ফি-সারণিতে 2027 ব্যাচ বা নির্দিষ্ট ক্যাম্পাস লেখা নেই? নিজের শাখা, ক্যাম্পাস, সব অতিরিক্ত খরচ এবং ফেরতের শর্ত লিখিতভাবে যাচাই করুন? Akash Talks একটি স্বাধীন গাইড?"
+            "IEM-এর প্রকাশিত ফি তালিকায় B.Tech-এর প্রথম সেমেস্টারের জন্য ₹১,৪০,০০০ এবং পরের সাতটি সেমেস্টারের প্রতিটির জন্য ₹১,১৫,০০০ দেখানো হয়েছে। চার বছরে মোট সেমেস্টার ফি ₹৯,৪৫,০০০। তালিকায় ২০২৭ ব্যাচ বা নির্দিষ্ট ক্যাম্পাসের উল্লেখ নেই। বুকিংয়ের টাকা প্রথম সেমেস্টারের ফি থেকে বাদ যাবে কি না, হোস্টেল ও অন্যান্য খরচ, এবং টাকা ফেরতের শর্ত IEM-এর কাছে লিখিতভাবে জেনে নিন।"
           ]
         }
       ],
@@ -627,7 +633,7 @@
       ],
       "faqs": [
         {
-          "question": "What B.Tech fee does IEM currently display?",
+          "question": "What are the IEM Kolkata B.Tech fees for four years?",
           "answer": "IEM's admissions table displays ₹1,40,000 for semester one and ₹1,15,000 for each of semesters two to eight, totalling ₹9,45,000 for the listed B.Tech rows. The rows do not specify a 2027 intake or campus; request the complete written schedule for your offer."
         },
         {
@@ -1125,8 +1131,8 @@
     },
     {
       "path": "/iem/exams/iemjee",
-      "title": "IEMJEE 2027 Exam Date: IEM Kolkata B.Tech Admission | Akash Talks",
-      "description": "Independent guide to IEMJEE 2027 for IEM Kolkata B.Tech: the listed 3 April offline sitting, conflicting online dates, eligibility and exam pattern.",
+      "title": "IEMJEE 2027: IEM Kolkata B.Tech Entrance Exam | Akash Talks",
+      "description": "Understand the IEMJEE 2027 B.Tech route for IEM and UEM. Check eligibility, the exam pattern, syllabus, official application and West Bengal venues.",
       "category": "Exams",
       "published": "2026-10-26",
       "updated": "2026-11-26",
@@ -1177,6 +1183,9 @@
         "/guides/iem-exam-dates",
         "/iem/exams/iemjee/eligibility",
         "/iem/exams/iemjee/centres",
+        "/guides/iem-exam-apply",
+        "/guides/iem-exam-result",
+        "/guides/iem-exam-counselling",
         "/iem",
         "/uem/kolkata",
         "/iem/salt-lake"
@@ -1235,7 +1244,7 @@
     },
     {
       "path": "/guides/iem-exam-dates",
-      "title": "IEMJEE Exam Date 2027: 3 April Offline",
+      "title": "IEMJEE 2027 Exam Date, Online Slots and Application Deadline",
       "description": "IEM lists the offline IEMJEE 2027 exam on 3 April, 11 am–2 pm. Its online date range runs backwards; check your slot and venue on the official portal.",
       "category": "Exams",
       "published": "2026-10-26",
@@ -1253,6 +1262,12 @@
           "heading": "IEMJEE 2027 online slots and date status",
           "paragraphs": [
             "The notice lists online slots of noon to 2 pm and 2:30 to 4:30 pm, but its published date range runs backwards. That does not confirm a reliable online test window or application deadline. Check the official booking portal and ask IEM to confirm if the dates remain unclear."
+          ]
+        },
+        {
+          "heading": "How to verify the IEMJEE application last date",
+          "paragraphs": [
+            "Open the official exam portal below, choose IEMJEE for B.Tech, and check the application and slot options for your programme. If the portal does not show a deadline for your choice, ask IEM admissions to confirm it. Save the date and slot from your registration confirmation and check them against your admit card."
           ]
         },
         {
@@ -1592,18 +1607,19 @@
     },
     {
       "path": "/guides/iem-exam-counselling",
-      "title": "IEMJEE and IEMCET counselling and seat confirmation",
-      "description": "Prepare eligibility records, the result and a campus-specific shortlist before counselling. A confirmed offer needs written institutional evidence.",
+      "title": "IEM Kolkata B.Tech Admission Routes and IEMJEE Counselling",
+      "description": "Check what IEM publishes about B.Tech admission and direct admission claims. Use a written offer checklist to verify your branch, campus, fees and refund terms.",
       "category": "Exams",
       "published": "2026-10-26",
-      "updated": "2026-10-26",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
-      "summary": "Prepare eligibility records, the result and a campus-specific shortlist before counselling. A confirmed offer needs written institutional evidence.",
+      "summary": "IEM lists IEMJEE counselling for the B.Tech courses in its admissions table. Before relying on a direct admission claim, verify the entry route and get a written offer from IEM.",
       "sections": [
         {
-          "heading": "Choose the correct course before using the shared portal",
+          "heading": "Can I get direct admission to IEM Kolkata for B.Tech?",
           "paragraphs": [
-            "IEMJEE is the B.Tech route on the central notice; IEMCET covers the listed non-B.Tech courses. Both use the group examination portal. This guide covers the shared task once, while eligibility, syllabus and course-specific counselling requirements must still match the programme on your application."
+            "IEM's published admissions table lists IEMJEE counselling for its B.Tech rows. The official pages reviewed on 26 November 2026 do not establish an exam waiver or guaranteed management quota seat for an individual applicant. If someone proposes another route, ask IEM admissions for the applicable notice and written eligibility for your branch and campus.",
+            "IEMCET covers listed courses outside B.Tech. If you are applying for another course, confirm the route for that course through the official exam portal."
           ]
         },
         {
@@ -1623,14 +1639,25 @@
           "paragraphs": [
             "Retain the official allotment or offer and payment receipt. Independent counselling supports a decision; it cannot override the institution’s eligibility rules or guarantee admission. Do not treat a verbal reservation as a final allotment."
           ]
+        },
+        {
+          "heading": "বাংলায় IEM ভর্তি ও কাউন্সেলিং",
+          "paragraphs": [
+            "IEM-এর প্রকাশিত B.Tech ভর্তি তালিকায় IEMJEE কাউন্সেলিংয়ের উল্লেখ আছে। সরাসরি ভর্তি বা ম্যানেজমেন্ট কোটার কোনও প্রস্তাব পেলে IEM-এর ভর্তি দপ্তরের কাছে লিখিতভাবে ভর্তির পদ্ধতি, যোগ্যতা, শাখা, ক্যাম্পাস, সম্পূর্ণ ফি ও ফেরতের শর্ত যাচাই করুন।"
+          ]
         }
       ],
       "sources": [
         "exam",
-        "jee",
-        "kolkata"
+        "iem",
+        "iemjee-2027"
       ],
-      "faqs": [],
+      "faqs": [
+        {
+          "question": "Where can I verify an IEM B.Tech admission offer?",
+          "answer": "Use IEM's official admissions contact and candidate portal. Ask for the entry route, eligibility, branch, teaching campus, awarding institution, payment schedule and refund terms in writing."
+        }
+      ],
       "related": [
         "/guides/official-practice-resources",
         "/guides/iem-exam-dates",
@@ -63660,6 +63687,8 @@
     "/iem",
     "/iem/exams/iemjee",
     "/iem/exams/iemjee/eligibility",
+    "/iem/salt-lake/fees",
+    "/guides/iem-exam-counselling",
     "/guides/iem-exam-dates",
     "/blog/wbjee-vs-iemjee-admission-strategy",
     "/guides/iemjee-2027-vidya-lakshmi-loan-guide-for-iem-and-uem-admissions"

@@ -67,7 +67,7 @@ export function GuideAdmissionsCard({ guidePath, isIemjee, isIemcet }: Props) {
             Talk to a Senior Counsellor
           </button>
           <Link
-            href="/iem#what-does-iem-kolkata-publish-for-fees"
+            href="/iem/salt-lake/fees"
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
           >
             Check IEM’s published fees <ArrowUpRight className="h-4 w-4" />

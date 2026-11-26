@@ -14,6 +14,20 @@ The spending instruction is **₹1,000 combined average per day** across active 
 
 Work one numbered ticket at a time. Read live state before any write. For an Ads mutation, record existing values and resource names, run the same operation with `validateOnly: true`, apply once, then query the resource again. Record what changed and how to restore the previous settings. For a CMS edit use draft, preview, publish, then verify the public URL. Retain existing user edits. Label results **observed**, **proposed**, or **blocked**. A submission is distinct from a published backlink; an Ads event is distinct from a qualified lead.
 
+### IEM search query targets
+
+Assign each distinct applicant question to a preferred URL. Use the same page for spelling variants and queries that need the same answer. Review the page and query together in Search Console.
+
+- IEM Kolkata admission and Institute of Engineering and Management → `/iem`.
+- IEMJEE, IEM JEE and IEMJEE 2027 → `/iem/exams/iemjee`. Exam date, online slots and application deadline → `/guides/iem-exam-dates`.
+- Class 12 and gap year eligibility → `/iem/exams/iemjee/eligibility`. Exam venue → `/iem/exams/iemjee/centres`. Registration → `/guides/iem-exam-apply`. Results → `/guides/iem-exam-result`.
+- IEM direct admission and IEMJEE counselling → `/guides/iem-exam-counselling`. The reviewed guide answers what IEM publishes and how to verify an offer, including in Bengali.
+- IEM Kolkata B.Tech fees for four years and IEM Salt Lake fees → `/iem/salt-lake/fees`. The revised guide explains the eight semester total, booking credit and extras, and corrects the Bengali first semester amount. UEM New Town fees → `/uem/kolkata/fees`.
+- IEM Salt Lake → `/iem/salt-lake`. IEM New Town, Newtown and UEM Kolkata → `/uem/kolkata`. Campus differences → `/iem/compare/salt-lake-vs-new-town`.
+- IEMCET 2027 → `/iem/exams/iemcet`. IEM MBA admission → `/guides/mba-iem-uem`.
+
+**26 Nov SEO batch.** The 28-day Search Console sample through 24 Nov showed 2 clicks from 176 impressions for `iemjee exam date 2027`, 4 from 23 for `iem direct admission`, and 0 from 29 for `iem kolkata fees for 4 years btech`. Reused existing pages for these intents, added direct links from the hubs, and redirected the legacy fee and direct admission aliases to the closest matching pages. The updated fee and counselling guides use the reviewed bundle until their CMS records are reconciled. After owner deployment, check the alias redirects and inspect the preferred URLs, then compare the same Search Console query filters over the next 28 days. Sources: [IEMJEE notice](https://iem.edu.in/iemjee-2027/) and [IEM admissions table](https://iem.edu.in/admissions/).
+
 ## 1. Verify the lead path before buying traffic
 
 - [x] Check deployed public-build evidence. The current shared branch is `13a5c8c` and includes privacy fix `07ceefa`; the owner handles deployment. A fresh public GET of `/contact` on 26 Nov returned HTTP 200 with the expected tag IDs, but none of its 17 loaded scripts contained the current `sourcePage` or `transaction_id` markers, and one shared script still contained the older conversion routine with `user_data`. This proves the reviewed branch is not yet reflected in the public contact assets; it does not reveal the deployed Git revision. The owner must deploy the reviewed branch and the public assets must be rechecked.
