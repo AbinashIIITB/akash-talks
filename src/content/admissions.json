@@ -164,8 +164,8 @@
   "articles": [
     {
       "path": "/iem",
-      "title": "IEM Kolkata B.Tech Admission 2027: IEMJEE, Fees & Eligibility",
-      "description": "Independent Akash Talks guide to IEM Kolkata B.Tech admission: IEMJEE 2027, fees, eligibility, campus and direct-admission checks for West Bengal.",
+      "title": "IEM Kolkata B.Tech Admission 2027: IEMJEE & Fees | Akash Talks",
+      "description": "Akash Talks' independent guide to IEM Kolkata B.Tech admission: IEMJEE 2027, Salt Lake and New Town campuses, eligibility and published fees for West Bengal applicants.",
       "category": "Campuses",
       "published": "2026-10-26",
       "updated": "2026-11-26",
@@ -205,7 +205,7 @@
         {
           "heading": "বাংলায় IEM ভর্তি",
           "paragraphs": [
-            "কলকাতায় IEM B.Tech ভর্তির জন্য IEM-এর ২০২৭ বিজ্ঞপ্তিতে অফলাইন IEMJEE পরীক্ষা ৩ এপ্রিল ২০২৭, সকাল ১১টা–দুপুর ২টা বলা হয়েছে। একই বিজ্ঞপ্তির অনলাইন তারিখ ৮ ডিসেম্বর ২০২৭ থেকে ৩০ মে ২০২৭ লেখা—এটি অসঙ্গত। অনলাইন স্লট, আবেদনের শেষ তারিখ ও পরীক্ষাকেন্দ্র অফিসিয়াল পোর্টাল বা প্রবেশপত্রে যাচাই করুন। অফার লেটারে ক্যাম্পাস, ডিগ্রি প্রদানকারী প্রতিষ্ঠান, শাখা ও মোট ফি মিলিয়ে নিন।"
+            "কলকাতায় IEM B.Tech ভর্তির জন্য IEM-এর ২০২৭ বিজ্ঞপ্তিতে অফলাইন IEMJEE পরীক্ষা ৩ এপ্রিল ২০২৭, সকাল ১১টা–দুপুর ২টা বলা হয়েছে। একই বিজ্ঞপ্তির অনলাইন তারিখ ৮ ডিসেম্বর ২০২৭ থেকে ৩০ মে ২০২৭ লেখা—এটি অসঙ্গত। অনলাইন স্লট, আবেদনের শেষ তারিখ ও পরীক্ষাকেন্দ্র অফিসিয়াল পোর্টাল বা প্রবেশপত্রে যাচাই করুন। অফার লেটারে ক্যাম্পাস, ডিগ্রি প্রদানকারী প্রতিষ্ঠান, শাখা ও মোট ফি মিলিয়ে নিন। Akash Talks একটি স্বাধীন ভর্তি-তথ্য নির্দেশিকা; এটি IEM-এর অফিসিয়াল ওয়েবসাইট নয়।"
           ]
         }
       ],
@@ -215,6 +215,14 @@
         "iemjee-2027"
       ],
       "faqs": [
+        {
+          "question": "Is Akash Talks the official IEM admissions website?",
+          "answer": "No. Akash Talks is an independent admissions guide. Use IEM's official website and candidate portal for applications, current dates and binding admission terms."
+        },
+        {
+          "question": "Akash Talks কি IEM-এর অফিসিয়াল ভর্তি ওয়েবসাইট?",
+          "answer": "না। Akash Talks একটি স্বাধীন ভর্তি-তথ্য নির্দেশিকা। আবেদন, বর্তমান তারিখ ও ভর্তি-সংক্রান্ত চূড়ান্ত শর্তের জন্য IEM-এর অফিসিয়াল ওয়েবসাইট ও পরীক্ষার পোর্টাল দেখুন।"
+        },
         {
           "question": "What is the full form of IEM Kolkata?",
           "answer": "IEM stands for Institute of Engineering and Management. The IEM exam portal lists its Salt Lake and New Town locations separately."
@@ -242,6 +250,8 @@
       ],
       "related": [
         "/iem/exams/iemjee",
+        "/iem/salt-lake/fees",
+        "/iem/exams/iemjee/centres",
         "/iem/exams/iemjee/eligibility",
         "/iem/salt-lake",
         "/uem/kolkata",

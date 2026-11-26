@@ -15,7 +15,7 @@ export const cmsContentAuthorityPaths = new Set(catalogue.cmsContentAuthorityPat
 export const sources = catalogue.sources;
 export const CONTENT_UPDATED = "2026-10-26";
 export const blogPosts = publishedArticles.filter((item) => item.path.startsWith("/blog/"));
-function canonicalArticlePath(path: string): string | null {
+export function canonicalArticlePath(path: string): string | null {
     const seen = new Set<string>();
     let current = path;
     while (Object.hasOwn(guideRedirects, current)) {

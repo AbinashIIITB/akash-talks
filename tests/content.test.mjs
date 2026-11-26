@@ -18,7 +18,7 @@ function load(file) {
  new Function('require', 'module', 'exports', code)(scopedRequire, loadedModule, loadedModule.exports);
  return loadedModule.exports;
 }
-const { articles, publishedArticles, hiddenArticlePaths, findArticle, contentMetadata, articleSchema, jsonLdText } = load('src/lib/content.ts');
+const { articles, publishedArticles, hiddenArticlePaths, canonicalArticlePath, findArticle, contentMetadata, articleSchema, jsonLdText } = load('src/lib/content.ts');
 const { calculateBudget, programmeFees } = load('src/lib/budget.ts');
 const { sitemapSections, liveSitemapUrls, sitemapIndexXml, xmlEscape } = load('src/lib/sitemap-data.ts');
 const { sources } = nodeRequire('../src/content/admissions.json');
@@ -40,6 +40,8 @@ test('published pages have unique decisions, sources, dates and no orphan relate
  }
 });
 test('metadata and article schema resolve each canonical page and visible sources', () => {
+ assert.equal(canonicalArticlePath('/guides/iemjee-counselling-seat-acceptance-fee-payment-guide'), '/iem/salt-lake/fees');
+ assert.equal(findArticle('/guides/iemjee-counselling-seat-acceptance-fee-payment-guide').path, '/iem/salt-lake/fees');
  for (const a of publishedArticles) {
   const meta = contentMetadata(a.path, a.title, a.description, a);
   assert.equal(meta.alternates.canonical, `https://www.akashtalks.in${a.path}`);

@@ -1,21 +1,26 @@
 // Shared by the /iem, /uem, /guides/[slug] and /blog/[slug] routes: resolve an article through the records runtime,
 // keep today's metadata, lay admin SEO over it, and render ArticlePage with the template texts.
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArticlePage } from '@/components/content/ArticlePage';
-import { contentMetadata } from '@/lib/content';
+import { canonicalArticlePath, contentMetadata } from '@/lib/content';
 import { getContent } from './content';
 import { loadArticle, loadArticleExtras, articlePaths } from './record-server';
 import { overlaySeo } from './record-seo';
 
 export async function articleRouteMetadata(path: string): Promise<Metadata> {
-  const item = await loadArticle(path);
+  const canonicalPath = canonicalArticlePath(path);
+  if (!canonicalPath) return { title: 'Guide not found', robots: { index: false } };
+  const item = await loadArticle(canonicalPath);
   if (!item) return { title: 'Guide not found', robots: { index: false } };
   return overlaySeo(contentMetadata(item.path, item.title, item.description, item), item.seo);
 }
 
 export async function renderArticleRoute(path: string) {
-  const item = await loadArticle(path);
+  const canonicalPath = canonicalArticlePath(path);
+  if (!canonicalPath) notFound();
+  if (canonicalPath !== path) permanentRedirect(canonicalPath);
+  const item = await loadArticle(canonicalPath);
   if (!item) notFound();
   const [labels, extras] = await Promise.all([getContent<Record<string, string>>('article-page'), loadArticleExtras(item)]);
   return <ArticlePage item={item} labels={labels} related={extras.related} topics={extras.topics} sources={extras.sources} />;
