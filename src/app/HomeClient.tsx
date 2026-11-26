@@ -390,7 +390,7 @@ export default function HomeClient({ recentVideos, popularVideos, content = home
                         </div>
                         <div className="mt-4 pt-4 border-t border-border/20 flex items-center justify-between">
                           <span className="text-sm font-medium">{college.fees}</span>
-                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">Verified Partner</span>
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">College guide</span>
                         </div>
                       </div>
                     </div>

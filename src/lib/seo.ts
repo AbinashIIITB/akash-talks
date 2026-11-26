@@ -584,21 +584,20 @@ export const sitePages: SitePageSeo[] = [
     sitePage({
         name: "Home",
         path: "/",
-        title: "Direct B.Tech & MBBS Admission 2027 | Akash Talks",
+        title: "IEM Kolkata Admission 2027: IEMJEE Guide | Akash Talks",
         description: clip(
-            "Direct B.Tech and MBBS admission counseling for West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand, Odisha, and Uttar Pradesh. Fees, cutoffs, and a free counselor callback."
+            "Independent IEM Kolkata B.Tech guide: IEMJEE 2027, IEM Salt Lake, UEM New Town, branch eligibility and published fees. Verify applications with IEM."
         ),
         keywords: [
-            "direct B.Tech admission",
-            "MBBS admission guidance",
-            "college admission consultant Kolkata",
-            "management quota admission 2027",
-            "WBJEE counseling",
-            "NEET counseling",
-            "engineering colleges in Kolkata",
+            "IEM Kolkata admission 2027",
+            "IEMJEE 2027",
+            "IEM Salt Lake B.Tech admission",
+            "IEM Kolkata B.Tech fees",
+            "IEM admission West Bengal",
+            "UEM Kolkata New Town",
         ],
         canonical: SITE_URL,
-        h1: "Unlock Your Future",
+        h1: "IEM Kolkata Admission Guide",
         schema: "Organization + EducationalOrganization and WebSite with SearchAction, emitted on every page from the root layout. Office geo is Kolkata (Aurora Waterfront).",
     }),
     sitePage({
