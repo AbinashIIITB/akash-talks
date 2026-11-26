@@ -212,6 +212,10 @@ UEM Kolkata’s admissions page labels the ₹9.45 lakh semester fee total for l
 - [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
 - [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 
+## Does IEMJEE include IEM New Town B.Tech admission?
+
+The official IEMJEE portal describes the exam as a route for B.Tech programmes at IEM and UEM and lists IEM New Town. Check the current programme list and confirm the teaching campus and degree-awarding institution on your written offer.
+
 ## Where is UEM Kolkata New Town?
 
 The IEM exam portal lists the UEM Building on Main Arterial Road in Action Area III, New Town, Kolkata 700160.
