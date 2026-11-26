@@ -95,7 +95,6 @@ const COURSE_LABEL: Record<(typeof IEM_OTHER_COURSES)[number], string> = {
 };
 
 const FEE_BY_COURSE: Record<string, string> = {
-    btech: "The IEM B.Tech fee for the 2027 batch is Rs 10,05,000 (10 lakh 5 thousand) for 4 years. Hostel and mess are extra.",
     bba: "The same table lists BBA and BCA at Rs 4,90,000 and describes them as 4-year courses. Confirm the 2027 invoice before you pay.",
     bca: "The same table lists BBA and BCA at Rs 4,90,000 and describes them as 4-year courses. Confirm the 2027 invoice before you pay.",
     "bba-llb": "The admissions table lists BBA LLB at Rs 5,10,000 for the 5-year programme. Confirm the 2027 invoice before you pay.",
@@ -105,6 +104,22 @@ const FEE_BY_COURSE: Record<string, string> = {
     mba: "The admissions table lists MBA at Rs 7,00,000 and names CAT or MAT. Confirm the 2027 invoice before you pay.",
     mtech: "The admissions table lists M.Tech at Rs 3,02,000. Confirm the 2027 invoice before you pay.",
 };
+
+function btechFeeCopy(slug: CampusSlug): string {
+    if (slug === "salt-lake") {
+        return "As checked on 26 November 2026, IEM's admissions page displays Rs 9,45,000 across eight semesters for its listed B.Tech rows. The fee rows do not specify a 2027 batch or Salt Lake campus. Confirm the applicable branch, campus, full charges and refund terms in a current written offer. Hostel and mess are additional where applicable.";
+    }
+    if (slug === "new-town") {
+        return "UEM Kolkata labels its published B.Tech schedule for the 2026 admission batch and lists Rs 9,45,000 across eight semesters for the shown branches. UEM says semester 2-8 fees exclude books, uniform, medical test and semester examination fees. This is not a confirmed 2027 quote; request a current written schedule for the branch and campus. Hostel and mess are additional where applicable.";
+    }
+    return "The sources reviewed here do not establish a 2027 B.Tech fee for UEM Jaipur. Do not transfer the Salt Lake or UEM Kolkata fee references to Jaipur; confirm the current schedule, additional charges and refund terms with UEM Jaipur in writing.";
+}
+
+function btechFeeDescription(slug: CampusSlug): string {
+    if (slug === "salt-lake") return "IEM displays Rs 9.45 lakh across eight semesters, but its fee rows do not specify a 2027 batch or Salt Lake campus. Check charges and the written offer.";
+    if (slug === "new-town") return "UEM Kolkata's official B.Tech fee table is labelled for the 2026 batch. Check its listed exclusions and request the 2027 schedule in writing.";
+    return "Check UEM Jaipur's current B.Tech fee schedule and written offer; Kolkata and Salt Lake fee references do not establish Jaipur's 2027 total.";
+}
 
 const LAST_CYCLE =
     "IEM has not published the 2027 exam calendar on the notice we checked. The live notice is still the 2026 cycle: any date from 8 December 2025 to 30 May 2026, online slots 12:00–14:00 and 14:30–16:30, and one offline sitting on 3 April 2026 from 11:00 to 14:00.";
@@ -170,7 +185,7 @@ function hub(): IemPage {
             {
                 heading: "What this section does not invent",
                 paragraphs: [
-                    "Branch-wise 2027 closing ranks are not published here. The city and rank URLs stay out of the search index until a seat matrix or a closing rank is in hand. The IEM B.Tech fee for 2027 is Rs 10,05,000 (10 lakh 5 thousand).",
+                    "Branch-wise 2027 closing ranks are not published here. The city and rank URLs stay out of the search index until a seat matrix or a closing rank is in hand. The IEM admissions table currently displays Rs 9,45,000 for its listed B.Tech rows but does not specify a 2027 batch or campus; that figure is not a confirmed 2027 fee.",
                 ],
             },
         ],
@@ -200,7 +215,7 @@ function campusHub(slug: CampusSlug): IemPage {
     return page({
         path: `/iem/${slug}`,
         title: `${campus.name} Admission 2027: Fees and Exam Route`,
-        description: `${campus.name}, ${campus.place}. IEMJEE for B.Tech and IEMCET for other courses. 2027 fees confirmed before payment.`,
+        description: `${campus.name}, ${campus.place}. IEMJEE for B.Tech and IEMCET for other courses. Check published fee references and confirm the 2027 schedule in writing.`,
         h1: `${campus.name} admission 2027`,
         index: true,
         pageType: "campus",
@@ -212,7 +227,7 @@ function campusHub(slug: CampusSlug): IemPage {
         blocks: [
             { heading: "Campus", paragraphs: [campus.about, campus.address] },
             { heading: "Exam route", paragraphs: [EXAM_SPLIT] },
-            { heading: "Fees on the current notice", paragraphs: [FEE_BY_COURSE.btech, "Hostel and placement figures are published on this site for Salt Lake only."] },
+            { heading: "Published fee reference", paragraphs: [btechFeeCopy(slug), "Hostel and placement figures are published on this site for Salt Lake only."] },
         ],
         faqs: [
             {
@@ -250,16 +265,16 @@ function satellite(slug: CampusSlug, kind: string): IemPage | null {
         return page({
             ...common,
             path: `/iem/${slug}/fees`,
-            title: `${campus.name} Fees 2027: B.Tech and IEMCET Courses`,
-            description: `${campus.name} B.Tech fee for 2027 is Rs 10,05,000 (10 lakh 5 thousand). Hostel and mess are extra.`,
+            title: `${campus.name} B.Tech Fees: Published Schedule and 2027 Checks`,
+            description: btechFeeDescription(slug),
             h1: `${campus.name} fees`,
             index: true,
             pageType: "fees",
             blocks: [
-                { heading: "B.Tech fee for 2027", paragraphs: [FEE_BY_COURSE.btech, "This is the IEM fee to quote for B.Tech counselling. Other programmes are priced separately."] },
+                { heading: "B.Tech fee reference", paragraphs: [btechFeeCopy(slug), "Other programmes are priced separately; use the programme- and campus-specific official schedule."] },
                 { heading: "Other programmes", paragraphs: [FEE_BY_COURSE.bba, FEE_BY_COURSE["bba-llb"], FEE_BY_COURSE.bhm, FEE_BY_COURSE.mca, FEE_BY_COURSE.mba, FEE_BY_COURSE.mtech, FEE_BY_COURSE.bpt] },
             ],
-            faqs: [{ question: "What is the IEM B.Tech fee for 2027?", answer: "Rs 10,05,000, which is 10 lakh 5 thousand for 4 years. Hostel and mess are extra." }],
+            faqs: [{ question: `What B.Tech fee is published for ${campus.name}?`, answer: btechFeeCopy(slug) }],
             related: [{ name: campus.name, href: `/iem/${slug}` }, { name: "Admission", href: `/iem/${slug}/admission-2027` }],
         });
     }
@@ -367,7 +382,7 @@ function branchPage(slug: CampusSlug, branch: string): IemPage {
                 heading: "2027 seat",
                 paragraphs: [
                     `${label} is on the IEM-UEM B.Tech programme list, and IEMJEE is the B.Tech exam for Salt Lake, New Town, and Jaipur. The 2027 seat matrix that assigns this branch to ${campus.name} was not on that notice. Confirm the intake before you block a seat.${historical}`,
-                    FEE_BY_COURSE.btech,
+                    btechFeeCopy(slug),
                 ],
             },
         ],
@@ -666,7 +681,7 @@ function fromPage(parts: string[]): IemPage | null {
     const intentCopy: Record<string, string> = {
         admission: `For ${label} at ${campus.name}, the B.Tech exam is IEMJEE. WBJEE or JEE Main can still matter for a counselling seat. Send the city and the rank from this page.`,
         cutoff: `A 2027 closing rank for ${label} at ${campus.name} is not published here. Send the rank you have and the counsellor checks it against the live matrix.`,
-        fees: FEE_BY_COURSE.btech,
+        fees: btechFeeCopy(parts[2] as CampusSlug),
         counselling: `Counselling from ${placeName} is a phone or WhatsApp callback. The form already stores ${placeName}, ${campus.name}, and ${label}.`,
     };
     return page({
