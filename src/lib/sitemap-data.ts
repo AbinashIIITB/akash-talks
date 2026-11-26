@@ -1,6 +1,6 @@
 import { colleges, exams, medicalColleges } from "@/lib/data";
 import { GUIDE_PAGE_SIZE, guidePagePath } from "@/lib/guide-directory";
-import { articles, CONTENT_UPDATED } from "@/lib/content";
+import { publishedArticles, CONTENT_UPDATED } from "@/lib/content";
 import { SEO_UPDATED, SITE_URL } from "@/lib/seo";
 import guideRedirects from "@/content/guide-redirects.json";
 
@@ -14,7 +14,7 @@ export type SitemapInput = {
  medicalColleges: { slug: string }[];
  exams: { slug: string }[];
 };
-const bundledInput: SitemapInput = { articles, colleges, medicalColleges, exams };
+const bundledInput: SitemapInput = { articles: publishedArticles, colleges, medicalColleges, exams };
 const sitemapRedirectSources = new Set([
  ...Object.keys(guideRedirects),
  "/guides/direct-admission",
@@ -24,7 +24,10 @@ const normalizedPath = (value: string) => {
  try { return new URL(value, SITE_URL).pathname.replace(/\/+$/, "") || "/"; }
  catch { return value.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/"; }
 };
-const canonicalArticles = (list: SitemapInput["articles"]) => list.filter((article) => !sitemapRedirectSources.has(normalizedPath(article.path)));
+const canonicalArticles = (list: SitemapInput["articles"]) => list.filter((article) => {
+ const path = normalizedPath(article.path);
+ return !sitemapRedirectSources.has(path);
+});
 const guidePaths = (list: SitemapInput["articles"]) => Array.from({ length: Math.ceil(list.filter((a) => a.category !== "Blog").length / GUIDE_PAGE_SIZE) }, (_, i) => guidePagePath(i + 1));
 export function sitemapSections(input: SitemapInput = bundledInput) {
  const { articles, colleges, medicalColleges, exams } = input;

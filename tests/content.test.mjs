@@ -18,17 +18,17 @@ function load(file) {
  new Function('require', 'module', 'exports', code)(scopedRequire, loadedModule, loadedModule.exports);
  return loadedModule.exports;
 }
-const { articles, findArticle, contentMetadata, articleSchema, jsonLdText } = load('src/lib/content.ts');
+const { articles, publishedArticles, hiddenArticlePaths, findArticle, contentMetadata, articleSchema, jsonLdText } = load('src/lib/content.ts');
 const { calculateBudget, programmeFees } = load('src/lib/budget.ts');
 const { sitemapSections, liveSitemapUrls, sitemapIndexXml, xmlEscape } = load('src/lib/sitemap-data.ts');
 const { sources } = nodeRequire('../src/content/admissions.json');
 
 test('published pages have unique decisions, sources, dates and no orphan related links', () => {
- assert(articles.length >= 1000 && articles.length <= 2000);
- assert.equal(new Set(articles.map(a => a.path)).size, articles.length);
- assert.equal(new Set(articles.map(a => a.title)).size, articles.length);
+ assert(publishedArticles.length >= 1000 && publishedArticles.length <= 2000);
+ assert.equal(new Set(publishedArticles.map(a => a.path)).size, publishedArticles.length);
+ assert.equal(new Set(publishedArticles.map(a => a.title)).size, publishedArticles.length);
  const bodies = new Set();
- for (const a of articles) {
+ for (const a of publishedArticles) {
   assert.match(a.path, /^\/(iem|uem|guides|blog)(\/[a-z0-9-]+)*$/);
   assert(a.sections.length >= 3, a.path);
   assert(a.sections.every(s => s.paragraphs.length && s.paragraphs.every(p => p.trim())), a.path);
@@ -40,7 +40,7 @@ test('published pages have unique decisions, sources, dates and no orphan relate
  }
 });
 test('metadata and article schema resolve each canonical page and visible sources', () => {
- for (const a of articles) {
+ for (const a of publishedArticles) {
   const meta = contentMetadata(a.path, a.title, a.description, a);
   assert.equal(meta.alternates.canonical, `https://www.akashtalks.in${a.path}`);
   assert.equal(meta.robots.index, true);
@@ -57,7 +57,9 @@ test('metadata and article schema resolve each canonical page and visible source
 test('sitemaps contain canonical published URLs and separate blog inventory', () => {
  const urls = liveSitemapUrls();
  assert.equal(new Set(urls).size, urls.length);
- for (const a of articles) assert(urls.includes(`https://www.akashtalks.in${a.path}`), a.path);
+ for (const a of publishedArticles) assert(urls.includes(`https://www.akashtalks.in${a.path}`), a.path);
+ for (const path of hiddenArticlePaths) assert(!urls.includes(`https://www.akashtalks.in${path}`), path);
+ for (const path of Object.keys(nodeRequire('../src/content/guide-redirects.json'))) assert(!urls.includes(`https://www.akashtalks.in${path}`), path);
  assert(!urls.some(u => u.includes('/from/') || u.includes('/rank/') || u.endsWith('/iemjee-2027') || u === 'https://www.akashtalks.in/exams/iemjee'));
  assert(urls.includes('https://www.akashtalks.in/colleges/institute-of-engineering-management-kolkata'));
  for (const s of sitemapSections()) { assert(s.entries.length <= 2000); assert(s.entries.every(e => e.lastModified && new URL(e.url).host === 'www.akashtalks.in')); }
@@ -74,11 +76,11 @@ test('budget preserves cash-flow meaning and does not double-count refundable de
 });
 test('generated search and optional directory match the published catalogue', () => {
  const index = nodeRequire('../src/content/search-index.json');
- assert.deepEqual(index.map(a => a.path), articles.map(a => a.path));
+ assert.deepEqual(index.map(a => a.path), publishedArticles.map(a => a.path));
  const directory = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8');
- for (const a of articles) assert(directory.includes(`https://www.akashtalks.in${a.path}`));
+ for (const a of publishedArticles) assert(directory.includes(`https://www.akashtalks.in${a.path}`));
  const full = fs.readFileSync(path.join(root, 'public/llms-full.txt'), 'utf8');
- for (const a of articles) { assert(full.includes(a.title)); assert(full.includes(`Canonical: https://www.akashtalks.in${a.path}`)); }
+ for (const a of publishedArticles) { assert(full.includes(a.title)); assert(full.includes(`Canonical: https://www.akashtalks.in${a.path}`)); }
 });
 test('IndexNow reports authorization and upstream failure without claiming indexing', async () => {
  const { POST } = load('src/app/api/indexnow/route.ts');
