@@ -172,7 +172,7 @@ export function ArticlePage({
                                     IEM Salt Lake Gurukul
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500 leading-normal">
-                                    Sector V campus courses, WBJEE cutoffs, and NIRF placements.
+                                    Salt Lake B.Tech campus, published fee reference, and IEMJEE route.
                                 </p>
                             </Link>
 
@@ -185,20 +185,20 @@ export function ArticlePage({
                                     UEM Kolkata New Town
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500 leading-normal">
-                                    Action Area III campus life, university status, and lab facilities.
+                                    New Town B.Tech location, IEMJEE route, and campus-specific checks.
                                 </p>
                             </Link>
 
                             <Link
-                                href="/iem#what-does-iem-kolkata-publish-for-fees"
+                                href="/iem/salt-lake/fees"
                                 className="group rounded-xl border border-white bg-white p-4 shadow-xs transition hover:border-adm-royal/30 hover:shadow-md"
                             >
                                 <span className="text-xl">💰</span>
                                 <h3 className="mt-2 text-sm font-bold text-adm-navy group-hover:text-adm-royal">
-                                    IEM B.Tech fees
+                                    IEM Salt Lake B.Tech fees
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500 leading-normal">
-                                    IEM’s displayed schedule and costs to confirm in writing.
+                                    Published semester schedule, extra costs, and written-offer checks.
                                 </p>
                             </Link>
 

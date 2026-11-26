@@ -64,8 +64,17 @@ export async function loadArticleExtras(item: Article): Promise<{
   const reviewed = new Map(bundledArticles.filter((a) => cmsContentAuthorityPaths.has(a.path)).map((a) => [a.path, a]));
   const reconciled = all.map((a) => reviewed.get(a.path) ?? a);
   const byPath = new Map(reconciled.map((a) => [a.path, a]));
-  const related = item.related
-    .filter((path) => !Object.hasOwn(guideRedirects, path))
+  const canonicalRelatedPath = (path: string): string | null => {
+    const seen = new Set<string>();
+    let current = path;
+    while (Object.hasOwn(guideRedirects, current)) {
+      if (seen.has(current)) return null;
+      seen.add(current);
+      current = guideRedirects[current as keyof typeof guideRedirects];
+    }
+    return current;
+  };
+  const related = [...new Set(item.related.map(canonicalRelatedPath).filter((path): path is string => Boolean(path)))]
     .map((path) => byPath.get(path))
     .filter((a): a is ArticleRecord => Boolean(a))
     .map((a) => ({ path: a.path, category: a.category, title: a.title, description: a.description }));
