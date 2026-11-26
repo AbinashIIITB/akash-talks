@@ -113,6 +113,7 @@ export async function appendToGoogleSheet(data: ContactFormData): Promise<void> 
         const initialHeaders = sheet.headerValues || [];
         const normalizedInitial = initialHeaders.map((header) => header.toLowerCase().replace(/[^a-z0-9]/g, ''));
         const nextHeaders = [...initialHeaders];
+        if (!normalizedInitial.includes('leadid')) nextHeaders.push('Lead ID');
         if (!normalizedInitial.includes('sourcepage')) nextHeaders.push('Source Page');
         if (!normalizedInitial.includes('utm') && !normalizedInitial.includes('attribution')) nextHeaders.push('UTM');
         if (nextHeaders.length !== initialHeaders.length) {
@@ -127,7 +128,6 @@ export async function appendToGoogleSheet(data: ContactFormData): Promise<void> 
 
         const rowData: Record<string, string | number | boolean> = {};
 
-        if (headers.includes('Lead ID')) rowData['Lead ID'] = data.leadId || '';
         if (headers.includes('Lead Type')) rowData['Lead Type'] = data.leadType || 'Contact Us';
         if (headers.includes('First Name')) rowData['First Name'] = data.firstName;
         if (headers.includes('Last Name')) rowData['Last Name'] = data.lastName || '';
@@ -135,6 +135,8 @@ export async function appendToGoogleSheet(data: ContactFormData): Promise<void> 
         if (headers.includes('Email')) rowData['Email'] = data.email || '';
         if (headers.includes('Message')) rowData['Message'] = data.message || '';
         const normalizedHeaders = headers.map((header) => header.toLowerCase().replace(/[^a-z0-9]/g, ''));
+        const leadIdHeader = headers[normalizedHeaders.indexOf('leadid')];
+        if (leadIdHeader) rowData[leadIdHeader] = data.leadId || '';
         const sourcePageHeader = headers[normalizedHeaders.indexOf('sourcepage')];
         const utmHeader = headers[normalizedHeaders.indexOf('utm')] || headers[normalizedHeaders.indexOf('attribution')];
         if (sourcePageHeader) rowData[sourcePageHeader] = data.sourcePage || '';

@@ -48,6 +48,8 @@ Assign each distinct applicant question to a preferred URL. Use the same page fo
 
 ## 1. Verify the lead path before buying traffic
 
+**Sheets receipt columns, 26 Nov.** Both Sheets writers now add a missing Lead ID column. The Apps Script writer also reuses an existing Attribution column and expands the grid when it runs out of columns. The importer prefers the dedicated receipt column and can still read legacy IDs. The Apps Script changes require deploying a new version of the existing web app. The service account writer and importer ship with the website release. Verify the UUID and attribution in the saved row during the controlled QA journey.
+
 **Sheets fallback receipt, 26 Nov.** When Sheets accepts a form and Supabase is temporarily unavailable, sync can import the receipt under a different CRM row ID. New or updated Sheet imports now preserve the submitted UUID in structured Sheet metadata. The receipt checker matches either ID together with the exact QA campaign, verifies attribution and the owner QA source and medium, and flags multiple matches. A read-only lookup with an unused UUID reached the CRM and returned no match as expected. Direct storage, fallback recovery and the Ads event still require a controlled production enquiry after deployment.
 
 **QA reporting, 26 Nov.** The rolling CRM report excludes staff-marked QA rows and rows carrying the exact owner QA source, medium and campaign pattern from enquiry, channel and qualification metrics. It retains a raw stored total and an excluded QA count for reconciliation. A read of both baseline windows excluded zero QA rows. This is a CRM reporting filter. Evaluate Google Ads and GA4 test events separately and do not count the controlled receipt as an acquired lead.

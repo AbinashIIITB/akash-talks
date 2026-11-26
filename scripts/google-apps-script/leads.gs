@@ -66,9 +66,12 @@ function doPost(e) {
     }
     const headers = sheet.getRange(hr, 1, 1, Math.max(1, sheet.getLastColumn())).getValues()[0];
     const existing = headers.map(norm_);
-    ['Source Page', 'UTM'].forEach(function (required) {
+    ['Lead ID', 'Source Page', 'UTM'].forEach(function (required) {
       if (existing.indexOf(norm_(required)) !== -1) return;
+      if (required === 'UTM' && existing.indexOf('attribution') !== -1) return;
       const col = sheet.getLastColumn() + 1;
+      const capacity = sheet.getMaxColumns();
+      if (col > capacity) sheet.insertColumnsAfter(capacity, col - capacity);
       sheet.getRange(hr, col).setValue(required);
       headers.push(required);
       existing.push(norm_(required));
