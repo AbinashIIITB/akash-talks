@@ -4,13 +4,13 @@ Prepared 26 November 2026 after comparing the public Akash Talks dates guide wit
 
 ## Search metadata
 
-- **Title:** IEMJEE 2027 Dates: Official Exam Schedule and Updates | Akash Talks
-- **Description:** Check the official IEMJEE 2027 schedule for B.Tech admissions. The current notice lists an offline sitting on 3 April 2027; verify online dates and instructions on IEM's exam portal.
+- **Title:** IEMJEE 2027 Exam Date & Schedule: 3 April Offline | Akash Talks
+- **Description:** IEMJEE 2027 exam date: IEM lists 3 April offline. Its online date range conflicts; verify slots, deadline and venue on the official exam portal.
 - **Canonical:** `https://www.akashtalks.in/guides/iem-exam-dates`
 
 ## Suggested replacement copy
 
-# IEMJEE 2027 dates and exam schedule
+# IEMJEE 2027 exam date and schedule
 
 IEMJEE is the IEM Group entrance examination for B.Tech programmes at IEM and UEM campuses. IEMCET is listed for non-B.Tech programmes. Check the official notice and exam portal before planning an application or travel; schedules and instructions can change.
 
