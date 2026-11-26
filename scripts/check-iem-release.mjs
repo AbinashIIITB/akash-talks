@@ -4,6 +4,7 @@ const redirects = [
   ["/iem/fees", "/iem/salt-lake/fees"],
   ["/iem/new-town", "/uem/kolkata"],
   ["/guides/iemjee-counselling-seat-acceptance-fee-payment-guide", "/iem/salt-lake/fees"],
+  ["/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide", "/blog/wbjee-vs-iemjee-admission-strategy"],
 ];
 const guideTitles = [
   ["/iem/exams/iemjee", "IEMJEE 2027: IEM Kolkata B.Tech Entrance Exam"],
@@ -46,15 +47,16 @@ async function checkSitemap() {
   const index = await get("/sitemap.xml");
   if (!index.ok) throw new Error(`sitemap index returned ${index.status}`);
   const locations = [...(await index.text()).matchAll(/<loc>([^<]+)<\/loc>/g)];
-  const guideMaps = locations.map(([, url]) => new URL(url)).filter((url) => /^\/sitemaps\/guides-\d+\.xml$/.test(url.pathname));
-  if (!guideMaps.length) throw new Error("no guides sitemap found");
+  const guideMaps = locations.map(([, url]) => new URL(url)).filter((url) => /^\/sitemaps\/(?:guides|blog)-\d+\.xml$/.test(url.pathname));
+  if (!guideMaps.some((url) => url.pathname.startsWith("/sitemaps/guides-"))) throw new Error("no guides sitemap found");
+  if (!guideMaps.some((url) => url.pathname.startsWith("/sitemaps/blog-"))) throw new Error("no blog sitemap found");
   const pages = new Set((await Promise.all(guideMaps.map(async ({ pathname }) => {
     const response = await get(pathname);
     if (!response.ok) throw new Error(`${pathname} returned ${response.status}`);
     return [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
   }))).flat());
   for (const [source, destination] of redirects) {
-    report(!pages.has(source) && pages.has(destination), `guides sitemap excludes ${source} and includes ${destination}`);
+    report(!pages.has(source) && pages.has(destination), `guide and blog sitemaps exclude ${source} and include ${destination}`);
   }
 }
 
