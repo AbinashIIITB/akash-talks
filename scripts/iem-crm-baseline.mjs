@@ -32,6 +32,8 @@ const isIemPath = (path) => typeof path === "string"
   && (/^\/(?:iem|uem)(?:\/|$)/.test(path) || relatedPaths.has(path));
 const namesIemOrUem = (value) => typeof value === "string"
   && /\b(?:(?:iem|uem)(?:jee|cet)?|(?:institute|university) of engineering (?:and|&) management)\b|আইইএম|ইউইএম/i.test(value);
+const hasIemOrUemContext = (row) => namesIemOrUem(row.interested_college)
+  || [row.landing, row.guide, row.source_page].some(isIemPath);
 const clickIdFields = ["gclid", "gbraid", "wbraid", "msclkid", "fbclid"];
 const taggedFields = ["utm_source", "utm_campaign", "utm_content", "utm_term"];
 const hasGoogleOrMicrosoftAdClickId = (row) => Boolean(row.gclid || row.gbraid || row.wbraid || row.msclkid);
@@ -89,13 +91,18 @@ async function readPeriod(first, last) {
 function summarize({ rows, qualificationAvailable }) {
   const website = rows.filter(({ source }) => source === "website");
   const sheet = rows.filter(({ source }) => source === "sheet" || source === "import");
-  const iem = website.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
-  const iemSheet = sheet.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
+  const iemRows = rows.filter(hasIemOrUemContext);
+  const iem = website.filter(hasIemOrUemContext);
+  const iemSheet = sheet.filter(hasIemOrUemContext);
+  const iemWebsiteByPath = website.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
+  const iemWebsiteByInterest = website.filter((row) => namesIemOrUem(row.interested_college));
+  const iemSheetByPath = sheet.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
+  const iemSheetByInterest = sheet.filter((row) => namesIemOrUem(row.interested_college));
   const namedInterest = rows.filter((row) => namesIemOrUem(row.interested_college));
-  const qualified = rows.filter((row) => row.btech_qualification === "qualified");
+  const qualified = iemRows.filter((row) => row.btech_qualification === "qualified");
   const statusCounts = {};
   for (const state of ["New", "Contacted", "Interested", "Admitted", "Closed"]) {
-    statusCounts[state] = iem.filter(({ status }) => status === state).length;
+    statusCounts[state] = iemRows.filter(({ status }) => status === state).length;
   }
   return {
     allStoredRows: rows.length,
@@ -107,14 +114,18 @@ function summarize({ rows, qualificationAvailable }) {
     websiteRowsWithMedium: website.filter((row) => !!row.medium).length,
     websiteRowsWithReferrer: website.filter((row) => !!row.referrer).length,
     rowsNamingIemOrUemInCollegeField: namedInterest.length,
-    websiteRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === 'website').length,
-    sheetOrImportRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === 'sheet' || row.source === 'import').length,
+    websiteRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === "website").length,
+    sheetOrImportRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === "sheet" || row.source === "import").length,
     sheetOrImportRowsWithGuide: sheet.filter((row) => !!row.guide).length,
     iemOrUemSheetOrImportRows: iemSheet.length,
+    iemOrUemSheetOrImportRowsByPath: iemSheetByPath.length,
+    iemOrUemSheetOrImportRowsByCollegeInterest: iemSheetByInterest.length,
     iemOrUemSheetOrImportExplicitOrganicRows: iemSheet.filter(isOrganic).length,
     iemOrUemSheetOrImportExplicitReferralRows: iemSheet.filter(isReferral).length,
     iemOrUemSheetOrImportUntaggedSearchReferrerCandidates: iemSheet.filter(isSearchReferrerCandidate).length,
     iemOrUemWebsiteRows: iem.length,
+    iemOrUemWebsiteRowsByPath: iemWebsiteByPath.length,
+    iemOrUemWebsiteRowsByCollegeInterest: iemWebsiteByInterest.length,
     iemOrUemExplicitOrganicRows: iem.filter(isOrganic).length,
     iemOrUemExplicitReferralRows: iem.filter(isReferral).length,
     iemOrUemWebsiteUntaggedSearchReferrerCandidates: iem.filter(isSearchReferrerCandidate).length,
@@ -124,14 +135,14 @@ function summarize({ rows, qualificationAvailable }) {
       qualifiedExplicitOrganic: qualified.filter(isOrganic).length,
       qualifiedUntaggedSearchCandidates: qualified.filter(isSearchReferrerCandidate).length,
       qualifiedExplicitReferral: qualified.filter(isReferral).length,
-      wrongFit: rows.filter((row) => row.btech_qualification === "wrong_fit").length,
-      duplicates: rows.filter((row) => row.btech_qualification === "duplicate").length,
-      unreachable: rows.filter((row) => row.btech_qualification === "unreachable").length,
-      qa: rows.filter((row) => row.btech_qualification === "qa").length,
-      allRowsUnreviewed: rows.filter((row) => !row.btech_qualification).length,
+      wrongFit: iemRows.filter((row) => row.btech_qualification === "wrong_fit").length,
+      duplicates: iemRows.filter((row) => row.btech_qualification === "duplicate").length,
+      unreachable: iemRows.filter((row) => row.btech_qualification === "unreachable").length,
+      qa: iemRows.filter((row) => row.btech_qualification === "qa").length,
+      allRowsUnreviewed: iemRows.filter((row) => !row.btech_qualification).length,
     } : null,
     iemOrUemCrmStatuses: statusCounts,
-    iemOrUemOtherStatusRows: iem.length - Object.values(statusCounts).reduce((sum, n) => sum + n, 0),
+    iemOrUemOtherStatusRows: iemRows.length - Object.values(statusCounts).reduce((sum, n) => sum + n, 0),
   };
 }
 
