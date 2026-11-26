@@ -15,6 +15,21 @@ export const cmsContentAuthorityPaths = new Set(catalogue.cmsContentAuthorityPat
 export const sources = catalogue.sources;
 export const CONTENT_UPDATED = "2026-10-26";
 export const blogPosts = publishedArticles.filter((item) => item.path.startsWith("/blog/"));
+export function articleBreadcrumbTrail(item: Pick<Article, "path" | "title" | "category">) {
+    const isIem = item.path === "/iem" || item.path.startsWith("/iem/");
+    const isUem = item.path === "/uem" || item.path.startsWith("/uem/");
+    const section = isIem
+        ? { path: "/iem", label: "IEM admission guides | Akash Talks" }
+        : isUem
+          ? { path: "/uem", label: "UEM admission guides | Akash Talks" }
+          : item.category === "Blog"
+            ? { path: "/blog", label: "Blog" }
+            : { path: "/guides", label: "Guides" };
+    const breadcrumbs: { label: string; href?: string }[] = [{ label: "Home", href: "/" }];
+    if (item.path !== section.path) breadcrumbs.push({ label: section.label, href: section.path });
+    breadcrumbs.push({ label: item.title });
+    return breadcrumbs;
+}
 export function canonicalArticlePath(path: string): string | null {
     const seen = new Set<string>();
     let current = path;
@@ -63,7 +78,7 @@ export function articleSchema(item: Article) {
         "@graph": [
             { "@type": item.path.startsWith("/blog/") ? "BlogPosting" : "Article", "@id": `${url}#article`, headline: item.title, description: item.description, url, mainEntityOfPage: { "@id": `${url}#webpage` }, inLanguage: languages, datePublished: `${item.published}T00:00:00+05:30`, dateModified: `${item.updated}T00:00:00+05:30`, author: { "@type": "Organization", name: item.author, url: `${SITE_URL}/editorial-policy` }, publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } }, image: `${SITE_URL}/opengraph-image`, articleSection: item.category, citation: item.sources.map((key) => sourceFor(key).url), ...(isIemGuide ? { about: [{ "@type": "Thing", name: "IEM and UEM admissions" }] } : {}) },
             { "@type": "WebPage", "@id": `${url}#webpage`, name: item.title, url, description: item.description, isPartOf: { "@id": `${SITE_URL}/#website` }, lastReviewed: item.updated },
-            { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: item.category === "Blog" ? "Blog" : "Guides", item: `${SITE_URL}${item.category === "Blog" ? "/blog" : "/guides"}` }, { "@type": "ListItem", position: 3, name: item.title, item: url }] },
+            { "@type": "BreadcrumbList", itemListElement: articleBreadcrumbTrail(item).map((crumb, index) => ({ "@type": "ListItem", position: index + 1, name: crumb.label, ...(crumb.href ? { item: `${SITE_URL}${crumb.href}` } : {}) })) },
         ],
     };
 }

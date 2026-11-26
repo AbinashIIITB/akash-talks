@@ -18,7 +18,7 @@ function load(file) {
  new Function('require', 'module', 'exports', code)(scopedRequire, loadedModule, loadedModule.exports);
  return loadedModule.exports;
 }
-const { articles, publishedArticles, hiddenArticlePaths, canonicalArticlePath, findArticle, contentMetadata, articleSchema, jsonLdText } = load('src/lib/content.ts');
+const { articles, publishedArticles, hiddenArticlePaths, canonicalArticlePath, findArticle, contentMetadata, articleSchema, articleBreadcrumbTrail, jsonLdText } = load('src/lib/content.ts');
 const { calculateBudget, programmeFees } = load('src/lib/budget.ts');
 const { sitemapSections, liveSitemapUrls, sitemapIndexXml, xmlEscape } = load('src/lib/sitemap-data.ts');
 const { sources } = nodeRequire('../src/content/admissions.json');
@@ -55,6 +55,21 @@ test('metadata and article schema resolve each canonical page and visible source
  }
  assert.equal(findArticle('/iem/not-a-published-guide'), undefined);
  assert(!jsonLdText({ text: '</script><script>alert(1)</script>' }).includes('<'));
+});
+test('IEM and UEM article breadcrumbs describe the admission guide hierarchy', () => {
+ const iemHub = findArticle('/iem');
+ const iemGuide = findArticle('/iem/salt-lake/fees');
+ const uemGuide = publishedArticles.find(a => a.path.startsWith('/uem/'));
+ assert.deepEqual(articleBreadcrumbTrail(iemHub).map(({ label, href }) => ({ label, href })), [
+  { label: 'Home', href: '/' }, { label: iemHub.title, href: undefined },
+ ]);
+ assert.deepEqual(articleBreadcrumbTrail(iemGuide).map(({ label, href }) => ({ label, href })), [
+  { label: 'Home', href: '/' }, { label: 'IEM admission guides | Akash Talks', href: '/iem' }, { label: iemGuide.title, href: undefined },
+ ]);
+ assert.equal(articleBreadcrumbTrail(uemGuide)[1].label, 'UEM admission guides | Akash Talks');
+ const crumbs = articleSchema(iemGuide)['@graph'].find(node => node['@type'] === 'BreadcrumbList').itemListElement;
+ assert.equal(crumbs[1].item, 'https://www.akashtalks.in/iem');
+ assert(!Object.hasOwn(crumbs.at(-1), 'item'));
 });
 test('sitemaps contain canonical published URLs and separate blog inventory', () => {
  const urls = liveSitemapUrls();

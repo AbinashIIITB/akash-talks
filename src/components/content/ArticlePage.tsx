@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpen, Sparkles, GraduationCap } from "lucide-react";
-import { Article, articles, findArticle, jsonLdText, readingMinutes, sectionId, sources as bundledSources } from "@/lib/content";
+import { Article, articleBreadcrumbTrail, articles, findArticle, jsonLdText, readingMinutes, sectionId, sources as bundledSources } from "@/lib/content";
 import { definition as articlePageDefinition } from "@/content/cms/article-page";
 import { articleSchemaWithSources, type SourceMap } from "@/lib/cms/record-seo";
 import { fill } from "@/lib/cms/record-labels";
@@ -41,6 +41,7 @@ export function ArticlePage({
 }) {
     const L = { ...DEFAULT_LABELS, ...labels };
     const isHub = item.path === "/iem" || item.path === "/uem";
+    const breadcrumbTrail = articleBreadcrumbTrail(item).map((crumb, index) => index === 0 ? { ...crumb, label: L.breadcrumbHome } : crumb);
     const related: ArticleCard[] = relatedProp ?? item.related.map(findArticle).filter((value): value is Article => Boolean(value));
     const topics = topicsProp ?? articles.filter((a) => a.path.startsWith(`${item.path}/`) && a.category !== "Blog");
     const reviewedDate = item.updated ? formatReviewed(item.updated, L.monthNames) : L.reviewedDate;
@@ -68,7 +69,16 @@ export function ArticlePage({
             {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(faqSchema) }} />}
             <JsonLd seo={item.seo} />
             <div className="reading-shell">
-                <nav aria-label={L.breadcrumbAria} className="reading-breadcrumb"><Link href="/">{L.breadcrumbHome}</Link><span>/</span><Link href={item.category === "Blog" ? "/blog" : "/guides"}>{item.category === "Blog" ? L.breadcrumbBlog : L.breadcrumbGuides}</Link><span>/</span><span aria-current="page">{item.title}</span></nav>
+                <nav aria-label={L.breadcrumbAria} className="reading-breadcrumb">
+                    {breadcrumbTrail.map((crumb, index) => (
+                        <span className="contents-inline" key={`${crumb.href ?? crumb.label}-${index}`}>
+                            {index > 0 && <span aria-hidden="true">/</span>}
+                            {crumb.href && index < breadcrumbTrail.length - 1
+                                ? <Link href={crumb.href}>{crumb.label}</Link>
+                                : <span aria-current="page">{crumb.label}</span>}
+                        </span>
+                    ))}
+                </nav>
                 <header className={isHub ? "reading-hero reading-hub-hero" : "reading-hero"}>
                     <div>
                         {!isHub && ctx.relevant && (
