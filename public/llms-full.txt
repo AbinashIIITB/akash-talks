@@ -226,6 +226,11 @@ The official portal uses IEM New Town in its programme and venue listings, and U
 Start with IEMJEE in the official exam portal. Its New Town programme examples include several CSE specialisations. Confirm the current branch list, exact eligibility and counselling instructions with the institution before paying.
 
 
+## Which address should I use?
+
+For the exam, use the building and reporting instructions on your IEMJEE hall ticket. For an admissions visit, check the office address listed on the candidate portal. To plan a daily commute, ask for the teaching building for your branch and confirm it on the offer.
+
+
 ## UEM Kolkata B.Tech fees
 
 UEM Kolkata’s admissions page labels the ₹9.45 lakh semester fee total for listed B.Tech rows as part of its 2026 admission batch table. For 2027, get an itemised schedule for your branch, plus accommodation charges and refund terms if applicable.
@@ -566,13 +571,13 @@ Save the current prospectus and written reply from the official admissions offic
 
 ---
 
-# IEM Salt Lake vs New Town: compare the actual offers
+# IEM Salt Lake vs UEM Kolkata New Town for B.Tech
 
 Canonical: https://www.akashtalks.in/iem/compare/salt-lake-vs-new-town
 Author: Akash Talks Editorial Team
 Published: 2026-10-26; reviewed: 2026-11-24
 
-Compare IEM Salt Lake and New Town by programme availability, location, degree details, fees and evidence rather than the shared name.
+The IEMJEE portal lists Salt Lake and New Town separately. Compare your branch, teaching location, degree-awarding institution and complete fees before choosing an offer.
 
 ## Start with your branch
 
@@ -581,8 +586,15 @@ The engineering site separates Salt Lake and New Town programme listings. Salt L
 
 ## Compare the teaching location
 
-Salt Lake is associated with Sector V; the New Town location is in Action Area III. Test the daily commute to the actual teaching building, not just to a landmark or admissions office.
+Salt Lake is in Sector V and the New Town location is in Action Area III. Test the daily commute to the teaching building named for your branch.
 
+
+| What to check | Where to verify it |
+| --- | --- |
+| Exam building and reporting time | Your IEMJEE hall ticket |
+| Address for an admissions visit | Official candidate portal |
+| Teaching campus and branch | Your written admission offer |
+| Institution awarding the degree | Your written offer or written confirmation from admissions |
 
 ## Use equivalent financial inputs
 
@@ -592,6 +604,11 @@ Get written tuition and living-cost schedules for both offers. A fee figure from
 ## Make a decision sheet
 
 Place curriculum, admission route, awarding university, laboratories, commute, complete cost and placement cohort side by side. Prefer the offer that matches your priorities; a universal winner would hide those tradeoffs.
+
+
+## বাংলায় সল্টলেক ও নিউ টাউন ক্যাম্পাসের তুলনা
+
+IEMJEE পোর্টালে সল্টলেক ও নিউ টাউনের আলাদা ঠিকানা দেওয়া আছে। পরীক্ষার কেন্দ্র ও রিপোর্টিংয়ের সময় প্রবেশপত্রে দেখুন। কোথায় ক্লাস হবে, কোন প্রতিষ্ঠান ডিগ্রি দেবে, কোন শাখায় ভর্তি হচ্ছেন এবং মোট কত ফি দিতে হবে, তা লিখিত অফারে মিলিয়ে নিন।
 
 
 ## Official sources

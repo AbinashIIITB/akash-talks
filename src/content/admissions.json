@@ -442,6 +442,12 @@
           ]
         },
         {
+          "heading": "Which address should I use?",
+          "paragraphs": [
+            "For the exam, use the building and reporting instructions on your IEMJEE hall ticket. For an admissions visit, check the office address listed on the candidate portal. To plan a daily commute, ask for the teaching building for your branch and confirm it on the offer."
+          ]
+        },
+        {
           "heading": "UEM Kolkata B.Tech fees",
           "paragraphs": [
             "UEM Kolkata’s admissions page labels the ₹9.45 lakh semester fee total for listed B.Tech rows as part of its 2026 admission batch table. For 2027, get an itemised schedule for your branch, plus accommodation charges and refund terms if applicable."
@@ -486,7 +492,8 @@
         "/iem/salt-lake",
         "/iem/compare/salt-lake-vs-new-town",
         "/iem/exams/iemjee",
-        "/iem/fees"
+        "/iem/exams/iemjee/centres",
+        "/uem/kolkata/fees"
       ]
     },
     {
@@ -969,13 +976,13 @@
     },
     {
       "path": "/iem/compare/salt-lake-vs-new-town",
-      "title": "IEM Salt Lake vs New Town: compare the actual offers",
-      "description": "Compare IEM Salt Lake and New Town by programme availability, location, degree details, fees and evidence rather than the shared name.",
+      "title": "IEM Salt Lake vs UEM Kolkata New Town for B.Tech",
+      "description": "Compare the Salt Lake and New Town campus listings, IEMJEE venues, B.Tech branches and fees. Check what each written offer should confirm.",
       "category": "Comparisons",
       "published": "2026-10-26",
       "updated": "2026-11-24",
       "author": "Akash Talks Editorial Team",
-      "summary": "Compare IEM Salt Lake and New Town by programme availability, location, degree details, fees and evidence rather than the shared name.",
+      "summary": "The IEMJEE portal lists Salt Lake and New Town separately. Compare your branch, teaching location, degree-awarding institution and complete fees before choosing an offer.",
       "sections": [
         {
           "heading": "Start with your branch",
@@ -986,8 +993,17 @@
         {
           "heading": "Compare the teaching location",
           "paragraphs": [
-            "Salt Lake is associated with Sector V; the New Town location is in Action Area III. Test the daily commute to the actual teaching building, not just to a landmark or admissions office."
-          ]
+            "Salt Lake is in Sector V and the New Town location is in Action Area III. Test the daily commute to the teaching building named for your branch."
+          ],
+          "table": {
+            "columns": ["What to check", "Where to verify it"],
+            "rows": [
+              ["Exam building and reporting time", "Your IEMJEE hall ticket"],
+              ["Address for an admissions visit", "Official candidate portal"],
+              ["Teaching campus and branch", "Your written admission offer"],
+              ["Institution awarding the degree", "Your written offer or written confirmation from admissions"]
+            ]
+          }
         },
         {
           "heading": "Use equivalent financial inputs",
@@ -999,6 +1015,12 @@
           "heading": "Make a decision sheet",
           "paragraphs": [
             "Place curriculum, admission route, awarding university, laboratories, commute, complete cost and placement cohort side by side. Prefer the offer that matches your priorities; a universal winner would hide those tradeoffs."
+          ]
+        },
+        {
+          "heading": "বাংলায় সল্টলেক ও নিউ টাউন ক্যাম্পাসের তুলনা",
+          "paragraphs": [
+            "IEMJEE পোর্টালে সল্টলেক ও নিউ টাউনের আলাদা ঠিকানা দেওয়া আছে। পরীক্ষার কেন্দ্র ও রিপোর্টিংয়ের সময় প্রবেশপত্রে দেখুন। কোথায় ক্লাস হবে, কোন প্রতিষ্ঠান ডিগ্রি দেবে, কোন শাখায় ভর্তি হচ্ছেন এবং মোট কত ফি দিতে হবে, তা লিখিত অফারে মিলিয়ে নিন।"
           ]
         }
       ],
@@ -1021,7 +1043,9 @@
       "related": [
         "/iem/salt-lake",
         "/uem/kolkata",
-        "/iem/fees",
+        "/iem/salt-lake/fees",
+        "/uem/kolkata/fees",
+        "/iem/exams/iemjee/centres",
         "/iem/exams/iemjee/eligibility",
         "/iem",
         "/uem",
@@ -63702,6 +63726,8 @@
     "/iem/exams/iemjee",
     "/iem/exams/iemjee/eligibility",
     "/iem/salt-lake/fees",
+    "/uem/kolkata",
+    "/iem/compare/salt-lake-vs-new-town",
     "/guides/iem-exam-counselling",
     "/guides/iem-exam-dates",
     "/guides/iem-exam-apply",
