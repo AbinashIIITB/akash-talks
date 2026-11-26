@@ -203,9 +203,9 @@ function hub(): IemPage {
             { name: "IEM Salt Lake", href: "/iem/salt-lake" },
             { name: "IEM New Town", href: "/uem/kolkata" },
             { name: "IEM Jaipur", href: "/iem/jaipur" },
-            { name: "IEMJEE 2027", href: "/iem/exams/iemjee-2027" },
-            { name: "IEMCET 2027", href: "/iem/exams/iemcet-2027" },
-            { name: "Exam centers", href: "/iem/exams/iemjee-2027/centers" },
+            { name: "IEMJEE 2027", href: "/iem/exams/iemjee" },
+            { name: "IEMCET 2027", href: "/iem/exams/iemcet" },
+            { name: "Exam centers", href: "/iem/exams/iemjee/centres" },
         ],
     });
 }
@@ -240,8 +240,8 @@ function campusHub(slug: CampusSlug): IemPage {
         related: [
             { name: "Fees", href: `/iem/${slug}/fees` },
             { name: "Admission steps", href: `/iem/${slug}/admission-2027` },
-            { name: "IEMJEE 2027", href: "/iem/exams/iemjee-2027" },
-            { name: "IEMCET 2027", href: "/iem/exams/iemcet-2027" },
+            { name: "IEMJEE 2027", href: "/iem/exams/iemjee" },
+            { name: "IEMCET 2027", href: "/iem/exams/iemcet" },
             ...IEM_BTECH.map((branch) => ({ name: BRANCH_LABEL[branch], href: `/iem/${slug}/btech/${branch}` })),
             ...IEM_OTHER_COURSES.map((course) => ({ name: COURSE_LABEL[course], href: `/iem/${slug}/course/${course}` })),
         ],
@@ -293,7 +293,7 @@ function satellite(slug: CampusSlug, kind: string): IemPage | null {
                 { heading: "Steps", paragraphs: ["Sit the matching exam, or keep your WBJEE or JEE Main rank if you are in state counselling. Then send the rank, the campus, and the branch on this form. Do not pay a booking amount until the 2027 seat and fee are on a written notice."] },
             ],
             faqs: [{ question: "Can I apply before the 2027 dates are out?", answer: "Yes. The counsellor can register interest now. The exam date itself waits for the IEM 2027 notice." }],
-            related: [{ name: "IEMJEE", href: "/iem/exams/iemjee-2027" }, { name: "Fees", href: `/iem/${slug}/fees` }],
+            related: [{ name: "IEMJEE", href: "/iem/exams/iemjee" }, { name: "Fees", href: `/iem/${slug}/fees` }],
         });
     }
 
@@ -394,7 +394,7 @@ function branchPage(slug: CampusSlug, branch: string): IemPage {
         ],
         related: [
             { name: "Fees", href: `/iem/${slug}/fees` },
-            { name: "IEMJEE 2027", href: "/iem/exams/iemjee-2027" },
+            { name: "IEMJEE 2027", href: "/iem/exams/iemjee" },
             { name: campus.name, href: `/iem/${slug}` },
         ],
     });
@@ -431,7 +431,7 @@ function otherCoursePage(slug: CampusSlug, course: string): IemPage {
         ],
         faqs: [],
         related: [
-            { name: "IEMCET 2027", href: "/iem/exams/iemcet-2027" },
+            { name: "IEMCET 2027", href: "/iem/exams/iemcet" },
             { name: campus.name, href: `/iem/${slug}` },
         ],
     });
@@ -546,9 +546,9 @@ function examOrRoute(parts: string[]): IemPage | null {
             },
         ],
         related: [
-            { name: "IEMJEE 2027", href: "/iem/exams/iemjee-2027" },
-            { name: "IEMCET 2027", href: "/iem/exams/iemcet-2027" },
-            { name: "Centers", href: "/iem/exams/iemjee-2027/centers" },
+            { name: "IEMJEE 2027", href: "/iem/exams/iemjee" },
+            { name: "IEMCET 2027", href: "/iem/exams/iemcet" },
+            { name: "Centers", href: "/iem/exams/iemjee/centres" },
             { name: "IEM Salt Lake", href: "/iem/salt-lake" },
         ],
     });
@@ -631,7 +631,7 @@ function centerPage(parts: string[]): IemPage | null {
         geoPlacename: center.name,
         geoRegion: jaipur ? "IN-RJ" : "IN",
         breadcrumbs: crumbs([
-            { name: "Centers", href: "/iem/exams/iemjee-2027/centers" },
+            { name: "Centers", href: "/iem/exams/iemjee/centres" },
             { name: center.name },
         ]),
         blocks: [
@@ -657,7 +657,7 @@ function centerPage(parts: string[]): IemPage | null {
             },
         ],
         related: [
-            { name: "All centers", href: "/iem/exams/iemjee-2027/centers" },
+            { name: "All centers", href: "/iem/exams/iemjee/centres" },
             { name: "Salt Lake", href: "/iem/salt-lake" },
             { name: "New Town", href: "/uem/kolkata" },
             { name: "Jaipur campus", href: "/iem/jaipur" },
@@ -715,7 +715,7 @@ function fromPage(parts: string[]): IemPage | null {
         ],
         faqs: [],
         related: [
-            nearest ? { name: `${nearest.name} center`, href: `/iem/centers/${nearest.slug}` } : { name: "Centers", href: "/iem/exams/iemjee-2027/centers" },
+            nearest ? { name: `${nearest.name} center`, href: `/iem/centers/${nearest.slug}` } : { name: "Centers", href: "/iem/exams/iemjee/centres" },
             { name: campus.name, href: `/iem/${parts[2]}` },
         ],
     });
