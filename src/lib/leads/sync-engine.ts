@@ -86,7 +86,11 @@ function sheetFields(p: ParsedSheetLead): Patch {
     sheet_hash: p.hash,
     sheet_tab: p.tab,
     sheet_row: p.row,
-    sheet_data: { cells: p.data, workflow: p.workflow },
+    sheet_data: {
+      cells: p.data,
+      workflow: p.workflow,
+      ...(p.leadId && UUID_RE.test(p.leadId) ? { receiptId: p.leadId.toLowerCase() } : {}),
+    },
     in_sheet: true,
     last_synced_at: new Date().toISOString(),
   };

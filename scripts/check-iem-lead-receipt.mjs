@@ -15,10 +15,10 @@ if (!origin || !key) {
 try {
   const url = new URL("/rest/v1/leads", origin);
   url.search = new URLSearchParams({
-    id: `eq.${id}`,
+    or: `(id.eq.${id},sheet_data->>receiptId.eq.${id.toLowerCase()})`,
     "utm->>utm_campaign": `eq.${campaign}`,
-    select: "source,source_page,landing:utm->>landing_page,guide:utm->>guide_path,medium:utm->>utm_medium",
-    limit: "1",
+    select: "id,source,source_page,sheetReceipt:sheet_data->>receiptId,landing:utm->>landing_page,guide:utm->>guide_path,medium:utm->>utm_medium,trafficSource:utm->>utm_source",
+    limit: "2",
   }).toString();
   const response = await fetch(url, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },
@@ -28,17 +28,26 @@ try {
     console.error(`CRM read returned HTTP ${response.status}.`);
     process.exit(1);
   }
-  const [receipt] = await response.json();
+  const receipts = await response.json();
+  if (receipts.length > 1) {
+    console.error("Multiple CRM rows matched the QA receipt. Investigate duplicate storage before counting the conversion.");
+    process.exit(1);
+  }
+  const [receipt] = receipts;
   if (!receipt) {
     console.error("No CRM row matched both the lead ID and QA campaign. If Sheets accepted the form first, check the Sheet receipt and subsequent CRM sync.");
     process.exit(1);
   }
+  const direct = receipt.source === "website" && receipt.id === id.toLowerCase();
+  const recovered = ["sheet", "import"].includes(receipt.source) && receipt.sheetReceipt === id.toLowerCase();
+  if (direct || recovered) console.log(direct ? "Storage: direct website receipt" : "Storage: recovered through Google Sheets");
   const checks = {
-    websiteSource: receipt.source === "website",
+    receiptMatch: direct || recovered,
     landingPage: receipt.landing === "/iem/exams/iemjee",
     guidePath: receipt.guide === "/iem/exams/iemjee/eligibility",
     submissionPage: receipt.source_page === "/contact",
     qaMedium: receipt.medium === "qa",
+    qaSource: receipt.trafficSource === "owner_qa",
   };
   for (const [field, ok] of Object.entries(checks)) console.log(`${ok ? "PASS" : "FAIL"} ${field}`);
   if (Object.values(checks).some((ok) => !ok)) process.exitCode = 1;
