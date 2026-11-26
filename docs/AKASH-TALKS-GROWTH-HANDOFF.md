@@ -48,6 +48,8 @@ Assign each distinct applicant question to a preferred URL. Use the same page fo
 
 ## 1. Verify the lead path before buying traffic
 
+**Counselling links, 26 Nov.** Updated the exam page and thank-you default cards and the editor preview to link directly to the reviewed counselling guide. The exam card describes IEM’s published route and written offer checks. The public release probe still returned 404 for the retired direct admission URL. After deployment, inspect the public cards as well as the redirect, since a previously saved CMS override can still replace the defaults.
+
 **AI citation destination, 26 Nov.** The legacy decision guide cited in the 24 Nov Bengali Google AI answer still serves HTTP 200. Its revised redirect now points to the sourced IEMJEE versus WBJEE comparison, which directly answers the cited question and includes Bengali guidance. The previous redirect target was the general exam overview. The release checker now covers this redirect and reads both the guide and blog sitemaps. After deployment, repeat the same Bengali prompt and record which URL the answer cites and whether the admissions comparison is accurate.
 
 **Sheets receipt columns, 26 Nov.** Both Sheets writers now add a missing Lead ID column. The Apps Script writer also reuses an existing Attribution column and expands the grid when it runs out of columns. The importer prefers the dedicated receipt column and can still read legacy IDs. The Apps Script changes require deploying a new version of the existing web app. The service account writer and importer ship with the website release. Verify the UUID and attribution in the saved row during the controlled QA journey.
