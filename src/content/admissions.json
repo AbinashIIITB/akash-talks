@@ -19687,7 +19687,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -19699,7 +19699,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -19750,13 +19750,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -19782,7 +19782,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -19816,7 +19816,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -19854,7 +19854,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -19866,7 +19866,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -19904,7 +19904,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -19916,7 +19916,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -19967,13 +19967,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -19999,7 +19999,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -20033,7 +20033,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20071,7 +20071,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -20083,7 +20083,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20121,7 +20121,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -20133,7 +20133,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20184,13 +20184,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20216,7 +20216,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -20250,7 +20250,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20288,7 +20288,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -20300,7 +20300,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20338,7 +20338,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -20350,7 +20350,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20401,13 +20401,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20433,7 +20433,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -20467,7 +20467,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20505,7 +20505,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -20517,7 +20517,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20555,7 +20555,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -20567,7 +20567,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20618,13 +20618,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20650,7 +20650,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -20684,7 +20684,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20722,7 +20722,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -20734,7 +20734,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20772,7 +20772,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -20784,7 +20784,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20835,13 +20835,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20867,7 +20867,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -20901,7 +20901,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20939,7 +20939,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -20951,7 +20951,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -20989,7 +20989,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -21001,7 +21001,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21052,13 +21052,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21084,7 +21084,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -21118,7 +21118,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21156,7 +21156,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -21168,7 +21168,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21206,7 +21206,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -21218,7 +21218,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21269,13 +21269,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21301,7 +21301,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -21335,7 +21335,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21373,7 +21373,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -21385,7 +21385,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21423,7 +21423,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -21435,7 +21435,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21486,13 +21486,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21518,7 +21518,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -21552,7 +21552,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21590,7 +21590,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -21602,7 +21602,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21640,7 +21640,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -21652,7 +21652,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21703,13 +21703,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21735,7 +21735,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -21769,7 +21769,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21807,7 +21807,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -21819,7 +21819,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21857,7 +21857,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -21869,7 +21869,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21920,13 +21920,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -21952,7 +21952,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -21986,7 +21986,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22024,7 +22024,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -22036,7 +22036,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22074,7 +22074,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -22086,7 +22086,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22137,13 +22137,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22169,7 +22169,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -22203,7 +22203,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22241,7 +22241,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -22253,7 +22253,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22291,7 +22291,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -22303,7 +22303,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22354,13 +22354,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22386,7 +22386,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -22420,7 +22420,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22458,7 +22458,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -22470,7 +22470,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22508,7 +22508,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -22520,7 +22520,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22571,13 +22571,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22603,7 +22603,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -22637,7 +22637,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22675,7 +22675,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -22687,7 +22687,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22725,7 +22725,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -22737,7 +22737,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22788,13 +22788,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22820,7 +22820,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -22854,7 +22854,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22892,7 +22892,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -22904,7 +22904,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -22942,7 +22942,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -22954,7 +22954,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23005,13 +23005,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23037,7 +23037,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -23071,7 +23071,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23109,7 +23109,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -23121,7 +23121,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23159,7 +23159,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -23171,7 +23171,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23222,13 +23222,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23254,7 +23254,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -23288,7 +23288,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23326,7 +23326,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -23338,7 +23338,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23376,7 +23376,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -23388,7 +23388,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23439,13 +23439,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23471,7 +23471,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -23505,7 +23505,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23543,7 +23543,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -23555,7 +23555,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23593,7 +23593,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -23605,7 +23605,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23656,13 +23656,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23688,7 +23688,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -23722,7 +23722,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23760,7 +23760,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -23772,7 +23772,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23810,7 +23810,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -23822,7 +23822,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23873,13 +23873,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23905,7 +23905,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -23939,7 +23939,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -23977,7 +23977,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -23989,7 +23989,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24027,7 +24027,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -24039,7 +24039,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24090,13 +24090,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24122,7 +24122,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -24156,7 +24156,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24194,7 +24194,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -24206,7 +24206,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24244,7 +24244,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -24256,7 +24256,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24307,13 +24307,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24339,7 +24339,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -24373,7 +24373,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24411,7 +24411,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -24423,7 +24423,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24461,7 +24461,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -24473,7 +24473,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24524,13 +24524,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24556,7 +24556,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -24590,7 +24590,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24628,7 +24628,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -24640,7 +24640,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24678,7 +24678,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -24690,7 +24690,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24741,13 +24741,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24773,7 +24773,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -24807,7 +24807,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24845,7 +24845,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -24857,7 +24857,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24895,7 +24895,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -24907,7 +24907,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24958,13 +24958,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -24990,7 +24990,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -25024,7 +25024,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25062,7 +25062,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -25074,7 +25074,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25112,7 +25112,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -25124,7 +25124,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25175,13 +25175,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25207,7 +25207,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -25241,7 +25241,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25279,7 +25279,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -25291,7 +25291,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25329,7 +25329,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -25341,7 +25341,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25392,13 +25392,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25424,7 +25424,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -25458,7 +25458,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25496,7 +25496,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -25508,7 +25508,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25546,7 +25546,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -25558,7 +25558,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25609,13 +25609,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25641,7 +25641,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -25675,7 +25675,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25713,7 +25713,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -25725,7 +25725,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25763,7 +25763,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -25775,7 +25775,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25826,13 +25826,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25858,7 +25858,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -25892,7 +25892,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25930,7 +25930,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -25942,7 +25942,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -25980,7 +25980,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -25992,7 +25992,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26043,13 +26043,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26075,7 +26075,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -26109,7 +26109,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26147,7 +26147,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -26159,7 +26159,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26197,7 +26197,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -26209,7 +26209,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26260,13 +26260,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26292,7 +26292,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -26326,7 +26326,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26364,7 +26364,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -26376,7 +26376,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26414,7 +26414,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -26426,7 +26426,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26477,13 +26477,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26509,7 +26509,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -26543,7 +26543,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26581,7 +26581,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -26593,7 +26593,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26631,7 +26631,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -26643,7 +26643,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26694,13 +26694,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26726,7 +26726,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -26760,7 +26760,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26798,7 +26798,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -26810,7 +26810,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26848,7 +26848,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -26860,7 +26860,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26911,13 +26911,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -26943,7 +26943,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -26977,7 +26977,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27015,7 +27015,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -27027,7 +27027,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27065,7 +27065,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -27077,7 +27077,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27128,13 +27128,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27160,7 +27160,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -27194,7 +27194,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27232,7 +27232,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -27244,7 +27244,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27282,7 +27282,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -27294,7 +27294,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27345,13 +27345,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27377,7 +27377,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -27411,7 +27411,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27449,7 +27449,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -27461,7 +27461,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27499,7 +27499,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -27511,7 +27511,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27562,13 +27562,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27594,7 +27594,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -27628,7 +27628,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27666,7 +27666,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -27678,7 +27678,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27716,7 +27716,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -27728,7 +27728,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27779,13 +27779,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27811,7 +27811,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -27845,7 +27845,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27883,7 +27883,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -27895,7 +27895,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27933,7 +27933,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -27945,7 +27945,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -27996,13 +27996,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28028,7 +28028,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -28062,7 +28062,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28100,7 +28100,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -28112,7 +28112,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28150,7 +28150,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -28162,7 +28162,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28213,13 +28213,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28245,7 +28245,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -28279,7 +28279,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28317,7 +28317,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -28329,7 +28329,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28367,7 +28367,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -28379,7 +28379,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28430,13 +28430,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28462,7 +28462,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -28496,7 +28496,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28534,7 +28534,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -28546,7 +28546,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28584,7 +28584,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -28596,7 +28596,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28647,13 +28647,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28679,7 +28679,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -28713,7 +28713,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28751,7 +28751,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -28763,7 +28763,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28801,7 +28801,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -28813,7 +28813,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28864,13 +28864,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28896,7 +28896,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -28930,7 +28930,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -28968,7 +28968,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -28980,7 +28980,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29018,7 +29018,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -29030,7 +29030,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29081,13 +29081,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29113,7 +29113,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -29147,7 +29147,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29185,7 +29185,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -29197,7 +29197,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29235,7 +29235,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -29247,7 +29247,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29298,13 +29298,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29330,7 +29330,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -29364,7 +29364,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29402,7 +29402,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -29414,7 +29414,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29452,7 +29452,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -29464,7 +29464,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29515,13 +29515,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29547,7 +29547,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -29581,7 +29581,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29619,7 +29619,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -29631,7 +29631,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29669,7 +29669,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -29681,7 +29681,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29732,13 +29732,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29764,7 +29764,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -29798,7 +29798,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29836,7 +29836,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -29848,7 +29848,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29886,7 +29886,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -29898,7 +29898,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29949,13 +29949,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -29981,7 +29981,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -30015,7 +30015,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30053,7 +30053,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -30065,7 +30065,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30103,7 +30103,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -30115,7 +30115,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30166,13 +30166,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30198,7 +30198,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -30232,7 +30232,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30270,7 +30270,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -30282,7 +30282,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30320,7 +30320,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "Write the domain, any nonzero-denominator conditions and the exact quantity requested. A correct algebraic manipulation must still respect those restrictions."
+            "Identify the mathematical objects and conditions given, then state exactly what the question asks you to find or prove. Write the relevant definition or relationship before calculating, and keep notation consistent."
           ]
         },
         {
@@ -30332,7 +30332,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30383,13 +30383,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Substitute a candidate result into the original statement where possible. Inspect sign, endpoint inclusion and whether a real or complex answer is requested."
+            "Check each step against the definitions and conditions in the question. Verify that the final result answers the requested quantity, and test a simple case or boundary value when that check applies."
           ]
         }
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30415,7 +30415,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Attempt each question on paper before reading its answer."
+            "Attempt each question before reading its answer; name the rule or definition you use and check the final result against the question."
           ]
         },
         {
@@ -30449,7 +30449,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
@@ -30487,7 +30487,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Rewrite the failing line, state the restriction it needs and recheck the result by substitution."
+            "Correct that step using the relevant rule and verify the result against the original question."
           ]
         },
         {
@@ -30499,7 +30499,7 @@
       ],
       "category": "Maths preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "jee",
