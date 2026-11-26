@@ -50067,7 +50067,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -50079,7 +50079,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50131,13 +50131,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50164,7 +50164,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -50198,7 +50198,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50237,7 +50237,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -50249,7 +50249,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50288,7 +50288,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -50300,7 +50300,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50352,13 +50352,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50385,7 +50385,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -50419,7 +50419,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50458,7 +50458,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -50470,7 +50470,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50509,7 +50509,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -50521,7 +50521,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50573,13 +50573,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50606,7 +50606,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -50640,7 +50640,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50679,7 +50679,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -50691,7 +50691,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50730,7 +50730,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -50742,7 +50742,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50794,13 +50794,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50827,7 +50827,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -50861,7 +50861,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50900,7 +50900,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -50912,7 +50912,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -50951,7 +50951,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -50963,7 +50963,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51015,13 +51015,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51048,7 +51048,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -51082,7 +51082,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51121,7 +51121,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -51133,7 +51133,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51172,7 +51172,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -51184,7 +51184,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51236,13 +51236,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51269,7 +51269,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -51303,7 +51303,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51342,7 +51342,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -51354,7 +51354,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51393,7 +51393,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -51405,7 +51405,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51457,13 +51457,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51490,7 +51490,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -51524,7 +51524,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51563,7 +51563,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -51575,7 +51575,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51614,7 +51614,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -51626,7 +51626,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51678,13 +51678,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51711,7 +51711,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -51745,7 +51745,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51784,7 +51784,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -51796,7 +51796,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51835,7 +51835,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -51847,7 +51847,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51899,13 +51899,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -51932,7 +51932,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -51966,7 +51966,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52005,7 +52005,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -52017,7 +52017,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52056,7 +52056,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -52068,7 +52068,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52120,13 +52120,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52153,7 +52153,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -52187,7 +52187,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52226,7 +52226,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -52238,7 +52238,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52277,7 +52277,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -52289,7 +52289,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52341,13 +52341,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52374,7 +52374,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -52408,7 +52408,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52447,7 +52447,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -52459,7 +52459,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52498,7 +52498,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -52510,7 +52510,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52562,13 +52562,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52595,7 +52595,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -52629,7 +52629,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52668,7 +52668,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -52680,7 +52680,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52719,7 +52719,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -52731,7 +52731,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52783,13 +52783,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52816,7 +52816,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -52850,7 +52850,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52889,7 +52889,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -52901,7 +52901,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -52940,7 +52940,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -52952,7 +52952,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53004,13 +53004,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53037,7 +53037,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -53071,7 +53071,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53110,7 +53110,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -53122,7 +53122,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53161,7 +53161,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -53173,7 +53173,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53225,13 +53225,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53258,7 +53258,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -53292,7 +53292,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53331,7 +53331,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -53343,7 +53343,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53382,7 +53382,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -53394,7 +53394,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53446,13 +53446,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53479,7 +53479,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -53513,7 +53513,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53552,7 +53552,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -53564,7 +53564,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53603,7 +53603,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -53615,7 +53615,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53667,13 +53667,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53700,7 +53700,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -53734,7 +53734,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53773,7 +53773,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -53785,7 +53785,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53824,7 +53824,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -53836,7 +53836,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53888,13 +53888,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53921,7 +53921,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -53955,7 +53955,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -53994,7 +53994,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -54006,7 +54006,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54045,7 +54045,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -54057,7 +54057,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54109,13 +54109,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54142,7 +54142,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -54176,7 +54176,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54215,7 +54215,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -54227,7 +54227,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54266,7 +54266,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -54278,7 +54278,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54330,13 +54330,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54363,7 +54363,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -54397,7 +54397,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54436,7 +54436,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -54448,7 +54448,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54487,7 +54487,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -54499,7 +54499,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54551,13 +54551,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54584,7 +54584,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -54618,7 +54618,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54657,7 +54657,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -54669,7 +54669,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54708,7 +54708,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -54720,7 +54720,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54772,13 +54772,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54805,7 +54805,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -54839,7 +54839,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54878,7 +54878,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -54890,7 +54890,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54929,7 +54929,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -54941,7 +54941,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -54993,13 +54993,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55026,7 +55026,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -55060,7 +55060,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55099,7 +55099,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -55111,7 +55111,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55150,7 +55150,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -55162,7 +55162,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55214,13 +55214,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55247,7 +55247,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -55281,7 +55281,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55320,7 +55320,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -55332,7 +55332,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55371,7 +55371,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -55383,7 +55383,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55435,13 +55435,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55468,7 +55468,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -55502,7 +55502,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55541,7 +55541,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -55553,7 +55553,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55592,7 +55592,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -55604,7 +55604,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55656,13 +55656,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55689,7 +55689,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -55723,7 +55723,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55762,7 +55762,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -55774,7 +55774,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55813,7 +55813,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -55825,7 +55825,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55877,13 +55877,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55910,7 +55910,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -55944,7 +55944,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -55983,7 +55983,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -55995,7 +55995,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56034,7 +56034,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -56046,7 +56046,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56098,13 +56098,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56131,7 +56131,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -56165,7 +56165,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56204,7 +56204,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -56216,7 +56216,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56255,7 +56255,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -56267,7 +56267,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56319,13 +56319,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56352,7 +56352,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -56386,7 +56386,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56425,7 +56425,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -56437,7 +56437,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56476,7 +56476,7 @@
         {
           "heading": "Setting up a problem",
           "paragraphs": [
-            "State the representation and computational model: indexing convention, bit width, data-structure operations, graph assumptions, language rules or protocol service. Follow the operation sequence explicitly."
+            "State how values are represented and which operations the problem permits. Follow the stated rules in order; a result depends on its input assumptions and representation."
           ]
         },
         {
@@ -56488,7 +56488,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56540,13 +56540,13 @@
         {
           "heading": "Check the answers",
           "paragraphs": [
-            "Trace a small example and a boundary case. Distinguish correctness from complexity, a necessary condition from a sufficient one, and declared constraints from coincidences in sample data."
+            "Trace the rule with a small example and a boundary case. Verify each operation and confirm the result answers the question under the stated representation."
           ]
         }
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56573,7 +56573,7 @@
         {
           "heading": "How to work through this set",
           "paragraphs": [
-            "Trace each question by hand on a small input before checking the answer."
+            "Trace each question on a small input; write down the representation or rule you apply, then compare the result with the stated conditions."
           ]
         },
         {
@@ -56607,7 +56607,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
@@ -56646,7 +56646,7 @@
         {
           "heading": "How to fix it",
           "paragraphs": [
-            "Re-trace the smallest failing input, write the convention down explicitly and test one boundary case."
+            "Recheck the first differing step, apply the stated rule and verify with a small boundary case."
           ]
         },
         {
@@ -56658,7 +56658,7 @@
       ],
       "category": "Computing preparation",
       "published": "2026-10-26",
-      "updated": "2026-11-18",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "sources": [
         "cet",
