@@ -11,6 +11,7 @@ import { cache } from 'react';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { getCollectionDef } from '@/collections';
 import guideRedirects from '@/content/guide-redirects.json';
+import { hiddenArticlePaths as bundledHiddenArticlePaths } from '@/lib/content';
 import type { CollectionDefinition, CollectionKey, RecordStatus, StoredRecordRow } from './records-types';
 import { deepMerge, isPlainObject } from './merge';
 import { isDraftMode } from './draft';
@@ -174,10 +175,12 @@ export function resolveRecord<T = unknown>(
 /** All visible records of a collection (hidden removed, drafts applied when `draft`), bundled order kept. */
 export function mergeCollection(def: CollectionDefinition, rows: Map<string, RecordRow>, draft: boolean): unknown[] {
   const { list, byId } = bundledIndex(def);
-  if (rows.size === 0) return list;
   const out: unknown[] = [];
   for (const b of list) {
-    const row = rows.get(idOfRecord(def, b));
+    const id = idOfRecord(def, b);
+    if (def.key === 'articles' && Object.hasOwn(guideRedirects, id)) continue;
+    const row = rows.get(id);
+    if (def.key === 'articles' && !row && bundledHiddenArticlePaths.has(id)) continue;
     if (!row) {
       out.push(b);
       continue;
@@ -194,7 +197,7 @@ export function mergeCollection(def: CollectionDefinition, rows: Map<string, Rec
 }
 
 function publishedOf(def: CollectionDefinition, entry: Entry): unknown[] {
-  if (entry.rows.size === 0) return [...bundledIndex(def).list]; // also covers the shared EMPTY entry (never cache on it)
+  if (entry.rows.size === 0) return mergeCollection(def, entry.rows, false); // also covers the shared EMPTY entry (never cache on it)
   if (!entry.published) entry.published = mergeCollection(def, entry.rows, false);
   return entry.published;
 }
@@ -212,7 +215,7 @@ export async function getCollection<T = any>(key: CollectionKey): Promise<T[]> {
     return (draft ? mergeCollection(def, entry.rows, true) : publishedOf(def, entry)) as T[];
   } catch (err) {
     warnOnce(`getCollection("${key}") failed`, err);
-    return bundledIndex(def).list as T[];
+    return mergeCollection(def, new Map(), false) as T[];
   }
 }
 
@@ -225,7 +228,7 @@ export async function getPublishedCollection<T = any>(key: CollectionKey): Promi
     return publishedOf(def, await loadEntry(key, false)) as T[];
   } catch (err) {
     warnOnce(`getPublishedCollection("${key}") failed`, err);
-    return bundledIndex(def).list as T[];
+    return mergeCollection(def, new Map(), false) as T[];
   }
 }
 
@@ -238,9 +241,11 @@ export async function getRecordById<T = any>(key: CollectionKey, id: string): Pr
   try {
     const draft = await isDraftMode();
     const entry = await loadEntry(key, draft);
+    if (key === 'articles' && !entry.rows.has(id) && bundledHiddenArticlePaths.has(id)) return null;
     return resolveRecord(bundled, entry.rows.get(id), draft, draft) as T | null;
   } catch (err) {
     warnOnce(`getRecordById("${key}") failed`, err);
+    if (key === 'articles' && bundledHiddenArticlePaths.has(id)) return null;
     return (bundled ?? null) as T | null;
   }
 }
@@ -252,11 +257,15 @@ export async function getRecordIds(key: CollectionKey): Promise<string[]> {
   const { list, byId } = bundledIndex(def);
   try {
     const entry = await loadEntry(key, false);
-    if (entry.rows.size === 0) return list.map((b) => idOfRecord(def, b));
+    if (entry.rows.size === 0) return list.map((b) => idOfRecord(def, b)).filter((id) => key !== 'articles' || (!Object.hasOwn(guideRedirects, id) && !bundledHiddenArticlePaths.has(id)));
     const ids: string[] = [];
     for (const b of list) {
       const id = idOfRecord(def, b);
-      if (entry.rows.get(id)?.status !== 'hidden') ids.push(id);
+      const row = entry.rows.get(id);
+      if (key === 'articles' && Object.hasOwn(guideRedirects, id)) continue;
+      if (row?.status === 'hidden') continue;
+      if (key === 'articles' && !row && bundledHiddenArticlePaths.has(id)) continue;
+      ids.push(id);
     }
     for (const [id, row] of entry.rows) {
       if (byId.has(id) || (key === 'articles' && Object.hasOwn(guideRedirects, id))) continue;
@@ -265,6 +274,6 @@ export async function getRecordIds(key: CollectionKey): Promise<string[]> {
     return ids;
   } catch (err) {
     warnOnce(`getRecordIds("${key}") failed`, err);
-    return list.map((b) => idOfRecord(def, b));
+    return list.map((b) => idOfRecord(def, b)).filter((id) => key !== 'articles' || (!Object.hasOwn(guideRedirects, id) && !bundledHiddenArticlePaths.has(id)));
   }
 }
