@@ -7,6 +7,12 @@ import { normalizeCollege, normalizeExam, normalizeMedicalCollege, toPublicArtic
 import type { ArticleRecord, CollegeRecord, ExamRecord, MedicalCollegeRecord, PublicArticle, SourceRecord } from './record-shapes';
 import type { SourceMap } from './record-seo';
 
+// Keep article-card links on the current canonical routes when a related legacy article
+// has been consolidated into a different collection's page.
+const RELATED_CANONICAL_PATHS: Record<string, string> = {
+  '/iem/salt-lake': '/colleges/institute-of-engineering-management-kolkata',
+};
+
 export async function loadCollege(slug: string): Promise<CollegeRecord | null> {
   const record = await getRecordById<CollegeRecord>('colleges', slug);
   return record ? normalizeCollege(record) : null;
@@ -59,7 +65,7 @@ export async function loadArticleExtras(item: Article): Promise<{
   const related = item.related
     .map((path) => byPath.get(path))
     .filter((a): a is ArticleRecord => Boolean(a))
-    .map((a) => ({ path: a.path, category: a.category, title: a.title, description: a.description }));
+    .map((a) => ({ path: RELATED_CANONICAL_PATHS[a.path] ?? a.path, category: a.category, title: a.title, description: a.description }));
   const isHub = item.path === '/iem' || item.path === '/uem';
   const topics = isHub
     ? all.filter((a) => a.path.startsWith(`${item.path}/`) && a.category !== 'Blog').map((a) => ({ path: a.path, title: a.title }))
