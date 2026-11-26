@@ -1805,15 +1805,95 @@
       "description": "Check examples from IEM’s 3 April offline venue list, including Salt Lake, New Town, and West Bengal districts. Confirm your assigned centre on the hall ticket.",
       "category": "Exams",
       "published": "2026-10-26",
-      "updated": "2026-11-24",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
       "summary": "IEM lists offline venues for 3 April 2027, including Kolkata and district locations. Use the exact address and reporting time on your own hall ticket before travelling.",
       "sections": [
         {
-          "heading": "Published offline venues in Kolkata and West Bengal",
+          "heading": "IEMJEE 2027 offline venues in Kolkata and West Bengal",
           "paragraphs": [
-            "The 2027 IEM notice lists an offline sitting on 3 April, 11 am to 2 pm. Its venue list includes the Gurukul, Ashram and Management House buildings in Salt Lake and a site in New Town Action Area III. District examples include Bankura, Suri, Howrah, Durgapur and Siliguri. See the official notice for the complete list."
-          ]
+            "IEM lists an offline sitting on 3 April 2027, 11 am to 2 pm. Its published venue table names the following Kolkata and West Bengal locations. The list is not an individual assignment; use the centre, address and reporting time on your hall ticket."
+          ],
+          "table": {
+            "columns": [
+              "Venue named in IEM notice",
+              "Locality named in IEM notice"
+            ],
+            "rows": [
+              [
+                "IEM Gurukul Campus",
+                "Sector V, Salt Lake, Kolkata"
+              ],
+              [
+                "IEM Ashram Campus",
+                "Sector V, Salt Lake, Kolkata"
+              ],
+              [
+                "IEM Management House",
+                "Sector V, Salt Lake, Kolkata"
+              ],
+              [
+                "IEM New Town",
+                "University Area, Action Area III, Kolkata"
+              ],
+              [
+                "West Point School of Education",
+                "Bankura"
+              ],
+              [
+                "Shree Shree Ramkrishna Vidyapith",
+                "Suri"
+              ],
+              [
+                "Sri Aurobindo Vidyamandir",
+                "Chandannagar"
+              ],
+              [
+                "Tarakeswar High School",
+                "Tarakeswar"
+              ],
+              [
+                "Ichapur Girls High School",
+                "Santragachi, Howrah"
+              ],
+              [
+                "Purulia Municipal Managed High School",
+                "Purulia"
+              ],
+              [
+                "Ramkrishna Mission Vivekananda Vidyamandir",
+                "Malda"
+              ],
+              [
+                "Krishnath College School",
+                "Berhampore, Murshidabad"
+              ],
+              [
+                "Nirjhar Day Boarding Secondary School",
+                "Durgapur"
+              ],
+              [
+                "Burdwan Town School",
+                "Burdwan"
+              ],
+              [
+                "Midnapore Collegiate School",
+                "Midnapore"
+              ],
+              [
+                "Nimpura Arya Vidyapith",
+                "Kharagpur, Paschim Medinipur"
+              ],
+              [
+                "Lakshya High School",
+                "Haldia, Purba Medinipur"
+              ],
+              [
+                "Siliguri Girls High School",
+                "Siliguri"
+              ]
+            ]
+          }
         },
         {
           "heading": "Computer-based venues and online dates",
@@ -1830,7 +1910,7 @@
         {
           "heading": "বাংলায় পরীক্ষাকেন্দ্র",
           "paragraphs": [
-            "৩ এপ্রিলের অফলাইন পরীক্ষার তালিকায় সল্টলেক, নিউ টাউন ও পশ্চিমবঙ্গের কয়েকটি জেলার কেন্দ্র আছে। নিজের অ্যাডমিট কার্ডে লেখা কেন্দ্রের পুরো ঠিকানা এবং রিপোর্টিংয়ের সময় দেখে রওনা দিন।"
+            "৩ এপ্রিল ২০২৭-এর অফলাইন পরীক্ষার তালিকায় কলকাতার সল্টলেক ও নিউ টাউন ছাড়াও বাঁকুড়া, সিউড়ি, চন্দননগর, তারকেশ্বর, সাঁতরাগাছি-হাওড়া, পুরুলিয়া, মালদা, বহরমপুর-মুর্শিদাবাদ, দুর্গাপুর, বর্ধমান, মেদিনীপুর, খড়্গপুর, হলদিয়া ও শিলিগুড়ির কেন্দ্রের নাম আছে। নিজের প্রবেশপত্রে দেওয়া নির্দিষ্ট কেন্দ্র, পুরো ঠিকানা ও রিপোর্টিংয়ের সময় মিলিয়ে নিন।"
           ]
         }
       ],
@@ -1841,7 +1921,7 @@
       "faqs": [
         {
           "question": "Are IEMJEE exam centres available outside Kolkata?",
-          "answer": "The official notice for the 3 April offline sitting lists district venues such as Bankura, Suri, Durgapur and Siliguri. Confirm what the booking portal offers and which venue appears on your hall ticket."
+          "answer": "The official 3 April offline venue list names Salt Lake and New Town in Kolkata, plus Bankura, Suri, Chandannagar, Tarakeswar, Santragachi/Howrah, Purulia, Malda, Berhampore/Murshidabad, Durgapur, Burdwan, Midnapore, Kharagpur, Haldia and Siliguri. Confirm your assigned centre and full address on the official portal or hall ticket."
         },
         {
           "question": "Does the IEMJEE centre decide where B.Tech classes will take place?",
