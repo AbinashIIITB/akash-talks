@@ -34,6 +34,9 @@ const namesIemOrUem = (value) => typeof value === "string"
   && /\b(?:(?:iem|uem)(?:jee|cet)?|(?:institute|university) of engineering (?:and|&) management)\b|আইইএম|ইউইএম/i.test(value);
 const hasIemOrUemContext = (row) => namesIemOrUem(row.interested_college)
   || [row.landing, row.guide, row.source_page].some(isIemPath);
+const namesIemcet = (value) => typeof value === "string" && /\biem[ -]?cet\b/i.test(value);
+const hasIemcetContext = (row) => namesIemcet(row.interested_college)
+  || [row.landing, row.guide, row.source_page].some(namesIemcet);
 const clickIdFields = ["gclid", "gbraid", "wbraid", "msclkid", "fbclid"];
 const taggedFields = ["utm_source", "utm_campaign", "utm_content", "utm_term"];
 const hasGoogleOrMicrosoftAdClickId = (row) => Boolean(row.gclid || row.gbraid || row.wbraid || row.msclkid);
@@ -102,6 +105,7 @@ function summarize({ rows, qualificationAvailable }) {
   const sheet = rows.filter(({ source }) => source === "sheet" || source === "import");
   const iemRows = rows.filter(hasIemOrUemContext);
   const iem = website.filter(hasIemOrUemContext);
+  const iemcet = website.filter(hasIemcetContext);
   const iemSheet = sheet.filter(hasIemOrUemContext);
   const iemWebsiteByPath = website.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
   const iemWebsiteByInterest = website.filter((row) => namesIemOrUem(row.interested_college));
@@ -135,6 +139,9 @@ function summarize({ rows, qualificationAvailable }) {
     iemOrUemWebsiteRows: iem.length,
     iemOrUemWebsiteRowsByPath: iemWebsiteByPath.length,
     iemOrUemWebsiteRowsByCollegeInterest: iemWebsiteByInterest.length,
+    iemcetWebsiteRows: iemcet.length,
+    iemcetWebsiteExplicitOrganicRows: iemcet.filter(isOrganic).length,
+    iemcetWebsiteExplicitReferralRows: iemcet.filter(isReferral).length,
     iemOrUemExplicitOrganicRows: iem.filter(isOrganic).length,
     iemOrUemExplicitReferralRows: iem.filter(isReferral).length,
     iemOrUemWebsiteUntaggedReferralCandidates: iem.filter(isUntaggedReferralCandidate).length,
@@ -169,7 +176,7 @@ try {
   })));
   console.log(JSON.stringify({
     timezone: "Asia/Kolkata",
-    scope: "Stored rows by enquiry date. Explicit organic and referral exclude Google and Microsoft Ads click IDs. Untagged external referrers are channel candidates and do not validate an individual backlink. Only staff-reviewed rows count as qualified. Null review data means the migration is unavailable.",
+    scope: "Stored rows by enquiry date. IEMCET rows match an explicit IEMCET name or page path and can overlap the broader IEM/UEM counts. Explicit organic and referral exclude Google and Microsoft Ads click IDs. Untagged external referrers are channel candidates and do not validate an individual backlink. Only staff-reviewed rows count as qualified. Null review data means the migration is unavailable.",
     current28Days: report[0],
     previous28Days: report[1],
   }, null, 2));
