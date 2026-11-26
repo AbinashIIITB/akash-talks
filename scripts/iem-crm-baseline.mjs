@@ -100,7 +100,17 @@ async function readPeriod(first, last) {
   }
 }
 
-function summarize({ rows, qualificationAvailable }) {
+function isQaRow(row) {
+  return row.btech_qualification === "qa" || (
+    row.utm_source === "owner_qa" &&
+    row.medium === "qa" &&
+    /^qa_[a-z0-9_]{3,70}$/.test(row.utm_campaign ?? "")
+  );
+}
+
+function summarize({ rows: storedRows, qualificationAvailable }) {
+  const rows = storedRows.filter((row) => !isQaRow(row));
+  const qaRows = storedRows.length - rows.length;
   const website = rows.filter(({ source }) => source === "website");
   const sheet = rows.filter(({ source }) => source === "sheet" || source === "import");
   const iemRows = rows.filter(hasIemOrUemContext);
@@ -118,7 +128,8 @@ function summarize({ rows, qualificationAvailable }) {
     statusCounts[state] = iemRows.filter(({ status }) => status === state).length;
   }
   return {
-    allStoredRows: rows.length,
+    allStoredRows: storedRows.length,
+    qaRowsExcluded: qaRows,
     sheetRows: rows.filter(({ source }) => source === "sheet").length,
     websiteRows: website.length,
     websiteRowsWithSubmissionPage: website.filter((row) => !!row.source_page).length,
@@ -156,7 +167,6 @@ function summarize({ rows, qualificationAvailable }) {
       wrongFit: iemRows.filter((row) => row.btech_qualification === "wrong_fit").length,
       duplicates: iemRows.filter((row) => row.btech_qualification === "duplicate").length,
       unreachable: iemRows.filter((row) => row.btech_qualification === "unreachable").length,
-      qa: iemRows.filter((row) => row.btech_qualification === "qa").length,
       allRowsUnreviewed: iemRows.filter((row) => !row.btech_qualification).length,
     } : null,
     iemOrUemCrmStatuses: statusCounts,
@@ -176,7 +186,7 @@ try {
   })));
   console.log(JSON.stringify({
     timezone: "Asia/Kolkata",
-    scope: "Stored rows by enquiry date. IEMCET rows match an explicit IEMCET name or page path and can overlap the broader IEM/UEM counts. Explicit organic and referral exclude Google and Microsoft Ads click IDs. Untagged external referrers are channel candidates and do not validate an individual backlink. Only staff-reviewed rows count as qualified. Null review data means the migration is unavailable.",
+    scope: "Stored rows by enquiry date. The raw stored total includes QA, and the other enquiry metrics exclude staff-marked QA and rows carrying all three owner QA campaign tags. IEMCET rows match an explicit IEMCET name or page path and can overlap the broader IEM/UEM counts. Explicit organic and referral exclude Google and Microsoft Ads click IDs. Untagged external referrers are channel candidates and do not validate an individual backlink. Only staff-reviewed rows count as qualified. Null review data means the migration is unavailable.",
     current28Days: report[0],
     previous28Days: report[1],
   }, null, 2));
