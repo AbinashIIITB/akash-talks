@@ -51,8 +51,18 @@ export function captureUtm(): UtmParams {
         if (stored) {
             const parsed: unknown = JSON.parse(stored);
             if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-                sessionAttribution = parsed as UtmParams;
-                return sessionAttribution;
+                const previous = parsed as Record<string, unknown>;
+                const saved: UtmParams = {};
+                for (const key of [...UTM_KEYS, "landing_page", "referrer_host"] as const) {
+                    const value = previous[key];
+                    if (typeof value === "string" && value.trim()) saved[key] = value;
+                }
+                if (Object.keys(saved).length > 0) {
+                    // Legacy sessions may have campaign data without a landing path.
+                    // Preserve the recorded tags without substituting a later page.
+                    sessionAttribution = saved;
+                    return sessionAttribution;
+                }
             }
         }
     } catch {
@@ -71,8 +81,14 @@ export function captureUtm(): UtmParams {
 
     params.landing_page = url.pathname;
     if (document.referrer) {
-        const referrer = new URL(document.referrer);
-        if (referrer.hostname !== url.hostname) params.referrer_host = referrer.hostname;
+        try {
+            const referrer = new URL(document.referrer);
+            if (referrer.hostname && referrer.hostname !== url.hostname) {
+                params.referrer_host = referrer.hostname;
+            }
+        } catch {
+            // A malformed referrer should not prevent saving the landing page.
+        }
     }
     sessionAttribution = params;
     try {
