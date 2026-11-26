@@ -1961,8 +1961,8 @@
     },
     {
       "path": "/iem/exams/iemjee/centres",
-      "title": "IEMJEE 2027 Exam Centres in West Bengal: Find Your Venue",
-      "description": "Check examples from IEM’s 3 April offline venue list, including Salt Lake, New Town, and West Bengal districts. Confirm your assigned centre on the hall ticket.",
+      "title": "IEMJEE 2027 Exam Centres in Kolkata and West Bengal",
+      "description": "Find the West Bengal venues IEM lists for the 3 April offline exam, from Salt Lake and New Town to Howrah, Durgapur and Siliguri. Check your hall ticket.",
       "category": "Exams",
       "published": "2026-10-26",
       "updated": "2026-11-26",
@@ -1998,7 +1998,7 @@
               ],
               [
                 "West Point School of Education",
-                "Bankura"
+                "Katjuridanga, Kenduadihi, Bankura 722102"
               ],
               [
                 "Shree Shree Ramkrishna Vidyapith",
@@ -2014,7 +2014,7 @@
               ],
               [
                 "Ichapur Girls High School",
-                "Santragachi, Howrah"
+                "Ichapur, Santragachi, Howrah 711104"
               ],
               [
                 "Purulia Municipal Managed High School",
@@ -2030,7 +2030,7 @@
               ],
               [
                 "Nirjhar Day Boarding Secondary School",
-                "Durgapur"
+                "C Zone, Durgapur"
               ],
               [
                 "Burdwan Town School",
@@ -2050,7 +2050,7 @@
               ],
               [
                 "Siliguri Girls High School",
-                "Siliguri"
+                "College Road, College Para, Siliguri 734001"
               ]
             ]
           }
@@ -2064,7 +2064,7 @@
         {
           "heading": "Check the building before travelling",
           "paragraphs": [
-            "Use the hall ticket’s full address, date, mode and reporting time. A school serving as an exam centre is a test venue. The teaching campus and degree-awarding institution are confirmed separately on the admission offer."
+            "Use the hall ticket’s full address, date, mode and reporting time. IEM lists several buildings in Salt Lake, so check whether your ticket names Gurukul, Ashram or Management House before planning your route. If your ticket and the notice give different addresses, contact IEM through the official exam portal before travelling. Check your written offer for the teaching campus and degree-awarding institution."
           ]
         },
         {
@@ -2082,6 +2082,10 @@
         {
           "question": "Are IEMJEE exam centres available outside Kolkata?",
           "answer": "The official 3 April offline venue list names Salt Lake and New Town in Kolkata, plus Bankura, Suri, Chandannagar, Tarakeswar, Santragachi/Howrah, Purulia, Malda, Berhampore/Murshidabad, Durgapur, Burdwan, Midnapore, Kharagpur, Haldia and Siliguri. Confirm your assigned centre and full address on the official portal or hall ticket."
+        },
+        {
+          "question": "Which Salt Lake building is my IEMJEE exam in?",
+          "answer": "IEM’s offline notice lists Gurukul, Ashram and Management House in Sector V. Check the exact building and reporting time on your own hall ticket."
         },
         {
           "question": "Does the IEMJEE centre decide where B.Tech classes will take place?",
@@ -63725,6 +63729,7 @@
     "/iem",
     "/iem/exams/iemjee",
     "/iem/exams/iemjee/eligibility",
+    "/iem/exams/iemjee/centres",
     "/iem/salt-lake/fees",
     "/uem/kolkata",
     "/iem/compare/salt-lake-vs-new-town",

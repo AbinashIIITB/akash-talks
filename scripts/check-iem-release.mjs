@@ -11,6 +11,7 @@ const guideTitles = [
   ["/guides/iem-exam-result", "IEMJEE 2027 Result: Official Link and B.Tech Counselling Steps"],
   ["/uem/kolkata", "IEM New Town B.Tech Admission: UEM Kolkata Campus Guide"],
   ["/iem/compare/salt-lake-vs-new-town", "IEM Salt Lake vs UEM Kolkata New Town for B.Tech"],
+  ["/iem/exams/iemjee/centres", "IEMJEE 2027 Exam Centres in Kolkata and West Bengal"],
 ];
 
 async function get(path) {
