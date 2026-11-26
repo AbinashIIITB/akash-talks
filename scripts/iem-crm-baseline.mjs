@@ -39,12 +39,21 @@ const taggedFields = ["utm_source", "utm_campaign", "utm_content", "utm_term"];
 const hasGoogleOrMicrosoftAdClickId = (row) => Boolean(row.gclid || row.gbraid || row.wbraid || row.msclkid);
 const hasOrganicMedium = (row) => row.medium?.trim().toLowerCase() === "organic";
 const isOrganic = (row) => hasOrganicMedium(row) && !hasGoogleOrMicrosoftAdClickId(row);
-const isReferral = (row) => row.medium?.trim().toLowerCase() === "referral";
+const isReferral = (row) => row.medium?.trim().toLowerCase() === "referral"
+  && !hasGoogleOrMicrosoftAdClickId(row);
 const searchReferrer = /^(?:www\.)?(?:google\.(?:com|co\.in)|bing\.com|duckduckgo\.com)$/i;
 const isSearchReferrerCandidate = (row) => Boolean(row.landing)
   && !row.medium?.trim()
   && ![...clickIdFields, ...taggedFields].some((field) => row[field]?.trim())
   && searchReferrer.test(row.referrer?.trim() || "");
+const isUntaggedReferralCandidate = (row) => {
+  const host = row.referrer?.trim().toLowerCase();
+  return Boolean(row.landing && host)
+    && !row.medium?.trim()
+    && ![...clickIdFields, ...taggedFields].some((field) => row[field]?.trim())
+    && !searchReferrer.test(host)
+    && !/(?:^|\.)akashtalks\.in$/.test(host);
+};
 const pageSize = 500;
 const columns = [
   "source", "status", "source_page", "interested_college", "landing:utm->>landing_page",
@@ -128,6 +137,7 @@ function summarize({ rows, qualificationAvailable }) {
     iemOrUemWebsiteRowsByCollegeInterest: iemWebsiteByInterest.length,
     iemOrUemExplicitOrganicRows: iem.filter(isOrganic).length,
     iemOrUemExplicitReferralRows: iem.filter(isReferral).length,
+    iemOrUemWebsiteUntaggedReferralCandidates: iem.filter(isUntaggedReferralCandidate).length,
     iemOrUemWebsiteUntaggedSearchReferrerCandidates: iem.filter(isSearchReferrerCandidate).length,
     rowsWithOrganicMediumAndAdClickId: rows.filter((row) => hasOrganicMedium(row) && hasGoogleOrMicrosoftAdClickId(row)).length,
     iemBTechReview: qualificationAvailable ? {
@@ -135,6 +145,7 @@ function summarize({ rows, qualificationAvailable }) {
       qualifiedExplicitOrganic: qualified.filter(isOrganic).length,
       qualifiedUntaggedSearchCandidates: qualified.filter(isSearchReferrerCandidate).length,
       qualifiedExplicitReferral: qualified.filter(isReferral).length,
+      qualifiedUntaggedWebsiteReferralCandidates: qualified.filter((row) => row.source === "website" && isUntaggedReferralCandidate(row)).length,
       wrongFit: iemRows.filter((row) => row.btech_qualification === "wrong_fit").length,
       duplicates: iemRows.filter((row) => row.btech_qualification === "duplicate").length,
       unreachable: iemRows.filter((row) => row.btech_qualification === "unreachable").length,
@@ -158,7 +169,7 @@ try {
   })));
   console.log(JSON.stringify({
     timezone: "Asia/Kolkata",
-    scope: "Stored rows by enquiry date. Explicit organic excludes Google and Microsoft Ads click IDs. Untagged search referrers are candidates. Only staff-reviewed rows count as qualified. Null review data means the migration is unavailable.",
+    scope: "Stored rows by enquiry date. Explicit organic and referral exclude Google and Microsoft Ads click IDs. Untagged external referrers are channel candidates and do not validate an individual backlink. Only staff-reviewed rows count as qualified. Null review data means the migration is unavailable.",
     current28Days: report[0],
     previous28Days: report[1],
   }, null, 2));
