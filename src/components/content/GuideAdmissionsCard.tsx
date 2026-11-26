@@ -67,16 +67,16 @@ export function GuideAdmissionsCard({ guidePath, isIemjee, isIemcet }: Props) {
             Talk to a Senior Counsellor
           </button>
           <Link
-            href="/iem/fees"
+            href="/iem#what-does-iem-kolkata-publish-for-fees"
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
           >
-            View 2027 Fee Structure <ArrowUpRight className="h-4 w-4" />
+            Check IEM’s published fees <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/iem/direct-admission"
+            href="/iem/exams/iemjee"
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/15"
           >
-            Direct Admission Process <ArrowUpRight className="h-4 w-4" />
+            IEM B.Tech admission route <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 

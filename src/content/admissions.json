@@ -160,7 +160,7 @@
     {
       "path": "/iem",
       "title": "IEM Kolkata B.Tech Admission 2027: IEMJEE, Fees & Eligibility",
-      "description": "Independent IEM Kolkata B.Tech admission 2027 guide: official IEMJEE route and dates, Salt Lake vs UEM New Town, eligibility and published fees.",
+      "description": "Independent Akash Talks guide to IEM Kolkata B.Tech admission: IEMJEE 2027, campus, eligibility and published fees for West Bengal applicants.",
       "category": "Campuses",
       "published": "2026-10-26",
       "updated": "2026-11-26",
@@ -170,7 +170,7 @@
         {
           "heading": "IEM Kolkata, Salt Lake and New Town",
           "paragraphs": [
-            "The official portal lists IEM Salt Lake in Sector V and uses IEM New Town for its Action Area III programme listing. The New Town address is labelled UEM Building. For IEM admission, confirm the teaching campus and institution awarding the degree on your offer."
+            "Akash Talks is an independent West Bengal admissions guide, not IEM or its admissions office. The official portal lists IEM Salt Lake in Sector V and uses IEM New Town for its Action Area III programme listing. The New Town address is labelled UEM Building. For IEM admission, confirm the teaching campus and institution awarding the degree on your offer."
           ]
         },
         {
@@ -1103,12 +1103,12 @@
     {
       "path": "/iem/exams/iemjee",
       "title": "IEMJEE 2027 B.Tech Guide: Eligibility, Pattern & Syllabus",
-      "description": "IEMJEE 2027 B.Tech guide for IEM Kolkata. Check the 3 April offline exam, official application, eligibility and counselling for Class 12 students and droppers.",
+      "description": "Independent Akash Talks guide to IEMJEE 2027 B.Tech admission: official dates, eligibility and counselling for West Bengal Class 12 students and droppers.",
       "category": "Exams",
       "published": "2026-10-26",
       "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
-      "summary": "Planning B.Tech at IEM Kolkata after Class 12 or a gap year? Check the IEMJEE 2027 offline date, use IEM’s official application portal, and get independent help comparing campuses, branches and fees.",
+      "summary": "Independent IEMJEE 2027 guide for West Bengal applicants: the official B.Tech route, 3 April offline sitting, conflicting online dates, venues, and eligibility checks for Class 12 students and droppers.",
       "sources": [
         "exam",
         "iem",
@@ -1118,20 +1118,36 @@
       ],
       "faqs": [
         {
-          "answer": "Check the fee shown on the 2027 official application portal. Akash Talks counselling is separate from IEM’s official exam registration.",
-          "question": "Is there any registration fee for IEMJEE 2027?"
+          "question": "Does IEMJEE 2027 have an examination fee?",
+          "answer": "IEM?s 2027 notice states that there is no IEMJEE examination fee. Confirm current instructions on exam.iem.edu.in and do not pay an unofficial person claiming to collect the exam fee."
         },
         {
-          "answer": "Check the current instructions on the IEMJEE portal before the exam. We have not verified a 2027 marks deduction per incorrect answer.",
-          "question": "Does IEMJEE have negative marking?"
+          "question": "What is the IEMJEE 2027 B.Tech exam pattern?",
+          "answer": "For the online test, IEM?s notice lists 30 questions each in Physics, Chemistry and Mathematics, 4 marks per question, 360 marks total and two hours, with one mark deducted per wrong answer. Confirm the mode-specific rules on the official portal."
         },
         {
-          "answer": "Yes. In addition to IEMJEE, candidates can secure admission through valid merit ranks in WBJEE (via central counselling) or JEE Main (during institutional rounds), subject to eligibility criteria.",
-          "question": "Can I get admission to IEM Kolkata without giving IEMJEE?"
+          "question": "When is the IEMJEE 2027 exam date?",
+          "answer": "IEM lists the offline sitting on 3 April 2027, 11 am to 2 pm. Its online date range is internally inconsistent, so confirm any online slot and deadline on the official portal."
         },
         {
-          "answer": "IEM lists computer-based exam venues in Salt Lake and New Town, plus designated offline centres for 3 April. Confirm your venue on the official portal and admit card.",
-          "question": "Where can I take the IEMJEE examination?"
+          "question": "Can I get direct admission to IEM Kolkata for B.Tech?",
+          "answer": "IEM?s current admissions page lists IEMJEE counselling for its displayed B.Tech programmes. The official sources reviewed here do not confirm a guaranteed direct or management-quota seat. Ask IEM admissions to confirm the current route and your eligibility in writing."
+        },
+        {
+          "question": "Can I take IEMJEE more than once or use the best score?",
+          "answer": "The official 2027 pages reviewed list exam dates and slots but do not state an attempt limit or a best-score rule. Confirm retake rules directly on exam.iem.edu.in before registering."
+        },
+        {
+          "question": "Does IEMJEE 2027 have a spot round or published B.Tech cutoff?",
+          "answer": "The official pages reviewed do not establish a guaranteed spot round or an individual branch cutoff. Check for a current notice from IEM and request written confirmation before paying or making a decision."
+        },
+        {
+          "question": "Where will I take the IEMJEE offline exam in West Bengal?",
+          "answer": "IEM?s published list includes centres in Salt Lake, New Town, Bankura, Suri, Chandannagar, Tarakeswar, Howrah, Purulia, Malda, Berhampore, Durgapur, Burdwan, Midnapore and Kharagpur. The assigned centre is shown in the official portal or admit card."
+        },
+        {
+          "question": "IEMJEE ????-?? ?????? ???????? ????? ?????? ?????",
+          "answer": "IEM-?? ??????????? ?????? ??????? ?????? ????? ??????? ???? ???? ????? ? ?????-????? ??? exam.iem.edu.in-? ????? ?????"
         }
       ],
       "related": [
@@ -1139,55 +1155,57 @@
         "/iem/exams/iemjee/eligibility",
         "/iem/exams/iemjee/centres",
         "/iem",
-        "/iem/exams/iemcet",
-        "/iem/fees",
-        "/iem/direct-admission",
+        "/uem/kolkata",
         "/iem/salt-lake"
       ],
       "sections": [
         {
-          "heading": "What is IEMJEE 2027?",
+          "heading": "IEMJEE 2027 for IEM and UEM B.Tech",
           "paragraphs": [
-            "The Institute of Engineering and Management Joint Entrance Examination (IEMJEE) is the dedicated entrance assessment conducted by the IEM–UEM group for granting admission to its undergraduate engineering (B.Tech) programmes across Salt Lake, New Town, and Jaipur campuses.",
-            "Unlike many national entrance exams that levy substantial application fees, IEMJEE registration is 100% free of cost for all candidates. The exam is conducted across multiple phases throughout the admission cycle, providing flexible time slots so candidates can appear without conflicting with board examinations or national tests like JEE Main and WBJEE."
+            "The IEM Group says IEMJEE 2027 is its entrance examination for B.Tech programmes at the Institute of Engineering & Management (IEM) and the University of Engineering & Management (UEM). The group directs applicants for non-B.Tech programmes to IEMCET.",
+            "For Kolkata applicants, distinguish IEM Salt Lake in Sector V from IEM New Town. The official IEMJEE notice labels a New Town exam venue as UEM Kolkata Building; an exam venue alone does not establish where classes will be held or which institution awards a degree. Confirm the programme, campus and institution on your written offer."
           ],
           "bullets": [
-            "Conducting Authority: Institute of Engineering and Management & University of Engineering and Management.",
-            "Applicable Programmes: B.Tech across all branches (Core CSE, AI, AIML, Data Science, IoT, Cyber Security, IT, ECE, Electrical, Mechanical, Biotechnology).",
-            "Application Fee: ₹0 (Free registration online at exam.iem.edu.in).",
-            "Exam Mode: Computer-Based Test (CBT) at authorised centres and secure home-proctored online examination.",
-            "Accepted Campuses: IEM Salt Lake (Kolkata), UEM New Town (Kolkata), and UEM Jaipur."
+            "Exam authority: IEM Group; use the official candidate portal at exam.iem.edu.in.",
+            "The official 2027 notice states that IEMJEE has no examination fee. Check the live portal for current instructions.",
+            "The IEM admissions page lists IEMJEE counselling for its displayed B.Tech programmes. Ask the institution to confirm the current route for your branch and intake.",
+            "Akash Talks is an independent West Bengal admissions guide, not IEM or UEM and not an admissions office."
           ]
         },
         {
-          "heading": "IEMJEE 2027 Exam Pattern & Marking Scheme",
+          "heading": "IEMJEE 2027 online exam pattern",
           "paragraphs": [
-            "The IEMJEE B.Tech examination is formulated to test candidates' conceptual grasp of higher secondary science foundations. The question paper consists of multiple-choice questions (MCQs) divided across three core sections: Physics, Chemistry, and Mathematics.",
-            "The published computer-based slots are two hours long. IEM lists three hours for the 3 April offline sitting. Check the current instructions for your mode for the question count, marks and any penalty for incorrect answers."
+            "IEM?s 2027 notice says the online B.Tech test follows the JEE Main pattern: Physics, Chemistry and Mathematics, with 30 questions per subject, 4 marks per question, 360 marks in total and a two-hour duration. The notice states a one-mark deduction for each wrong answer in the online test.",
+            "These details are specific to the online mode described in the notice. IEM lists the offline sitting separately for 3 April 2027, 11 am to 2 pm. Check the current portal and your admit card for the instructions that apply to your mode and venue."
           ]
         },
         {
-          "heading": "Syllabus Breakdown: High-Weightage PCM Topics",
+          "heading": "IEMJEE 2027 B.Tech syllabus: Physics, Chemistry and Mathematics",
           "paragraphs": [
-            "The IEMJEE syllabus strictly aligns with the Class 11 and Class 12 CBSE, ISC, and West Bengal State Board curriculum.",
-            "In Mathematics, core emphasis is placed on Calculus (Definite Integrals, Differential Equations, Application of Derivatives), Coordinate Geometry, Vectors and 3D Geometry, Matrices & Determinants, and Probability.",
-            "In Physics, high-scoring units include Mechanics, Electrostatics & Current Electricity, Modern Physics (Atomic Structure, Semiconductors), Optics, and Thermodynamics.",
-            "In Chemistry, Physical Chemistry concepts (Chemical Kinetics, Equilibrium, Solutions, Thermodynamics) are balanced with Organic Reaction Mechanisms and Inorganic periodic classification."
+            "IEM says the online B.Tech syllabus and mode follow JEE Main and recommends JEE Main sample papers for preparation. Use the current official syllabus and application instructions as your references.",
+            "The official notice does not provide verified IEMJEE chapter-wise weightage. This guide does not label topics as high-weightage or predict questions. Class 12 students and droppers can map their revision to the published syllabus and use practice questions to find gaps."
           ]
         },
         {
-          "heading": "IEMJEE 2027 exam dates and application",
+          "heading": "IEMJEE 2027 exam date, venues and application",
           "paragraphs": [
-            "IEM lists the IEMJEE 2027 offline exam for 3 April 2027, 11 am to 2 pm. Check your venue and reporting time on the official application portal or admit card before travelling.",
-            "IEM also lists computer-based slots at Salt Lake and New Town. Its published online date range is internally inconsistent, so confirm available dates directly in the official booking portal.",
-            "Use the official exam portal linked below to apply and keep your application details. If you are in Class 12 or taking a gap year, confirm the current marks, subjects and document requirements for your chosen B.Tech branch."
+            "IEM lists an offline IEMJEE sitting on 3 April 2027 from 11 am to 2 pm. The notice also lists online slots from 12 pm to 2 pm and 2:30 pm to 4:30 pm, but its online date range reads ?8 December 2027 to 30 May 2027,? which runs backwards. Treat the online dates and deadline as unconfirmed until the official portal clarifies them.",
+            "The published offline venue list includes West Bengal centres in Salt Lake and New Town, Bankura, Suri, Chandannagar, Tarakeswar, Howrah, Purulia, Malda, Berhampore, Durgapur, Bardhaman, Midnapore and Kharagpur. A test centre is not necessarily a teaching campus. Confirm your assigned centre, reporting time and required documents in the official portal or admit card before travelling.",
+            "Apply and check candidate services only through exam.iem.edu.in. If you are awaiting Class 12 results or applying after a gap year, confirm the current branch-specific eligibility with IEM before making plans."
           ]
         },
         {
-          "heading": "Counselling and Seat Allotment via IEMJEE",
+          "heading": "IEMJEE counselling and B.Tech admission route",
           "paragraphs": [
-            "Qualifying in IEMJEE generates an individual merit scorecard that qualifies the student for personal counselling sessions at the Salt Lake or New Town admission offices.",
-            "During counselling, seats are allotted based on a composite evaluation of IEMJEE merit rank, Class 10/12 aggregate marks, and branch availability. Once an allotment is confirmed, the student receives a formal provisional admission letter outlining the applicable semester fees and document submission deadlines."
+            "IEM?s current admissions page lists IEMJEE counselling for its displayed B.Tech programmes. The official pages reviewed here do not establish a guaranteed branch, campus, cutoff, direct-admission seat or seat-allotment formula for an individual applicant.",
+            "Ask IEM admissions to confirm in writing the valid route, eligibility, degree-awarding institution, teaching campus, branch, fees and refund terms for your case. For branch-specific marks and published fees, see the IEM admissions table. Akash Talks can help families compare the published information, but cannot allocate seats or issue admission offers."
+          ]
+        },
+        {
+          "heading": "??????? IEMJEE ????",
+          "paragraphs": [
+            "???????????? Class 12 ??????????? ? droppers-??? ????: IEM-?? ???? ??????????? ?????? IEMJEE ??????? ? ?????? ????, ???? ???? ???? ????? ??? ??????? ??? ??????? ?????? ???????? ???? ?????? ???? ??????? ?????? ????? ??????? ??????; ???? ????? ? ?????-????? ??? ????????? ???????? ????? ?????",
+            "IEM-?? ??????????? Salt Lake, New Town ??? ???????????? ?????? ????? ???????????????? ??? ???? ?????????????? ????? ??????? ????????? ???? ????? ???????? ???????, ????? ???????, ???????? ????????? ? ?????? ?????????? ?????????? ????????? ??????? ????? Akash Talks ???? ??????? ???? ? ?????????? ????; ??? IEM ?? UEM-?? ????? ????? ????"
           ]
         }
       ]

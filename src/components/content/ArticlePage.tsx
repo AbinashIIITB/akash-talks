@@ -123,8 +123,8 @@ export function ArticlePage({
                                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{ctx.contextText}</p>
                                 <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-sky-100/80 pt-3 text-xs text-slate-500">
                                     <span>✓ <strong>Target Intake:</strong> 2027 Admissions Session</span>
-                                    <Link href="/iem/direct-admission" className="font-semibold text-adm-royal hover:underline inline-flex items-center gap-1">
-                                        Understand IEM admission routes <ArrowUpRight size={13} />
+                                    <Link href="/iem/exams/iemjee" className="font-semibold text-adm-royal hover:underline inline-flex items-center gap-1">
+                                        Check the IEMJEE B.Tech route <ArrowUpRight size={13} />
                                     </Link>
                                 </div>
                             </div>
@@ -190,28 +190,28 @@ export function ArticlePage({
                             </Link>
 
                             <Link
-                                href="/iem/fees"
+                                href="/iem#what-does-iem-kolkata-publish-for-fees"
                                 className="group rounded-xl border border-white bg-white p-4 shadow-xs transition hover:border-adm-royal/30 hover:shadow-md"
                             >
                                 <span className="text-xl">💰</span>
                                 <h3 className="mt-2 text-sm font-bold text-adm-navy group-hover:text-adm-royal">
-                                    IEM & UEM Fees 2027
+                                    IEM B.Tech fees
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500 leading-normal">
-                                    Published tuition and costs to confirm before paying.
+                                    IEM’s displayed schedule and costs to confirm in writing.
                                 </p>
                             </Link>
 
                             <Link
-                                href="/iem/direct-admission"
+                                href="/iem/exams/iemjee"
                                 className="group rounded-xl border border-white bg-white p-4 shadow-xs transition hover:border-adm-royal/30 hover:shadow-md"
                             >
                                 <span className="text-xl">🎯</span>
                                 <h3 className="mt-2 text-sm font-bold text-adm-navy group-hover:text-adm-royal">
-                                    Direct Admission 2027
+                                    IEM B.Tech admission route
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500 leading-normal">
-                                    Published B.Tech routes and what to verify with IEM.
+                                    IEMJEE details and what to verify with IEM.
                                 </p>
                             </Link>
                         </div>

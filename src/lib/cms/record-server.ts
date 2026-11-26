@@ -3,6 +3,7 @@
 // NOTE: like content.ts this is server-only by construction (records.ts uses next/headers and the service client).
 import { articles as bundledArticles, cmsContentAuthorityPaths, sources as bundledSources, type Article } from '@/lib/content';
 import { getCollection, getRecordById, getRecordIds } from './records';
+import guideRedirects from '@/content/guide-redirects.json';
 import { normalizeCollege, normalizeExam, normalizeMedicalCollege, toPublicArticle } from './record-normalize';
 import type { ArticleRecord, CollegeRecord, ExamRecord, MedicalCollegeRecord, PublicArticle, SourceRecord } from './record-shapes';
 import type { SourceMap } from './record-seo';
@@ -64,6 +65,7 @@ export async function loadArticleExtras(item: Article): Promise<{
   const reconciled = all.map((a) => reviewed.get(a.path) ?? a);
   const byPath = new Map(reconciled.map((a) => [a.path, a]));
   const related = item.related
+    .filter((path) => !Object.hasOwn(guideRedirects, path))
     .map((path) => byPath.get(path))
     .filter((a): a is ArticleRecord => Boolean(a))
     .map((a) => ({ path: a.path, category: a.category, title: a.title, description: a.description }));

@@ -5,6 +5,7 @@
 import { articles as bundledArticles, cmsContentAuthorityPaths, type Article } from '@/lib/content';
 import { colleges, exams, medicalColleges } from '@/lib/data';
 import { liveSitemapUrls, type SitemapInput } from '@/lib/sitemap-data';
+import guideRedirects from '@/content/guide-redirects.json';
 import { getPublishedCollection } from './records';
 
 export type SearchIndexItem = { path: string; title: string; description: string; category: string };
@@ -17,7 +18,8 @@ async function merged<T>(key: Parameters<typeof getPublishedCollection>[0], fall
 export async function getRuntimeArticles(): Promise<Article[]> {
   const runtime = await merged<Article>('articles', bundledArticles);
   const reviewed = new Map(bundledArticles.filter((a) => cmsContentAuthorityPaths.has(a.path)).map((a) => [a.path, a]));
-  return runtime.map((a) => reviewed.get(a.path) ?? a);
+  const redirectSources = new Set(Object.keys(guideRedirects));
+  return runtime.filter((article) => !redirectSources.has(article.path)).map((a) => reviewed.get(a.path) ?? a);
 }
 
 export async function getRuntimeSitemapInput(): Promise<SitemapInput> {
