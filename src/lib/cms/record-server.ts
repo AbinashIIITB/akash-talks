@@ -1,9 +1,8 @@
 // Server-side loaders for the public record pages. Everything reads through records.ts (bundled data when no
 // database is connected) and returns the exact shapes the pages render. Never throws.
 // NOTE: like content.ts this is server-only by construction (records.ts uses next/headers and the service client).
-import { articles as bundledArticles, cmsContentAuthorityPaths, sources as bundledSources, type Article } from '@/lib/content';
+import { articles as bundledArticles, canonicalArticlePath, cmsContentAuthorityPaths, sources as bundledSources, type Article } from '@/lib/content';
 import { getCollection, getRecordById, getRecordIds } from './records';
-import guideRedirects from '@/content/guide-redirects.json';
 import { normalizeCollege, normalizeExam, normalizeMedicalCollege, toPublicArticle } from './record-normalize';
 import type { ArticleRecord, CollegeRecord, ExamRecord, MedicalCollegeRecord, PublicArticle, SourceRecord } from './record-shapes';
 import type { SourceMap } from './record-seo';
@@ -62,19 +61,9 @@ export async function loadArticleExtras(item: Article): Promise<{
 }> {
   const [all, sourceRecords] = await Promise.all([getCollection<ArticleRecord>('articles'), getCollection<SourceRecord>('sources')]);
   const reviewed = new Map(bundledArticles.filter((a) => cmsContentAuthorityPaths.has(a.path)).map((a) => [a.path, a]));
-  const reconciled = all.map((a) => reviewed.get(a.path) ?? a);
+  const reconciled = all.filter((a) => canonicalArticlePath(a.path) === a.path).map((a) => reviewed.get(a.path) ?? a);
   const byPath = new Map(reconciled.map((a) => [a.path, a]));
-  const canonicalRelatedPath = (path: string): string | null => {
-    const seen = new Set<string>();
-    let current = path;
-    while (Object.hasOwn(guideRedirects, current)) {
-      if (seen.has(current)) return null;
-      seen.add(current);
-      current = guideRedirects[current as keyof typeof guideRedirects];
-    }
-    return current;
-  };
-  const related = [...new Set(item.related.map(canonicalRelatedPath).filter((path): path is string => Boolean(path)))]
+  const related = [...new Set(item.related.map(canonicalArticlePath).filter((path): path is string => Boolean(path) && path !== item.path))]
     .map((path) => byPath.get(path))
     .filter((a): a is ArticleRecord => Boolean(a))
     .map((a) => ({ path: a.path, category: a.category, title: a.title, description: a.description }));

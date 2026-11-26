@@ -31,5 +31,14 @@
   "/guides/is-calculator-allowed-in-iemjee-test-rules-and-interface": "/iem/exams/iemjee",
   "/iem/direct-admission": "/guides/iem-exam-counselling",
   "/iem/fees": "/iem/salt-lake/fees",
-  "/iem/management-quota": "/guides/iem-exam-counselling"
+  "/iem/management-quota": "/guides/iem-exam-counselling",
+  "/iem/new-town": "/uem/kolkata",
+  "/iem/new-town/fees": "/uem/kolkata/fees",
+  "/iem/jaipur": "/uem/jaipur",
+  "/iem/jaipur/fees": "/uem/jaipur/fees",
+  "/iem/routes/direct-counselling": "/guides/iem-exam-counselling",
+  "/iem/routes/wbjee": "/guides/iem-wbjee-route",
+  "/iem/exams/iemjee-2027/centers": "/iem/exams/iemjee/centres",
+  "/iem/exams/iemjee-2027/eligibility": "/iem/exams/iemjee/eligibility",
+  "/iem/exams/iemjee-2027/dates": "/guides/iem-exam-dates"
 }

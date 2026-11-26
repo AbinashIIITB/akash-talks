@@ -15,11 +15,7 @@ export type SitemapInput = {
  exams: { slug: string }[];
 };
 const bundledInput: SitemapInput = { articles: publishedArticles, colleges, medicalColleges, exams };
-const sitemapRedirectSources = new Set([
- ...Object.keys(guideRedirects),
- "/guides/direct-admission",
- "/iem/new-town",
-]);
+const sitemapRedirectSources = new Set(Object.keys(guideRedirects));
 const normalizedPath = (value: string) => {
  try { return new URL(value, SITE_URL).pathname.replace(/\/+$/, "") || "/"; }
  catch { return value.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/"; }
