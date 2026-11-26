@@ -59,6 +59,7 @@ test('metadata and article schema resolve each canonical page and visible source
 test('IEM and UEM article breadcrumbs describe the admission guide hierarchy', () => {
  const iemHub = findArticle('/iem');
  const iemGuide = findArticle('/iem/salt-lake/fees');
+ const iemjeeGuide = findArticle('/iem/exams/iemjee');
  const uemGuide = publishedArticles.find(a => a.path.startsWith('/uem/'));
  assert.deepEqual(articleBreadcrumbTrail(iemHub).map(({ label, href }) => ({ label, href })), [
   { label: 'Home', href: '/' }, { label: iemHub.title, href: undefined },
@@ -67,6 +68,9 @@ test('IEM and UEM article breadcrumbs describe the admission guide hierarchy', (
   { label: 'Home', href: '/' }, { label: 'IEM admission guides | Akash Talks', href: '/iem' }, { label: iemGuide.title, href: undefined },
  ]);
  assert.equal(articleBreadcrumbTrail(uemGuide)[1].label, 'UEM admission guides | Akash Talks');
+ const iemjeeMetadata = contentMetadata(iemjeeGuide.path, iemjeeGuide.title, iemjeeGuide.description, iemjeeGuide);
+ assert.equal(iemjeeMetadata.title.absolute, iemjeeGuide.title);
+ assert.equal((iemjeeMetadata.title.absolute.match(/Akash Talks/g) || []).length, 1);
  const crumbs = articleSchema(iemGuide)['@graph'].find(node => node['@type'] === 'BreadcrumbList').itemListElement;
  assert.equal(crumbs[1].item, 'https://www.akashtalks.in/iem');
  assert(!Object.hasOwn(crumbs.at(-1), 'item'));

@@ -57,8 +57,9 @@ export const sectionId = (heading: string) => heading
 export function contentMetadata(path: string, title: string, description: string, article?: Article): Metadata {
     const canonical = `${SITE_URL}${path}`;
     const image = `${SITE_URL}/opengraph-image`;
+    const absoluteTitle = title.trim().endsWith(`| ${SITE_NAME}`) ? title.trim() : `${title} | ${SITE_NAME}`;
     return {
-        title: { absolute: `${title} | ${SITE_NAME}` },
+        title: { absolute: absoluteTitle },
         description: clip(description, 160),
         alternates: { canonical, types: { "application/rss+xml": `${SITE_URL}/feed.xml` } },
         robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
