@@ -4,6 +4,8 @@ import { SITE_NAME, SITE_URL, clip } from "@/lib/seo";
 
 export type Article = (typeof catalogue.articles)[number];
 export const articles: Article[] = catalogue.articles;
+/** Reviewed article snapshots that take precedence over stale live CMS bodies until those records are reconciled. */
+export const cmsContentAuthorityPaths = new Set(catalogue.cmsContentAuthorityPaths ?? []);
 export const sources = catalogue.sources;
 export const CONTENT_UPDATED = "2026-10-26";
 export const blogPosts = articles.filter((item) => item.path.startsWith("/blog/"));

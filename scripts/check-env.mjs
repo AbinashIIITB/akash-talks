@@ -1,5 +1,7 @@
 const groups = {
- 'Contact/counselling persistence': ['GOOGLE_SERVICE_ACCOUNT_EMAIL','GOOGLE_PRIVATE_KEY','GOOGLE_SHEET_ID'],
+ 'Website lead CRM (Supabase)': ['NEXT_PUBLIC_SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY'],
+ 'Google Sheets webhook': ['GOOGLE_SHEETS_WEBHOOK_URL'],
+ 'Google Sheets service account': ['GOOGLE_SERVICE_ACCOUNT_EMAIL','GOOGLE_PRIVATE_KEY','GOOGLE_SHEET_ID'],
  'Google verification token': ['NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION'],
  'Bing verification token': ['NEXT_PUBLIC_BING_SITE_VERIFICATION'],
  'Explicit analytics overrides (archive has defaults)': ['NEXT_PUBLIC_GA4_ID','NEXT_PUBLIC_GOOGLE_ADS_ID','NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL'],

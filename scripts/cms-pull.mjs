@@ -7,7 +7,8 @@
 //  - Colleges, medical colleges and exams are NOT written here (they stay runtime-only overrides; src/lib/data.ts is untouched).
 //  - Only published `data` is used (drafts never reach a build). New records that are hidden are skipped. Bundled
 //    records that are hidden stay in the file (they are removed at runtime from pages, sitemaps, the feed and search),
-//    which keeps "un-hide" lossless; they do remain listed in llms*.txt until they are deleted from the file.
+//    which keeps "un-hide" lossless. Their paths are emitted as metadata so content-sync also omits them from
+//    the static search index and public llms*.txt feeds.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const ROOT = new URL('../', import.meta.url);
@@ -108,6 +109,9 @@ const original = readFileSync(FILE, 'utf8');
 const catalogue = JSON.parse(original);
 const articleRows = new Map(rows.filter((r) => r.collection === 'articles').map((r) => [r.id, r]));
 const sourceRows = new Map(rows.filter((r) => r.collection === 'sources').map((r) => [r.id, r]));
+// Preserve CMS visibility state so generated public search and AI text feeds omit hidden pages.
+const hiddenArticlePaths = rows.filter((r) => r.collection === 'articles' && r.status === 'hidden').map((r) => r.id).sort();
+const cmsContentAuthorityPaths = new Set(catalogue.cmsContentAuthorityPaths ?? []);
 
 // ---- articles: edits to bundled ones, then new published ones appended (creation order)
 let edited = 0;
@@ -116,7 +120,7 @@ const seen = new Set();
 const articles = catalogue.articles.map((bundled) => {
   seen.add(bundled.path);
   const row = articleRows.get(bundled.path);
-  if (!row || !row.data || Object.keys(row.data).length === 0) return bundled;
+  if (!row || !row.data || Object.keys(row.data).length === 0 || cmsContentAuthorityPaths.has(bundled.path)) return bundled;
   edited += 1;
   return toPublicShape(merge(toAdminShape(bundled), row.data));
 });
@@ -147,7 +151,7 @@ for (const [id, row] of sourceRows) {
   else added += 1;
 }
 
-const next = `${JSON.stringify({ ...catalogue, articles, sources }, null, 2)}\n`;
+const next = `${JSON.stringify({ ...catalogue, articles, sources, hiddenArticlePaths }, null, 2)}\n`;
 if (next === original) {
   console.log(`cms-pull: content already matches the database (${articles.length} articles); nothing to write.`);
 } else {

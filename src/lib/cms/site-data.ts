@@ -2,7 +2,7 @@
 // MERGED records (bundled + site_records: edited, added, hidden) so changes appear without a rebuild.
 // Always published data only (never drafts). With no Supabase, or when a collection's bundled list is
 // empty, they fall back to exactly what the bundled modules contain today.
-import { articles as bundledArticles, type Article } from '@/lib/content';
+import { articles as bundledArticles, cmsContentAuthorityPaths, type Article } from '@/lib/content';
 import { colleges, exams, medicalColleges } from '@/lib/data';
 import { liveSitemapUrls, type SitemapInput } from '@/lib/sitemap-data';
 import { getPublishedCollection } from './records';
@@ -14,7 +14,11 @@ async function merged<T>(key: Parameters<typeof getPublishedCollection>[0], fall
   return list.length > 0 ? list : fallback;
 }
 
-export const getRuntimeArticles = (): Promise<Article[]> => merged<Article>('articles', bundledArticles);
+export async function getRuntimeArticles(): Promise<Article[]> {
+  const runtime = await merged<Article>('articles', bundledArticles);
+  const reviewed = new Map(bundledArticles.filter((a) => cmsContentAuthorityPaths.has(a.path)).map((a) => [a.path, a]));
+  return runtime.map((a) => reviewed.get(a.path) ?? a);
+}
 
 export async function getRuntimeSitemapInput(): Promise<SitemapInput> {
   const [a, c, m, e] = await Promise.all([
