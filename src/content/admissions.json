@@ -4256,75 +4256,62 @@
     },
     {
       "path": "/blog/placement-claims",
-      "title": "Five questions behind a college placement claim",
-      "description": "Read salary claims with the year, campus, cohort and denominator attached.",
+      "title": "College placement claims: five checks for salary and cohort data",
+      "description": "Compare college placement claims by cohort, campus, unique students, salary metric and source. No salary figure guarantees an individual outcome.",
       "category": "Blog",
       "published": "2026-10-26",
-      "updated": "2026-10-26",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
-      "summary": "Read salary claims with the year, campus, cohort and denominator attached.",
+      "summary": "Before comparing placement claims, check the graduating cohort, campus, branch, denominator, salary measure and source document.",
       "sections": [
         {
-          "heading": "Which cohort?",
+          "heading": "Which cohort and campus?",
           "paragraphs": [
-            "The comparison between Core CSE and the AI specialisation generally applies to current and recent batches (students admitted in the last few years). The first two years remain common for both groups. The specialisation subjects and electives start properly from the third year onwards. If you are asking about a specific admission year or batch, please share more details so I can refine the answer."
+            "Match the academic year, campus, degree, branch and graduating batch named in the report. An institution-wide result does not establish the outcome for a particular branch or campus."
           ]
         },
         {
           "heading": "Students or offers?",
           "paragraphs": [
-            "Both Core CSE and AI specialisation students get decent placement opportunities, especially in IT companies. The overall placement rate is usually high for both groups. Core CSE students typically receive offers for software development, full-stack, backend, and general IT roles. Companies like TCS, Infosys, Wipro, Cognizant and Capgemini regularly hire them.",
-            "AI specialisation students have an added advantage for roles related to machine learning, data science, AI engineering and analytics. Some product-based companies and start-ups specifically look for AI skills, which can sometimes lead to slightly better packages or more specialised offers.",
-            "In most cases, the average package remains similar for both streams. The difference mainly appears in the type of roles rather than the number of offers. Students with strong skills, projects and coding ability perform well in either stream."
+            "Check whether a figure counts unique graduates, graduates eligible or registered for placement, students placed, or offers. These are different measures. Do not calculate a placement percentage without the reported denominator and definition."
           ]
         },
         {
-          "heading": "Which salary?",
+          "heading": "Which salary measure?",
           "paragraphs": [
-            "For both Core CSE and AI specialisation, the average package usually falls in the range of ₹4–5.5 LPA in most mid-tier private colleges. The highest packages can go up to ₹15–18 LPA or more for a few students with strong skills, especially those placed in product companies or specialised AI roles.",
-            "AI specialisation students sometimes get slightly higher offers for pure machine learning or data science positions, but the overall average salary remains quite similar for both streams. The final package depends more on individual skills, projects and performance in interviews than on the branch alone."
+            "Keep median, average and highest salary separate. Check the reporting year, currency and whether the figure is annual, fixed pay or total compensation. A highest package is one reported outcome, not a typical result or a promise to future students."
           ]
         },
         {
-          "heading": "Where is the evidence?",
+          "heading": "Where is the source?",
           "paragraphs": [
-            "The salary figures I mentioned (average ₹4–5.5 LPA and highest around ₹15–18 LPA) come from publicly available placement data and student reviews of mid-tier private engineering colleges in Kolkata, especially for CSE and AI/ML branches. They are approximate trends, not exact official figures for every college. Actual packages vary by batch, company, and student performance.",
-            "For reliable evidence, always refer to the latest official placement report released by the specific college."
+            "Prefer a dated institutional report or official NIRF submission and read its cohort and scope. For an example of institution-wide data and its limits, see the [IEM NIRF placement evidence guide](/iem/salt-lake/placements). Do not present an unverified social post or estimate as an official branch outcome."
           ]
         },
         {
-          "heading": "What is still missing?",
+          "heading": "What should you ask?",
           "paragraphs": [
-            "The placement figures shared earlier are approximate trends. Several important details are still missing for a strong and reliable claim:",
-            "Without the official placement report and branch-wise data, the salary figures remain general estimates rather than confirmed facts."
-          ],
-          "bullets": [
-            "Official placement report of the specific college.",
-            "Separate placement statistics for Core CSE and AI specialisation.",
-            "Exact average package and also highest package for each stream.",
-            "Number of students placed from each branch.",
-            "List of companies that hired AI specialisation students versus Core CSE students.",
-            "Year-wise placement data (latest batch)"
-          ]
-        },
-        {
-          "heading": "Official sources and placement verification",
-          "paragraphs": [
-            "To properly verify placement figures, you should check these official sources:",
-            "Student review websites (Shiksha, Collegedunia, etc.) can give an idea, but they are not official. Only the college’s own placement report or official communication should be treated as confirmed evidence."
-          ],
-          "bullets": [
-            "The college’s official website (Placement / Career section)",
-            "Latest official placement report or brochure released by the college",
-            "Affiliating university’s records (if published)",
-            "AICTE or state technical education portal (sometimes contains summary data)"
+            "Ask for the number of graduating students, eligibility or registration rules, unique students placed, offers, salary distribution, campus and branch, and the reporting period. Separate internships and higher studies from full-time placements."
           ]
         }
       ],
       "sources": [
         "nirf"
       ],
-      "faqs": [],
+      "faqs": [
+        {
+          "question": "Does the highest package show what most graduates earn?",
+          "answer": "No. It is a single reported outcome. Check the median or distribution, the placed cohort, campus, branch and reporting year."
+        },
+        {
+          "question": "Can I calculate a placement rate from the number of offers?",
+          "answer": "Not by itself. First check the number of unique students placed and the denominator used. Offers and people are not interchangeable counts."
+        },
+        {
+          "question": "Does an institution-wide placement report prove a branch outcome?",
+          "answer": "No. Use branch-specific data only when the report provides it for the same campus and graduating cohort."
+        }
+      ],
       "related": [
         "/blog/read-a-fee-letter",
         "/blog/avoid-admission-misinformation",
@@ -4526,61 +4513,77 @@
     {
       "path": "/blog/avoid-admission-misinformation",
       "title": "How to verify an IEM or UEM admission claim",
-      "description": "Follow a claim back to the institution, the right batch and a document that actually supports it.",
+      "description": "Verify IEM and UEM admission claims against the linked official portal, correct campus, intake, fee schedule and source document.",
       "category": "Blog",
       "published": "2026-10-26",
-      "updated": "2026-10-26",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
-      "summary": "Follow a claim back to the institution, the right batch and a document that actually supports it.",
+      "summary": "Follow each IEM or UEM admission claim to an official, dated source and check that it applies to the course, campus and intake in question.",
       "sections": [
         {
-          "heading": "Identify who owns the claim",
+          "heading": "Start from the official institution site",
           "paragraphs": [
-            "During admission season, thousands of unofficial promotional messages, sponsored forum posts, and commercial counselling consultancies advertise admission offers. Always check the origin of any claim: does it originate from the official registrar or admission committee of IEM/UEM, or from a third-party lead generation agency?",
-            "Official announcements are published on official `.edu.in` or registered college domains. Third-party portals frequently recycle outdated fee structures or invent speculative cutoff ranks to collect student phone numbers."
+            "Open the admission or examination page linked from the institution’s own website. For IEMJEE 2027, the IEM site links to the official exam portal at exam.iem.edu.in. A domain ending alone does not prove that a page is official; verify the link from the institution’s published page."
           ]
         },
         {
-          "heading": "Check the date and scope",
+          "heading": "Match the programme, campus and intake",
           "paragraphs": [
-            "Admission policies, fee schedules, and entrance exam patterns evolve annually. Ensure that any notice, exam notification, or placement brochure is explicitly dated for the current admission cycle. Reusing 2024 or 2026 notices for 2027 admissions leads to incorrect assumptions regarding deadlines, eligibility percentages, and exam syllabi.",
-            "Also confirm the scope of the claim. A placement package, NIRF ranking, or accreditation grade awarded to one campus (such as IEM Salt Lake) cannot be automatically claimed for another campus or newly launched branch without separate verification."
+            "Check the exact institution, course, campus, entry route, academic year and eligibility conditions. The IEMJEE portal lists IEM New Town and gives the venue address as UEM Kolkata Building. Confirm the degree-awarding institution on the written offer; do not assume the New Town address resolves it."
           ]
         },
         {
-          "heading": "Compare conflicting sources",
+          "heading": "Check the date and scope of the evidence",
           "paragraphs": [
-            "If you encounter conflicting numbers—such as a marketing banner claiming a ₹32 LPA highest package while a regulatory report cites ₹10 LPA—track down the primary source document. Cross-check against the mandatory NIRF institutional submission, university annual reports, and AICTE disclosure tables.",
-            "Regulatory filings are submitted under penalty of perjury and provide audited, verifiable data including actual median salaries, graduating batch sizes, and higher education progressions."
+            "Use a notice for the current admission cycle. A fee table or eligibility row labelled for 2026 is historical context, not automatically a 2027 rule. Institution-wide placement or NIRF figures do not establish a branch-specific outcome."
           ]
         },
         {
-          "heading": "Avoid guaranteed outcomes",
+          "heading": "Record contradictions instead of guessing",
           "paragraphs": [
-            "Be deeply cautious of claims promising '100% placement guarantees', 'direct confirmed management seats without merit eligibility', or 'assured high-package jobs'. Legitimate admissions strictly observe eligibility criteria, entrance examination merit (WBJEE, JEE Main, IEMJEE), and official counselling rounds.",
-            "Reputable institutions do not guarantee corporate salaries in advance; placement outcomes reflect individual academic competence, project work, coding problem-solving skills, and external economic hiring cycles."
+            "At the 26 November 2026 review, IEM’s IEMJEE 2027 page listed an online date interval whose end date precedes its start date. Treat that schedule as inconsistent and check for a corrected notice or written confirmation in the official portal. Do not infer a deadline from the malformed range."
           ]
         },
         {
-          "heading": "Admission verification protocol",
+          "heading": "Check payment and seat claims in writing",
           "paragraphs": [
-            "Use this standard protocol whenever you need to verify an admission claim:",
-            "Never hand over original certificates or transfer booking money without receiving an official stamped institutional acknowledgment."
-          ],
-          "bullets": [
-            "Check the official college website directly (avoid landing pages from paid ads)",
-            "Review AICTE Extension of Approval (EoA) and NIRF data sheets",
-            "Call the verified admission helpline published in official brochures",
-            "Report suspicious agents claiming guaranteed seats to the college grievance cell"
+            "Compare any seat, cutoff, fee or refund statement with the current official notice and written offer. Follow the institution’s published payment instructions and request an official receipt. Do not treat an intermediary’s promise as an institutional admission decision."
+          ]
+        },
+        {
+          "heading": "Know who publishes this guide",
+          "paragraphs": [
+            "Akash Talks is an independent admissions-information and counselling resource. It is not IEM or UEM, does not run their examination portals, and cannot issue an admission offer or allocate a seat."
+          ]
+        },
+        {
+          "heading": "বাংলায় ভর্তি-দাবি যাচাই",
+          "paragraphs": [
+            "IEM বা UEM-এর ভর্তি দাবি যাচাই করতে প্রতিষ্ঠানের নিজের admissions page থেকে অফিসিয়াল exam portal খুলুন। কোর্স, ক্যাম্পাস, শিক্ষাবর্ষ, যোগ্যতা ও ফি লিখিত নথির সঙ্গে মিলিয়ে নিন। অসঙ্গত তারিখ বা cutoff অনুমান করে নেবেন না। Akash Talks একটি স্বাধীন গাইড; এটি IEM বা UEM-এর ভর্তি দপ্তর নয়।"
           ]
         }
       ],
       "sources": [
         "exam",
+        "iem",
         "kolkata",
-        "ugc"
+        "iemjee-2027",
+        "nirf"
       ],
-      "faqs": [],
+      "faqs": [
+        {
+          "question": "How do I find the official IEMJEE 2027 portal?",
+          "answer": "Open the IEMJEE 2027 page on iem.edu.in and follow its link to exam.iem.edu.in. Confirm the current application notice there."
+        },
+        {
+          "question": "Does an IEM NIRF placement figure describe every branch?",
+          "answer": "Not unless the published report provides branch-specific data. Read the reporting cohort and whether the figure is institution-wide."
+        },
+        {
+          "question": "Can Akash Talks confirm or allocate an IEM seat?",
+          "answer": "No. Akash Talks is an independent guide. Admission decisions, counselling, seat allocation and official offers belong to IEM or UEM."
+        }
+      ],
       "related": [
         "/blog/choosing-cse-or-specialisation",
         "/blog/admission-calendar",

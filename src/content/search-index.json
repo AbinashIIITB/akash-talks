@@ -349,8 +349,8 @@
   },
   {
     "path": "/blog/placement-claims",
-    "title": "Five questions behind a college placement claim",
-    "description": "Read salary claims with the year, campus, cohort and denominator attached.",
+    "title": "College placement claims: five checks for salary and cohort data",
+    "description": "Compare college placement claims by cohort, campus, unique students, salary metric and source. No salary figure guarantees an individual outcome.",
     "category": "Blog"
   },
   {
@@ -374,7 +374,7 @@
   {
     "path": "/blog/avoid-admission-misinformation",
     "title": "How to verify an IEM or UEM admission claim",
-    "description": "Follow a claim back to the institution, the right batch and a document that actually supports it.",
+    "description": "Verify IEM and UEM admission claims against the linked official portal, correct campus, intake, fee schedule and source document.",
     "category": "Blog"
   },
   {
