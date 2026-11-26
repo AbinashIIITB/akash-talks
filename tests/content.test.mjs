@@ -123,13 +123,14 @@ test('ad engagement stays distinct from successful lead conversions', async () =
   assert(!events.some(event => event[1] === 'conversion' || event[1] === 'generate_lead'));
   const leadId = 'a0350abe-47ca-4cfb-a929-8ad871a5754d';
   let completed = false;
-  const processing = analytics.trackConversion({ leadId, leadType: 'Contact', college: 'UEM Kolkata' })
+  const processing = analytics.trackConversion({ leadId, leadType: 'Contact', college: 'UEM Kolkata', email: 'qa@example.com', phone: '+919999999999' })
    .then(() => { completed = true; });
   const ads = events.filter(event => event[1] === 'conversion');
   const ga4 = events.filter(event => event[1] === 'generate_lead');
   assert.equal(ads.length, 1);
   assert.equal(ga4.length, 1);
   assert.equal(ads[0][2].transaction_id, leadId);
+  assert(!events.some(event => event[0] === 'set' && event[1] === 'user_data'));
   ads[0][2].event_callback();
   await Promise.resolve();
   assert.equal(completed, false);

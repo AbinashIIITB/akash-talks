@@ -68,8 +68,6 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
                 leadId: resData?.leadId,
                 leadType: "College Query",
                 college: collegeName,
-                email: formData.email,
-                phone: phoneCheck.cleanPhone || formData.phone,
             });
             setIsSuccess(true);
             setFormData({ fullName: '', phone: '', email: '' });

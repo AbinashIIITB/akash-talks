@@ -53,7 +53,6 @@ export function CounsellingDialog() {
             await trackConversion({
                 leadId: resData?.leadId,
                 leadType: "Counselling",
-                phone: phoneCheck.cleanPhone || formData.phone,
                 campaign: utm.utm_campaign,
                 guidePath,
             });

@@ -15,8 +15,6 @@ export type LeadEvent = {
     leadType?: string;
     college?: string;
     exam?: string;
-    email?: string;
-    phone?: string;
     redirectUrl?: string;
     campaign?: string;
     adGroup?: string;
@@ -40,32 +38,6 @@ export function pushToDataLayer(event: Record<string, unknown>) {
 function gtag(...args: unknown[]) {
     if (typeof window === "undefined" || typeof window.gtag !== "function") return;
     window.gtag(...args);
-}
-
-function toE164In(phone: string | undefined): string | undefined {
-    if (!phone) return undefined;
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length === 10) return `+91${digits}`;
-    if (digits.length === 11 && digits.startsWith("0")) return `+91${digits.slice(1)}`;
-    if (digits.length === 12 && digits.startsWith("91")) return `+${digits}`;
-    return undefined;
-}
-
-function cleanEmail(email: string | undefined): string | undefined {
-    if (!email) return undefined;
-    const value = email.trim().toLowerCase();
-    if (!value.includes("@") || value.length > 200) return undefined;
-    return value;
-}
-
-function setUserData(event: LeadEvent) {
-    const email = cleanEmail(event.email);
-    const phone = toE164In(event.phone);
-    if (!email && !phone) return;
-    gtag("set", "user_data", {
-        ...(email ? { email } : {}),
-        ...(phone ? { phone_number: phone } : {}),
-    });
 }
 
 /** Ads conversion plus GA4 generate_lead. Call only after a form is stored. */
@@ -104,7 +76,6 @@ export async function trackConversion(context?: LeadEvent | string) {
             };
 
             try {
-                setUserData(event);
                 gtag("event", "conversion", {
                     send_to: `${window.__gtagIds?.adsId || GOOGLE_ADS_ID}/${window.__gtagIds?.leadLabel || GOOGLE_ADS_LEAD_LABEL}`,
                     transaction_id: event.leadId,

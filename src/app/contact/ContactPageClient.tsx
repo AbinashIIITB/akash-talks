@@ -73,8 +73,6 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                 leadId: result.leadId,
                 leadType: "Contact",
                 college: guideTitle,
-                email: String(data.email || ""),
-                phone: String(data.phone || ""),
                 campaign: utm.utm_campaign,
                 guidePath,
             });

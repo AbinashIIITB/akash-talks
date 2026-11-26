@@ -61,7 +61,6 @@ export function ExamCounsellingDialog({ isOpen, onClose, examName, examFullName 
                 leadId: resData?.leadId,
                 leadType: "Exam Counselling",
                 exam: examName,
-                phone: phoneCheck.cleanPhone || formData.phone,
             });
             setIsSuccess(true);
             handleClose();

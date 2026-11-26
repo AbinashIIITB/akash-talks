@@ -130,8 +130,6 @@ export function OpeningFormDialog({
                 leadId: resData?.leadId,
                 leadType: "Opening Form",
                 college: formData.selectedCollege,
-                email: formData.email,
-                phone: phoneCheck.cleanPhone || formData.phone,
             });
             setIsSuccess(true);
             setFormData({ fullName: '', email: '', phone: '', selectedCollege: '' });

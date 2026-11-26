@@ -129,8 +129,6 @@ export function AdmissionsClient({ content = admissionsDefaults }: { content?: A
                 leadId: result.leadId,
                 leadType: 'IEM Admission Ad',
                 college: formData.selectedCampus,
-                email: formData.email,
-                phone: phoneCheck.cleanPhone || formData.phone,
                 campaign: utm.utm_campaign,
             });
 
