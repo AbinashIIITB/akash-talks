@@ -154,6 +154,11 @@
       "title": "WBJEEB — opening and closing rank archive",
       "url": "https://wbjeeb.nic.in/ewbjee/",
       "scope": "Historical seat allotment ranks by counselling session, institute, round, programme, seat type and category."
+    },
+    "pm-vidyalaxmi-portal": {
+      "title": "PM-Vidyalaxmi - official education-loan portal and FAQs",
+      "url": "https://pmvidyalaxmi.co.in/PublicFaq.aspx",
+      "scope": "Official portal application information and FAQs; confirm current scheme eligibility, participating bank products and terms directly in the portal."
     }
   },
   "articles": [
@@ -62495,116 +62500,82 @@
     {
       "faqs": [
         {
-          "answer": "You need your IEMJEE 2027 scorecard or rank card along with your official admission offer letter. If applying through state quota seats, WBJEE rank details can also be submitted to the bank.",
-          "question": "Which entrance exam scorecard is required for an IEM B.Tech loan application?"
+          "question": "Is INR 10.05 lakh IEM's confirmed 2027 B.Tech fee?",
+          "answer": "No. The INR 10.05 lakh estimate previously shown here was not supported by the official source. IEM's admissions page displayed an INR 9.45 lakh sum for its listed B.Tech fee rows when checked on 26 November 2026; get a dated, itemised quote for your own 2027 branch and campus."
         },
         {
-          "answer": "You can begin filling out your Common Educational Loan Application Form (CELAF) on Vidya Lakshmi earlier, but banks require the official provisional admission letter and detailed fee break-up from IEM or UEM before final approval.",
-          "question": "Can I apply for a loan on Vidya Lakshmi before receiving my final admission letter?"
+          "question": "Can I assume my IEM or UEM course qualifies for PM-Vidyalaxmi?",
+          "answer": "No. Check the current official eligible-institution list, exact campus and programme, and the scheme's conditions on the PM-Vidyalaxmi portal. Confirm uncertain details with the portal or bank."
         },
         {
-          "answer": "Akash Talks quotes an estimated total 4-year B.Tech fee of Rs 10,05,000 (hostel extra), while the college website lists an older figure of Rs 9,45,000. You should present the updated 2027 fee break-up invoice provided by the college during allotment.",
-          "question": "What is the fee for B.Tech programs at IEM to state in my loan application?"
+          "question": "Does applying through PM-Vidyalaxmi guarantee a loan?",
+          "answer": "No. The portal is an application route; the bank evaluates the application and determines whether to offer a loan and on what terms."
         },
         {
-          "answer": "No, official 2027 exam dates for IEMJEE and IEMCET have not been published yet. The previous application window ran from 8 December 2025 to 30 May 2026.",
-          "question": "Are IEMCET exam dates for 2027 published yet?"
-        },
-        {
-          "answer": "You can visit Akash Talks at Sector V, Salt Lake, Kolkata, or contact the team directly via phone or WhatsApp at +91 98748 78782 for a free counselling session.",
-          "question": "How do I get free admission guidance from Akash Talks?"
+          "question": "Are IEMJEE 2027 online dates confirmed?",
+          "answer": "IEM's current notice lists an offline sitting on 3 April 2027, but the online date range on that notice runs backwards. Verify an online slot and deadline on the official candidate portal."
         }
       ],
       "path": "/guides/iemjee-2027-vidya-lakshmi-loan-guide-for-iem-and-uem-admissions",
-      "title": "IEMJEE 2027: Vidya Lakshmi Loan Guide for IEM & UEM Admissions",
+      "title": "IEM B.Tech Fees & Education Loan: 2027 Checks",
       "author": "Akash Talks Editorial Team",
       "related": [
+        "/iem",
+        "/iem/salt-lake/fees",
         "/iem/exams/iemjee",
-        "/iem/exams/iemcet",
-        "/iem/exams/iemjee/centres",
-        "/iem/exams/iemcet/pattern",
-        "/iem/exams/iemjee/negative-marking"
+        "/iem/exams/iemjee/eligibility"
       ],
       "sources": [
+        "iem",
+        "iemjee-2027",
         "exam",
-        "jee"
+        "pm-vidyalaxmi-portal"
       ],
-      "summary": "Applying for an education loan for IEM or UEM through the Vidya Lakshmi portal requires your official admission offer letter, fee break-up, and entrance test details like your IEMJEE 2027 or IEMCET registration. Families can submit loan applications to up to three banks simultaneously using this single government window once rank cards and provisional allotments are issued. Akash Talks provides independent guidance from Sector V, Salt Lake to help students verify course documents and complete bank application steps smoothly.",
-      "updated": "2026-11-23",
+      "summary": "A source-based checklist for West Bengal families comparing IEM's published B.Tech fee schedule and official education-loan application information. Fee figures are references, not an individual quote or loan offer.",
+      "updated": "2026-11-26",
       "category": "Exams",
       "published": "2026-11-23",
-      "description": "Learn how to apply for an education loan for IEM and UEM courses through the Vidya Lakshmi portal. Complete step-by-step financial aid guide for parents.",
+      "description": "Check IEM's published B.Tech fee reference, confirm your 2027 offer in writing, and verify current education-loan eligibility on the official portal.",
       "sections": [
         {
-          "heading": "Understanding Course Fee Structures Before Applying for a Loan",
+          "heading": "IEM's published B.Tech fee reference",
           "paragraphs": [
-            "Securing an education loan requires an exact estimate of your academic expenses. Bank sanction letters are calculated directly against the college fee structure provided during application. When planning your budget for the Institute of Engineering & Management (IEM) or the University of Engineering & Management (UEM), parents must review the total course cost alongside hostel and additional administrative charges.",
-            "For B.Tech programs, Akash Talks quotes an estimated total fee of Rs 10,05,000 for 4 years (as per owner operations notes from October 2026), with hostel and mess fees charged extra. Note that the official college admissions page still shows an older figure of Rs 9,45,000 for B.Tech. Families should verify the updated 2027 fee invoice during provisional allotment before locking in their loan request amount.",
-            "For non-engineering and postgraduate programs, fees vary based on course length. According to the 2026 admissions table, the IEM BBA and BCA total course fee stands at Rs 4,90,000, while the 5-year BBA LLB program costs Rs 5,10,000. The Bachelor of Hotel Management (BHM) fee is Rs 4,10,000, and the MCA program is priced at Rs 3,00,000 over four semesters. For postgraduate management and engineering, the IEM MBA fee is Rs 7,00,000 (with CAT or MAT scores accepted), and the M.Tech fee is Rs 3,02,000. Always confirm the final 2027 semester invoice with the college before submitting your final loan documents."
-          ],
-          "bullets": [
-            "IEM B.Tech Fee (Akash Talks quote): Rs 10,05,000 for 4 years (hostel & mess extra)",
-            "IEM B.Tech Fee (Older figure on college page): Rs 9,45,000",
-            "IEM BBA / BCA Fee: Rs 4,90,000 (2026 table; confirm 2027 invoice)",
-            "IEM BBA LLB Fee: Rs 5,10,000 for 5-year programme (2026 table)",
-            "IEM BHM Fee: Rs 4,10,000 (2026 table)",
-            "IEM MCA Fee: Rs 3,00,000 across 4 semesters (2026 table)",
-            "IEM MBA Fee: Rs 7,00,000 (2026 table; accepts CAT/MAT)",
-            "IEM M.Tech Fee: Rs 3,02,000 (2026 table)"
+            "On 26 November 2026, IEM's admissions page displayed INR 1,40,000 for semester one and INR 1,15,000 for each of semesters two through eight for the listed B.Tech rows, a displayed total of INR 9,45,000. The table does not establish a final quote for a particular 2027 student, branch or campus. Ask IEM for a dated, itemised fee letter before budgeting or applying for finance.",
+            "Do not rely on the INR 10,05,000 estimate previously shown on this page: it was not supported by the cited official fee table. Check which additional costs apply to your own offer, including any compulsory charges, accommodation, transport and refund terms."
           ]
         },
         {
-          "heading": "Entrance Exams and Campus Route Requirements",
+          "heading": "Confirm the admission route and current schedule",
           "paragraphs": [
-            "To process an education loan on the Vidya Lakshmi portal, nationalized and private banks require proof of selection through a recognized entrance pathway or institutional admission process. Your entrance exam depends entirely on the program and campus you choose.",
-            "IEMJEE is the main entrance examination for B.Tech admissions across IEM Salt Lake (affiliated with MAKAUT), UEM Kolkata in New Town, and UEM Jaipur. For all other courses—including BCA, BBA, BBA LLB, BHM, MCA, MBA, and M.Tech—students must clear the IEMCET entrance test.",
-            "The official IEMJEE and IEMCET 2027 examination calendar has not been published yet. For reference, the last known application window ran from 8 December 2025 to 30 May 2026. Keep your admit card, rank card, and registration confirmation safe, as loan processing officers use these documents to verify your admission eligibility."
+            "IEM's 2027 notice describes IEMJEE as its B.Tech entrance examination for IEM and UEM. The notice lists an offline sitting on 3 April 2027 from 11 am to 2 pm, but its online date range runs backwards. Confirm available slots, deadlines, the assigned campus and all instructions on the official candidate portal and your hall ticket.",
+            "An exam score or venue does not by itself establish a loan decision, teaching campus, branch allotment or final fee. Have the institution confirm your exact programme, degree-awarding institution and campus in writing."
           ]
         },
         {
-          "heading": "Step-by-Step Guide: Applying via the Vidya Lakshmi Portal",
+          "heading": "Check the official education-loan portal and scheme conditions",
           "paragraphs": [
-            "The Vidya Lakshmi portal is a centralized platform developed under the guidance of the Ministry of Finance, Ministry of Education, and Indian Banks' Association (IBA). It simplifies the bank loan process by allowing students to apply to multiple banks through a single common educational loan application form (CELAF).",
-            "Parents and candidates can follow a systematic process to register, fill out their details, and submit their loan requests to preferred bank branches in West Bengal or across India."
-          ],
-          "bullets": [
-            "Register on the official Vidya Lakshmi website using a valid email ID and mobile number.",
-            "Log in and fill out the Common Educational Loan Application Form (CELAF) with personal, academic, and financial details.",
-            "Select your course, institute (IEM Salt Lake, UEM Kolkata, or UEM Jaipur), and key in the official fee structure.",
-            "Search and select up to three loan schemes offered by participating public or private sector banks.",
-            "Upload mandatory digital documents including academic marksheets, admission letters, and income proofs.",
-            "Submit the application and track approval status directly through your portal dashboard."
+            "The PM-Vidyalaxmi portal provides a common route for students to apply for education loans offered by participating banks and to review relevant scheme information. Loan approval, terms and required documents depend on the selected bank product and the student's circumstances; submitting an application does not guarantee approval.",
+            "Do not assume that a particular IEM or UEM campus, programme or student qualifies for a government scheme or interest support. Check the current eligible-institution list, scheme conditions and portal FAQs using the exact institution and campus, then confirm any open questions with the portal or bank."
           ]
         },
         {
-          "heading": "Document Checklist for West Bengal Families and Applicants",
+          "heading": "Prepare documents safely with a parent or guardian",
           "paragraphs": [
-            "Bank loan processing in West Bengal requires clear documentation from both the student applicant and the co-borrower (parent or legal guardian). Having these papers ready before your admission seat allotment speeds up bank verification.",
-            "Ensure all original copies are verified against your official admission letters and domicile certificates before submitting them to local bank branches in Kolkata or nearby districts."
-          ],
-          "bullets": [
-            "Class 10 and Class 12 marksheets, along with graduation certificates (for MCA, MBA, or M.Tech applicants).",
-            "IEMJEE 2027 or IEMCET admit card, scorecard, and official provisional admission offer letter.",
-            "Detailed fee break-up letter issued by IEM or UEM on official letterhead.",
-            "Proof of identity and address for candidate and co-borrower (Aadhaar card, Voter ID, PAN card, or Passport).",
-            "Co-borrower income proof: Last 3 years' Income Tax Returns (ITR), Form 16, salary slips, and 6 months' bank statements.",
-            "Two passport-sized photographs of both candidate and co-borrower."
+            "Start with the current checklist shown by the official portal and the selected bank. The institution may need to provide a dated admission offer and fee schedule. Do not send identity, income or bank documents to an unofficial counsellor or put them in a public form or chat.",
+            "If you are under 18, ask a parent or legal guardian to review any loan application, eligibility conditions, interest, repayment, co-borrower requirements and bank documents before anything is submitted."
           ]
         },
         {
-          "heading": "Managing Loan Sanctions, Disbursements, and Cash-Flow",
+          "heading": "Questions to resolve before making a financial decision",
           "paragraphs": [
-            "Once a bank approves your Vidya Lakshmi application, they will issue a formal sanction letter detailing the approved loan amount, interest rate, repayment tenure, and moratorium period. Review these terms carefully with your co-borrower before signing.",
-            "Loan disbursements are made directly to the institution's designated bank account on a semester-by-semester basis. Banks typically issue Demand Drafts or perform direct NEFT/RTGS transfers addressed to the college.",
-            "Keep track of semester due dates. Always request semester demand notices from the college account section well in advance to avoid late payment penalties while bank funds are being processed."
+            "Ask IEM for the complete payable amount, fee due dates, additional charges and written refund rules for your exact branch, campus and intake. Ask the bank to explain the offered loan amount, interest calculation, repayment start, moratorium, collateral or guarantor conditions, fees and consequences of missed payments. Compare the written terms with your family; Akash Talks does not approve admissions or loans."
           ]
         },
         {
-          "heading": "Practical Next Steps and Advisory from Akash Talks",
+      "heading": "IEM B.Tech ফি ও শিক্ষাঋণ: বাংলায় যাচাইয়ের তালিকা",
           "paragraphs": [
-            "Navigating education loans alongside college entrance exams can feel overwhelming for parents. Making sure your financial documents match institutional fee receipts avoids delays during final admission verification.",
-            "Akash Talks is an independent admission guidance service located in Sector V, Salt Lake, Kolkata. We help students and parents evaluate entrance paths for IEMJEE 2027 and IEMCET, clarify course choices across IEM Salt Lake and UEM campuses, and verify document requirements without any admission pressure.",
-            "For personalised guidance on fee verification, application steps, and document prep, visit our office in Sector V, Salt Lake, Kolkata, or connect with our counselling team via Phone/WhatsApp at +91 98748 78782."
+        "২৬ নভেম্বর ২০২৬-এ IEM-এর ভর্তি পৃষ্ঠায় তালিকাভুক্ত B.Tech কোর্সগুলির জন্য প্রথম সেমেস্টারে ₹১,৪০,০০০ এবং পরের সাতটি সেমেস্টারে প্রতিটিতে ₹১,১৫,০০০—মোট ₹৯,৪৫,০০০ দেখানো হয়েছিল। এটি নির্দিষ্ট ২০২৭ শিক্ষার্থীর চূড়ান্ত ফি-অফার নয়। নিজের শাখা, ক্যাম্পাস ও ব্যাচের তারিখ-সহ সম্পূর্ণ ফি-সারণি লিখিতভাবে নিন।",
+        "শিক্ষাঋণ বা সরকারি সুদ-সহায়তার যোগ্যতা ধরে নেবেন না। PM-Vidyalaxmi পোর্টালে নির্দিষ্ট প্রতিষ্ঠান, ক্যাম্পাস, কোর্স ও প্রকল্পের বর্তমান শর্ত যাচাই করুন; ব্যাঙ্কের আবেদন অনুমোদনের নিশ্চয়তা নয়। অপ্রাপ্তবয়স্ক হলে অভিভাবককে সঙ্গে নিয়ে সুদ, ফেরত, জামিনদার ও কিস্তির শর্ত বুঝে তবেই আবেদন করুন।"
           ]
         }
       ]
@@ -63672,6 +63643,7 @@
     "/iem/exams/iemjee",
     "/iem/exams/iemjee/eligibility",
     "/guides/iem-exam-dates",
-    "/blog/wbjee-vs-iemjee-admission-strategy"
+    "/blog/wbjee-vs-iemjee-admission-strategy",
+    "/guides/iemjee-2027-vidya-lakshmi-loan-guide-for-iem-and-uem-admissions"
   ]
 }
