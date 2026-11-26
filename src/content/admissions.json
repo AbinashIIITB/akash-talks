@@ -1477,6 +1477,10 @@
         {
           "question": "Can I change my IEMJEE exam date after I submit the form?",
           "answer": "The IEM portal says that personal details can be updated, while the exam date and schedule cannot be changed. Contact the official helpline if you need help."
+        },
+        {
+          "question": "Can I fill in the IEMJEE form if my Class 12 result is pending?",
+          "answer": "Check the current form instructions and ask IEM how to report a pending result. Keep your Class 10 marksheet ready and confirm when IEM needs the final Class 12 marks for your chosen branch."
         }
       ],
       "related": [
@@ -1485,7 +1489,7 @@
         "/guides/iem-exam-dates",
         "/guides/iem-exam-admit-card",
         "/iem/exams/iemcet",
-        "/iem/fees"
+        "/iem/salt-lake/fees"
       ]
     },
     {
@@ -1549,7 +1553,7 @@
     {
       "path": "/guides/iem-exam-result",
       "title": "IEMJEE 2027 Result: Official Link and B.Tech Counselling Steps",
-      "description": "Find the IEMJEE and IEMCET result service on the official portal and check the next steps for B.Tech counselling.",
+      "description": "Check your IEMJEE 2027 result through IEM Candidate Services. See what to do if your result is missing and how to verify your B.Tech offer.",
       "category": "Exams",
       "published": "2026-10-26",
       "updated": "2026-11-24",
@@ -1565,7 +1569,13 @@
         {
           "heading": "When are IEMJEE 2027 results available?",
           "paragraphs": [
-            "The official pages reviewed direct candidates to a result service. Check the service for your sitting. There is no verified result turnaround on this guide. Contact the official admissions team if the expected result is missing."
+            "IEM's 2027 notice directs candidates who have already taken the exam to its result service. Check the service for your own sitting. The notice gives no release timetable for individual sittings."
+          ]
+        },
+        {
+          "heading": "What to do if your IEMJEE result is missing",
+          "paragraphs": [
+            "Open the result service again from IEM's official exam portal and check that the details you entered match your application confirmation. If your result is still missing, use the helpline listed on the exam portal. Keep the exam date and application confirmation ready for IEM support."
           ]
         },
         {
@@ -1593,6 +1603,10 @@
         {
           "question": "Does an IEMJEE result confirm my branch or campus?",
           "answer": "Check the written offer and current counselling notice for the branch, teaching campus and institution."
+        },
+        {
+          "question": "What should I do after checking my IEMJEE result?",
+          "answer": "Save the result and check IEM's current counselling instructions. Use your written offer to confirm the branch, campus, awarding institution, payment schedule and refund terms before accepting."
         }
       ],
       "related": [
@@ -1601,7 +1615,7 @@
         "/guides/iem-exam-dates",
         "/iem/exams/iemjee/eligibility",
         "/guides/iem-exam-counselling",
-        "/iem/fees",
+        "/iem/salt-lake/fees",
         "/iem/compare/salt-lake-vs-new-town"
       ]
     },
@@ -63690,6 +63704,8 @@
     "/iem/salt-lake/fees",
     "/guides/iem-exam-counselling",
     "/guides/iem-exam-dates",
+    "/guides/iem-exam-apply",
+    "/guides/iem-exam-result",
     "/blog/wbjee-vs-iemjee-admission-strategy",
     "/guides/iemjee-2027-vidya-lakshmi-loan-guide-for-iem-and-uem-admissions"
   ]
