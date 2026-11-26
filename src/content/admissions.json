@@ -1131,13 +1131,13 @@
     },
     {
       "path": "/guides/iem-exam-dates",
-      "title": "IEMJEE 2027 Exam Date, Online Slots and IEMCET Updates",
-      "description": "IEM lists 3 April 2027 for the offline IEMJEE. Check online slot availability, the official application portal and hall ticket instructions.",
+      "title": "IEMJEE 2027 Exam Date: 3 April Offline & Online Slots",
+      "description": "IEM lists the IEMJEE B.Tech offline exam for 3 April 2027; its online date range is inconsistent. Check slots, deadline, venue and admit-card details on the official portal.",
       "category": "Exams",
       "published": "2026-10-26",
       "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
-      "summary": "IEM lists the offline IEMJEE for 3 April 2027, 11 am to 2 pm. The published online date range is inconsistent. Confirm your slot and venue through the official IEM exam portal.",
+      "summary": "IEM lists the IEMJEE B.Tech offline exam for 3 April 2027, 11 am to 2 pm. Its published online date range is inconsistent. Check your slot and venue through the official exam portal.",
       "sections": [
         {
           "heading": "IEMJEE 2027 offline date",
@@ -1146,15 +1146,9 @@
           ]
         },
         {
-          "heading": "Online dates and the last date to apply",
+          "heading": "IEMJEE online slots and application deadline",
           "paragraphs": [
             "IEM lists two time slots, noon to 2 pm and 2:30 pm to 4:30 pm, and computer test venues in Salt Lake and New Town. Its published date range runs backwards. Use the official booking portal to check available dates and ask IEM about the deadline if the portal is unclear."
-          ]
-        },
-        {
-          "heading": "IEMJEE and IEMCET serve different applicants",
-          "paragraphs": [
-            "The exam portal lists IEMJEE for B.Tech and B.Tech lateral entry and IEMCET for other programmes such as BBA and BCA. Check the selected course in the official portal before booking. Use Candidate Services for the hall ticket and result."
           ]
         },
         {
@@ -1178,17 +1172,17 @@
           "answer": "The online date range on the IEM notice is inconsistent. Check the official application portal or ask IEM to confirm the current deadline."
         },
         {
-          "question": "Does the IEMJEE date apply to IEMCET?",
-          "answer": "The 3 April listing is for IEMJEE. Check the official portal for the date and venue of your selected IEMCET programme."
+          "question": "Where can I confirm my IEMJEE 2027 slot and venue?",
+          "answer": "Use the official IEM exam portal and your admit card. Check the selected date, test mode, venue and reporting instructions before making travel plans."
         }
       ],
       "related": [
         "/iem/direct-admission",
         "/iem/exams/iemjee",
-        "/iem/exams/iemcet",
-        "/guides/iem-wbjee-route",
-        "/iem",
-        "/uem"
+        "/iem/exams/iemjee/eligibility",
+        "/iem/exams/iemjee/centres",
+        "/guides/iem-exam-apply",
+        "/iem"
       ]
     },
     {
