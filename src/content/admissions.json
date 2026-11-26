@@ -1044,13 +1044,13 @@
     },
     {
       "path": "/iem/exams/iemjee",
-      "title": "IEMJEE 2027: Exam Dates, Syllabus, Pattern & B.Tech Admission",
-      "description": "IEMJEE 2027 B.Tech at IEM Kolkata and UEM Kolkata: official 3 April offline date, pattern and eligibility. Verify online slots on the IEM portal.",
+      "title": "IEMJEE 2027 B.Tech Guide: Eligibility, Pattern & Syllabus",
+      "description": "IEMJEE 2027 is the IEM Group B.Tech exam for IEM and UEM. Check the PCM pattern, branch eligibility, campus and official application steps.",
       "category": "Exams",
       "published": "2026-10-26",
-      "updated": "2026-11-24",
+      "updated": "2026-11-26",
       "author": "Akash Talks Editorial Team",
-      "summary": "Searching for IEMJEE 2027 or IEM admission in Kolkata? Get the official B.Tech route, verified offline date, what remains unconfirmed, and how to compare IEM Salt Lake with UEM Kolkata New Town.",
+      "summary": "Independent guide to the IEM Group B.Tech route: check PCM pattern, branch eligibility, campus and application process. Dates, slots and centres are covered in a separate guide.",
       "sections": [
         {
           "bullets": [
@@ -1083,11 +1083,11 @@
           ]
         },
         {
-          "heading": "IEMJEE 2027 exam dates and application",
+          "heading": "Official IEMJEE schedule and application",
           "paragraphs": [
-            "IEM currently lists an offline IEMJEE sitting on 3 April 2027 from 11:00 am to 2:00 pm. Its notice names venues in Salt Lake, New Town and several districts; your assigned centre must be confirmed from the official application portal or admit card.",
-            "The IEM page also lists online slots at 12:00–2:00 pm and 2:30–4:30 pm, but its date range reads “8 December 2027 to 30 May 2027,” which is contradictory. Treat online dates and deadlines as unconfirmed until IEM corrects the notice or the live booking portal confirms your slot.",
-            "Apply or check candidate services only through exam.iem.edu.in. Keep your registration details and verify the date, mode, venue, reporting time and required documents on the official portal before making travel plans."
+            "IEM’s 2027 notice lists an offline sitting on 3 April, 11 am–2 pm. Its online date range is contradictory. Read the [IEMJEE dates and venues guide](/guides/iem-exam-dates) for the schedule details, then confirm available slots, venue and reporting time in the official portal or hall ticket.",
+            "Use exam.iem.edu.in for candidate services. Verify the current application instructions and required documents there before planning or travelling.",
+            "For a B.Tech offer, verify the institution, teaching campus and branch in the written admission documents; the exam venue by itself does not establish where classes will take place."
           ]
         },
         {
@@ -1119,8 +1119,8 @@
           "question": "Can I get direct admission to IEM Kolkata for B.Tech?"
         },
         {
-          "answer": "IEM lists an offline exam on 3 April 2027, 11 am to 2 pm. Its online date range is internally inconsistent, so verify online dates in the official portal. Check your admit card for the confirmed mode, venue and reporting time.",
-          "question": "When is the IEMJEE 2027 exam date?"
+          "question": "Where can I check IEMJEE 2027 dates and slots?",
+          "answer": "IEM’s notice lists an offline sitting on 3 April 2027 and an inconsistent online date range. See the [IEMJEE dates and venues guide](/guides/iem-exam-dates), then confirm your slot and venue in the official portal or hall ticket."
         },
         {
           "answer": "No. IEM Salt Lake in Sector V and UEM Kolkata in New Town are separate institutions and campus locations. IEM’s 2027 notice lists IEMJEE for B.Tech at IEM and UEM; compare the exact institution, campus and programme written on your official offer.",
@@ -1128,13 +1128,14 @@
         }
       ],
       "related": [
+        "/guides/iem-exam-dates",
         "/iem/exams/iemjee/eligibility",
+        "/iem/exams/iemjee/centres",
         "/iem",
         "/iem/exams/iemcet",
         "/iem/fees",
         "/iem/direct-admission",
-        "/iem/salt-lake",
-        "/guides/iem-exam-dates"
+        "/iem/salt-lake"
       ]
     },
     {
@@ -1185,11 +1186,10 @@
         }
       ],
       "related": [
-        "/iem/direct-admission",
         "/iem/exams/iemjee",
-        "/iem/exams/iemjee/eligibility",
         "/iem/exams/iemjee/centres",
         "/guides/iem-exam-apply",
+        "/guides/iem-exam-admit-card",
         "/iem"
       ]
     },
