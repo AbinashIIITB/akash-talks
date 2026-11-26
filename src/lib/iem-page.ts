@@ -202,7 +202,7 @@ function hub(): IemPage {
         related: [
             { name: "IEM Salt Lake", href: "/iem/salt-lake" },
             { name: "IEM New Town", href: "/uem/kolkata" },
-            { name: "IEM Jaipur", href: "/iem/jaipur" },
+            { name: "IEM Jaipur", href: "/uem/jaipur" },
             { name: "IEMJEE 2027", href: "/iem/exams/iemjee" },
             { name: "IEMCET 2027", href: "/iem/exams/iemcet" },
             { name: "Exam centers", href: "/iem/exams/iemjee/centres" },
@@ -608,7 +608,7 @@ function comparePage(parts: string[]): IemPage | null {
         related: [
             { name: "Salt Lake", href: "/iem/salt-lake" },
             { name: "New Town", href: "/uem/kolkata" },
-            { name: "Jaipur", href: "/iem/jaipur" },
+            { name: "Jaipur", href: "/uem/jaipur" },
         ],
     });
 }
@@ -660,7 +660,7 @@ function centerPage(parts: string[]): IemPage | null {
             { name: "All centers", href: "/iem/exams/iemjee/centres" },
             { name: "Salt Lake", href: "/iem/salt-lake" },
             { name: "New Town", href: "/uem/kolkata" },
-            { name: "Jaipur campus", href: "/iem/jaipur" },
+            { name: "Jaipur campus", href: "/uem/jaipur" },
         ],
     });
 }
