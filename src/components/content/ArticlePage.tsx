@@ -146,6 +146,12 @@ export function ArticlePage({
                             {"bullets" in block && block.bullets && <ul>{block.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
                             {"table" in block && block.table && <div className="reading-table-wrap" role="region" aria-label={block.heading} tabIndex={0}><table><caption>{fill(L.tableCaption, { heading: block.heading })}</caption><thead><tr>{block.table.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead><tbody>{block.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th scope="row" key={index}>{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>}
                         </section>)}
+                        {(item.path === "/iem/salt-lake/fees" || item.path === "/uem/kolkata/fees" || item.path === "/iem/compare/salt-lake-vs-new-town") && (
+                            <section>
+                                <h2>Estimate your full B.Tech cost</h2>
+                                <p>Use the <Link href="/tools/admission-budget">IEM and UEM B.Tech budget planner</Link> with your written tuition amount, travel or hostel costs, and refundable deposits.</p>
+                            </section>
+                        )}
                         {isHub && <section><h2>{fill(L.hubTopics, { hub: item.path === "/iem" ? L.hubIem : L.hubUem })}</h2><div className="reading-topic-list">{topics.map((a) => <Link key={a.path} href={a.path}><span>{a.title}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>)}</div></section>}
                         {!isHub && (
                             <GuideAdmissionsCard guidePath={item.path} isIemjee={ctx.isIemjee} isIemcet={ctx.isIemcet} />
