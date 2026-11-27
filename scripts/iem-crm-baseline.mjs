@@ -61,6 +61,7 @@ const referralChannels = {
   quora: ["quora.com"],
   reddit: ["reddit.com", "redd.it"],
   prothom_kolkata: ["prothomkolkata.com"],
+  bartalok: ["bartalok.com"],
   edumanch: ["edumanch.in"],
   classx: ["classx.co.in"],
   youtube: ["youtube.com", "youtu.be"],
