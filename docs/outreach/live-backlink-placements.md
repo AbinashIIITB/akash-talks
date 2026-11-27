@@ -34,7 +34,7 @@ Add a short resource note beside the existing description, leaving the year and 
 
 > Families comparing B.Tech offers can face two different numbers: what they must pay before classes begin and what four years will cost. We propose a checklist that shows how to treat tuition, booking credits, refundable deposits and living expenses, using Salt Lake and New Town as examples. Akash Talks publishes an independent budget planner that readers can use without filling out an enquiry form.
 
-For either pitch use the clean [planner URL](https://www.akashtalks.in/tools/admission-budget). The bilingual checklist on the planner is in the website release branch. The calculator is already public. Both pitches are drafts.
+The calculator is public at the [canonical planner URL](https://www.akashtalks.in/tools/admission-budget). The bilingual checklist awaits deployment. Prothom Kolkata's form confirmed receipt on 27 November 2026. The submission offered a Bengali article about comparing written B.Tech offers, identified Akash Talks as an independent admissions resource, and included the live planner as an optional reference. Status: submitted, awaiting editorial decision. EduManch remains a draft.
 
 IEM Public School Salt Lake is a warm prospect to check with the Akash Talks owner. An Akash Talks video credits the school with inviting the presenter for a Class X session, and the school maintains a public notice section and general contact route. Neither source establishes an open resource submission route or a current partnership. The useful offer is a no-form college budget exercise for a parent or careers resource page. If the school wants it, give its editor the clean canonical planner URL and disclose that Akash Talks operates it. [Public video](https://www.youtube.com/watch?v=qYY4NqUWG58) · [School contact](https://iempublicschoolsaltlake.com/contact-us/) · [School notices](https://iempublicschoolsaltlake.com/category/notice/page/2/)
 
@@ -44,4 +44,4 @@ Community screening: Quora requires affiliation disclosure. Use its profile webs
 
 After placement, open the referring page signed out and confirm the link is visible, clickable and reaches the expected page. Record the public referring URL and date. Measure owned placement traffic in GA4 with the campaign and content values above. Count independently published editorial links separately. CRM referral enquiries are measurable once first-touch attribution is verified.
 
-No placements were published during this check.
+No published placements have been verified. A submission receipt does not count as a backlink.

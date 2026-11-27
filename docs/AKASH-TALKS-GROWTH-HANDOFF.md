@@ -18,6 +18,8 @@ Work one numbered ticket at a time. Read live state before any write. For an Ads
 
 ### IEM search query targets
 
+**Editorial submission, 27 Nov.** Prothom Kolkata's public contact form confirmed receipt of the Bengali B.Tech cost story pitch and the optional Akash Talks planner reference. The editor controls any mention or link. Status is submitted, with no published backlink verified. The reviewed free-tool directories either require a publisher account or restrict submissions to a domain homepage, so prioritize direct editorial fit for this tool. [Placement record](outreach/live-backlink-placements.md)
+
 **Backlink resource and community screening, 27 Nov.** The planner can now use the total tuition from a written offer. The two campus fee guides and their comparison link to it in the article body. Reviewed Quora affiliation guidance, Reddit examples about IEM and UEM fees, and Wikipedia conflict of interest guidance. Prioritize editorial resources and an openly affiliated Quora profile or eligible answer. The reviewed Reddit threads are old and local rules could not be verified. No outside listing was published.
 
 **Editorial links and site resource, 27 Nov.** The owner asked to leave YouTube videos unchanged. Prepared separate pitches for the Bengali newsroom Prothom Kolkata and for EduManch’s admissions and affordability desk. The planner now has a bilingual fee-letter checklist in the release branch, plus direct links to the IEM Salt Lake fees, UEM Kolkata fees and IEMJEE guides. The live calculator is available for citation now, while the new checklist awaits deployment. No pitch or placement was published. [Pitch drafts](outreach/live-backlink-placements.md)
