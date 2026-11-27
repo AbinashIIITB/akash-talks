@@ -16,8 +16,7 @@ try {
   const url = new URL("/rest/v1/leads", origin);
   url.search = new URLSearchParams({
     or: `(id.eq.${id},sheet_data->>receiptId.eq.${id.toLowerCase()})`,
-    "utm->>utm_campaign": `eq.${campaign}`,
-    select: "id,source,source_page,sheetReceipt:sheet_data->>receiptId,landing:utm->>landing_page,guide:utm->>guide_path,medium:utm->>utm_medium,trafficSource:utm->>utm_source",
+    select: "id,source,source_page,sheetReceipt:sheet_data->>receiptId,landing:utm->>landing_page,guide:utm->>guide_path,medium:utm->>utm_medium,trafficSource:utm->>utm_source,campaign:utm->>utm_campaign",
     limit: "2",
   }).toString();
   const response = await fetch(url, {
@@ -35,7 +34,11 @@ try {
   }
   const [receipt] = receipts;
   if (!receipt) {
-    console.error("No CRM row matched both the lead ID and QA campaign. If Sheets accepted the form first, check the Sheet receipt and subsequent CRM sync.");
+    console.error("No CRM row matched the lead ID. If Sheets accepted the form first, check the Sheet receipt and subsequent CRM sync.");
+    process.exit(1);
+  }
+  if (receipt.campaign !== campaign) {
+    console.error("FAIL qaCampaign: a receipt exists, but it does not have the supplied QA campaign. Verify the copied ID and first-touch capture.");
     process.exit(1);
   }
   const direct = receipt.source === "website" && receipt.id === id.toLowerCase();

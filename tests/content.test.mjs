@@ -144,7 +144,10 @@ test('ad engagement stays distinct from successful lead conversions', async () =
   assert.deepEqual(contactEvents.map(event => event[2].channel), ['phone', 'email', 'whatsapp']);
   assert(contactEvents.every(event => !Object.hasOwn(event[2], 'link_url')));
   assert(global.window.dataLayer.filter(event => event.event === 'contact_click').every(event => !Object.hasOwn(event, 'link_url')));
+  await analytics.trackConversion({ leadType: 'Contact' });
+  await analytics.trackConversion({ leadId: 'invalid', leadType: 'Contact' });
   assert(!events.some(event => event[1] === 'conversion' || event[1] === 'generate_lead'));
+  assert(!global.window.dataLayer.some(event => event.event === 'generate_lead'));
   const leadId = 'a0350abe-47ca-4cfb-a929-8ad871a5754d';
   let completed = false;
   const processing = analytics.trackConversion({ leadId, leadType: 'Contact', college: 'UEM Kolkata', email: 'qa@example.com', phone: '+919999999999' })
@@ -169,7 +172,7 @@ test('a blocked Google tag cannot hold a saved form on the page', async () => {
  global.window = { gtag() {}, location: { href: 'https://www.akashtalks.in/contact' } };
  global.document = { referrer: '' };
  try {
-  await analytics.trackConversion({ redirectUrl: '/thank-you' });
+  await analytics.trackConversion({ leadId: 'a0350abe-47ca-4cfb-a929-8ad871a5754d', redirectUrl: '/thank-you' });
   assert.equal(window.location.href, '/thank-you');
  } finally { delete global.window; delete global.document; }
 });

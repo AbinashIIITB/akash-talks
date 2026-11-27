@@ -44,6 +44,10 @@ function gtag(...args: unknown[]) {
 export async function trackConversion(context?: LeadEvent | string) {
     const event: LeadEvent = typeof context === "string" ? { redirectUrl: context } : context || {};
     if (typeof window === "undefined") return;
+    if (typeof event.leadId !== "string" || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(event.leadId)) {
+        if (event.redirectUrl) window.location.href = event.redirectUrl;
+        return;
+    }
 
     const utm = getStoredUtm();
     const leadPayload = {
