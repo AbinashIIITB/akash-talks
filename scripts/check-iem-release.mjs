@@ -10,6 +10,7 @@ const redirects = [
 const guideTitles = [
   ["/iem/exams/iemjee", "IEMJEE 2027: IEM Kolkata B.Tech Entrance Exam"],
   ["/guides/iem-exam-dates", "IEMJEE 2027 Exam Date, Online Slots and Application Deadline"],
+  ["/guides/iem-exam-admit-card", "IEMJEE 2027 Admit Card: Download and Exam Day Checklist"],
   ["/guides/iem-exam-result", "IEMJEE 2027 Result: Official Link and B.Tech Counselling Steps"],
   ["/uem/kolkata", "IEM New Town B.Tech Admission: UEM Kolkata Campus Guide"],
   ["/iem/compare/salt-lake-vs-new-town", "IEM Salt Lake vs UEM Kolkata New Town for B.Tech"],

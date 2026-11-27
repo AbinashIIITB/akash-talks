@@ -960,13 +960,18 @@ Check the current form instructions and ask IEM how to report a pending result. 
 
 Canonical: https://www.akashtalks.in/guides/iem-exam-admit-card
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-24
+Published: 2026-10-26; reviewed: 2026-11-27
 
 Open Download Hall Ticket under Candidate Services at exam.iem.edu.in. Use the details requested by IEM and check the venue and reporting time on your own hall ticket.
 
 ## Where to download the hall ticket
 
-Open the official exam portal and choose Download Hall Ticket. Its FAQ says the hall ticket is available after online submission. If the portal does not show yours, use its official support contacts and keep your application confirmation available.
+Use the official hall ticket login linked in Sources, or choose Download Hall Ticket under Candidate Services at exam.iem.edu.in. IEM says the card is available after online submission. Enter the requested candidate details only on IEM’s official portal.
+
+
+## If the hall ticket does not appear
+
+Check that you submitted the application and are using the contact number you registered. Open Review Details from Candidate Services to check your application profile. If the issue persists, use the support contact on the IEM portal and keep your submission confirmation handy.
 
 
 ## What to check on your hall ticket
@@ -981,17 +986,18 @@ Download the hall ticket and follow the instructions on identification, arrival 
 
 ## বাংলায় অ্যাডমিট কার্ড
 
-অফিসিয়াল পোর্টালে Candidate Services থেকে Download Hall Ticket বেছে নিন। কার্ডে লেখা তারিখ, রিপোর্টিংয়ের সময়, পরীক্ষার মোড ও কেন্দ্রের ঠিকানা দেখে নিন।
+অফিসিয়াল পোর্টালে Candidate Services থেকে Download Hall Ticket বেছে নিন। অ্যাডমিট কার্ড না পেলে আবেদন জমা হয়েছে কি না ও আবেদনের সময় দেওয়া ফোন নম্বরটি মিলিয়ে নিন। কার্ডে লেখা তারিখ, রিপোর্টিংয়ের সময়, পরীক্ষার মোড ও কেন্দ্রের ঠিকানা দেখে নিন।
 
 
 ## Official sources
 
+- [IEM — official hall ticket login](https://exam.iem.edu.in/hall-ticket): Candidate login for downloading the hall ticket.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 
 ## Where can I download the IEMJEE 2027 admit card?
 
-Use Download Hall Ticket under Candidate Services at exam.iem.edu.in.
+Open exam.iem.edu.in/hall-ticket or choose Download Hall Ticket under Candidate Services on the official exam portal.
 
 ## Does the nearest exam centre automatically become my venue?
 
