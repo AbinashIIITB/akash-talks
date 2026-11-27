@@ -6,6 +6,7 @@ const redirects = [
   ["/iem/new-town", "/uem/kolkata"],
   ["/guides/iemjee-counselling-seat-acceptance-fee-payment-guide", "/iem/salt-lake/fees"],
   ["/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide", "/blog/wbjee-vs-iemjee-admission-strategy"],
+  ["/guides/iemjee-syllabus-role-of-english-and-communication", "/iem/exams/iemjee"],
 ];
 const guideTitles = [
   ["/iem/exams/iemjee", "IEMJEE 2027: IEM Kolkata B.Tech Entrance Exam"],

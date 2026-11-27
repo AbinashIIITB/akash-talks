@@ -1164,7 +1164,7 @@
       "description": "Understand the IEMJEE 2027 B.Tech route for IEM and UEM. Check eligibility, the exam pattern, syllabus, official application and West Bengal venues.",
       "category": "Exams",
       "published": "2026-10-26",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "author": "Akash Talks Editorial Team",
       "summary": "Independent IEMJEE 2027 guide for West Bengal applicants: the official B.Tech route, 3 April offline sitting, conflicting online dates, venues, and eligibility checks for Class 12 students and droppers.",
       "sources": [
@@ -1181,7 +1181,11 @@
         },
         {
           "question": "What is the IEMJEE 2027 B.Tech exam pattern?",
-          "answer": "For the online test, IEM?s notice lists 30 questions each in Physics, Chemistry and Mathematics, 4 marks per question, 360 marks total and two hours, with one mark deducted per wrong answer. Confirm the mode-specific rules on the official portal."
+          "answer": "For the online test, IEM’s notice lists 30 questions each in Physics, Chemistry and Mathematics, 4 marks per question, 360 marks total and two hours, with one mark deducted per wrong answer. Confirm the mode-specific rules on the official portal."
+        },
+        {
+          "question": "Is English or communication a separate section in IEMJEE B.Tech?",
+          "answer": "IEM’s 2027 notice lists Physics, Chemistry and Mathematics for the online B.Tech exam. It lists no separate English or communication section. Confirm the instructions for your exam mode on the official portal."
         },
         {
           "question": "When is the IEMJEE 2027 exam date?",
@@ -1265,7 +1269,7 @@
         {
       "heading": "IEMJEE ২০২৭: বাংলায় তথ্য",
           "paragraphs": [
-        "IEM Group-এর ২০২৭ বিজ্ঞপ্তিতে IEMJEE-কে IEM ও UEM-এর B.Tech প্রোগ্রামে ভর্তির পরীক্ষা বলা হয়েছে। অনলাইন B.Tech পরীক্ষায় Physics, Chemistry ও Mathematics থেকে ৩০টি করে প্রশ্ন, প্রতিটি ৪ নম্বর, মোট ৩৬০ নম্বর ও ২ ঘণ্টা সময়ের কথা বিজ্ঞপ্তিতে আছে; ভুল উত্তরে ১ নম্বর কাটা হয়। এই তথ্য অনলাইন পরীক্ষার জন্য—নির্দিষ্ট মোড ও নির্দেশনা পোর্টালে যাচাই করুন।",
+        "IEM Group-এর ২০২৭ বিজ্ঞপ্তিতে IEMJEE-কে IEM ও UEM-এর B.Tech প্রোগ্রামে ভর্তির পরীক্ষা বলা হয়েছে। অনলাইন B.Tech পরীক্ষায় Physics, Chemistry ও Mathematics থেকে ৩০টি করে প্রশ্ন, প্রতিটি ৪ নম্বর, মোট ৩৬০ নম্বর ও ২ ঘণ্টা সময়ের কথা বিজ্ঞপ্তিতে আছে। ভুল উত্তরে ১ নম্বর কাটা হয়। অনলাইন B.Tech পরীক্ষার জন্য আলাদা ইংরেজি বা যোগাযোগ দক্ষতার বিভাগ বিজ্ঞপ্তিতে উল্লেখ নেই। নিজের পরীক্ষার মোড ও নির্দেশনা অফিসিয়াল পোর্টালে যাচাই করুন।",
         "IEM-এর বিজ্ঞপ্তিতে ৩ এপ্রিল ২০২৭, সকাল ১১টা থেকে দুপুর ২টা পর্যন্ত একটি অফলাইন পরীক্ষার কথা আছে। একই বিজ্ঞপ্তির অনলাইন তারিখের পরিসর অসঙ্গত, তাই অনলাইন স্লট ও আবেদনের শেষ তারিখ অফিসিয়াল পোর্টালে যাচাই করুন। IEM Salt Lake ও IEM New Town-এর ক্যাম্পাস, শাখা এবং ডিগ্রি প্রদানকারী প্রতিষ্ঠান অফার লেটারে মিলিয়ে নিন। Akash Talks একটি স্বাধীন গাইড, IEM-এর ভর্তি দপ্তর নয়।"
           ]
         }
@@ -62599,8 +62603,8 @@
     {
       "faqs": [
         {
-          "question": "Is INR 10.05 lakh IEM's confirmed 2027 B.Tech fee?",
-          "answer": "No. The INR 10.05 lakh estimate previously shown here was not supported by the official source. IEM's admissions page displayed an INR 9.45 lakh sum for its listed B.Tech fee rows when checked on 26 November 2026; get a dated, itemised quote for your own 2027 branch and campus."
+          "question": "How can I confirm my 2027 IEM B.Tech fee before applying for a loan?",
+          "answer": "Ask IEM for a dated, itemised fee letter for your branch, campus and intake. The INR 9.45 lakh total shown on IEM’s admissions page is a published reference for its listed B.Tech rows."
         },
         {
           "question": "Can I assume my IEM or UEM course qualifies for PM-Vidyalaxmi?",
@@ -62631,7 +62635,7 @@
         "pm-vidyalaxmi-portal"
       ],
       "summary": "A source-based checklist for West Bengal families comparing IEM's published B.Tech fee schedule and official education-loan application information. Fee figures are references, not an individual quote or loan offer.",
-      "updated": "2026-11-26",
+      "updated": "2026-11-27",
       "category": "Exams",
       "published": "2026-11-23",
       "description": "Check IEM's published B.Tech fee reference, confirm your 2027 offer in writing, and verify current education-loan eligibility on the official portal.",
@@ -62640,7 +62644,7 @@
           "heading": "IEM's published B.Tech fee reference",
           "paragraphs": [
             "On 26 November 2026, IEM's admissions page displayed INR 1,40,000 for semester one and INR 1,15,000 for each of semesters two through eight for the listed B.Tech rows, a displayed total of INR 9,45,000. The table does not establish a final quote for a particular 2027 student, branch or campus. Ask IEM for a dated, itemised fee letter before budgeting or applying for finance.",
-            "Do not rely on the INR 10,05,000 estimate previously shown on this page: it was not supported by the cited official fee table. Check which additional costs apply to your own offer, including any compulsory charges, accommodation, transport and refund terms."
+            "Ask which additional costs apply to your offer, including compulsory charges, accommodation and transport. Request the refund terms in writing."
           ]
         },
         {
