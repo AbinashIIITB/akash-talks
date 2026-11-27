@@ -1,4 +1,5 @@
-const origin = new URL(process.env.IEM_CHECK_ORIGIN || "https://www.akashtalks.in");
+const canonicalOrigin = new URL("https://www.akashtalks.in");
+const origin = new URL(process.env.IEM_CHECK_ORIGIN || canonicalOrigin);
 const redirects = [
   ["/iem/direct-admission", "/guides/iem-exam-counselling"],
   ["/iem/fees", "/iem/salt-lake/fees"],
@@ -14,6 +15,8 @@ const guideTitles = [
   ["/iem/compare/salt-lake-vs-new-town", "IEM Salt Lake vs UEM Kolkata New Town for B.Tech"],
   ["/iem/exams/iemjee/centres", "IEMJEE 2027 Exam Centres in Kolkata and West Bengal"],
 ];
+const plannerPath = "/tools/admission-budget";
+const plannerGuidePaths = ["/iem/salt-lake/fees", "/uem/kolkata/fees", "/iem/compare/salt-lake-vs-new-town"];
 
 async function get(path) {
   return fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(15000) });
@@ -39,8 +42,23 @@ async function checkGuide(path, expectedTitle) {
   const html = await response.text();
   const title = html.match(/<title>([^<]*)<\/title>/i)?.[1] || "(missing title)";
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
-  report(response.ok && title.includes(expectedTitle) && canonical === new URL(path, origin).href,
+  report(response.ok && title.includes(expectedTitle) && canonical === new URL(path, canonicalOrigin).href,
     `${path} returned ${response.status}, title "${title}", canonical ${canonical || "(missing)"}`);
+}
+
+async function checkPlanner() {
+  const response = await get(plannerPath);
+  const html = await response.text();
+  for (const id of ["written-tuition", "fee-letter-checklist", "bengali-fee-checklist"]) {
+    report(response.ok && html.includes(`id="${id}"`), `${plannerPath} renders ${id} (HTTP ${response.status})`);
+  }
+}
+
+async function checkPlannerLink(path) {
+  const response = await get(path);
+  const html = await response.text();
+  report(response.ok && /<a\s[^>]*href="\/tools\/admission-budget"[^>]*>IEM and UEM B\.Tech budget planner<\/a>/.test(html),
+    `${path} links to the budget planner in the guide body (HTTP ${response.status})`);
 }
 
 async function checkSitemap() {
@@ -63,6 +81,8 @@ async function checkSitemap() {
 const checks = await Promise.allSettled([
   ...redirects.map(([source, destination]) => checkRedirect(source, destination)),
   ...guideTitles.map(([path, title]) => checkGuide(path, title)),
+  checkPlanner(),
+  ...plannerGuidePaths.map(checkPlannerLink),
   checkSitemap(),
 ]);
 for (const check of checks) {
