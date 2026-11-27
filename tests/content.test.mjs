@@ -83,6 +83,7 @@ test('sitemaps contain canonical published URLs and separate blog inventory', ()
  for (const path of Object.keys(nodeRequire('../src/content/guide-redirects.json'))) assert(!urls.includes(`https://www.akashtalks.in${path}`), path);
  assert(!urls.some(u => u.includes('/from/') || u.includes('/rank/') || u.endsWith('/iemjee-2027') || u === 'https://www.akashtalks.in/exams/iemjee'));
  assert(urls.includes('https://www.akashtalks.in/colleges/institute-of-engineering-management-kolkata'));
+ assert.equal(sitemapSections().flatMap(s => s.entries).find(e => e.url.endsWith('/tools/admission-budget'))?.lastModified, '2026-11-27');
  for (const s of sitemapSections()) { assert(s.entries.length <= 2000); assert(s.entries.every(e => e.lastModified && new URL(e.url).host === 'www.akashtalks.in')); }
  assert(sitemapSections().find(s => s.id.startsWith('blog-')).entries.every(e => e.url.includes('/blog')));
  assert.match(sitemapIndexXml(), /sitemapindex/);

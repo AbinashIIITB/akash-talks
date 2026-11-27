@@ -32,7 +32,7 @@ export function sitemapSections(input: SitemapInput = bundledInput) {
  core.push(...colleges.map((c) => entry(`/colleges/${c.slug}`, SEO_UPDATED)), ...medicalColleges.map((c) => entry(`/medical-colleges/${c.slug}`)), ...exams.filter((e) => !["iemjee", "iemcet-entrance-exam"].includes(e.slug)).map((e) => entry(`/exams/${e.slug}`)));
  const groups = [
   { id: "core", entries: core },
-  { id: "guides", entries: [...[...guidePaths(indexableArticles), "/sources", "/editorial-policy", "/sitemap", "/tools/admission-budget"].map((p) => entry(p, CONTENT_UPDATED)), ...indexableArticles.filter((a) => a.category !== "Blog" && !a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated))] },
+  { id: "guides", entries: [...[...guidePaths(indexableArticles), "/sources", "/editorial-policy", "/sitemap"].map((p) => entry(p, CONTENT_UPDATED)), entry("/tools/admission-budget", "2026-11-27"), ...indexableArticles.filter((a) => a.category !== "Blog" && !a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated))] },
   { id: "preparation", entries: indexableArticles.filter((a) => a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated)) },
   { id: "blog", entries: [entry("/blog", CONTENT_UPDATED), ...indexableArticles.filter((a) => a.category === "Blog").map((a) => entry(a.path, a.updated))] },
  ];

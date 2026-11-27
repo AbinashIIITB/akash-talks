@@ -57,6 +57,38 @@ const isUntaggedReferralCandidate = (row) => {
     && !searchReferrer.test(host)
     && !/(?:^|\.)akashtalks\.in$/.test(host);
 };
+const referralChannels = {
+  quora: ["quora.com"],
+  reddit: ["reddit.com", "redd.it"],
+  prothom_kolkata: ["prothomkolkata.com"],
+  edumanch: ["edumanch.in"],
+  classx: ["classx.co.in"],
+  youtube: ["youtube.com", "youtu.be"],
+  chatgpt: ["chatgpt.com", "chat.openai.com"],
+  perplexity: ["perplexity.ai"],
+  gemini: ["gemini.google.com"],
+  claude: ["claude.ai"],
+  copilot: ["copilot.microsoft.com"],
+};
+
+function summarizeReferrals(rows, qualificationAvailable) {
+  const counts = {};
+  for (const row of rows) {
+    const tagged = isReferral(row);
+    if (!tagged && !isUntaggedReferralCandidate(row)) continue;
+    const source = tagged ? row.utm_source?.trim().toLowerCase() : undefined;
+    const host = row.referrer?.trim().toLowerCase();
+    const match = Object.entries(referralChannels).find(([, domains]) => domains.some((domain) =>
+      host === domain || host?.endsWith(`.${domain}`),
+    ));
+    const channel = (source && Object.hasOwn(referralChannels, source) ? source : match?.[0]) ?? "other";
+    const count = counts[channel] ??= { tagged: 0, untaggedCandidates: 0, staffQualified: qualificationAvailable ? 0 : null };
+    if (tagged) count.tagged++;
+    else count.untaggedCandidates++;
+    if (qualificationAvailable && row.btech_qualification === "qualified") count.staffQualified++;
+  }
+  return counts;
+}
 const pageSize = 500;
 const columns = [
   "source", "status", "source_page", "interested_college", "landing:utm->>landing_page",
@@ -156,6 +188,7 @@ function summarize({ rows: storedRows, qualificationAvailable }) {
     iemOrUemExplicitOrganicRows: iem.filter(isOrganic).length,
     iemOrUemExplicitReferralRows: iem.filter(isReferral).length,
     iemOrUemWebsiteUntaggedReferralCandidates: iem.filter(isUntaggedReferralCandidate).length,
+    iemOrUemReferralsByChannel: summarizeReferrals(iemRows, qualificationAvailable),
     iemOrUemWebsiteUntaggedSearchReferrerCandidates: iem.filter(isSearchReferrerCandidate).length,
     rowsWithOrganicMediumAndAdClickId: rows.filter((row) => hasOrganicMedium(row) && hasGoogleOrMicrosoftAdClickId(row)).length,
     iemBTechReview: qualificationAvailable ? {
