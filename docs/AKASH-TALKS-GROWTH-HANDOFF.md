@@ -18,6 +18,8 @@ Work one numbered ticket at a time. Read live state before any write. For an Ads
 
 ### IEM search query targets
 
+**Editorial links and site resource, 27 Nov.** The owner asked to leave YouTube videos unchanged. Prepared separate pitches for the Bengali newsroom Prothom Kolkata and for EduManch’s admissions and affordability desk. The planner now has a bilingual fee-letter checklist in the release branch, plus direct links to the IEM Salt Lake fees, UEM Kolkata fees and IEMJEE guides. The live calculator is available for citation now, while the new checklist awaits deployment. No pitch or placement was published. [Pitch drafts](outreach/live-backlink-placements.md)
+
 **Backlink work while deployment is pending, 27 Nov.** Checked four additional public YouTube descriptions for the counselling domain. All four had Google Forms links and none referenced akashtalks.in. Verified the existing admission budget planner as a live destination and prepared [trackable placement copy and an editorial resource lead](outreach/live-backlink-placements.md). The YouTube and ClassX placements require editor access. No placement was published.
 
 Assign each distinct applicant question to a preferred URL. Use the same page for spelling variants and queries that need the same answer. Review the page and query together in Search Console.

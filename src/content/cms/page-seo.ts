@@ -12,7 +12,7 @@ export const LISTING_META = {
   blog: { title: 'Akash Talks blog: better college decisions', description: 'Practical articles on IEM and UEM admission choices, fees, branches, placements, preparation and campus life.' },
   editorialPolicy: { title: 'Editorial policy and independent publisher disclosure', description: 'How Akash Talks checks IEM and UEM admission information, handles source conflicts, publishes corrections and distinguishes independent guidance from official notices.' },
   sources: { title: 'IEM and UEM official source register', description: 'Find the official IEM, UEM, examination, fee, recognition and placement sources used in Akash Talks admission guides.' },
-  budgetTool: { title: 'IEM and UEM college budget planner', description: 'Estimate tuition, living costs, additional expenses and deposits using the dated UEM Kolkata 2026 fee table and your own quotations.' },
+  budgetTool: { title: 'IEM and UEM Kolkata B.Tech Fee and Budget Planner', description: 'Estimate four years of B.Tech tuition, hostel, travel and deposits. Compare written IEM Salt Lake and UEM Kolkata offers with an English and Bengali checklist.' },
   guides: { title: 'IEM and UEM admission and exam preparation library', description: 'Browse IEM/UEM admission decisions, fees, course comparisons and original IEMJEE/IEMCET preparation lessons with scoped sources.' },
 } satisfies Record<string, PageMeta>;
 

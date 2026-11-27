@@ -4,6 +4,8 @@ Checked 27 November 2026. The [admission budget planner](https://www.akashtalks.
 
 ## Owned video descriptions
 
+Owner direction on 27 November: leave YouTube video descriptions as they are. The historical drafts below are reference only. Prioritize independent editorial and careers resources.
+
 Add a short resource note beside the existing description, leaving the year and context of the video intact. These are owned referral placements. YouTube supports clickable profile links and clickable external links in long-form descriptions when advanced features are enabled. [YouTube link guidance](https://support.google.com/youtube/answer/13748639)
 
 - **IEM Salt Lake student review.** Public description checked and no akashtalks.in reference was found. Status is ready for a channel editor. [Video](https://www.youtube.com/watch?v=urYQwmpiJkg)
@@ -23,6 +25,16 @@ Add a short resource note beside the existing description, leaving the year and 
   Placement URL: https://www.akashtalks.in/tools/admission-budget?utm_source=classx&utm_medium=referral&utm_campaign=iemjee_2027&utm_content=college_budget_resource
 
 ## Editorial resource lead
+
+**Prothom Kolkata.** The publisher covers higher education costs in Bengali and accepts story tips through its public contact page. Pitch a reader service item on comparing two written B.Tech offers. Include the official fee schedules as the primary references and the planner as an optional tool. [Coverage example](https://prothomkolkata.com/girls-higher-education-financial-assistance-scheme/) · [Story tips](https://prothomkolkata.com/contact-us/)
+
+> বি.টেক ভর্তির আগে চার বছরের মোট খরচ কীভাবে হিসাব করবেন? সল্টলেক ও নিউ টাউনের দুটি লিখিত অফার তুলনা করার সময় টিউশন, বুকিংয়ের টাকা, হোস্টেল, যাতায়াত ও ফেরতযোগ্য জমা আলাদা করে দেখার একটি ছোট বাংলা চেকলিস্ট প্রস্তাব করছি। Akash Talks একটি স্বাধীন ভর্তি-তথ্য পরিষেবা। প্রকাশিত ফি যাচাইয়ের জন্য কলেজের অফিসিয়াল তালিকা ব্যবহার করুন। হিসাবের জন্য চাইলে আমাদের বিনামূল্যের বাজেট প্ল্যানারটি পাঠকদের দিতে পারেন।
+
+**EduManch.** Its contributor page specifically invites ideas about admissions and affordability for students and parents. Offer a practical explainer on comparing the amount payable before classes with total four-year cost. Disclose Akash Talks’ role and let the editor decide whether the planner belongs as a resource. [Contributor guidelines](https://edumanch.in/become-author)
+
+> Families comparing B.Tech offers can face two different numbers: what they must pay before classes begin and what four years will cost. We propose a checklist that shows how to treat tuition, booking credits, refundable deposits and living expenses, using Salt Lake and New Town as examples. Akash Talks publishes an independent budget planner that readers can use without filling out an enquiry form.
+
+For either pitch use the clean [planner URL](https://www.akashtalks.in/tools/admission-budget). The bilingual checklist on the planner is in the website release branch. The calculator is already public. Both pitches are drafts.
 
 IEM Public School Salt Lake is a warm prospect to check with the Akash Talks owner. An Akash Talks video credits the school with inviting the presenter for a Class X session, and the school maintains a public notice section and general contact route. Neither source establishes an open resource submission route or a current partnership. The useful offer is a no-form college budget exercise for a parent or careers resource page. If the school wants it, give its editor the clean canonical planner URL and disclose that Akash Talks operates it. [Public video](https://www.youtube.com/watch?v=qYY4NqUWG58) · [School contact](https://iempublicschoolsaltlake.com/contact-us/) · [School notices](https://iempublicschoolsaltlake.com/category/notice/page/2/)
 
