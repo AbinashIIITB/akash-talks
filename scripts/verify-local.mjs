@@ -60,7 +60,7 @@ const priorityPaths = [
  "/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide",
  "/guides/iem-wbjee-route", "/guides/kolkata-course-fees", "/iem/exams/iemjee/sample-paper",
 ];
-const redirects = [
+const redirects = new Map([
  ['/IEM/Admissions', '/iem'],
  ['/iem/new-town', '/uem/kolkata'],
  ['/guides/direct-admission', '/iem/direct-admission'],
@@ -71,7 +71,8 @@ const redirects = [
  ['/iem/routes/wbjee', '/guides/iem-wbjee-route'],
  ['/iem/exams/iemjee-2027/sample-paper', '/iem/exams/iemjee/sample-paper'],
  ...Object.entries(JSON.parse(readFileSync(new URL('../src/content/guide-redirects.json', import.meta.url), 'utf8'))),
-];
+]);
+const canonicalPaths = (paths) => new Set([...paths].map((path) => redirects.get(path) ?? path));
 const report = { origin, checkedAt: new Date().toISOString(), pages: [], checks: [] };
 const get = (path, options = {}) => fetch(`${origin}${path}`, { redirect: "manual", signal: AbortSignal.timeout(20000), ...options });
 const locs = (xml) => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
@@ -82,7 +83,7 @@ const inventories = locs(await index.text()); assert(inventories.length >= 3);
 let urls = [];
 for (const sitemap of inventories) { const r = await get(new URL(sitemap).pathname); assert.equal(r.status, 200, sitemap); const text = await r.text(); assert.match(text, /<urlset/); urls.push(...locs(text)); }
 assert.equal(new Set(urls).size, urls.length);
-const requiredPaths = publishedCms ? new Set([...priorityPaths, ...cmsDraftPaths]) : priorityPaths;
+const requiredPaths = canonicalPaths(publishedCms ? [...priorityPaths, ...cmsDraftPaths] : priorityPaths);
 for (const path of requiredPaths) assert(urls.includes(site + path), `Missing priority guide in sitemap: ${path}`);
 for (const [old] of redirects) assert(!urls.includes(site + old), `Redirecting URL appears in sitemap: ${old}`);
 if (focused) urls = Array.from(requiredPaths, path => site + path);
@@ -109,10 +110,6 @@ async function worker() {
    const article = nodes.find(node => node?.["@id"] === `${url}#article`);
    assert(typeof article?.dateModified === "string" && article.dateModified.slice(0, 10) >= "2026-11-24", `${path}: corrected article revision is not public`);
    assert(!oldFeeQuote.test(html), `${path}: unsupported fee quote is still present`);
-   if (path === aptitudeGuide) {
-    assert(title.includes("Does IEMJEE 2027 B.Tech Have a Separate Aptitude Section?"), `${path}: old aptitude guide is still public`);
-    assert(html.includes('href="https://iem.edu.in/iemjee-2027/"'), `${path}: missing official exam notice`);
-   }
   }
   report.pages.push({ path, status: response.status, canonical: url, h1s, jsonLdBlocks: scripts.length });
  }
@@ -126,10 +123,10 @@ for (const path of ['/llms.txt', '/llms-full.txt']) {
  assert(content.includes('Akash Talks'));
  if (publishedCms && path === '/llms-full.txt') {
   assert(!oldFeeQuote.test(content), 'The generated reading file still contains the unsupported fee quote');
-  assert(content.includes('Does IEMJEE 2027 B.Tech Have a Separate Aptitude Section?'), 'The generated reading file still needs the corrected aptitude guide');
+  assert(!content.includes(site + aptitudeGuide), 'The generated reading file still lists the retired aptitude guide');
  }
 }
-if (publishedCms) report.checks.push(`Verified the ${cmsDraftPaths.size} revised CMS articles and the regenerated full reading file.`);
+if (publishedCms) report.checks.push(`Verified ${[...cmsDraftPaths].filter(path => !redirects.has(path)).length} revised CMS articles and the regenerated full reading file.`);
 const contextualContact = await get('/contact?guide=%2Fiem%2Fexams%2Fiemjee%2Feligibility');
 assert.equal(contextualContact.status, 200);
 const contactHtml = await contextualContact.text();
@@ -141,26 +138,19 @@ for (const [old, target] of redirects) {
  assert.equal(dest.pathname, target, old);
  assert.equal(dest.searchParams.get('utm_source'), 'qa_navigation', old);
 }
-report.checks.push(`Priority pages are in the sitemap, the selected guide is shown on the contact form, and ${redirects.length} legacy redirects preserve attribution.`);
+report.checks.push(`Priority pages are in the sitemap, the selected guide is shown on the contact form, and ${redirects.size} legacy redirects preserve attribution.`);
 
 if (focused) {
  const bilingualGuides = [
-  '/iem/exams/iemjee/eligibility', '/iem/direct-admission', '/guides/iem-exam-apply',
-  '/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide',
-  '/guides/admission-gap-year', '/blog/salt-lake-new-town-commute', '/iem/management-quota',
-  '/guides/iemjee-counselling-seat-acceptance-fee-payment-guide',
-  '/guides/iemjee-2027-refund-rules-switching-to-govt-colleges',
-  '/guides/iem-kolkata-branch-change-rules-internal-sliding-guide',
-  '/guides/iemjee-counselling-choice-filling-iem-vs-uem-strategy',
-  '/guides/iemjee-minimum-board-percentage-requirement-guide',
-  '/guides/iemjee-spot-round-counselling-b-tech-vacancy-guide',
-  '/guides/iemjee-online-exam-from-home-requirements-and-rules',
-  '/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules',
+  '/iem/exams/iemjee/eligibility', '/guides/iem-exam-counselling', '/guides/iem-exam-apply',
+  '/guides/iem-exam-admit-card', '/blog/wbjee-vs-iemjee-admission-strategy',
+  '/guides/admission-gap-year', '/blog/salt-lake-new-town-commute', '/iem/salt-lake/fees',
   '/guides/iem-wbjee-route',
  ];
  for (const path of bilingualGuides) {
   const html = await (await get(path)).text();
-  const anchor = html.match(/id="([^"]*[\u0980-\u09ff][^"]*)"/)?.[1];
+  const anchor = html.match(/id="([^"]*[\u0980-\u09ff][^"]*)"/)?.[1]
+   ?? html.match(/<section[^>]*\bid="([^"]+)"[^>]*>\s*<h2>[^<]*in Bengali<\/h2>/i)?.[1];
   assert(anchor && html.includes(`href="#${anchor}"`), `${path}: missing Bengali section link or target`);
   assert(html.includes('"inLanguage":["en-IN","bn-IN"]'), `${path}: missing bilingual metadata`);
  }
@@ -183,14 +173,11 @@ if (focused) {
  }
  report.checks.push('Both IEM guides link to their course-specific enquiry form with callable phone and email links.');
  const decisionSources = [
-  ['/guides/iemjee-counselling-seat-acceptance-fee-payment-guide', 'https://iem.edu.in/admissions/'],
-  ['/guides/iemjee-2027-refund-rules-switching-to-govt-colleges', 'https://iem.edu.in/terms-and-conditions/'],
-  ['/guides/iem-kolkata-branch-change-rules-internal-sliding-guide', 'https://iem.edu.in/notice/notice-for-change-of-branch/'],
-  ['/guides/iemjee-counselling-choice-filling-iem-vs-uem-strategy', 'https://iem.edu.in/admissions/'],
-  ['/guides/iemjee-minimum-board-percentage-requirement-guide', 'https://iem.edu.in/admissions/'],
-  ['/guides/iemjee-spot-round-counselling-b-tech-vacancy-guide', 'https://iem.edu.in/iemjee-2027/'],
-  ['/guides/iemjee-online-exam-from-home-requirements-and-rules', 'https://iem.edu.in/iemjee-2027/'],
-  ['/guides/can-i-give-iemjee-twice-multiple-attempts-and-best-score-rules', 'https://iem.edu.in/iemjee-2027/'],
+  ['/iem/salt-lake/fees', 'https://iem.edu.in/admissions/'],
+  ['/guides/iem-exam-counselling', 'https://iem.edu.in/admissions/'],
+  ['/iem/exams/iemjee/eligibility', 'https://iem.edu.in/admissions/'],
+  ['/iem/exams/iemjee', 'https://iem.edu.in/iemjee-2027/'],
+  ['/guides/iem-exam-admit-card', 'https://exam.iem.edu.in/hall-ticket'],
   ['/guides/iem-wbjee-route', 'https://wbjeeb.nic.in/ewbjee/'],
  ];
  for (const [path, source] of decisionSources) {

@@ -2,6 +2,7 @@
 // database is connected) and returns the exact shapes the pages render. Never throws.
 // NOTE: like content.ts this is server-only by construction (records.ts uses next/headers and the service client).
 import { articles as bundledArticles, canonicalArticlePath, cmsContentAuthorityPaths, sources as bundledSources, type Article } from '@/lib/content';
+import { colleges as bundledColleges } from '@/lib/data';
 import { getCollection, getRecordById, getRecordIds } from './records';
 import { normalizeCollege, normalizeExam, normalizeMedicalCollege, toPublicArticle } from './record-normalize';
 import type { ArticleRecord, CollegeRecord, ExamRecord, MedicalCollegeRecord, PublicArticle, SourceRecord } from './record-shapes';
@@ -9,7 +10,13 @@ import type { SourceMap } from './record-seo';
 
 export async function loadCollege(slug: string): Promise<CollegeRecord | null> {
   const record = await getRecordById<CollegeRecord>('colleges', slug);
-  return record ? normalizeCollege(record) : null;
+  if (!record) return null;
+  const college = normalizeCollege(record);
+  if (slug === 'institute-of-engineering-management-kolkata') {
+    // Keep the sourced NIRF cohort together until the older CMS figures are reconciled.
+    college.placements = bundledColleges.find((item) => item.slug === slug)?.placements;
+  }
+  return college;
 }
 
 export async function loadMedicalCollege(slug: string): Promise<MedicalCollegeRecord | null> {
