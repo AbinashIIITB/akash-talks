@@ -39,7 +39,8 @@ const hasIemcetContext = (row) => namesIemcet(row.interested_college)
   || [row.landing, row.guide, row.source_page].some(namesIemcet);
 const clickIdFields = ["gclid", "gbraid", "wbraid", "msclkid", "fbclid"];
 const taggedFields = ["utm_source", "utm_campaign", "utm_content", "utm_term"];
-const hasGoogleOrMicrosoftAdClickId = (row) => Boolean(row.gclid || row.gbraid || row.wbraid || row.msclkid);
+const hasGoogleAdsClickId = (row) => Boolean(row.gclid?.trim() || row.gbraid?.trim() || row.wbraid?.trim());
+const hasGoogleOrMicrosoftAdClickId = (row) => hasGoogleAdsClickId(row) || Boolean(row.msclkid?.trim());
 const hasOrganicMedium = (row) => row.medium?.trim().toLowerCase() === "organic";
 const isOrganic = (row) => hasOrganicMedium(row) && !hasGoogleOrMicrosoftAdClickId(row);
 const isReferral = (row) => row.medium?.trim().toLowerCase() === "referral"
@@ -170,6 +171,7 @@ function summarize({ rows: storedRows, qualificationAvailable }) {
     websiteRowsWithGuide: website.filter((row) => !!row.guide).length,
     websiteRowsWithMedium: website.filter((row) => !!row.medium).length,
     websiteRowsWithReferrer: website.filter((row) => !!row.referrer).length,
+    websiteRowsWithGoogleAdsClickId: website.filter(hasGoogleAdsClickId).length,
     rowsNamingIemOrUemInCollegeField: namedInterest.length,
     websiteRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === "website").length,
     sheetOrImportRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === "sheet" || row.source === "import").length,
@@ -183,6 +185,7 @@ function summarize({ rows: storedRows, qualificationAvailable }) {
     iemOrUemWebsiteRows: iem.length,
     iemOrUemWebsiteRowsByPath: iemWebsiteByPath.length,
     iemOrUemWebsiteRowsByCollegeInterest: iemWebsiteByInterest.length,
+    iemOrUemWebsiteRowsWithGoogleAdsClickId: iem.filter(hasGoogleAdsClickId).length,
     iemcetWebsiteRows: iemcet.length,
     iemcetWebsiteExplicitOrganicRows: iemcet.filter(isOrganic).length,
     iemcetWebsiteExplicitReferralRows: iemcet.filter(isReferral).length,
