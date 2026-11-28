@@ -48,4 +48,10 @@ Community screening: Quora requires affiliation disclosure. Use its profile webs
 
 After placement, open the referring page signed out and confirm the link is visible, clickable and reaches the expected page. Record the public referring URL and date. Measure owned placement traffic in GA4 with the campaign and content values above. Count independently published editorial links separately. CRM referral enquiries are measurable once first-touch attribution is verified.
 
+**Quora answer draft for a relevant B.Tech fee question.** Adapt to the actual question and cite the official written fee schedule for the campus, branch and intake when available.
+
+> If you're comparing IEM Salt Lake and UEM New Town, ask each campus for the fee sheet for your exact branch and intake. Make two totals: the amount due before classes and the full four-year cost. Check whether the booking payment is credited toward tuition, which deposits are refundable, and whether exam fees, hostel, food or commuting are extra. Ask for the refund terms in writing before paying. I work with Akash Talks, which publishes a free [admission budget planner](https://www.akashtalks.in/tools/admission-budget) if you want to compare both offers side by side.
+
+**28 Nov Search Console check.** The domain property's Links report displayed 0 external links. Treat that as the report's observed count. It does not establish whether an editor has since published a link.
+
 No published placements have been verified. A submission receipt does not count as a backlink.
