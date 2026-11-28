@@ -1251,22 +1251,22 @@ After a timed practice set, separate conceptual gaps, calculation mistakes and p
 
 ---
 
-# IEMJEE exam pattern: mode, questions and negative marking
+# IEMJEE 2027 Exam Pattern: B.Tech Questions and Marking
 
 Canonical: https://www.akashtalks.in/iem/exams/iemjee/pattern
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-11-28
 
-The historical official engineering pattern uses PCM questions and distinguishes online and offline durations. Confirm the new-cycle instructions.
+For online B.Tech, IEM lists 90 PCM questions in two hours, worth 360 marks total. The candidate portal lists three hours for offline exams. Check your paper instructions for the offline question count and marking.
 
-## Historical engineering pattern
+## Online B.Tech exam pattern
 
-The central notice describes 90 questions across Physics, Chemistry and Mathematics following the JEE Main pattern. It lists an online duration of two hours and an offline duration of three hours. These are reference details from the displayed cycle.
+IEM’s 2027 notice lists 30 questions each in Physics, Chemistry and Mathematics. The online B.Tech test lasts two hours, with four marks per correct answer and one mark deducted for each wrong answer. IEM lists no separate English or communication section in this format.
 
 
-## Marking needs its own check
+## Offline instructions
 
-The university IEMJEE page describes 30 questions per subject, four marks for a correct answer and minus one for an incorrect answer. Check the actual paper instructions before using that scheme for the next cycle.
+The candidate portal lists a three-hour offline duration. The question count and marking above come from the online section of the notice. For offline B.Tech, use the instructions on your admit card and exam paper.
 
 
 ## Practise for the mode you select
@@ -1274,14 +1274,15 @@ The university IEMJEE page describes 30 questions per subject, four marks for a 
 Practise timed mixed-subject sets and track accuracy as well as attempts. If negative marking applies, use a deliberate attempt strategy based on confidence rather than maximising attempted questions at any cost.
 
 
-## No invented next-cycle certainty
+## বাংলায় পরীক্ষার ধরন
 
-A previous pattern is useful for preparation but does not establish the next exam’s timing or scoring. The hall ticket and current official examination instructions take precedence.
+অনলাইন B.Tech পরীক্ষায় পদার্থবিদ্যা, রসায়ন ও গণিত থেকে ৩০টি করে প্রশ্ন থাকে। মোট ৩৬০ নম্বর, সময় ২ ঘণ্টা। সঠিক উত্তরে ৪ নম্বর, ভুল উত্তরে ১ নম্বর কাটা হয়। অফলাইন পরীক্ষার জন্য অ্যাডমিট কার্ড ও প্রশ্নপত্রের নির্দেশ দেখুন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
 - [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
 
 ---

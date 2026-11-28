@@ -7,9 +7,18 @@ const redirects = [
   ["/guides/iemjee-counselling-seat-acceptance-fee-payment-guide", "/iem/salt-lake/fees"],
   ["/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide", "/blog/wbjee-vs-iemjee-admission-strategy"],
   ["/guides/iemjee-syllabus-role-of-english-and-communication", "/iem/exams/iemjee"],
+  ["/iem/exams/iemjee-2027/eligibility", "/iem/exams/iemjee/eligibility"],
+  ["/iem/exams/iemjee-2027/dates", "/guides/iem-exam-dates"],
+  ["/iem/routes/wbjee", "/guides/iem-wbjee-route"],
+  ["/iem/exams/iemjee-2027/centers", "/iem/exams/iemjee/centres"],
+  ["/iem/exams/iemjee-2027", "/iem/exams/iemjee"],
+  ["/iem/exams/iemjee-2027/apply", "/guides/iem-exam-apply"],
+  ["/iem/exams/iemjee-2027/pattern", "/iem/exams/iemjee/pattern"],
 ];
 const guideTitles = [
   ["/iem/exams/iemjee", "IEMJEE 2027: IEM Kolkata B.Tech Entrance Exam"],
+  ["/iem/exams/iemjee/pattern", "IEMJEE 2027 Exam Pattern: B.Tech Questions and Marking"],
+  ["/guides/iem-exam-apply", "IEMJEE 2027 Registration: Official Application and Documents"],
   ["/guides/iem-exam-dates", "IEMJEE 2027 Exam Date, Online Slots and Application Deadline"],
   ["/guides/iem-exam-admit-card", "IEMJEE 2027 Admit Card: Download and Exam Day Checklist"],
   ["/guides/iem-exam-result", "IEMJEE 2027 Result: Official Link and B.Tech Counselling Steps"],
@@ -30,12 +39,13 @@ function report(ok, description) {
 }
 
 async function checkRedirect(source, destination) {
-  const response = await get(source);
+  const response = await get(`${source}?utm_source=qa_navigation`);
   const location = response.headers.get("location");
   const resolved = location ? new URL(location, origin) : null;
   report(
-    [301, 308].includes(response.status) && resolved?.origin === origin.origin && resolved.pathname === destination,
-    `${source} returned ${response.status}${location ? ` to ${location}` : ""} (expected permanent redirect to ${destination})`,
+    [301, 308].includes(response.status) && resolved?.origin === origin.origin && resolved.pathname === destination
+      && resolved.searchParams.get("utm_source") === "qa_navigation",
+    `${source} returned ${response.status}${location ? ` to ${location}` : ""} (expected permanent redirect to ${destination} preserving the UTM)`,
   );
 }
 
