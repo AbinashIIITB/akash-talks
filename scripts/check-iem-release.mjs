@@ -7,6 +7,8 @@ const redirects = [
   ["/guides/iemjee-counselling-seat-acceptance-fee-payment-guide", "/iem/salt-lake/fees"],
   ["/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide", "/blog/wbjee-vs-iemjee-admission-strategy"],
   ["/guides/iemjee-syllabus-role-of-english-and-communication", "/iem/exams/iemjee"],
+  ["/guides/iemjee-2027-iem-salt-lake-vs-uem-kolkata-difference", "/iem/compare/salt-lake-vs-new-town"],
+  ["/guides/iemjee-2027-score-for-all-uem-and-iem-campuses", "/iem/exams/iemjee"],
   ["/iem/exams/iemjee-2027/eligibility", "/iem/exams/iemjee/eligibility"],
   ["/iem/exams/iemjee-2027/dates", "/guides/iem-exam-dates"],
   ["/iem/routes/wbjee", "/guides/iem-wbjee-route"],
