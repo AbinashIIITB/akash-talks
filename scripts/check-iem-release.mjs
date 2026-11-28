@@ -75,6 +75,29 @@ async function checkPlannerLink(path) {
     `${path} links to the budget planner in the guide body (HTTP ${response.status})`);
 }
 
+async function checkLeadBundles() {
+  const response = await get("/contact");
+  if (!response.ok) throw new Error(`/contact returned ${response.status}`);
+  const html = await response.text();
+  const scripts = new Set([...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/gi)]
+    .map(([, src]) => new URL(src, origin))
+    .filter((url) => url.origin === origin.origin && /^\/_next\/static\/.*\.js$/.test(url.pathname))
+    .map((url) => url.pathname + url.search));
+  if (!scripts.size) throw new Error("/contact did not load any first-party Next.js scripts");
+
+  const bundles = await Promise.all([...scripts].map(async (path) => {
+    const script = await get(path);
+    if (!script.ok) throw new Error(`${path} returned ${script.status}`);
+    return script.text();
+  }));
+  report(bundles.some((bundle) => bundle.includes("/api/contact") && bundle.includes("sourcePage") && bundle.includes("leadId")),
+    "/contact client contains the submission page and saved lead receipt fields");
+  report(bundles.some((bundle) => bundle.includes("transaction_id") && bundle.includes("generate_lead")),
+    "/contact scripts contain the Ads transaction ID and GA4 lead event");
+  report(!bundles.some((bundle) => /["']user_data["']/.test(bundle)),
+    `/contact first-party scripts contain no Google user_data marker (${scripts.size} scripts checked)`);
+}
+
 async function checkSitemap() {
   const index = await get("/sitemap.xml");
   if (!index.ok) throw new Error(`sitemap index returned ${index.status}`);
@@ -97,6 +120,7 @@ const checks = await Promise.allSettled([
   ...guideTitles.map(([path, title]) => checkGuide(path, title)),
   checkPlanner(),
   ...plannerGuidePaths.map(checkPlannerLink),
+  checkLeadBundles(),
   checkSitemap(),
 ]);
 for (const check of checks) {
