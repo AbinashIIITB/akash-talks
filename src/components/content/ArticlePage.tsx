@@ -41,6 +41,7 @@ export function ArticlePage({
 }) {
     const L = { ...DEFAULT_LABELS, ...labels };
     const isHub = item.path === "/iem" || item.path === "/uem";
+    const isIemjeeOverview = item.path === "/iem/exams/iemjee";
     const breadcrumbTrail = articleBreadcrumbTrail(item).map((crumb, index) => index === 0 ? { ...crumb, label: L.breadcrumbHome } : crumb);
     const related: ArticleCard[] = relatedProp ?? item.related.map(findArticle).filter((value): value is Article => Boolean(value));
     const topics = topicsProp ?? articles.filter((a) => a.path.startsWith(`${item.path}/`) && a.category !== "Blog");
@@ -133,8 +134,8 @@ export function ArticlePage({
                                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{ctx.contextText}</p>
                                 <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-sky-100/80 pt-3 text-xs text-slate-500">
                                     <span>✓ <strong>Target Intake:</strong> 2027 Admissions Session</span>
-                                    <Link href="/iem/exams/iemjee" className="font-semibold text-adm-royal hover:underline inline-flex items-center gap-1">
-                                        Check the IEMJEE B.Tech route <ArrowUpRight size={13} />
+                                    <Link href={isIemjeeOverview ? "/iem/exams/iemjee/pattern" : "/iem/exams/iemjee"} className="font-semibold text-adm-royal hover:underline inline-flex items-center gap-1">
+                                        {isIemjeeOverview ? "Check the IEMJEE exam pattern" : "Check the IEMJEE B.Tech route"} <ArrowUpRight size={13} />
                                     </Link>
                                 </div>
                             </div>
@@ -219,15 +220,15 @@ export function ArticlePage({
                             </Link>
 
                             <Link
-                                href="/iem/exams/iemjee"
+                                href={isIemjeeOverview ? "/iem/compare/salt-lake-vs-new-town" : "/iem/exams/iemjee"}
                                 className="group rounded-xl border border-white bg-white p-4 shadow-xs transition hover:border-adm-royal/30 hover:shadow-md"
                             >
                                 <span className="text-xl">🎯</span>
                                 <h3 className="mt-2 text-sm font-bold text-adm-navy group-hover:text-adm-royal">
-                                    IEM B.Tech admission route
+                                    {isIemjeeOverview ? "Compare Salt Lake and New Town" : "IEM B.Tech admission route"}
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500 leading-normal">
-                                    IEMJEE details and what to verify with IEM.
+                                    {isIemjeeOverview ? "Compare the teaching campus, branch and written offer." : "IEMJEE details and what to verify with IEM."}
                                 </p>
                             </Link>
                         </div>

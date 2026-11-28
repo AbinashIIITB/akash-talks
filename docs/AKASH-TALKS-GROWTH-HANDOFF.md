@@ -32,6 +32,10 @@ Work one numbered ticket at a time. Read live state before any write. For an Ads
 
 ### IEM search query targets
 
+**IEMJEE overview navigation.** Replaced three links that reopened the main IEMJEE guide with links to the exam pattern, counselling steps and Salt Lake/New Town comparison. Corrected punctuation in the guide and regenerated the AI reading file. The rendered local overview linked to all three HTTP 200 destinations and kept the scoped enquiry link. All 36 tests and TypeScript passed. Production remains on the owner’s earlier release.
+
+**Enquiry interruption fix.** The site-wide timed opening form previously applied to `/contact` and the IEM exam guides under `/guides`. Excluded the contact route, the IEM exam guide family and the IEM MBA guide, including when the popup was already open on another route. On the local site the timed popup still appeared on the homepage. Following the IEMJEE eligibility guide’s link opened its scoped contact form, which stayed visible beyond the prior popup delay. No form or live campaign was changed. All 36 tests and TypeScript passed.
+
 **Legacy IEMJEE landing paths.** Verified seven public aliases from the exact-query page report. All returned 308 directly to the intended guide with the test UTM intact, and all seven destinations returned 200 with self-canonicals. The exam-pattern destination still described the published rules as historical. The release updates it from IEM’s 2027 notice and candidate portal, includes a Bengali summary, and checks the seven redirects plus the revised pattern and registration titles. The owner’s deployment is pending. [IEMJEE 2027 notice](https://iem.edu.in/iemjee-2027/) · [Candidate portal](https://exam.iem.edu.in/)
 
 **Local release verification.** The expanded checker passed 41 assertions, covering 13 redirects with their UTM intact, nine guide titles and canonicals, 13 sitemap checks and six planner checks. The rendered exam-pattern guide also showed both languages in its structured data, a clickable official notice and the 28 Nov sitemap date. Production verification is pending.

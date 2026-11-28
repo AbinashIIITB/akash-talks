@@ -14,6 +14,7 @@ interface Props {
 
 export function GuideAdmissionsCard({ guidePath, isIemjee, isIemcet }: Props) {
   const { openDialog } = useCounsellingDialog();
+  const isOverview = guidePath === '/iem/exams/iemjee';
 
   return (
     <div className="my-10 overflow-hidden rounded-2xl border border-adm-royal/20 bg-gradient-to-br from-slate-900 via-adm-navy to-slate-900 text-white shadow-xl">
@@ -73,10 +74,10 @@ export function GuideAdmissionsCard({ guidePath, isIemjee, isIemcet }: Props) {
             Check IEM’s published fees <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/iem/exams/iemjee"
+            href={isOverview ? '/guides/iem-exam-counselling' : '/iem/exams/iemjee'}
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/15"
           >
-            IEM B.Tech admission route <ArrowUpRight className="h-4 w-4" />
+            {isOverview ? 'IEMJEE counselling steps' : 'IEM B.Tech admission route'} <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
