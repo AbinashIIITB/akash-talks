@@ -154,7 +154,12 @@ if (focused) {
   assert(anchor && html.includes(`href="#${anchor}"`), `${path}: missing Bengali section link or target`);
   assert(html.includes('"inLanguage":["en-IN","bn-IN"]'), `${path}: missing bilingual metadata`);
  }
- assert(contactHtml.includes("gtag('config', 'G-QJ1M0Z9R9W')"), "Akash Talks GA4 web stream is not configured on the contact form");
+ assert(contactHtml.includes('\\"analyticsId\\":\\"G-QJ1M0Z9R9W\\"'), 'Akash Talks GA4 web stream is not configured on the contact form');
+ const adminLogin = await get('/admin/login');
+ assert.equal(adminLogin.status, 200);
+ const googleNoScript = /<iframe[^>]+src="https:\/\/www\.googletagmanager\.com\/ns\.html/;
+ assert.match(contactHtml, googleNoScript, 'Contact form is missing the Google Tag Manager fallback');
+ assert.doesNotMatch(await adminLogin.text(), googleNoScript, 'Admin login embeds the public Google Tag Manager fallback');
  report.checks.push(`${bilingualGuides.length} guides include Bengali section links and bilingual metadata. The contact form includes the expected GA4 configuration.`);
  const enquiryRoutes = [
   ['/iem/exams/iemjee', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
