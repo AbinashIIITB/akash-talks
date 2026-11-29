@@ -103,11 +103,11 @@ const guideCardFields: Field[] = [
 
 const guideCards: ExamGuideCard[] = [
   {
-    href: '/guides/direct-admission',
+    href: '/guides/iem-exam-counselling',
     badge: 'Admissions',
     tone: 'gold',
-    title: 'IEM Kolkata Direct Admission 2027',
-    text: 'Fees, eligibility criteria, management quota rules, and verified seat procedures.',
+    title: 'IEM Kolkata B.Tech Admission and Counselling',
+    text: 'Check the published IEMJEE route and what to verify on a written offer.',
     cta: 'Read Guide →',
   },
   {

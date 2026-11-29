@@ -3,7 +3,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { CloudUpload, GraduationCap, Link2, Loader2, MessageSquare, Phone, Share2, Sheet, Trash2, UserCheck, X } from 'lucide-react';
 import { btnGhost, btnPrimary, inputCls } from '@/components/admin/cms/ui';
-import { SOURCE_LABEL, STATUSES, fmtDate, waLink, type Lead, type Status } from './types';
+import { BTECH_QUALIFICATION_LABELS, isBTechQualification } from '@/lib/leads/qualification';
+import { SOURCE_LABEL, STATUSES, fmtDate, waLink, type Lead, type LeadEdits, type Status } from './types';
 
 function Detail({ label, icon, children }: { label: string; icon?: ReactNode; children: ReactNode }) {
   return (
@@ -21,7 +22,7 @@ type DrawerProps = {
   callers: string[];
   onClose: () => void;
   onStatus: (lead: Lead, status: Status) => void;
-  onSave: (lead: Lead, patch: { notes?: string; caller?: string }) => Promise<boolean>;
+  onSave: (lead: Lead, patch: LeadEdits) => Promise<boolean>;
   onPushToSheet?: (lead: Lead) => void;
   onShare: (lead: Lead) => void;
   onDelete?: (lead: Lead) => void;
@@ -45,6 +46,7 @@ function DrawerBody({
 }: DrawerProps & { lead: Lead }) {
   const [notes, setNotes] = useState(lead.notes ?? '');
   const [caller, setCaller] = useState(lead.caller ?? '');
+  const [qualification, setQualification] = useState(lead.btech_qualification ?? null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -53,15 +55,17 @@ function DrawerBody({
     return () => document.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const dirty = notes !== (lead.notes ?? '') || caller.trim() !== (lead.caller ?? '');
+  const qualificationChanged = qualification !== (lead.btech_qualification ?? null);
+  const dirty = notes !== (lead.notes ?? '') || caller.trim() !== (lead.caller ?? '') || qualificationChanged;
   const utm = Object.entries(lead.utm ?? {}).filter(([k]) => k !== 'caller_name');
   const cells = Object.entries(lead.sheet_data?.cells ?? {});
 
   async function save() {
     setSaving(true);
-    const patch: { notes?: string; caller?: string } = {};
+    const patch: LeadEdits = {};
     if (notes !== (lead.notes ?? '')) patch.notes = notes;
     if (caller.trim() !== (lead.caller ?? '')) patch.caller = caller.trim();
+    if (qualificationChanged) patch.btechQualification = qualification;
     await onSave(lead, patch);
     setSaving(false);
   }
@@ -134,6 +138,20 @@ function DrawerBody({
                 </button>
               ))}
             </div>
+          )}
+
+          {lead.btech_qualification !== undefined && (
+            <label className="block">
+              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-gray-500">IEM B.Tech enquiry review</span>
+              <select value={qualification ?? ''} onChange={(e) => {
+                const value = e.target.value;
+                setQualification(isBTechQualification(value) ? value : null);
+              }} className={inputCls}>
+                <option value="">Not reviewed</option>
+                {Object.entries(BTECH_QUALIFICATION_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+              <span className="mt-1 block text-xs text-gray-500">Mark qualified after confirming a unique, reachable enquiry from a West Bengal Class 12 student, dropper or their guardian seeking first-year IEM B.Tech counselling. Record the intake and call outcome in notes.</span>
+            </label>
           )}
 
           <label className="block">

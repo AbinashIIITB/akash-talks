@@ -125,11 +125,10 @@ export function AdmissionsClient({ content = admissionsDefaults }: { content?: A
             }
 
             // Track Google Ads Conversion & GA4 event
-            trackConversion({
+            await trackConversion({
+                leadId: result.leadId,
                 leadType: 'IEM Admission Ad',
                 college: formData.selectedCampus,
-                email: formData.email,
-                phone: phoneCheck.cleanPhone || formData.phone,
                 campaign: utm.utm_campaign,
             });
 

@@ -1,7 +1,8 @@
 import { colleges, exams, medicalColleges } from "@/lib/data";
 import { GUIDE_PAGE_SIZE, guidePagePath } from "@/lib/guide-directory";
-import { articles, CONTENT_UPDATED } from "@/lib/content";
+import { publishedArticles, CONTENT_UPDATED } from "@/lib/content";
 import { SEO_UPDATED, SITE_URL } from "@/lib/seo";
+import guideRedirects from "@/content/guide-redirects.json";
 
 export type SitemapEntry = { url: string; lastModified: string };
 export const SITEMAP_CHUNK_SIZE = 2000;
@@ -13,17 +14,27 @@ export type SitemapInput = {
  medicalColleges: { slug: string }[];
  exams: { slug: string }[];
 };
-const bundledInput: SitemapInput = { articles, colleges, medicalColleges, exams };
+const bundledInput: SitemapInput = { articles: publishedArticles, colleges, medicalColleges, exams };
+const sitemapRedirectSources = new Set(Object.keys(guideRedirects));
+const normalizedPath = (value: string) => {
+ try { return new URL(value, SITE_URL).pathname.replace(/\/+$/, "") || "/"; }
+ catch { return value.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/"; }
+};
+const canonicalArticles = (list: SitemapInput["articles"]) => list.filter((article) => {
+ const path = normalizedPath(article.path);
+ return !sitemapRedirectSources.has(path);
+});
 const guidePaths = (list: SitemapInput["articles"]) => Array.from({ length: Math.ceil(list.filter((a) => a.category !== "Blog").length / GUIDE_PAGE_SIZE) }, (_, i) => guidePagePath(i + 1));
 export function sitemapSections(input: SitemapInput = bundledInput) {
  const { articles, colleges, medicalColleges, exams } = input;
+ const indexableArticles = canonicalArticles(articles);
  const core = ["/", "/colleges", "/exams", "/about", "/contact", "/privacy-policy", "/terms"].map((path) => entry(path));
  core.push(...colleges.map((c) => entry(`/colleges/${c.slug}`, SEO_UPDATED)), ...medicalColleges.map((c) => entry(`/medical-colleges/${c.slug}`)), ...exams.filter((e) => !["iemjee", "iemcet-entrance-exam"].includes(e.slug)).map((e) => entry(`/exams/${e.slug}`)));
  const groups = [
   { id: "core", entries: core },
-  { id: "guides", entries: [...[...guidePaths(articles), "/sources", "/editorial-policy", "/sitemap", "/tools/admission-budget"].map((p) => entry(p, CONTENT_UPDATED)), ...articles.filter((a) => a.category !== "Blog" && !a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated))] },
-  { id: "preparation", entries: articles.filter((a) => a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated)) },
-  { id: "blog", entries: [entry("/blog", CONTENT_UPDATED), ...articles.filter((a) => a.category === "Blog").map((a) => entry(a.path, a.updated))] },
+  { id: "guides", entries: [...[...guidePaths(indexableArticles), "/sources", "/editorial-policy", "/sitemap"].map((p) => entry(p, CONTENT_UPDATED)), entry("/tools/admission-budget", "2026-11-27"), ...indexableArticles.filter((a) => a.category !== "Blog" && !a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated))] },
+  { id: "preparation", entries: indexableArticles.filter((a) => a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated)) },
+  { id: "blog", entries: [entry("/blog", CONTENT_UPDATED), ...indexableArticles.filter((a) => a.category === "Blog").map((a) => entry(a.path, a.updated))] },
  ];
  return groups.flatMap((group) => Array.from({ length: Math.ceil(group.entries.length / SITEMAP_CHUNK_SIZE) }, (_, i) => ({ id: `${group.id}-${i + 1}`, entries: group.entries.slice(i * SITEMAP_CHUNK_SIZE, (i + 1) * SITEMAP_CHUNK_SIZE) })));
 }

@@ -67,7 +67,7 @@ export const thankYouDefaults: ThankYouContent = {
     ctaIcon: 'arrow-right',
     items: [
       { icon: 'calculator', tone: 'blue', title: 'Admission Budget Planner', description: 'Calculate 4-year tuition, hostel, and living expenses before paying.', href: '/tools/admission-budget', cta: 'Open Tool' },
-      { icon: 'book-open', tone: 'yellow', title: 'IEM Direct Admission Guide', description: 'Real 4-year fees (₹10,05,000), eligibility criteria, and anti-fraud precautions.', href: '/guides/direct-admission', cta: 'Read Guide' },
+      { icon: 'book-open', tone: 'yellow', title: 'IEM B.Tech Counselling Guide', description: 'Check the published admissions route and what to verify on a written offer.', href: '/guides/iem-exam-counselling', cta: 'Read Guide' },
       { icon: 'graduation-cap', tone: 'emerald', title: 'WBJEE 2027 Exam Guide', description: 'Expected registration dates, exam shifts, OMR marking scheme, and cutoffs.', href: '/exams/wbjee-2027', cta: 'View Dates' },
       { icon: 'home', tone: 'purple', title: 'Top Colleges Directory', description: 'Compare partner engineering and MBBS colleges across West Bengal & India.', href: '/colleges', cta: 'Browse Colleges' },
     ],

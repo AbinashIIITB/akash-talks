@@ -7,10 +7,16 @@ import { fileURLToPath } from 'node:url';
 
 function mockSheet(initialRows) {
   const rows = initialRows.map((row) => [...row]);
+  let maxColumns = Math.max(...rows.map((row) => row.length));
   return {
     rows,
     getLastRow: () => rows.length,
     getLastColumn: () => Math.max(0, ...rows.map((row) => row.length)),
+    getMaxColumns: () => maxColumns,
+    insertColumnsAfter(column, count) {
+      assert.equal(column, maxColumns);
+      maxColumns += count;
+    },
     getRange(row, col, numRows = 1, numCols = 1) {
       return {
         getValues() {
@@ -33,7 +39,7 @@ test('Apps Script preserves first-touch attribution and adds missing sheet colum
   const source = fs.readFileSync(path.join(root, 'scripts/google-apps-script/leads.gs'), 'utf8');
   const sheet = mockSheet([
     ['WEBSITE LEADS'],
-    ['Lead ID', 'Lead Type', 'First Name', 'Last Name', 'Phone', 'Email', 'Message', 'Interested College', 'Submitted At'],
+    ['Lead Type', 'First Name', 'Last Name', 'Phone', 'Email', 'Message', 'Interested College', 'Submitted At'],
   ]);
   const context = {
     SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheets: () => [sheet], getSheetByName: () => sheet }) },
@@ -52,6 +58,8 @@ test('Apps Script preserves first-touch attribution and adds missing sheet colum
   }) } });
 
   assert.deepEqual(JSON.parse(result.content), { ok: true });
+  assert.equal(sheet.rows[1].at(-3), 'Lead ID');
+  assert.equal(sheet.rows[2].at(-3), 'qa-marker');
   assert.equal(sheet.rows[1].at(-2), 'Source Page');
   assert.equal(sheet.rows[1].at(-1), 'UTM');
   assert.equal(sheet.rows[2].at(-2), '/contact');

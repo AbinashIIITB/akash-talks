@@ -12,7 +12,7 @@ import { useSiteContent } from '@/components/cms/SiteContentProvider';
 import { fillTemplate, whatsappUrl } from '@/lib/cms/site-helpers';
 
 export function CounsellingDialog() {
-    const { isOpen, closeDialog } = useCounsellingDialog();
+    const { isOpen, guidePath, closeDialog } = useCounsellingDialog();
     const { forms, site } = useSiteContent();
     const [formData, setFormData] = useState({ fullName: '', phone: '' });
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,19 +39,22 @@ export function CounsellingDialog() {
                 body: JSON.stringify({
                     fullName: formData.fullName,
                     phone: phoneCheck.cleanPhone || formData.phone,
+                    guidePath,
+                    sourcePage: window.location.pathname,
                     utm,
                 }),
             });
 
+            const resData = await response.json().catch(() => null);
             if (!response.ok) {
-                const resData = await response.json().catch(() => null);
                 throw new Error(resData?.error || forms.common.submitFailed);
             }
 
-            trackConversion({
+            await trackConversion({
+                leadId: resData?.leadId,
                 leadType: "Counselling",
-                phone: phoneCheck.cleanPhone || formData.phone,
                 campaign: utm.utm_campaign,
+                guidePath,
             });
             setIsSuccess(true);
             closeDialog();

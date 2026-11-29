@@ -4,9 +4,9 @@ import { GA4_ID, GOOGLE_ADS_ID, GOOGLE_ADS_LEAD_LABEL, GTM_ID } from '@/lib/gtag
 import type { SeoFields } from '@/lib/cms/types';
 
 const SITE_URL = 'https://www.akashtalks.in';
-const TITLE = 'Direct B.Tech & MBBS Admission 2027 | Akash Talks';
+const TITLE = 'IEM Kolkata Admission 2027: IEMJEE Guide | Akash Talks';
 const DESCRIPTION =
-  'Direct B.Tech and MBBS admission counseling for West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand, Odisha, and Uttar Pradesh. Fees, cutoffs, and a free counselor callback.';
+  'Independent IEM Kolkata B.Tech guide: IEMJEE 2027, IEM Salt Lake, UEM New Town, branch eligibility and published fees. Verify applications with IEM.';
 
 export const siteDefaults = {
   name: 'Akash Talks',
@@ -16,39 +16,14 @@ export const siteDefaults = {
     title: TITLE,
     description: DESCRIPTION,
     keywords: [
-      'direct admission in engineering colleges',
-      'management quota admission 2027',
-      'B.Tech admission consultant Kolkata',
-      'MBBS admission guidance',
-      'college admission consultant India',
-      'direct B.Tech admission West Bengal',
-      'engineering colleges in Kolkata',
-      'private engineering colleges Karnataka',
-      'management quota fees Maharashtra',
-      'WBJEE counseling 2027',
-      'COMEDK admission guidance',
-      'MHT-CET college admission',
-      'NEET counseling West Bengal',
+      'IEM Kolkata admission 2027',
       'IEMJEE 2027',
-      'IEMJEE application',
-      'IEMJEE syllabus',
+      'IEM Salt Lake B.Tech admission',
+      'IEM Kolkata B.Tech fees',
+      'IEM admission West Bengal',
+      'UEM Kolkata New Town',
       'IEMJEE eligibility',
-      'IEM Kolkata admission',
-      'IEM Salt Lake fees',
-      'IEM B.Tech CSE admission',
-      'IEMCET 2027',
-      'IEM MBA admission',
-      'MBA colleges Kolkata',
-      'IEM MBA fees',
-      'MBA admission Kolkata 2027',
-      'Heritage Institute of Technology fees',
-      'Techno India Salt Lake admission',
-      'Haldia Institute of Technology placement',
-      'VIT Vellore management quota',
-      'RV College Bangalore admission',
-      'MIT Pune fees structure',
-      'career counseling India',
-      'education consultant Kolkata',
+      'IEM B.Tech admission counselling',
     ],
     canonical: SITE_URL,
     robots: { index: true, follow: true },
@@ -93,7 +68,7 @@ export const siteDefaults = {
   organization: {
     logo: `${SITE_URL}/logo.png`,
     description:
-      'Independent college admission information and counselling. Akash Talks is not an official IEM or UEM examination authority.',
+      'Akash Talks publishes independent, source-checked guides to IEMJEE and IEM/UEM admissions in Kolkata. It is not an official IEM or UEM admissions authority.',
     streetAddress: 'GN-34/1, Aurora Water Front, Unit 21, 11th Floor, Sector V',
     addressLocality: 'Kolkata',
     addressRegion: 'West Bengal',

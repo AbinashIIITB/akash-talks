@@ -5,6 +5,7 @@ import { CmsStoreError, CMS_TABLE_MISSING_MESSAGE, assertReady } from './store';
 import { leadsError } from '@/lib/leads/errors';
 import { LEAD_STATUSES, type LeadStatus } from '@/lib/leads/sheet-parser';
 import { extractLeadAttribution, extractLeadSourcePage, type LeadAttribution } from '@/lib/leads/attribution';
+import { isBTechQualification, type BTechQualification } from '@/lib/leads/qualification';
 
 export { LEAD_STATUSES, type LeadStatus };
 
@@ -33,6 +34,7 @@ export interface LeadRow {
   source_page: string | null;
   utm: Record<string, string> | null;
   status: LeadStatus;
+  btech_qualification?: BTechQualification | null;
   notes: string | null;
   caller: string | null;
   updated_by: string | null;
@@ -49,6 +51,12 @@ export interface LeadRow {
 
 const LEAD_COLUMNS =
   'id, lead_type, first_name, last_name, full_name, phone, email, message, interested_college, source_page, utm, status, notes, caller, updated_by, source, in_sheet, sync_key, sheet_tab, sheet_row, sheet_data, last_synced_at, created_at, updated_at';
+
+const LEAD_COLUMNS_WITH_QUALIFICATION = `${LEAD_COLUMNS}, btech_qualification`;
+
+function missingQualificationColumn(error: { code?: string; message?: string } | null): boolean {
+  return !!error && ['42703', 'PGRST204'].includes(error.code ?? '') && /\bbtech_qualification\b/.test(error.message ?? '');
+}
 
 let warned = false;
 
@@ -236,11 +244,12 @@ export async function listLeads(f: LeadQuery): Promise<{ items: LeadRow[]; total
   assertReady();
   const size = Math.min(200, Math.max(1, Math.floor(f.size ?? 25) || 25));
   const page = Math.max(1, Math.floor(f.page ?? 1) || 1);
-  const base = supabaseAdmin.from('leads').select(LEAD_COLUMNS, { count: 'exact' });
-  const { data, error, count } = await applyFilters(base, f)
+  const query = (columns: string) => applyFilters(supabaseAdmin.from('leads').select(columns, { count: 'exact' }), f)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
     .range((page - 1) * size, page * size - 1);
+  let { data, error, count } = await query(LEAD_COLUMNS_WITH_QUALIFICATION);
+  if (missingQualificationColumn(error)) ({ data, error, count } = await query(LEAD_COLUMNS));
   if (error) throw leadsError(error);
   return { items: (data ?? []) as LeadRow[], total: count ?? 0 };
 }
@@ -266,6 +275,7 @@ export interface LeadPatch {
   status?: unknown;
   notes?: unknown;
   caller?: unknown;
+  btechQualification?: unknown;
 }
 
 function buildPatch(patch: LeadPatch): Record<string, unknown> {
@@ -288,6 +298,12 @@ function buildPatch(patch: LeadPatch): Record<string, unknown> {
     }
     update.caller = patch.caller.trim() || null;
   }
+  if (patch.btechQualification !== undefined) {
+    if (patch.btechQualification !== null && !isBTechQualification(patch.btechQualification)) {
+      throw new CmsStoreError('bad_request', 400, 'Unknown B.Tech qualification');
+    }
+    update.btech_qualification = patch.btechQualification;
+  }
   if (Object.keys(update).length === 0) throw new CmsStoreError('bad_request', 400, 'Nothing to update');
   return update;
 }
@@ -300,17 +316,28 @@ export interface LeadActor {
 
 export async function updateLead(id: string, patch: LeadPatch, actor?: LeadActor): Promise<LeadRow> {
   assertReady();
-  let q = supabaseAdmin.from('leads').update({ ...buildPatch(patch), updated_by: actor?.name ?? null }).eq('id', id);
-  if (actor?.scopeCaller) q = q.eq('caller', actor.scopeCaller);
-  const { data, error } = await q.select(LEAD_COLUMNS).maybeSingle();
+  const update = { ...buildPatch(patch), updated_by: actor?.name ?? null };
+  const query = (columns: string) => {
+    const q = supabaseAdmin.from('leads').update(update).eq('id', id);
+    return (actor?.scopeCaller ? q.eq('caller', actor.scopeCaller) : q).select(columns).maybeSingle()
+      .overrideTypes<LeadRow, { merge: false }>();
+  };
+  let { data, error } = await query(LEAD_COLUMNS_WITH_QUALIFICATION);
+  if (missingQualificationColumn(error)) {
+    if (patch.btechQualification !== undefined) {
+      throw new CmsStoreError('unavailable', 503, 'B.Tech qualification requires the 20261124_lead_btech_qualification.sql migration.');
+    }
+    ({ data, error } = await query(LEAD_COLUMNS));
+  }
   if (error) throw leadsError(error);
   if (!data) throw new CmsStoreError('not_found', 404, 'Lead not found');
-  return data as LeadRow;
+  return data;
 }
 
 /** Same change to many leads (bulk status / caller). */
 export async function updateLeads(ids: string[], patch: LeadPatch, actor?: LeadActor): Promise<number> {
   assertReady();
+  if (patch.btechQualification !== undefined) throw new CmsStoreError('bad_request', 400, 'Review B.Tech qualification on each enquiry individually');
   if (ids.length === 0 || ids.length > 500) throw new CmsStoreError('bad_request', 400, 'Select between 1 and 500 leads');
   let q = supabaseAdmin.from('leads').update({ ...buildPatch(patch), updated_by: actor?.name ?? null }).in('id', ids);
   if (actor?.scopeCaller) q = q.eq('caller', actor.scopeCaller);

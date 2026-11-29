@@ -23,9 +23,9 @@ export interface ContactContent {
 
 export const contactDefaults: ContactContent = {
   hero: {
-    title: 'Contact Us',
+    title: 'Contact Akash Talks',
     enquiryLabel: 'Your enquiry:',
-    subtitle: 'Get in touch with our expert counselors for personalized guidance on B.Tech admissions.',
+    subtitle: 'Get independent guidance on college applications, eligibility and fees.',
     consultLabel: 'Book a Free Consultation',
   },
   info: {

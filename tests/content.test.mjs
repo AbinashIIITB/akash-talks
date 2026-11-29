@@ -18,17 +18,17 @@ function load(file) {
  new Function('require', 'module', 'exports', code)(scopedRequire, loadedModule, loadedModule.exports);
  return loadedModule.exports;
 }
-const { articles, findArticle, contentMetadata, articleSchema, jsonLdText } = load('src/lib/content.ts');
+const { articles, publishedArticles, hiddenArticlePaths, canonicalArticlePath, findArticle, contentMetadata, articleSchema, articleBreadcrumbTrail, jsonLdText } = load('src/lib/content.ts');
 const { calculateBudget, programmeFees } = load('src/lib/budget.ts');
 const { sitemapSections, liveSitemapUrls, sitemapIndexXml, xmlEscape } = load('src/lib/sitemap-data.ts');
 const { sources } = nodeRequire('../src/content/admissions.json');
 
 test('published pages have unique decisions, sources, dates and no orphan related links', () => {
- assert(articles.length >= 1000 && articles.length <= 2000);
- assert.equal(new Set(articles.map(a => a.path)).size, articles.length);
- assert.equal(new Set(articles.map(a => a.title)).size, articles.length);
+ assert(publishedArticles.length >= 1000 && publishedArticles.length <= 2000);
+ assert.equal(new Set(publishedArticles.map(a => a.path)).size, publishedArticles.length);
+ assert.equal(new Set(publishedArticles.map(a => a.title)).size, publishedArticles.length);
  const bodies = new Set();
- for (const a of articles) {
+ for (const a of publishedArticles) {
   assert.match(a.path, /^\/(iem|uem|guides|blog)(\/[a-z0-9-]+)*$/);
   assert(a.sections.length >= 3, a.path);
   assert(a.sections.every(s => s.paragraphs.length && s.paragraphs.every(p => p.trim())), a.path);
@@ -40,7 +40,9 @@ test('published pages have unique decisions, sources, dates and no orphan relate
  }
 });
 test('metadata and article schema resolve each canonical page and visible sources', () => {
- for (const a of articles) {
+ assert.equal(canonicalArticlePath('/guides/iemjee-counselling-seat-acceptance-fee-payment-guide'), '/iem/salt-lake/fees');
+ assert.equal(findArticle('/guides/iemjee-counselling-seat-acceptance-fee-payment-guide').path, '/iem/salt-lake/fees');
+ for (const a of publishedArticles) {
   const meta = contentMetadata(a.path, a.title, a.description, a);
   assert.equal(meta.alternates.canonical, `https://www.akashtalks.in${a.path}`);
   assert.equal(meta.robots.index, true);
@@ -54,12 +56,34 @@ test('metadata and article schema resolve each canonical page and visible source
  assert.equal(findArticle('/iem/not-a-published-guide'), undefined);
  assert(!jsonLdText({ text: '</script><script>alert(1)</script>' }).includes('<'));
 });
+test('IEM and UEM article breadcrumbs describe the admission guide hierarchy', () => {
+ const iemHub = findArticle('/iem');
+ const iemGuide = findArticle('/iem/salt-lake/fees');
+ const iemjeeGuide = findArticle('/iem/exams/iemjee');
+ const uemGuide = publishedArticles.find(a => a.path.startsWith('/uem/'));
+ assert.deepEqual(articleBreadcrumbTrail(iemHub).map(({ label, href }) => ({ label, href })), [
+  { label: 'Home', href: '/' }, { label: iemHub.title, href: undefined },
+ ]);
+ assert.deepEqual(articleBreadcrumbTrail(iemGuide).map(({ label, href }) => ({ label, href })), [
+  { label: 'Home', href: '/' }, { label: 'IEM admission guides | Akash Talks', href: '/iem' }, { label: iemGuide.title, href: undefined },
+ ]);
+ assert.equal(articleBreadcrumbTrail(uemGuide)[1].label, 'UEM admission guides | Akash Talks');
+ const iemjeeMetadata = contentMetadata(iemjeeGuide.path, iemjeeGuide.title, iemjeeGuide.description, iemjeeGuide);
+ assert.equal(iemjeeMetadata.title.absolute, iemjeeGuide.title);
+ assert.equal((iemjeeMetadata.title.absolute.match(/Akash Talks/g) || []).length, 1);
+ const crumbs = articleSchema(iemGuide)['@graph'].find(node => node['@type'] === 'BreadcrumbList').itemListElement;
+ assert.equal(crumbs[1].item, 'https://www.akashtalks.in/iem');
+ assert(!Object.hasOwn(crumbs.at(-1), 'item'));
+});
 test('sitemaps contain canonical published URLs and separate blog inventory', () => {
  const urls = liveSitemapUrls();
  assert.equal(new Set(urls).size, urls.length);
- for (const a of articles) assert(urls.includes(`https://www.akashtalks.in${a.path}`), a.path);
+ for (const a of publishedArticles) assert(urls.includes(`https://www.akashtalks.in${a.path}`), a.path);
+ for (const path of hiddenArticlePaths) assert(!urls.includes(`https://www.akashtalks.in${path}`), path);
+ for (const path of Object.keys(nodeRequire('../src/content/guide-redirects.json'))) assert(!urls.includes(`https://www.akashtalks.in${path}`), path);
  assert(!urls.some(u => u.includes('/from/') || u.includes('/rank/') || u.endsWith('/iemjee-2027') || u === 'https://www.akashtalks.in/exams/iemjee'));
  assert(urls.includes('https://www.akashtalks.in/colleges/institute-of-engineering-management-kolkata'));
+ assert.equal(sitemapSections().flatMap(s => s.entries).find(e => e.url.endsWith('/tools/admission-budget'))?.lastModified, '2026-11-27');
  for (const s of sitemapSections()) { assert(s.entries.length <= 2000); assert(s.entries.every(e => e.lastModified && new URL(e.url).host === 'www.akashtalks.in')); }
  assert(sitemapSections().find(s => s.id.startsWith('blog-')).entries.every(e => e.url.includes('/blog')));
  assert.match(sitemapIndexXml(), /sitemapindex/);
@@ -74,11 +98,11 @@ test('budget preserves cash-flow meaning and does not double-count refundable de
 });
 test('generated search and optional directory match the published catalogue', () => {
  const index = nodeRequire('../src/content/search-index.json');
- assert.deepEqual(index.map(a => a.path), articles.map(a => a.path));
+ assert.deepEqual(index.map(a => a.path), publishedArticles.map(a => a.path));
  const directory = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8');
- for (const a of articles) assert(directory.includes(`https://www.akashtalks.in${a.path}`));
+ for (const a of publishedArticles) assert(directory.includes(`https://www.akashtalks.in${a.path}`));
  const full = fs.readFileSync(path.join(root, 'public/llms-full.txt'), 'utf8');
- for (const a of articles) { assert(full.includes(a.title)); assert(full.includes(`Canonical: https://www.akashtalks.in${a.path}`)); }
+ for (const a of publishedArticles) { assert(full.includes(a.title)); assert(full.includes(`Canonical: https://www.akashtalks.in${a.path}`)); }
 });
 test('IndexNow reports authorization and upstream failure without claiming indexing', async () => {
  const { POST } = load('src/app/api/indexnow/route.ts');
@@ -104,20 +128,53 @@ test('IndexNow reports authorization and upstream failure without claiming index
  }
 });
 
-test('ad engagement stays distinct from successful lead conversions', () => {
+test('ad engagement stays distinct from successful lead conversions', async () => {
  const analytics = load('src/lib/gtag.ts');
  const events = [];
- global.window = { gtag: (...args) => events.push(args), location: { pathname: '/uem/kolkata' } };
+ global.window = { gtag: (...args) => events.push(args), location: new URL('https://www.akashtalks.in/uem/kolkata') };
+ global.document = { referrer: '' };
  try {
   analytics.trackContentView('/uem/kolkata');
   analytics.trackCounsellingClick('/uem/kolkata');
-  analytics.trackContactClick('phone', 'tel:+919874878782');
+  analytics.trackContactClick('phone');
+  analytics.trackContactClick('email');
+  analytics.trackContactClick('whatsapp');
   assert.equal(events[0][2].content_group, 'uem');
+  const contactEvents = events.filter(event => event[1] === 'contact_click');
+  assert.deepEqual(contactEvents.map(event => event[2].channel), ['phone', 'email', 'whatsapp']);
+  assert(contactEvents.every(event => !Object.hasOwn(event[2], 'link_url')));
+  assert(global.window.dataLayer.filter(event => event.event === 'contact_click').every(event => !Object.hasOwn(event, 'link_url')));
+  await analytics.trackConversion({ leadType: 'Contact' });
+  await analytics.trackConversion({ leadId: 'invalid', leadType: 'Contact' });
   assert(!events.some(event => event[1] === 'conversion' || event[1] === 'generate_lead'));
-  analytics.trackConversion({ leadType: 'Contact', college: 'UEM Kolkata' });
-  assert.equal(events.filter(event => event[1] === 'conversion').length, 1);
-  assert.equal(events.filter(event => event[1] === 'generate_lead').length, 1);
- } finally { delete global.window; }
+  assert(!global.window.dataLayer.some(event => event.event === 'generate_lead'));
+  const leadId = 'a0350abe-47ca-4cfb-a929-8ad871a5754d';
+  let completed = false;
+  const processing = analytics.trackConversion({ leadId, leadType: 'Contact', college: 'UEM Kolkata', email: 'qa@example.com', phone: '+919999999999' })
+   .then(() => { completed = true; });
+  const ads = events.filter(event => event[1] === 'conversion');
+  const ga4 = events.filter(event => event[1] === 'generate_lead');
+  assert.equal(ads.length, 1);
+  assert.equal(ga4.length, 1);
+  assert.equal(ads[0][2].transaction_id, leadId);
+  assert(!events.some(event => event[0] === 'set' && event[1] === 'user_data'));
+  ads[0][2].event_callback();
+  await Promise.resolve();
+  assert.equal(completed, false);
+  ga4[0][2].event_callback();
+  await processing;
+  assert.equal(completed, true);
+ } finally { delete global.window; delete global.document; }
+});
+
+test('a blocked Google tag cannot hold a saved form on the page', async () => {
+ const analytics = load('src/lib/gtag.ts');
+ global.window = { gtag() {}, location: { href: 'https://www.akashtalks.in/contact' } };
+ global.document = { referrer: '' };
+ try {
+  await analytics.trackConversion({ leadId: 'a0350abe-47ca-4cfb-a929-8ad871a5754d', redirectUrl: '/thank-you' });
+  assert.equal(window.location.href, '/thank-you');
+ } finally { delete global.window; delete global.document; }
 });
 
 test('large guide library pagination preserves complete coverage without huge rendered pages', () => {

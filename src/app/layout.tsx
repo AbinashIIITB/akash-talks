@@ -3,8 +3,9 @@ import { jsonLdText } from "@/lib/content";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { PublicGoogleTags } from "@/components/analytics/PublicGoogleTags";
 import { getContents } from "@/lib/cms/content";
+import { isDraftMode } from "@/lib/cms/draft";
 import { getListingColleges, getListingMedicalColleges } from "@/lib/cms/listing-data";
 import { JsonLd } from "@/lib/cms/seo";
 import { getSiteContent, buildRootMetadata, buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/cms/site-server";
@@ -23,17 +24,17 @@ export async function generateMetadata(): Promise<Metadata> {
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ThemeTransitionProvider } from "@/components/providers/theme-transition-provider";
 import { CounsellingDialogProvider } from "@/components/providers/CounsellingDialogProvider";
-import Script from "next/script";
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [c, enquiryColleges, enquiryMedical] = await Promise.all([
+  const [c, enquiryColleges, enquiryMedical, isPreview] = await Promise.all([
     getContents(["site", "navbar", "footer", "floating", "forms"]),
     getListingColleges(),
     getListingMedicalColleges(),
+    isDraftMode(),
   ]);
   const site = c.site as SiteContent;
   const { ga4Id, gtmId: GTM_ID, googleAdsId: GOOGLE_ADS_ID, googleAdsLeadLabel: LEAD_LABEL } = site.analytics;
@@ -51,7 +52,6 @@ export default async function RootLayout({
 
   return (
     <html lang={site.htmlLang} suppressHydrationWarning>
-      {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       <head>
         <link rel="alternate" type="application/rss+xml" title={site.meta.rssTitle} href={`${site.url}/feed.xml`} />
         <script
@@ -65,29 +65,7 @@ export default async function RootLayout({
         <JsonLd seo={site.seo} />
       </head>
       <body className={inter.className}>
-        {/* Google Tag Manager (noscript) */}
-        {GTM_ID ? (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            />
-          </noscript>
-        ) : null}
-        {/* End Google Tag Manager (noscript) */}
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} strategy="afterInteractive" />
-        <Script id="google-tag" strategy="afterInteractive">
-          {`
-            ${gtagOverrideScript}window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('config', '${GOOGLE_ADS_ID}');
-            gtag('config', '${GA4_ID}');
-          `}
-        </Script>
+        {!isPreview && <PublicGoogleTags tagManagerId={GTM_ID} adsId={GOOGLE_ADS_ID} analyticsId={GA4_ID} overrideScript={gtagOverrideScript} />}
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

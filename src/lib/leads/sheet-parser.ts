@@ -45,9 +45,11 @@ type FieldKey =
   | 'phone' | 'leadId' | 'firstName' | 'lastName' | 'fullName' | 'email' | 'message' | 'college'
   | 'leadType' | 'date' | 'status' | 'notes' | 'caller' | 'completed';
 
+const LEAD_ID_ALIASES = ['leadid', 'akashtalksid', 'refid', 'referenceid', 'id'];
+
 // Ordered by priority: earlier fields claim a column first. Exact matches beat partial ones.
 const ALIASES: [FieldKey, string[]][] = [
-  ['leadId', ['leadid', 'akashtalksid', 'refid', 'referenceid', 'id']],
+  ['leadId', LEAD_ID_ALIASES],
   ['phone', ['phone', 'phonenumber', 'phoneno', 'mobile', 'mobilenumber', 'mobileno', 'contactnumber', 'contactno', 'whatsapp', 'whatsappnumber', 'number', 'contact']],
   ['firstName', ['firstname', 'fname', 'first']],
   ['lastName', ['lastname', 'lname', 'surname', 'last']],
@@ -188,7 +190,8 @@ function mapHeader(header: SheetCell[]): ColumnMap {
     claimed.add(idx);
   };
   for (const [field, aliases] of ALIASES) {
-    const exact = names.findIndex((n, i) => !claimed.has(i) && aliases.includes(n));
+    const preferredLeadId = field === 'leadId' ? names.findIndex((n) => n === 'leadid') : -1;
+    const exact = preferredLeadId >= 0 ? preferredLeadId : names.findIndex((n, i) => !claimed.has(i) && aliases.includes(n));
     if (exact !== -1) {
       claim(field, exact);
       continue;
@@ -320,7 +323,10 @@ export function parseSheetTabs(tabs: SheetTab[]): ParseResult {
         row: r + 1,
         phone: validPhone ? rawPhone.replace(/^'/, '').replace(/[^\d+]/g, '') : rawPhone.replace(/^'/, ''),
         phone10: p10,
-        leadId: get('leadId') || null,
+        leadId: get('leadId') || cell(row[labels.findIndex((label) => {
+          const name = norm(label);
+          return name !== 'leadid' && LEAD_ID_ALIASES.includes(name);
+        })]) || null,
         leadType: get('leadType') || null,
         firstName,
         lastName,

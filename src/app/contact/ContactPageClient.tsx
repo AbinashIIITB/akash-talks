@@ -13,11 +13,15 @@ import { useSiteContent } from "@/components/cms/SiteContentProvider";
 import { trackConversion } from "@/lib/gtag";
 import { getStoredUtm } from "@/lib/utm";
 import { validateIndianMobile } from "@/lib/validation";
+import { getGuideEnquiry } from "@/lib/guide-enquiry";
+import { telHref } from "@/lib/cms/site-helpers";
 
 type ContactCompany = { phones: string[]; email: string; states: string[]; officeTiming?: string; address: { line1: string; line2: string; city: string; pincode: string } };
 
 export default function ContactPageClient({ guideTitle, guidePath, content = contactDefaults, company = companyInfo }: { guideTitle?: string; guidePath?: string; content?: ContactContent; company?: ContactCompany }) {
     const { hero, info, form } = content;
+    const enquiry = getGuideEnquiry(guidePath);
+    const phones = company.phones.filter(phone => phone.trim()).slice(0, 2);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
@@ -47,6 +51,8 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
             email: formData.get('email'),
             message: `${String(formData.get('message') || '')}${guidePath ? `\nGuide: ${guidePath}` : ''}`,
             interestedCollege: guideTitle || '',
+            guidePath,
+            sourcePage: window.location.pathname,
             utm,
         };
 
@@ -63,12 +69,12 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                 throw new Error(result.error || form.serverError);
             }
 
-            trackConversion({
+            await trackConversion({
+                leadId: result.leadId,
                 leadType: "Contact",
                 college: guideTitle,
-                email: String(data.email || ""),
-                phone: String(data.phone || ""),
                 campaign: utm.utm_campaign,
+                guidePath,
             });
             setSubmitStatus('success');
             (e.target as HTMLFormElement).reset();
@@ -89,11 +95,12 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                         <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{hero.title}</h1>
                         {guideTitle && <p className="text-sm font-medium">{hero.enquiryLabel} {guideTitle}</p>}
                         <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                            {hero.subtitle}
+                            {enquiry?.introduction ?? hero.subtitle}
                         </p>
+                        {enquiry && <p className="text-sm text-muted-foreground">Akash Talks provides independent counselling. Admission offers come from the institution.</p>}
                     </div>
                     <Button
-                        onClick={openDialog}
+                        onClick={() => openDialog(guidePath)}
                         className="mt-4 bg-[#f6c804] hover:bg-[#e5b703] text-black font-bold px-8 py-3 rounded-full"
                         size="lg"
                     >
@@ -125,7 +132,7 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                             <div>
                                 <h3 className="text-lg font-bold">{info.emailTitle}</h3>
                                 <p className="text-muted-foreground">
-                                    {company.email}
+                                    {company.email && <a className="underline underline-offset-4 hover:text-foreground" href={`mailto:${company.email}`}>{company.email}</a>}
                                 </p>
                             </div>
                         </div>
@@ -135,10 +142,18 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                             </div>
                             <div>
                                 <h3 className="text-lg font-bold">{info.callTitle}</h3>
-                                <p className="text-muted-foreground">
-                                    {company.phones[0]}<br />
-                                    {company.phones[1]}
-                                </p>
+                                <ul className="space-y-1 text-muted-foreground">
+                                    {phones.map(phone => {
+                                        const number = phone.replace(/[\s().-]/g, "");
+                                        return (
+                                            <li key={phone}>
+                                                {/^\+?\d{7,15}$/.test(number) ? (
+                                                    <a className="underline underline-offset-4 hover:text-foreground" href={telHref({ callNumber: number })}>{phone}</a>
+                                                ) : phone}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
                             </div>
                         </div>
                         <div className="flex items-start space-x-4">
@@ -167,9 +182,9 @@ export default function ContactPageClient({ guideTitle, guidePath, content = con
                     </div>
 
                     {/* Contact Form */}
-                    <div className="space-y-6 bg-card border rounded-xl p-8 shadow-sm">
+                    <div id="enquiry" tabIndex={-1} className={`scroll-mt-24 space-y-6 bg-card border rounded-xl p-8 shadow-sm ${enquiry ? "order-first lg:order-none" : ""}`}>
                         <div className="space-y-2 text-center lg:text-left">
-                            <h2 className="text-2xl font-bold">{form.title}</h2>
+                            <h2 className="text-2xl font-bold">{enquiry?.heading ?? form.title}</h2>
                             <p className="text-sm text-muted-foreground">{form.note}</p>
                         </div>
 

@@ -28,7 +28,8 @@ export function OpeningFormDialog({
     const { forms, site } = useSiteContent();
     const o = forms.opening;
     const pathname = usePathname();
-    const isExcludedPage = /^\/(iem|uem|blog|tools|sources|editorial-policy|sitemap|admissions|iem-admission|thank-you)(\/|$)/.test(pathname);
+    const isExcludedPage = /^\/(iem|uem|blog|tools|sources|editorial-policy|sitemap|admissions|iem-admission|contact|thank-you)(\/|$)/.test(pathname)
+        || /^\/guides\/(iem-exam-[a-z-]+|mba-iem-uem)$/.test(pathname);
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState({
         fullName: '',
@@ -121,16 +122,15 @@ export function OpeningFormDialog({
                 }),
             });
 
+            const resData = await response.json().catch(() => null);
             if (!response.ok) {
-                const resData = await response.json().catch(() => null);
                 throw new Error(resData?.error || forms.common.submitFailed);
             }
 
-            trackConversion({
+            await trackConversion({
+                leadId: resData?.leadId,
                 leadType: "Opening Form",
                 college: formData.selectedCollege,
-                email: formData.email,
-                phone: phoneCheck.cleanPhone || formData.phone,
             });
             setIsSuccess(true);
             setFormData({ fullName: '', email: '', phone: '', selectedCollege: '' });
@@ -145,7 +145,7 @@ export function OpeningFormDialog({
 
     return (
         <AnimatePresence>
-            {isOpen && (
+            {isOpen && !isExcludedPage && (
                 <>
                     {/* Backdrop */}
                     <motion.div

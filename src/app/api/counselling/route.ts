@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
         }
 
         return NextResponse.json(
-            { message: 'Thank you! We will contact you soon.' },
+            { message: 'Thank you! We will contact you soon.', leadId },
             { status: 200 }
         );
 

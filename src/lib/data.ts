@@ -190,118 +190,70 @@ export const colleges: College[] = [
         name: "Institute of Engineering & Management (Salt Lake)",
         location: "Salt Lake, Kolkata",
         state: "West Bengal",
-        rating: 4.5,
-        reviews: 1850,
-        fees: "₹9,45,000 displayed*",
+        rating: 0,
+        reviews: 0,
+        fees: "₹9,45,000 listed for core CSE",
         courses: ["B.Tech", "M.Tech", "MBA", "BCA", "MCA"],
         type: "Private",
-        tags: ["Top Ranked", "Best Placements", "NAAC A Grade"],
+        tags: ["IEMJEE", "B.Tech", "Salt Lake"],
         logoUrl: "/footer-logo.webp",
         established: "1989",
-        description: "Premier private engineering college in Kolkata known for strict academic discipline and excellent placements.",
+        description: "IEM Kolkata's Salt Lake profile for B.Tech applicants. Check IEMJEE, branch-specific eligibility, published fees and placement data by graduating cohort.",
         imageUrl: "/images/colleges/iem-salt-lake.webp",
-        about: "Institute of Engineering & Management (IEM) is a premier private engineering college in Kolkata, established in 1989. It is one of the oldest and most reputed private engineering colleges in West Bengal, known for its strict academic discipline, excellent placement records, and strong alumni network. The current engineering website refers to UEM Kolkata affiliation. Verify the exact programme, campus, regulatory approval and admission batch with current official documents. The institute emphasizes a holistic development approach, encouraging students to participate in technical fests, hackathons, and research projects. With a curriculum designed to meet industry 4.0 standards, students are trained in emerging technologies like AI, ML, and IoT. The campus provides a vibrant atmosphere with various clubs and societies for extracurricular activities.",
-        highlights: ["NAAC 'A' Grade Accredited", "NIRF Ranked Institution", "Oldest Private Engineering College in West Bengal (Est. 1989)", "Located in Salt Lake IT Hub", "1054+ Students Placed in 2024", "₹32 LPA Highest Package", "Experienced Faculty", "Modern Infrastructure", "Holistic Development", "Industry-Ready Curriculum"],
-        infrastructure: ["3 Campuses located in the IT Hub of Salt Lake", "State-of-the-art Innovation & IoT Labs", "AI/ML Research Center", "Digital Library with IEEE/ACM/Springer Access", "Smart Classrooms with Projectors", "Separate Boys and Girls Hostels", "Cafeteria and Food Court", "Sports Facilities including Cricket, Football, Basketball"],
-        cutoffs: [
-            { title: "WBJEE Cutoff 2024", table: [{ label: "CSE", value: "Rank 3287 - 6398" }, { label: "IT", value: "Rank 4000 - 7500" }, { label: "ECE", value: "Rank 5500 - 9000" }, { label: "EE", value: "Rank 8000 - 15000" }], description: "Primary admission through WBJEE counseling." },
-            { title: "JEE Main Cutoff 2024", table: [{ label: "CSE", value: "Percentile 85-92" }, { label: "IT", value: "Percentile 80-88" }], description: "Limited seats available through JEE Main." }
-        ],
+        about: "The Institute of Engineering & Management (IEM) lists an admissions office in Sector V, Salt Lake. IEM’s course table lists IEMJEE counselling for B.Tech, with marks requirements that differ by branch. Before paying, check the exact teaching campus, programme, degree-awarding institution and admission year on the written offer. The location listed on your exam hall ticket may differ from where you would study.",
         coursesDetails: [
             { name: "Computer Science and Engineering", duration: "4 Years", type: "B.Tech" },
+            { name: "CSE (Artificial Intelligence)", duration: "4 Years", type: "B.Tech" },
             { name: "Information Technology", duration: "4 Years", type: "B.Tech" },
             { name: "Electronics & Communication Engineering", duration: "4 Years", type: "B.Tech" },
             { name: "Electrical Engineering", duration: "4 Years", type: "B.Tech" },
             { name: "Mechanical Engineering", duration: "4 Years", type: "B.Tech" },
             { name: "Computer Science and Engineering", duration: "2 Years", type: "M.Tech" },
             { name: "Master of Business Administration", duration: "2 Years", type: "MBA" },
-            { name: "Bachelor of Computer Applications", duration: "3 Years", type: "BCA" },
+            { name: "Bachelor of Computer Applications", duration: "4 Years", type: "BCA" },
             { name: "Master of Computer Applications", duration: "2 Years", type: "MCA" }
         ],
         feesDetails: [
-            { title: "Displayed B.Tech Fee Reference", items: [{ label: "Published total — verify campus and batch", value: "₹9,45,000" }], note: "Official displayed schedule checked 26 October 2026. UEM Kolkata labels its table 2026. Not a verified 2027 quotation; living costs are additional." },
-            { title: "Hostel Fees", items: [{ label: "Annual Hostel Fee", value: "₹70,000 - 90,000" }, { label: "Mess Charges (Annual)", value: "₹48,000 - 55,000" }], note: "Separate hostels for boys and girls." }
+            { title: "Published core CSE semester fees", items: [{ label: "Semester 1", value: "₹1,40,000" }, { label: "Semesters 2–8, each", value: "₹1,15,000" }, { label: "Listed total", value: "₹9,45,000" }], note: "IEM course table checked 24 November 2026. Ask for the written 2027 schedule for your campus and branch, including additional charges and refund terms." },
         ],
         placements: {
-            stats: [{ label: "Highest Package", value: "₹32 LPA" }, { label: "Average Package", value: "₹6.5 LPA" }, { label: "Median Package", value: "₹5.2 LPA" }, { label: "Placement Rate", value: "95%+" }],
-            highlights: ["Consistent placement record for over 35 years", "Multiple offers for top performers", "Pre-placement offers from internships", "Strong alumni referral network"],
-            topRecruiters: [
-                { category: "Tech Giants", companies: ["Amazon", "Microsoft", "Google", "Flipkart"] },
-                { category: "IT Services", companies: ["TCS", "Cognizant", "Wipro", "Infosys", "Capgemini", "Accenture"] },
-                { category: "Product Companies", companies: ["Zoho", "Freshworks", "Thoughtworks", "Mindtree"] }
-            ]
+            stats: [
+                { label: "Graduated within the stipulated time", value: "907" },
+                { label: "Graduates placed", value: "787" },
+                { label: "Median annual salary among placed graduates", value: "₹6 lakh" },
+                { label: "Selected for higher studies", value: "102" },
+            ],
+            highlights: ["IEM’s NIRF 2026 Engineering submission, 2024–25 four-year undergraduate cohort. These totals are institution-level. Ask for branch-specific outcomes for the campus you are considering."],
         },
         admissions: {
             process: [
-                "Appear for IEMJEE / IEMCET entrance exam",
-                "Check cutoff ranks and eligibility on official website",
-                "Register for counselling or apply through institutional quota",
-                "Fill college preference order during counseling",
-                "Attend document verification upon seat allotment",
-                "Pay admission fees and confirm seat"
+                "Choose IEMJEE for first-year B.Tech on the official IEM exam portal.",
+                "Confirm the branch, exam date and mode before submitting. Save the confirmation and check your hall ticket for the venue.",
+                "Confirm counselling instructions and request a written, itemised offer for your campus and branch before paying.",
             ],
             eligibility: [
-                "Passed 10+2 with Physics, Chemistry and Mathematics",
-                "Minimum 60% aggregate marks in PCM (55% for reserved categories)",
-                "Valid IEMJEE, IEMCET, WBJEE or JEE Main score",
-                "Age requirement: 17 years as of December 31st of admission year"
+                "IEM’s displayed core CSE row lists 80% in Class 10 and 80% in Class 12. Other branches list different thresholds and subject requirements.",
+                "Class 12 applicants awaiting results and droppers should confirm which marks, subjects and category documents the admission office accepts.",
+                "For the WBJEE route, verify whether the exact institute and branch appear in the applicable seat matrix for the current year.",
             ],
             documents: [
-                "10th and 12th Marksheets and Certificates",
-                "IEMJEE / IEMCET / WBJEE / JEE Main Scorecard and Rank Card",
-                "Domicile Certificate (for WB candidates)",
-                "Category Certificate (if applicable)",
-                "Transfer Certificate from previous institution",
-                "Passport size photographs (8-10 copies)",
-                "Aadhaar Card"
+                "The IEM exam portal asks applicants to prepare a photo and signature in JPEG or PNG and keep their Class 10 and Class 12 marksheets ready.",
+                "Check the current form and counselling notice for any additional documents that apply to your route.",
             ]
         },
         keyDates: [
-            { event: "WBJEE Registration", date: "December 2026" },
-            { event: "WBJEE Exam", date: "April 2027" },
-            { event: "WBJEE Result", date: "June 2027" },
-            { event: "Counseling Starts", date: "July 2027" },
-            { event: "Classes Begin", date: "August 2027" }
-        ],
-        whyChoose: [
-            "35+ years of academic excellence and industry reputation",
-            "Located in the heart of Salt Lake IT Hub with proximity to major IT companies",
-            "Strong placement record with 95%+ placement rate consistently",
-            "NAAC 'A' Grade accreditation ensuring quality education",
-            "Modern infrastructure with AI/ML labs, IoT center, and digital library",
-            "Active alumni network spanning across global tech companies",
-            "Industry partnerships for internships and live projects"
-        ],
-        scholarships: [
-            { title: "Merit Scholarships", items: [{ label: "WBJEE Rank < 1000", value: "50% Tuition Fee Waiver" }, { label: "WBJEE Rank < 3000", value: "25% Tuition Fee Waiver" }] },
-            { title: "TFW Scheme", items: [{ label: "Tuition Fee Waiver", value: "Full Tuition Fee Waived" }] }
-        ],
-        alumni: {
-            description: "IEM boasts a strong alumni network of 20,000+ graduates working in leading companies worldwide. Alumni actively participate in campus recruitment, mentorship, and guest lectures.",
-            companies: ["Google", "Amazon", "Microsoft", "Goldman Sachs", "JP Morgan", "TCS", "Infosys", "Wipro"],
-            achievements: ["Multiple IEM alumni in leadership positions at Fortune 500 companies", "Several successful startup founders from IEM", "Active IEM Alumni Association with annual meets"]
-        },
-        compare: [
-            { parameter: "NIRF Rank Band", thisCollege: "101-150", competitor1: "76-100 (Heritage)", competitor2: "151-200 (TINT)" },
-            { parameter: "Highest Package", thisCollege: "₹32 LPA", competitor1: "₹28 LPA", competitor2: "₹20 LPA" },
-            { parameter: "Average Package", thisCollege: "₹6.5 LPA", competitor1: "₹5.8 LPA", competitor2: "₹5.0 LPA" },
-            { parameter: "Total Fees (4 Years)", thisCollege: "₹10.05 Lakhs", competitor1: "₹9 Lakhs", competitor2: "₹7 Lakhs" }
+            { event: "Published IEMJEE offline sitting", date: "3 April 2027, 11 am to 2 pm" },
+            { event: "Online slots and application deadline", date: "Confirm on the official portal" },
         ],
         faqs: [
-            { question: "Is IEM Kolkata a good college?", answer: "Yes, IEM is one of the top private engineering colleges in West Bengal with NAAC 'A' grade accreditation, strong placements (95%+), and a legacy of 35+ years." },
-            { question: "What is the fee structure of IEM?", answer: "The official displayed B.Tech schedule totals ₹9,45,000. Confirm the applicable campus, programme, joining batch and additional charges in writing; this is not a verified 2027 quotation." },
-            { question: "What is the WBJEE cutoff for IEM CSE?", answer: "The WBJEE cutoff for CSE at IEM typically ranges from Rank 3287 to 6398 depending on the year and category." },
-            { question: "Does IEM have hostels?", answer: "Yes, IEM has separate hostels for boys and girls with modern facilities. Hostel fees are around ₹70,000 - 90,000 per year." },
-            { question: "What companies visit IEM for placements?", answer: "Top recruiters include Amazon, Microsoft, TCS, Cognizant, Wipro, Infosys, Capgemini, Accenture, Zoho, and many more." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }
+            { question: "How do I apply for IEM Salt Lake B.Tech in 2027?", answer: "Use the official IEM exam portal and choose IEMJEE for B.Tech. Confirm branch eligibility and the teaching campus before accepting a seat." },
+            { question: "How much does IEM list for B.Tech CSE fees?", answer: "IEM’s core CSE fee table lists ₹9,45,000 across eight semesters. Ask for a written 2027 fee schedule for your branch and campus." },
+            { question: "Are Salt Lake and New Town the same campus?", answer: "The exam portal lists separate Salt Lake and New Town locations. Verify the teaching campus and the institution awarding the degree on the offer." },
+            { question: "Is there a fixed WBJEE cutoff for IEM CSE?", answer: "Check the applicable WBJEE Board seat matrix, then use opening and closing ranks for the correct year, branch, round, category and quota." },
         ],
         whyChooseAkashTalks: [
-            "Direct admission assistance without any hidden charges",
-            "Expert guidance on WBJEE counseling and seat allocation",
-            "Transparent fee structure information and scholarship guidance",
-            "Personalized career counseling to choose the right branch",
-            "End-to-end support from application to admission confirmation",
-            "Access to exclusive student reviews and insider tips",
-            "Post-admission support for hostel and documentation"
+            "Independent B.Tech counselling for Class 12 students and droppers",
+            "Help comparing campus, branch, eligibility and published fee details before you apply",
         ]
     },
     {
@@ -346,7 +298,7 @@ export const colleges: College[] = [
         whyChoose: ["Affordable fee structure", "Salt Lake location with IT hub proximity", "Part of established Techno India Group", "Good placement support"],
         scholarships: [{ title: "Merit Scholarship", items: [{ label: "Top WBJEE Rankers", value: "Up to 30% fee waiver" }] }],
         alumni: { description: "Strong network of Techno India alumni working in IT companies across India.", companies: ["TCS", "Wipro", "Infosys", "Cognizant", "Capgemini"] },
-        compare: [{ parameter: "Average Package", thisCollege: "₹4.5 LPA", competitor1: "₹6.5 LPA (IEM)", competitor2: "₹5.8 LPA (Heritage)" }, { parameter: "Total Fees (4 Years)", thisCollege: "₹4-5.2 Lakhs", competitor1: "₹10.05 Lakhs (IEM)", competitor2: "₹8-9 Lakhs (Heritage)" }],
+        compare: [{ parameter: "Average Package", thisCollege: "₹4.5 LPA", competitor1: "₹6.5 LPA (IEM)", competitor2: "₹5.8 LPA (Heritage)" }, { parameter: "Total Fees (4 Years)", thisCollege: "₹4-5.2 Lakhs", competitor1: "₹9.45L shown (IEM; verify batch/campus)", competitor2: "₹8-9 Lakhs (Heritage)" }],
         faqs: [
             { question: "Is Techno India Salt Lake good for CSE?", answer: "Yes, it offers quality CSE education at an affordable price with decent placements in IT companies." },
             { question: "What is the fee at Techno India?", answer: "The annual fee is around ₹1-1.3 Lakhs, making it one of the most affordable options." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }
@@ -390,7 +342,7 @@ export const colleges: College[] = [
         whyChoose: ["Affordable fees", "Industrial location", "Strong core placements", "Large campus"],
         scholarships: [{ title: "Merit Scholarship", items: [{ label: "Merit Students", value: "Up to 25% fee waiver" }] }, { title: "TFW Scheme", items: [{ label: "Tuition Fee Waiver", value: "Full Tuition Fee Waived" }] }],
         alumni: { description: "HIT alumni work in major core sector companies across India.", companies: ["IOCL", "HPCL", "L&T", "Tata Steel", "ONGC", "NTPC"] },
-        compare: [{ parameter: "Strength", thisCollege: "Core Engineering Focus", competitor1: "IT Focus (IEM)", competitor2: "IT Focus (Techno India)" }, { parameter: "Total Fees (4 Years)", thisCollege: "₹4-5 Lakhs", competitor1: "₹10.05 Lakhs (IEM)", competitor2: "₹4-5.2 Lakhs (Techno India)" }],
+        compare: [{ parameter: "Strength", thisCollege: "Core Engineering Focus", competitor1: "IT Focus (IEM)", competitor2: "IT Focus (Techno India)" }, { parameter: "Total Fees (4 Years)", thisCollege: "₹4-5 Lakhs", competitor1: "₹9.45L shown (IEM; verify batch/campus)", competitor2: "₹4-5.2 Lakhs (Techno India)" }],
         faqs: [{ question: "Is HIT good for core branches?", answer: "Yes, HIT is excellent for Mechanical, Chemical, and Civil Engineering with good industrial exposure." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }],
         whyChooseAkashTalks: ["Guidance for core branch selection", "Industrial placement insights", "Hostel and location guidance", "Complete admission assistance", "Post-admission support for hostel and documentation", "Guidance on scholarship applications and education loans", "Zero hidden charges policy"]
     },
@@ -420,7 +372,7 @@ export const colleges: College[] = [
         whyChoose: ["Semi-government status", "Affordable fees", "IT focused curriculum", "Central Kolkata location"],
         scholarships: [{ title: "TFW Scheme", items: [{ label: "Tuition Fee Waiver", value: "Full Tuition Fee Waived for eligible students" }] }],
         alumni: { description: "RCCIIT alumni work in IT companies across India.", companies: ["TCS", "Wipro", "Infosys", "Cognizant", "Tech Mahindra"] },
-        compare: [{ parameter: "Type", thisCollege: "Semi-Government", competitor1: "Private (IEM)", competitor2: "Private (Heritage)" }, { parameter: "Total Fees", thisCollege: "₹3.5-4.5 Lakhs", competitor1: "₹10.05 Lakhs", competitor2: "₹8-9 Lakhs" }],
+        compare: [{ parameter: "Type", thisCollege: "Semi-Government", competitor1: "Private (IEM)", competitor2: "Private (Heritage)" }, { parameter: "Total Fees", thisCollege: "₹3.5-4.5 Lakhs", competitor1: "₹9.45L shown; verify batch/campus", competitor2: "₹8-9 Lakhs" }],
         faqs: [{ question: "Is RCCIIT a government college?", answer: "It's a semi-government college with government-aided status, making it affordable." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }],
         whyChooseAkashTalks: ["Affordable college guidance", "IT career counseling", "Admission support", "Post-admission support for hostel and documentation", "Guidance on scholarship applications and education loans", "Zero hidden charges policy"]
     },
@@ -542,7 +494,7 @@ export const colleges: College[] = [
         whyChoose: ["South Kolkata location", "Metro connectivity", "Affordable fees", "Established since 1998"],
         scholarships: [{ title: "Merit Scholarship", items: [{ label: "Merit Students", value: "Fee concession available" }] }],
         alumni: { description: "NSEC alumni network in IT sector.", companies: ["TCS", "Wipro", "Infosys", "HCL"] },
-        compare: [{ parameter: "Location", thisCollege: "South Kolkata", competitor1: "Salt Lake (Techno India)", competitor2: "Central Kolkata (IEM)" }, { parameter: "Fees", thisCollege: "₹4-5 Lakhs", competitor1: "₹4-5.2 Lakhs", competitor2: "₹10.05 Lakhs" }],
+        compare: [{ parameter: "Location", thisCollege: "South Kolkata", competitor1: "Salt Lake (Techno India)", competitor2: "Central Kolkata (IEM)" }, { parameter: "Fees", thisCollege: "₹4-5 Lakhs", competitor1: "₹4-5.2 Lakhs", competitor2: "₹9.45L shown; verify batch/campus" }],
         faqs: [{ question: "Where is NSEC located?", answer: "NSEC is located in Garia, South Kolkata, with easy metro connectivity." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }],
         whyChooseAkashTalks: ["South Kolkata college guidance", "Affordable option counseling", "Admission support", "Post-admission support for hostel and documentation", "Guidance on scholarship applications and education loans", "Zero hidden charges policy"]
     },

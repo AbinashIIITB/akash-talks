@@ -223,10 +223,11 @@ export function engineeringSeo(college: College): EntitySeo {
     const where = place(college.location, college.state);
     const courses = (college.coursesDetails?.map((course) => course.name) || college.courses).slice(0, 8);
     const courseLabel = college.courses.slice(0, 3).join(", ");
-    const title = `${college.name} Admission 2027: Fees, Cutoff & Placements`;
-    const description = clip(
-        `${college.name}, ${where}. Fees ${college.fees}. Courses: ${courseLabel}. Direct admission counseling by Akash Talks.`
-    );
+    const isIemSaltLake = college.slug === "institute-of-engineering-management-kolkata";
+    const title = isIemSaltLake ? "IEM Kolkata Salt Lake B.Tech Admission 2027: IEMJEE, Fees & Placements" : `${college.name} Admission 2027: Fees, Cutoff & Placements`;
+    const description = isIemSaltLake
+        ? "Compare IEM Salt Lake B.Tech admission routes, branch eligibility, listed CSE fees and cohort placement data. Find official IEMJEE 2027 registration."
+        : clip(`${college.name}, ${where}. Fees ${college.fees}. Courses: ${courseLabel}. Direct admission counseling by Akash Talks.`);
     const keywords = uniq([
         college.name,
         `${college.name} admission`,
@@ -583,21 +584,20 @@ export const sitePages: SitePageSeo[] = [
     sitePage({
         name: "Home",
         path: "/",
-        title: "Direct B.Tech & MBBS Admission 2027 | Akash Talks",
+        title: "IEM Kolkata Admission 2027: IEMJEE Guide | Akash Talks",
         description: clip(
-            "Direct B.Tech and MBBS admission counseling for West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand, Odisha, and Uttar Pradesh. Fees, cutoffs, and a free counselor callback."
+            "Independent IEM Kolkata B.Tech guide: IEMJEE 2027, IEM Salt Lake, UEM New Town, branch eligibility and published fees. Verify applications with IEM."
         ),
         keywords: [
-            "direct B.Tech admission",
-            "MBBS admission guidance",
-            "college admission consultant Kolkata",
-            "management quota admission 2027",
-            "WBJEE counseling",
-            "NEET counseling",
-            "engineering colleges in Kolkata",
+            "IEM Kolkata admission 2027",
+            "IEMJEE 2027",
+            "IEM Salt Lake B.Tech admission",
+            "IEM Kolkata B.Tech fees",
+            "IEM admission West Bengal",
+            "UEM Kolkata New Town",
         ],
         canonical: SITE_URL,
-        h1: "Unlock Your Future",
+        h1: "IEM Kolkata Admission Guide",
         schema: "Organization + EducationalOrganization and WebSite with SearchAction, emitted on every page from the root layout. Office geo is Kolkata (Aurora Waterfront).",
     }),
     sitePage({
@@ -658,9 +658,9 @@ export const sitePages: SitePageSeo[] = [
     sitePage({
         name: "Contact",
         path: "/contact",
-        title: "Contact Akash Talks | Kolkata Admission Office",
+        title: "Contact Akash Talks | Independent Counselling in Kolkata",
         description: clip(
-            "Call or visit Akash Talks in Sector V, Salt Lake, Kolkata for B.Tech and MBBS admission counseling. Phone +91 98748 78782."
+            "Contact Akash Talks in Sector V, Salt Lake, Kolkata for independent B.Tech and MBBS admission counselling. Phone +91 98748 78782."
         ),
         keywords: [
             "Akash Talks contact",
@@ -668,7 +668,7 @@ export const sitePages: SitePageSeo[] = [
             "Sector V education consultant",
         ],
         canonical: `${SITE_URL}/contact`,
-        h1: "Contact Us",
+        h1: "Contact Akash Talks",
         schema: "Inherits the sitewide Organization graph, including PostalAddress and GeoCoordinates for the Kolkata office.",
     }),
     sitePage({

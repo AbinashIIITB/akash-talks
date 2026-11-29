@@ -11,14 +11,14 @@ export const GOOGLE_ADS_LEAD_LABEL =
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TJJV3HQM";
 
 export type LeadEvent = {
+    leadId?: string;
     leadType?: string;
     college?: string;
     exam?: string;
-    email?: string;
-    phone?: string;
     redirectUrl?: string;
     campaign?: string;
     adGroup?: string;
+    guidePath?: string;
 };
 
 declare global {
@@ -40,45 +40,14 @@ function gtag(...args: unknown[]) {
     window.gtag(...args);
 }
 
-function toE164In(phone: string | undefined): string | undefined {
-    if (!phone) return undefined;
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length === 10) return `+91${digits}`;
-    if (digits.length === 11 && digits.startsWith("0")) return `+91${digits.slice(1)}`;
-    if (digits.length === 12 && digits.startsWith("91")) return `+${digits}`;
-    return undefined;
-}
-
-function cleanEmail(email: string | undefined): string | undefined {
-    if (!email) return undefined;
-    const value = email.trim().toLowerCase();
-    if (!value.includes("@") || value.length > 200) return undefined;
-    return value;
-}
-
-function setUserData(event: LeadEvent) {
-    const email = cleanEmail(event.email);
-    const phone = toE164In(event.phone);
-    if (!email && !phone) return;
-    gtag("set", "user_data", {
-        ...(email ? { email } : {}),
-        ...(phone ? { phone_number: phone } : {}),
-    });
-}
-
 /** Ads conversion plus GA4 generate_lead. Call only after a form is stored. */
-export function trackConversion(context?: LeadEvent | string) {
+export async function trackConversion(context?: LeadEvent | string) {
     const event: LeadEvent = typeof context === "string" ? { redirectUrl: context } : context || {};
-    setUserData(event);
-
-    gtag("event", "conversion", {
-        send_to: `${(typeof window !== "undefined" && window.__gtagIds?.adsId) || GOOGLE_ADS_ID}/${(typeof window !== "undefined" && window.__gtagIds?.leadLabel) || GOOGLE_ADS_LEAD_LABEL}`,
-        value: 1.0,
-        currency: "INR",
-        event_callback: () => {
-            if (event.redirectUrl) window.location.href = event.redirectUrl;
-        },
-    });
+    if (typeof window === "undefined") return;
+    if (typeof event.leadId !== "string" || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(event.leadId)) {
+        if (event.redirectUrl) window.location.href = event.redirectUrl;
+        return;
+    }
 
     const utm = getStoredUtm();
     const leadPayload = {
@@ -93,26 +62,57 @@ export function trackConversion(context?: LeadEvent | string) {
         traffic_source: utm.utm_source || undefined,
         traffic_medium: utm.utm_medium || undefined,
         landing_page: utm.landing_page || undefined,
+        guide_path: event.guidePath || undefined,
     };
 
-    gtag("event", "generate_lead", leadPayload);
+    let processed: Promise<void> | undefined;
+    if (typeof window.gtag === "function") {
+        const timeout = 1000;
+        processed = new Promise<void>((resolve) => {
+            const pending = new Set(["ads", "analytics"]);
+            const timer = setTimeout(resolve, timeout);
+            const complete = (destination: string) => {
+                pending.delete(destination);
+                if (pending.size === 0) {
+                    clearTimeout(timer);
+                    resolve();
+                }
+            };
+
+            try {
+                gtag("event", "conversion", {
+                    send_to: `${window.__gtagIds?.adsId || GOOGLE_ADS_ID}/${window.__gtagIds?.leadLabel || GOOGLE_ADS_LEAD_LABEL}`,
+                    transaction_id: event.leadId,
+                    value: 1.0,
+                    currency: "INR",
+                    event_callback: () => complete("ads"),
+                    event_timeout: timeout,
+                });
+                gtag("event", "generate_lead", {
+                    ...leadPayload,
+                    event_callback: () => complete("analytics"),
+                    event_timeout: timeout,
+                });
+            } catch {
+                // A third-party tag error must not undo a successful submission.
+                clearTimeout(timer);
+                resolve();
+            }
+        });
+    }
     pushToDataLayer({ event: "generate_lead", ...leadPayload });
+    await processed;
+    if (event.redirectUrl) window.location.href = event.redirectUrl;
 }
 
-/** GA4 only. Phone and WhatsApp clicks are not Ads conversions. */
-export function trackContactClick(channel: "phone" | "whatsapp" | "email", href: string) {
-    gtag("event", "contact_click", {
+/** Measure contact intent in GA4 without sending the address or phone in the link. */
+export function trackContactClick(channel: "phone" | "whatsapp" | "email") {
+    const payload = {
         channel,
-        link_url: href,
         page_path: window.location.pathname,
-        intake_year: "2027",
-    });
-    pushToDataLayer({
-        event: "contact_click",
-        channel,
-        link_url: href,
-        page_path: window.location.pathname,
-    });
+    };
+    gtag("event", "contact_click", { ...payload, intake_year: "2027" });
+    pushToDataLayer({ event: "contact_click", ...payload });
 }
 
 export function trackFormStart(formName: string) {
