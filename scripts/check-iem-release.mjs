@@ -2,6 +2,8 @@ const canonicalOrigin = new URL("https://www.akashtalks.in");
 const origin = new URL(process.env.IEM_CHECK_ORIGIN || canonicalOrigin);
 const redirects = [
   ["/iem/direct-admission", "/guides/iem-exam-counselling"],
+  ["/guides/direct-admission", "/guides/iem-exam-counselling"],
+  ["/iem/routes/direct-counselling", "/guides/iem-exam-counselling"],
   ["/iem/fees", "/iem/salt-lake/fees"],
   ["/iem/new-town", "/uem/kolkata"],
   ["/guides/iemjee-counselling-seat-acceptance-fee-payment-guide", "/iem/salt-lake/fees"],
@@ -18,6 +20,7 @@ const redirects = [
   ["/iem/exams/iemjee-2027/pattern", "/iem/exams/iemjee/pattern"],
 ];
 const guideTitles = [
+  ["/guides/iem-exam-counselling", "IEM Kolkata B.Tech Admission Routes and IEMJEE Counselling"],
   ["/iem/exams/iemjee", "IEMJEE 2027: IEM Kolkata B.Tech Entrance Exam"],
   ["/iem/exams/iemjee/pattern", "IEMJEE 2027 Exam Pattern: B.Tech Questions and Marking"],
   ["/guides/iem-exam-apply", "IEMJEE 2027 Registration: Official Application and Documents"],
