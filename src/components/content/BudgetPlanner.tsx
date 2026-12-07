@@ -2,7 +2,21 @@
 import { useState } from "react";
 import { calculateBudget, programmeFees } from "@/lib/budget";
 import { budgetLabelDefaults, type BudgetLabels } from "@/content/cms/budget-tool.defaults";
+import { useCounsellingDialog } from "@/components/providers/CounsellingDialogProvider";
+import { iemFeesGuidePath } from "@/lib/guide-enquiry";
 const rupees = (amount: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
+export function BudgetPlannerEnquiry() {
+ const { openDialog } = useCounsellingDialog();
+ return (
+  <section id="fees-enquiry" className="mt-8 rounded-xl border border-slate-200 p-5">
+   <h2>Get help reviewing your IEM B.Tech budget</h2>
+   <p>Once you have an estimate, request a callback about tuition, extra costs, or the next step in applying.</p>
+   <button type="button" className="reading-button mt-3" onClick={() => openDialog(iemFeesGuidePath)}>
+    Request a B.Tech counselling callback
+   </button>
+  </section>
+ );
+}
 export function BudgetPlanner({ labels = budgetLabelDefaults, fees }: { labels?: BudgetLabels; fees?: { name: string; total: number; years: number }[] }) {
  const list = fees && fees.length ? fees.map((f) => ({ name: f.name, total: Number(f.total) || 0, years: Number(f.years) || 0 })) : programmeFees;
  const [programme, setProgramme] = useState(0);

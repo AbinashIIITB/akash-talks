@@ -47,6 +47,7 @@ function DrawerBody({
   const [notes, setNotes] = useState(lead.notes ?? '');
   const [caller, setCaller] = useState(lead.caller ?? '');
   const [qualification, setQualification] = useState(lead.btech_qualification ?? null);
+  const [mbaQualification, setMbaQualification] = useState(lead.mba_qualification ?? null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -56,7 +57,8 @@ function DrawerBody({
   }, [onClose]);
 
   const qualificationChanged = qualification !== (lead.btech_qualification ?? null);
-  const dirty = notes !== (lead.notes ?? '') || caller.trim() !== (lead.caller ?? '') || qualificationChanged;
+  const mbaQualificationChanged = mbaQualification !== (lead.mba_qualification ?? null);
+  const dirty = notes !== (lead.notes ?? '') || caller.trim() !== (lead.caller ?? '') || qualificationChanged || mbaQualificationChanged;
   const utm = Object.entries(lead.utm ?? {}).filter(([k]) => k !== 'caller_name');
   const cells = Object.entries(lead.sheet_data?.cells ?? {});
 
@@ -66,6 +68,7 @@ function DrawerBody({
     if (notes !== (lead.notes ?? '')) patch.notes = notes;
     if (caller.trim() !== (lead.caller ?? '')) patch.caller = caller.trim();
     if (qualificationChanged) patch.btechQualification = qualification;
+    if (mbaQualificationChanged) patch.mbaQualification = mbaQualification;
     await onSave(lead, patch);
     setSaving(false);
   }
@@ -151,6 +154,22 @@ function DrawerBody({
                 {Object.entries(BTECH_QUALIFICATION_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
               <span className="mt-1 block text-xs text-gray-500">Mark qualified after confirming a unique, reachable enquiry from a West Bengal Class 12 student, dropper or their guardian seeking first-year IEM B.Tech counselling. Record the intake and call outcome in notes.</span>
+            </label>
+          )}
+
+          {lead.mba_qualification !== undefined && (
+            <label className="block">
+              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-gray-500">IEM MBA enquiry review</span>
+              <select value={mbaQualification ?? ''} onChange={(e) => {
+                const value = e.target.value;
+                setMbaQualification(isBTechQualification(value) ? value : null);
+              }} className={inputCls}>
+                <option value="">Not reviewed</option>
+                {Object.entries(BTECH_QUALIFICATION_LABELS).map(([value, label]) => (
+                  <option key={value} value={value}>{value === 'qualified' ? 'Qualified for IEM MBA counselling' : label}</option>
+                ))}
+              </select>
+              <span className="mt-1 block text-xs text-gray-500">Confirm a unique, reachable enquiry from West Bengal about IEM MBA counselling for the target intake.</span>
             </label>
           )}
 

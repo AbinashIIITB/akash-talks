@@ -11,12 +11,15 @@ const mbaEnquiry = {
     introduction: "Ask Akash Talks about IEM Kolkata MBA eligibility, fees or the application process.",
 };
 
+export const iemFeesGuidePath = "/iem/salt-lake/fees";
+export const iemFeesPlannerLink = "/tools/admission-budget#budget-calculator";
+
 export function getGuideEnquiry(path: string | undefined): {
     button: string;
     heading: string;
     introduction: string;
     bengali?: string;
 } | undefined {
-    if (path === "/iem/exams/iemjee") return iemjeeEnquiry;
+    if (path === "/iem" || path === "/iem/exams/iemjee" || path === "/guides/iem-exam-dates") return iemjeeEnquiry;
     if (path === "/guides/mba-iem-uem") return mbaEnquiry;
 }

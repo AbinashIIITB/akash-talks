@@ -114,7 +114,7 @@ export async function PATCH(req: Request) {
   const { principal, denied } = await guardLeads();
   if (denied) return denied;
   const body = await readJson<{ id: unknown; ids: unknown } & LeadPatch>(req);
-  const patch: LeadPatch = { status: body.status, notes: body.notes, caller: body.caller, btechQualification: body.btechQualification };
+  const patch: LeadPatch = { status: body.status, notes: body.notes, caller: body.caller, btechQualification: body.btechQualification, mbaQualification: body.mbaQualification };
   try {
     if (Array.isArray(body.ids)) {
       const ids = body.ids.filter((x): x is string => typeof x === 'string');

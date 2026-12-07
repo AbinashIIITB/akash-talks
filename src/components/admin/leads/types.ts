@@ -17,6 +17,7 @@ export interface Lead {
   utm: Record<string, string> | null;
   status: Status;
   btech_qualification?: BTechQualification | null;
+  mba_qualification?: BTechQualification | null;
   notes: string | null;
   caller: string | null;
   updated_by: string | null;
@@ -31,7 +32,7 @@ export interface Lead {
   updated_at: string | null;
 }
 
-export type LeadEdits = { notes?: string; caller?: string; btechQualification?: BTechQualification | null };
+export type LeadEdits = { notes?: string; caller?: string; btechQualification?: BTechQualification | null; mbaQualification?: BTechQualification | null };
 
 export interface Facets {
   types: string[];

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BudgetPlanner } from "@/components/content/BudgetPlanner";
+import { BudgetPlanner, BudgetPlannerEnquiry } from "@/components/content/BudgetPlanner";
 import { InlineText } from "@/components/content/InlineText";
 import { contentMetadata } from "@/lib/content";
 import { getContent } from "@/lib/cms/content";
@@ -23,7 +23,10 @@ export default async function Page() {
                     <h1><InlineText text={content.title} /></h1>
                     <p className="reading-deck"><InlineText text={content.deck} /></p>
                 </header>
-                <BudgetPlanner labels={content} fees={content.fees} />
+                <div id="budget-calculator" className="scroll-mt-24">
+                    <BudgetPlanner labels={content} fees={content.fees} />
+                </div>
+                <BudgetPlannerEnquiry />
                 <p className="reading-bottom-note"><InlineText text={content.bottomNote} /></p>
                 <div className="reading-article">
                     <section id="fee-letter-checklist">

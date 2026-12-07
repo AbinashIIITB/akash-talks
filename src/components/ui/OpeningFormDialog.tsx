@@ -16,6 +16,8 @@ import { getStoredUtm } from '@/lib/utm';
 import { validateIndianMobile } from '@/lib/validation';
 import { useSiteContent } from '@/components/cms/SiteContentProvider';
 import { fillTemplate, telHref, whatsappUrl } from '@/lib/cms/site-helpers';
+import { isCounsellingPopupGuide } from '@/lib/guide-counselling';
+import { useCounsellingDialog } from '@/components/providers/CounsellingDialogProvider';
 
 type CollegeFilter = 'all' | 'engineering' | 'medical';
 
@@ -26,10 +28,10 @@ export function OpeningFormDialog({
     medicalColleges = bundledMedicalColleges,
 }: { colleges?: CollegeOption[]; medicalColleges?: CollegeOption[] } = {}) {
     const { forms, site } = useSiteContent();
+    const { isOpen: isCounsellingOpen } = useCounsellingDialog();
     const o = forms.opening;
     const pathname = usePathname();
-    const isExcludedPage = /^\/(iem|uem|blog|tools|sources|editorial-policy|sitemap|admissions|iem-admission|contact|thank-you)(\/|$)/.test(pathname)
-        || /^\/guides\/(iem-exam-[a-z-]+|mba-iem-uem)$/.test(pathname);
+    const usesCounsellingPopup = isCounsellingPopupGuide(pathname);
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState({
         fullName: '',
@@ -46,17 +48,11 @@ export function OpeningFormDialog({
     const [collegeSearch, setCollegeSearch] = useState('');
     const [collegeFilter, setCollegeFilter] = useState<CollegeFilter>('all');
 
-    // Show dialog on page load (after 1.5s delay) if not dismissed in this session
     useEffect(() => {
-        if (isExcludedPage) return;
-        const dismissed = sessionStorage.getItem('openingFormDismissed');
-        if (!dismissed) {
-            const timer = setTimeout(() => {
-                setIsOpen(true);
-            }, 1500);
-            return () => clearTimeout(timer);
-        }
-    }, [isExcludedPage]);
+        if (usesCounsellingPopup) return;
+        const timer = window.setTimeout(() => setIsOpen(true), 5_000);
+        return () => window.clearTimeout(timer);
+    }, [usesCounsellingPopup]);
 
     // Build combined college list keeping their original order from data.ts
     const allColleges = useMemo(() => {
@@ -84,7 +80,6 @@ export function OpeningFormDialog({
     const handleClose = () => {
         if (!isSubmitting) {
             setIsOpen(false);
-            sessionStorage.setItem('openingFormDismissed', 'true');
         }
     };
 
@@ -145,7 +140,7 @@ export function OpeningFormDialog({
 
     return (
         <AnimatePresence>
-            {isOpen && !isExcludedPage && (
+            {isOpen && !usesCounsellingPopup && !isCounsellingOpen && (
                 <>
                     {/* Backdrop */}
                     <motion.div

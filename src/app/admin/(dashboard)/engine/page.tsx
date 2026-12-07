@@ -190,6 +190,7 @@ export default function EnginePage() {
           </span>
           <span>Today: <strong>{data.today}</strong> / {s?.perDay}</span>
           <span>Queue: <strong>{counts?.queued ?? 0}</strong></span>
+          {ready && counts?.queued === 0 && <span role="status" className="font-medium text-amber-800">No topics queued. Plan or add topics below to resume scheduled publishing.</span>}
           <span>Published: <strong>{counts?.published ?? 0}</strong></span>
           <span>Held: <strong>{counts?.held ?? 0}</strong></span>
           <span>Facts: {s?.facts}</span>

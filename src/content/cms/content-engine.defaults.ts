@@ -7,7 +7,7 @@ export interface EngineFact {
 
 export const contentEngineDefaults = {
   enabled: false,
-  perDay: 30,
+  perDay: 10,
   perRun: 1,
   author: 'Akash Talks Editorial Team',
   /** Extra guidance added to every prompt (tone, things to always mention). */

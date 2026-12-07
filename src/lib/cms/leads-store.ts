@@ -35,6 +35,7 @@ export interface LeadRow {
   utm: Record<string, string> | null;
   status: LeadStatus;
   btech_qualification?: BTechQualification | null;
+  mba_qualification?: BTechQualification | null;
   notes: string | null;
   caller: string | null;
   updated_by: string | null;
@@ -54,8 +55,10 @@ const LEAD_COLUMNS =
 
 const LEAD_COLUMNS_WITH_QUALIFICATION = `${LEAD_COLUMNS}, btech_qualification`;
 
-function missingQualificationColumn(error: { code?: string; message?: string } | null): boolean {
-  return !!error && ['42703', 'PGRST204'].includes(error.code ?? '') && /\bbtech_qualification\b/.test(error.message ?? '');
+const LEAD_COLUMNS_WITH_BOTH_REVIEWS = `${LEAD_COLUMNS_WITH_QUALIFICATION}, mba_qualification`;
+
+function missingQualificationColumn(error: { code?: string; message?: string } | null, column = "btech_qualification"): boolean {
+  return !!error && ['42703', 'PGRST204'].includes(error.code ?? '') && (error.message ?? "").includes(column);
 }
 
 let warned = false;
@@ -248,7 +251,8 @@ export async function listLeads(f: LeadQuery): Promise<{ items: LeadRow[]; total
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
     .range((page - 1) * size, page * size - 1);
-  let { data, error, count } = await query(LEAD_COLUMNS_WITH_QUALIFICATION);
+  let { data, error, count } = await query(LEAD_COLUMNS_WITH_BOTH_REVIEWS);
+  if (missingQualificationColumn(error, "mba_qualification")) ({ data, error, count } = await query(LEAD_COLUMNS_WITH_QUALIFICATION));
   if (missingQualificationColumn(error)) ({ data, error, count } = await query(LEAD_COLUMNS));
   if (error) throw leadsError(error);
   return { items: (data ?? []) as LeadRow[], total: count ?? 0 };
@@ -276,6 +280,7 @@ export interface LeadPatch {
   notes?: unknown;
   caller?: unknown;
   btechQualification?: unknown;
+  mbaQualification?: unknown;
 }
 
 function buildPatch(patch: LeadPatch): Record<string, unknown> {
@@ -304,6 +309,12 @@ function buildPatch(patch: LeadPatch): Record<string, unknown> {
     }
     update.btech_qualification = patch.btechQualification;
   }
+  if (patch.mbaQualification !== undefined) {
+    if (patch.mbaQualification !== null && !isBTechQualification(patch.mbaQualification)) {
+      throw new CmsStoreError('bad_request', 400, 'Unknown MBA qualification');
+    }
+    update.mba_qualification = patch.mbaQualification;
+  }
   if (Object.keys(update).length === 0) throw new CmsStoreError('bad_request', 400, 'Nothing to update');
   return update;
 }
@@ -322,7 +333,13 @@ export async function updateLead(id: string, patch: LeadPatch, actor?: LeadActor
     return (actor?.scopeCaller ? q.eq('caller', actor.scopeCaller) : q).select(columns).maybeSingle()
       .overrideTypes<LeadRow, { merge: false }>();
   };
-  let { data, error } = await query(LEAD_COLUMNS_WITH_QUALIFICATION);
+  let { data, error } = await query(LEAD_COLUMNS_WITH_BOTH_REVIEWS);
+  if (missingQualificationColumn(error, "mba_qualification")) {
+    if (patch.mbaQualification !== undefined) {
+      throw new CmsStoreError('unavailable', 503, 'MBA qualification requires the CRM migration.');
+    }
+    ({ data, error } = await query(LEAD_COLUMNS_WITH_QUALIFICATION));
+  }
   if (missingQualificationColumn(error)) {
     if (patch.btechQualification !== undefined) {
       throw new CmsStoreError('unavailable', 503, 'B.Tech qualification requires the 20261124_lead_btech_qualification.sql migration.');
@@ -337,7 +354,7 @@ export async function updateLead(id: string, patch: LeadPatch, actor?: LeadActor
 /** Same change to many leads (bulk status / caller). */
 export async function updateLeads(ids: string[], patch: LeadPatch, actor?: LeadActor): Promise<number> {
   assertReady();
-  if (patch.btechQualification !== undefined) throw new CmsStoreError('bad_request', 400, 'Review B.Tech qualification on each enquiry individually');
+  if (patch.btechQualification !== undefined || patch.mbaQualification !== undefined) throw new CmsStoreError('bad_request', 400, 'Review qualification on each enquiry individually');
   if (ids.length === 0 || ids.length > 500) throw new CmsStoreError('bad_request', 400, 'Select between 1 and 500 leads');
   let q = supabaseAdmin.from('leads').update({ ...buildPatch(patch), updated_by: actor?.name ?? null }).in('id', ids);
   if (actor?.scopeCaller) q = q.eq('caller', actor.scopeCaller);

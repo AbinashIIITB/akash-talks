@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Phone, User, Loader2, CheckCircle, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -10,14 +11,36 @@ import { getStoredUtm } from '@/lib/utm';
 import { validateIndianMobile } from '@/lib/validation';
 import { useSiteContent } from '@/components/cms/SiteContentProvider';
 import { fillTemplate, whatsappUrl } from '@/lib/cms/site-helpers';
+import { isCounsellingPopupGuide } from '@/lib/guide-counselling';
 
 export function CounsellingDialog() {
-    const { isOpen, guidePath, closeDialog } = useCounsellingDialog();
+    const { isOpen, guidePath, openDialog, closeDialog } = useCounsellingDialog();
+    const pathname = usePathname();
     const { forms, site } = useSiteContent();
     const [formData, setFormData] = useState({ fullName: '', phone: '' });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [error, setError] = useState('');
+    const lastPopupPath = useRef<string | null>(null);
+
+    useEffect(() => {
+        lastPopupPath.current = null;
+    }, [pathname]);
+
+    useEffect(() => {
+        if (!isCounsellingPopupGuide(pathname)) return;
+        if (isOpen) {
+            lastPopupPath.current = pathname;
+            return;
+        }
+        if (lastPopupPath.current === pathname) return;
+
+        const timer = window.setTimeout(() => {
+            lastPopupPath.current = pathname;
+            openDialog(pathname);
+        }, 5_000);
+        return () => window.clearTimeout(timer);
+    }, [isOpen, openDialog, pathname]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -105,6 +128,7 @@ export function CounsellingDialog() {
                             {/* Close button */}
                             <button
                                 onClick={handleClose}
+                                aria-label="Close counselling form"
                                 className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
                                 disabled={isSubmitting}
                             >

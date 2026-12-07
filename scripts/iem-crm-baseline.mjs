@@ -1,12 +1,14 @@
 import { readFileSync } from "node:fs";
 
 const end = process.argv[2];
-if (!end || !/^\d{4}-\d{2}-\d{2}$/.test(end) || !validDate(end)) {
-  console.error("Usage: npm run leads:iem-baseline -- YYYY-MM-DD (inclusive end date in Asia/Kolkata)");
+const start = process.argv[3];
+if (!end || !validDate(end) || (start !== undefined && (!validDate(start) || start > end))) {
+  console.error("Usage: npm run leads:iem-baseline -- YYYY-MM-DD [start YYYY-MM-DD] (inclusive dates in Asia/Kolkata)");
   process.exit(1);
 }
 
 function validDate(day) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
   const date = new Date(`${day}T00:00:00Z`);
   return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === day;
 }
@@ -40,6 +42,8 @@ const hasIemcetContext = (row) => namesIemcet(row.interested_college)
 const clickIdFields = ["gclid", "gbraid", "wbraid", "msclkid", "fbclid"];
 const taggedFields = ["utm_source", "utm_campaign", "utm_content", "utm_term"];
 const hasGoogleAdsClickId = (row) => Boolean(row.gclid?.trim() || row.gbraid?.trim() || row.wbraid?.trim());
+const hasGooglePaidTags = (row) => /^(google|google_ads|googleads|adwords)$/i.test(row.utm_source?.trim() ?? "")
+  && /^(cpc|ppc|paidsearch|paid_search|paid)$/i.test(row.medium?.trim() ?? "");
 const hasGoogleOrMicrosoftAdClickId = (row) => hasGoogleAdsClickId(row) || Boolean(row.msclkid?.trim());
 const hasOrganicMedium = (row) => row.medium?.trim().toLowerCase() === "organic";
 const isOrganic = (row) => hasOrganicMedium(row) && !hasGoogleOrMicrosoftAdClickId(row);
@@ -101,9 +105,10 @@ const columns = [
 async function readPeriod(first, last) {
   const rows = [];
   let qualificationAvailable = true;
+  let mbaQualificationAvailable = true;
   for (let offset = 0; ; offset += pageSize) {
     const filters = new URLSearchParams({
-      select: qualificationAvailable ? `${columns},btech_qualification` : columns,
+      select: [columns, qualificationAvailable && "btech_qualification", mbaQualificationAvailable && "mba_qualification"].filter(Boolean).join(","),
       order: "created_at.asc,id.asc",
       limit: String(pageSize),
       offset: String(offset),
@@ -119,36 +124,49 @@ async function readPeriod(first, last) {
       });
     };
     let response = await readPage();
-    if (offset === 0 && [400, 404].includes(response.status)) {
+    while (offset === 0 && [400, 404].includes(response.status)) {
       const error = await response.json().catch(() => ({}));
-      if (["42703", "PGRST204"].includes(error.code) && /\bbtech_qualification\b/.test(error.message ?? "")) {
+      if (!["42703", "PGRST204"].includes(error.code)) break;
+      if (qualificationAvailable && /\bbtech_qualification\b/.test(error.message ?? "")) {
         qualificationAvailable = false;
-        filters.set("select", columns);
-        response = await readPage();
-      }
+      } else if (mbaQualificationAvailable && /\bmba_qualification\b/.test(error.message ?? "")) {
+        mbaQualificationAvailable = false;
+      } else break;
+      filters.set("select", [columns, qualificationAvailable && "btech_qualification", mbaQualificationAvailable && "mba_qualification"].filter(Boolean).join(","));
+      response = await readPage();
     }
     if (!response.ok) throw new Error(`CRM read returned HTTP ${response.status}`);
     const page = await response.json();
     rows.push(...page);
-    if (page.length < pageSize) return { rows, qualificationAvailable };
+    if (page.length < pageSize) return { rows, qualificationAvailable, mbaQualificationAvailable };
   }
 }
 
 function isQaRow(row) {
-  return row.btech_qualification === "qa" || (
+  return row.btech_qualification === "qa" || row.mba_qualification === "qa" || (
     row.utm_source === "owner_qa" &&
     row.medium === "qa" &&
     /^qa_[a-z0-9_]{3,70}$/.test(row.utm_campaign ?? "")
   );
 }
 
-function summarize({ rows: storedRows, qualificationAvailable }) {
+function summarize({ rows: storedRows, qualificationAvailable, mbaQualificationAvailable }) {
   const rows = storedRows.filter((row) => !isQaRow(row));
   const qaRows = storedRows.length - rows.length;
   const website = rows.filter(({ source }) => source === "website");
+  const btechLandingPages = ["/iem", "/guides/iem-exam-dates", "/iem/exams/iemjee"];
+  const paidLandingPages = [...btechLandingPages, "/guides/mba-iem-uem"];
+  const paidWebsiteRows = website.filter((row) => hasGoogleAdsClickId(row) || hasGooglePaidTags(row));
+  const landingCounts = (paths, leads) => Object.fromEntries(paths.map((path) => [
+    path, leads.filter((row) => row.landing === path).length,
+  ]));
+  const clickIdRows = paidWebsiteRows.filter(hasGoogleAdsClickId);
+  const paidUtmOnlyRows = paidWebsiteRows.filter((row) => !hasGoogleAdsClickId(row));
+  const staffQualifiedPaidRows = paidWebsiteRows.filter((row) => row.btech_qualification === "qualified");
   const sheet = rows.filter(({ source }) => source === "sheet" || source === "import");
   const iemRows = rows.filter(hasIemOrUemContext);
   const iem = website.filter(hasIemOrUemContext);
+  const admissionReviewCandidates = iem.filter(({ status }) => status === "Admitted");
   const iemcet = website.filter(hasIemcetContext);
   const iemSheet = sheet.filter(hasIemOrUemContext);
   const iemWebsiteByPath = website.filter((row) => [row.landing, row.guide, row.source_page].some(isIemPath));
@@ -172,6 +190,19 @@ function summarize({ rows: storedRows, qualificationAvailable }) {
     websiteRowsWithMedium: website.filter((row) => !!row.medium).length,
     websiteRowsWithReferrer: website.filter((row) => !!row.referrer).length,
     websiteRowsWithGoogleAdsClickId: website.filter(hasGoogleAdsClickId).length,
+    googlePaidWebsiteEnquiries: {
+      total: paidWebsiteRows.length,
+      withClickId: clickIdRows.length,
+      withPaidTagsOnly: paidUtmOnlyRows.length,
+      byFirstLandingPage: landingCounts(paidLandingPages, paidWebsiteRows),
+      clickIdsByFirstLandingPage: landingCounts(paidLandingPages, clickIdRows),
+      paidTagsOnlyByFirstLandingPage: landingCounts(paidLandingPages, paidUtmOnlyRows),
+      otherOrMissingFirstLandingPage: paidWebsiteRows.filter((row) => !paidLandingPages.includes(row.landing)).length,
+      staffQualifiedBTech: qualificationAvailable ? staffQualifiedPaidRows.length : null,
+      staffQualifiedMba: mbaQualificationAvailable
+        ? paidWebsiteRows.filter((row) => row.mba_qualification === "qualified").length : null,
+      staffQualifiedBTechByFirstLandingPage: qualificationAvailable ? landingCounts(btechLandingPages, staffQualifiedPaidRows) : null,
+    },
     rowsNamingIemOrUemInCollegeField: namedInterest.length,
     websiteRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === "website").length,
     sheetOrImportRowsNamingIemOrUemInCollegeField: namedInterest.filter((row) => row.source === "sheet" || row.source === "import").length,
@@ -183,6 +214,13 @@ function summarize({ rows: storedRows, qualificationAvailable }) {
     iemOrUemSheetOrImportExplicitReferralRows: iemSheet.filter(isReferral).length,
     iemOrUemSheetOrImportUntaggedSearchReferrerCandidates: iemSheet.filter(isSearchReferrerCandidate).length,
     iemOrUemWebsiteRows: iem.length,
+    iemOrUemWebsiteAdmissionReviewCandidates: {
+      total: admissionReviewCandidates.length,
+      googlePaid: paidWebsiteRows.filter((row) => admissionReviewCandidates.includes(row)).length,
+      explicitOrganic: admissionReviewCandidates.filter(isOrganic).length,
+      explicitReferral: admissionReviewCandidates.filter(isReferral).length,
+      scope: "CRM Admitted status within the enquiry cohort. Verify the institution and enrolment before counting a confirmed IEM admission.",
+    },
     iemOrUemWebsiteRowsByPath: iemWebsiteByPath.length,
     iemOrUemWebsiteRowsByCollegeInterest: iemWebsiteByInterest.length,
     iemOrUemWebsiteRowsWithGoogleAdsClickId: iem.filter(hasGoogleAdsClickId).length,
@@ -212,7 +250,7 @@ function summarize({ rows: storedRows, qualificationAvailable }) {
 }
 
 try {
-  const periods = [
+  const periods = start ? [{ first: start, last: end }] : [
     { first: addDays(end, -27), last: end },
     { first: addDays(end, -55), last: addDays(end, -28) },
   ];
@@ -224,8 +262,7 @@ try {
   console.log(JSON.stringify({
     timezone: "Asia/Kolkata",
     scope: "Stored rows by enquiry date. The raw stored total includes QA, and the other enquiry metrics exclude staff-marked QA and rows carrying all three owner QA campaign tags. IEMCET rows match an explicit IEMCET name or page path and can overlap the broader IEM/UEM counts. Explicit organic and referral exclude Google and Microsoft Ads click IDs. Untagged external referrers are channel candidates and do not validate an individual backlink. Only staff-reviewed rows count as qualified. Null review data means the migration is unavailable.",
-    current28Days: report[0],
-    previous28Days: report[1],
+    ...(start ? { selectedPeriod: report[0] } : { current28Days: report[0], previous28Days: report[1] }),
   }, null, 2));
 } catch (error) {
   console.error(`CRM baseline unavailable: ${error.message}`);

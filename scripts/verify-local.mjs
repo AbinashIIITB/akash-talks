@@ -162,7 +162,9 @@ if (focused) {
  assert.doesNotMatch(await adminLogin.text(), googleNoScript, 'Admin login embeds the public Google Tag Manager fallback');
  report.checks.push(`${bilingualGuides.length} guides include Bengali section links and bilingual metadata. The contact form includes the expected GA4 configuration.`);
  const enquiryRoutes = [
+  ['/iem', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
   ['/iem/exams/iemjee', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
+  ['/guides/iem-exam-dates', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
   ['/guides/mba-iem-uem', 'Ask about IEM MBA', 'IEM Kolkata MBA counselling enquiry'],
  ];
  for (const [guide, label, heading] of enquiryRoutes) {
@@ -176,7 +178,11 @@ if (focused) {
   assert(html.includes('Independent Counselling in Kolkata') && html.includes('Admission offers come from the institution.'), `${guide}: missing independent counselling identity`);
   assert(/href="tel:\+?\d{7,15}"/.test(html) && /href="mailto:[^"]+"/.test(html), `${guide}: missing tap-to-call or email link`);
  }
- report.checks.push('Both IEM guides link to their course-specific enquiry form with callable phone and email links.');
+ report.checks.push(`${enquiryRoutes.length} IEM guides link to their course-specific enquiry form with callable phone and email links.`);
+ const feesGuideHtml = await (await get('/iem/salt-lake/fees')).text();
+ assert(feesGuideHtml.includes('href="/tools/admission-budget#budget-calculator"'), 'IEM fees guide is missing its calculator link');
+ const budgetHtml = await (await get('/tools/admission-budget')).text();
+ assert(budgetHtml.includes('id="budget-calculator"') && budgetHtml.includes('Request a B.Tech counselling callback'), 'Budget calculator is missing the fees enquiry action');
  const decisionSources = [
   ['/iem/salt-lake/fees', 'https://iem.edu.in/admissions/'],
   ['/guides/iem-exam-counselling', 'https://iem.edu.in/admissions/'],

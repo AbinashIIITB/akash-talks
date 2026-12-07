@@ -28,7 +28,7 @@ export function SiteShell({
 }: SiteShellProps) {
   const pathname = usePathname();
   const { navbar } = useSiteContent();
-  const isAdmin = pathname?.startsWith("/admin");
+  const isAdmin = pathname === "/admin" || pathname?.startsWith("/admin/");
 
   if (isAdmin) {
     return (
@@ -51,6 +51,7 @@ export function SiteShell({
       <FloatingContact />
       <CounsellingDialog />
       <OpeningFormDialog
+        key={pathname}
         colleges={enquiryColleges as any}
         medicalColleges={enquiryMedical as any}
       />

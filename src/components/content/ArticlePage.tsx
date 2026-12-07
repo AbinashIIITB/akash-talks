@@ -9,7 +9,7 @@ import { JsonLd } from "@/lib/cms/seo";
 import type { SeoFields } from "@/lib/cms/types";
 import { GuideAdmissionsCard } from "./GuideAdmissionsCard";
 import { getGuideContext } from "@/lib/guide-elevate";
-import { getGuideEnquiry } from "@/lib/guide-enquiry";
+import { getGuideEnquiry, iemFeesGuidePath, iemFeesPlannerLink } from "@/lib/guide-enquiry";
 
 type ArticleCard = Pick<Article, "path" | "category" | "title" | "description">;
 type ArticleLike = Article & { seo?: SeoFields };
@@ -49,6 +49,8 @@ export function ArticlePage({
     const ctx = getGuideContext(item);
     const displayFaqs = ctx.faqs;
     const enquiry = getGuideEnquiry(item.path);
+    const isIemFees = item.path === iemFeesGuidePath;
+    const nextHref = isIemFees ? iemFeesPlannerLink : `/contact?guide=${encodeURIComponent(item.path)}`;
     const mbaPortal = item.path === "/guides/mba-iem-uem" ? sources["iem-mba-2027"]?.url : undefined;
 
     const faqSchema = displayFaqs.length > 0 ? {
@@ -97,6 +99,7 @@ export function ArticlePage({
                         )}
                         <h1>{item.title}</h1>
                         <p className="reading-deck">{item.summary}</p>
+                        {isIemFees && <Link className="reading-button mt-5" href={iemFeesPlannerLink}>Plan your IEM B.Tech budget <ArrowUpRight size={17} aria-hidden="true" /></Link>}
                         {enquiry && (
                             <div className="mt-5">
                                 <Link
@@ -123,6 +126,9 @@ export function ArticlePage({
                             {displayFaqs.length > 0 && <a href="#faqs">{L.faqHeading}</a>}
                         </nav>
                         <Link href={L.budgetLinkHref} className="reading-tool-link">{`${L.budgetLink} `}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        {(isIemFees || item.path === "/iem" || isIemjeeOverview || item.path === "/guides/iem-exam-counselling") && (
+                            <Link href="/tools/iem-admission-checklist" className="reading-tool-link">IEM B.Tech admission checklist <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        )}
                     </aside>
                     <article className="reading-article">
                         {!isHub && ctx.relevant && (
@@ -154,12 +160,12 @@ export function ArticlePage({
                             </section>
                         )}
                         {isHub && <section><h2>{fill(L.hubTopics, { hub: item.path === "/iem" ? L.hubIem : L.hubUem })}</h2><div className="reading-topic-list">{topics.map((a) => <Link key={a.path} href={a.path}><span>{a.title}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>)}</div></section>}
-                        {!isHub && (
+                        {!isHub && !isIemFees && (
                             <GuideAdmissionsCard guidePath={item.path} isIemjee={ctx.isIemjee} isIemcet={ctx.isIemcet} />
                         )}
                         <section id="sources"><h2>{L.sourcesHeading}</h2><p>{L.sourcesIntro}</p><ol className="reading-sources">{item.sources.map((key) => { const source = sources[key]; if (!source) return null; return <li key={key}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<ArrowUpRight size={14} aria-hidden="true" /></a><p>{source.scope}</p></li>; })}</ol><p>{`${L.discrepancy} `}<Link href={L.discrepancyLinkHref}>{L.discrepancyLink}</Link></p></section>
                         {displayFaqs.length > 0 && <section id="faqs"><h2>{L.faqHeading}</h2>{displayFaqs.map((faq) => <div key={faq.question} className="reading-faq"><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>}
-                        <section className="reading-next"><BookOpen size={24} aria-hidden="true" /><div><h2>{L.nextHeading}</h2><p>{L.nextText}</p><Link className="reading-button" data-counselling-context={item.path} href={`/contact?guide=${encodeURIComponent(item.path)}`}>{`${L.nextButton} `}<ArrowUpRight size={17} aria-hidden="true" /></Link><Link className="reading-text-link" href={mbaPortal ?? L.portalLinkHref} target="_blank" rel="noopener noreferrer">{mbaPortal ? "Open the official IEM Kolkata MBA application" : L.portalLink}</Link></div></section>
+                        <section className="reading-next"><BookOpen size={24} aria-hidden="true" /><div><h2>{L.nextHeading}</h2><p>{L.nextText}</p><Link className="reading-button" data-counselling-context={isIemFees ? undefined : item.path} href={nextHref}>{isIemFees ? "Open the budget calculator" : L.nextButton} <ArrowUpRight size={17} aria-hidden="true" /></Link><Link className="reading-text-link" href={mbaPortal ?? L.portalLinkHref} target="_blank" rel="noopener noreferrer">{mbaPortal ? "Open the official IEM Kolkata MBA application" : L.portalLink}</Link></div></section>
                     </article>
                 </div>
 

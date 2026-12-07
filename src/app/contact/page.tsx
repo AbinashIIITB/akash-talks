@@ -9,9 +9,11 @@ import type { ContactContent } from "@/content/cms/contact.defaults";
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ guide?: string }> }): Promise<Metadata> {
     const { contact } = await getContents(["contact"]);
-    return overlaySeo(sitePageMetadata(sitePageByPath("/contact")), (contact as ContactContent).seo);
+    const metadata = overlaySeo(sitePageMetadata(sitePageByPath("/contact")), (contact as ContactContent).seo);
+    const { guide } = await searchParams;
+    return guide === undefined ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ guide?: string }> }) {

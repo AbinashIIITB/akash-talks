@@ -1,6 +1,6 @@
 name: Content Engine Publish
 
-# Publishes queued articles according to the daily cap (default: up to 30/day).
+# Publishes queued articles according to the daily cap.
 # Runs every 30 minutes. Needs repository secret: CRON_SECRET.
 on:
   schedule:
@@ -23,3 +23,6 @@ jobs:
           echo ""
           echo "HTTP $code"
           test "$code" = "200"
+          if jq -e '.skipped == "The topic queue is empty."' out.json > /dev/null; then
+            echo '::warning::Content topic queue is empty. Add or plan topics in the Content Engine admin panel.'
+          fi
