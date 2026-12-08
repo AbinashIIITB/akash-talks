@@ -166,6 +166,7 @@ if (focused) {
   ['/iem/exams/iemjee', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
   ['/guides/iem-exam-dates', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
   ['/guides/mba-iem-uem', 'Ask about IEM MBA', 'IEM Kolkata MBA counselling enquiry'],
+  ['/guides/mba-eligibility-documents-iem-uem', 'Ask about IEM MBA', 'IEM Kolkata MBA counselling enquiry'],
  ];
  for (const [guide, label, heading] of enquiryRoutes) {
   const contactPath = `/contact?guide=${encodeURIComponent(guide)}`;

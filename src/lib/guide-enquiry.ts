@@ -21,5 +21,5 @@ export function getGuideEnquiry(path: string | undefined): {
     bengali?: string;
 } | undefined {
     if (path === "/iem" || path === "/iem/exams/iemjee" || path === "/guides/iem-exam-dates") return iemjeeEnquiry;
-    if (path === "/guides/mba-iem-uem") return mbaEnquiry;
+    if (path === "/guides/mba-iem-uem" || path === "/guides/mba-eligibility-documents-iem-uem") return mbaEnquiry;
 }

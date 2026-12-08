@@ -97,7 +97,7 @@ function summarizeReferrals(rows, qualificationAvailable) {
 }
 const pageSize = 500;
 const columns = [
-  "source", "status", "source_page", "interested_college", "landing:utm->>landing_page",
+  "source", "status", "caller", "source_page", "interested_college", "landing:utm->>landing_page",
   "guide:utm->>guide_path", "medium:utm->>utm_medium", "referrer:utm->>referrer_host",
   ...[...clickIdFields, ...taggedFields].map((field) => `${field}:utm->>${field}`),
 ].join(",");
@@ -155,7 +155,11 @@ function summarize({ rows: storedRows, qualificationAvailable, mbaQualificationA
   const qaRows = storedRows.length - rows.length;
   const website = rows.filter(({ source }) => source === "website");
   const btechLandingPages = ["/iem", "/guides/iem-exam-dates", "/iem/exams/iemjee"];
-  const paidLandingPages = [...btechLandingPages, "/guides/mba-iem-uem"];
+  const paidLandingPages = [
+    ...btechLandingPages,
+    "/guides/mba-iem-uem",
+    "/guides/mba-eligibility-documents-iem-uem",
+  ];
   const paidWebsiteRows = website.filter((row) => hasGoogleAdsClickId(row) || hasGooglePaidTags(row));
   const landingCounts = (paths, leads) => Object.fromEntries(paths.map((path) => [
     path, leads.filter((row) => row.landing === path).length,
@@ -192,6 +196,10 @@ function summarize({ rows: storedRows, qualificationAvailable, mbaQualificationA
     websiteRowsWithGoogleAdsClickId: website.filter(hasGoogleAdsClickId).length,
     googlePaidWebsiteEnquiries: {
       total: paidWebsiteRows.length,
+      newWithoutAssignedCaller: paidWebsiteRows.filter((row) => row.status === "New" && !row.caller?.trim()).length,
+      byCrmStatus: Object.fromEntries(["New", "Contacted", "Interested", "Admitted", "Closed"].map((status) => [
+        status, paidWebsiteRows.filter((row) => row.status === status).length,
+      ])),
       withClickId: clickIdRows.length,
       withPaidTagsOnly: paidUtmOnlyRows.length,
       byFirstLandingPage: landingCounts(paidLandingPages, paidWebsiteRows),

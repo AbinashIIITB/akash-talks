@@ -120,6 +120,7 @@ function DrawerBody({
                   </option>
                 ))}
               </select>
+              <span className="mt-1 block text-xs text-gray-600">Use Admitted after verifying enrolment. Record the institution, programme and confirmation date in Notes.</span>
             </label>
             <label className="block">
               <span className="mb-1 flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-gray-500">

@@ -181,6 +181,13 @@ For each prospective placement, confirm the outlet accepts the topic and that th
 40. **Quora.** Answer draft ready. Find a current question and disclose affiliation. [Quora](https://help.quora.com/hc/en-us/articles/9456583756180-Question-and-Answer-Policies)
 41. **Reddit.** Check community rules and a current discussion before sharing an affiliated resource. [Reddit](https://www.reddit.com/r/IEM_UEMstudents/)
 
+### Tracked links for relevant community answers
+
+Use the link that matches the question and disclose the Akash Talks affiliation. Record a placement only after verifying the public answer URL.
+
+- Quora: [B.Tech budget calculator](https://www.akashtalks.in/tools/admission-budget?utm_source=quora&utm_medium=referral&utm_campaign=iemjee_2027&utm_content=budget_calculator) · [IEM admission checklist](https://www.akashtalks.in/tools/iem-admission-checklist?utm_source=quora&utm_medium=referral&utm_campaign=iemjee_2027&utm_content=admission_checklist)
+- Reddit: [B.Tech budget calculator](https://www.akashtalks.in/tools/admission-budget?utm_source=reddit&utm_medium=referral&utm_campaign=iemjee_2027&utm_content=budget_calculator) · [IEM admission checklist](https://www.akashtalks.in/tools/iem-admission-checklist?utm_source=reddit&utm_medium=referral&utm_campaign=iemjee_2027&utm_content=admission_checklist)
+
 ### Local education networks
 
 42. **The Statesman Education.** Covers entrance exams and student opportunities. Verify an editorial contact and pitch a checklist for Class 12 and drop-year students comparing Kolkata B.Tech offers. [Education desk](https://www.thestatesman.com/feeds/education)
