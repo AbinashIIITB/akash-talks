@@ -126,11 +126,21 @@ export function ArticlePage({
                             {displayFaqs.length > 0 && <a href="#faqs">{L.faqHeading}</a>}
                         </nav>
                         <Link href={L.budgetLinkHref} className="reading-tool-link">{`${L.budgetLink} `}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        {(item.path === "/blog/salt-lake-new-town-commute" || item.path === "/blog/autonomous-vs-makaut-colleges") && (
+                            <Link href="/iem" className="reading-tool-link">IEM Kolkata admissions guide <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        )}
                         {(isIemFees || item.path === "/iem" || isIemjeeOverview || item.path === "/guides/iem-exam-counselling") && (
                             <Link href="/tools/iem-admission-checklist" className="reading-tool-link">IEM B.Tech admission checklist <ArrowUpRight size={17} aria-hidden="true" /></Link>
                         )}
                     </aside>
                     <article className="reading-article">
+                        {item.path === "/iem" && (
+                            <section id="iem-kolkata-ranking">
+                                <h2>IEM Kolkata ranking in NIRF Engineering</h2>
+                                <p>The Ministry of Education lists the Institute of Engineering &amp; Management, Kolkata in the <strong>151–200 band</strong> for NIRF Engineering 2025. The institutions in this band are listed alphabetically. <a href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking200.html">See the official 2025 rank band</a>.</p>
+                                <p>Use this institution-level ranking alongside the branch, campus and costs in your offer. Review <Link href="/iem/salt-lake/placements">IEM Salt Lake placement data</Link> and the <Link href="/iem/salt-lake/fees">published B.Tech fees</Link> before deciding.</p>
+                            </section>
+                        )}
                         {!isHub && ctx.relevant && (
                             <div className="mb-8 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-blue-50/40 p-5 shadow-xs">
                                 <div className="flex items-center gap-2 font-semibold text-adm-navy text-sm">
