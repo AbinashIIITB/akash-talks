@@ -165,6 +165,7 @@ if (focused) {
   ['/iem', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
   ['/iem/exams/iemjee', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
   ['/guides/iem-exam-dates', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
+  ['/guides/iem-exam-counselling', 'Ask about IEM B.Tech', 'IEM B.Tech counselling enquiry'],
   ['/guides/mba-iem-uem', 'Ask about IEM MBA', 'IEM Kolkata MBA counselling enquiry'],
   ['/guides/mba-eligibility-documents-iem-uem', 'Ask about IEM MBA', 'IEM Kolkata MBA counselling enquiry'],
  ];
