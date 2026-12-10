@@ -8,6 +8,7 @@
 //   - row for an unknown id -> a new record (row.data = the full record); invisible until published (data != null)
 //   - draft (row.draft) is only visible while Next draftMode is on (admin preview)
 import { cache } from 'react';
+import { createHash } from 'node:crypto';
 import { unstable_cache } from 'next/cache';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { getCollectionDef } from '@/collections';
@@ -16,6 +17,7 @@ import { hiddenArticlePaths as bundledHiddenArticlePaths } from '@/lib/content';
 import type { CollectionDefinition, CollectionKey, RecordStatus, StoredRecordRow } from './records-types';
 import { deepMerge, isPlainObject } from './merge';
 import { isDraftMode } from './draft';
+import { hasArticleReadCache, withArticleReadCache } from './article-read-cache';
 
 /** Row as returned by the store (adds created_at, which only orders new records). */
 export type RecordRow = StoredRecordRow & { created_at?: string | null };
@@ -116,7 +118,11 @@ async function queryRows(key: CollectionKey, includeDraft: boolean): Promise<Rec
       .range(from, from + PAGE - 1);
     if (error) throw error;
     const batch = (data ?? []) as unknown as Record<string, unknown>[];
-    for (const raw of batch) rows.push(toRow({ ...raw, collection: key }));
+    for (const raw of batch) {
+      const row = toRow({ ...raw, collection: key });
+      if (!includeDraft && row.status === 'hidden') row.data = null;
+      rows.push(row);
+    }
     if (batch.length < PAGE) break;
   }
   return rows;
@@ -130,8 +136,38 @@ export async function readRowsFresh(key: CollectionKey): Promise<Map<string, Rec
 
 export const recordsCacheTag = (key: CollectionKey) => `cms-records:${key}`;
 
+async function readArticleIndex() {
+  const hash = createHash('sha256').update(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '');
+  const rows: { id: string; status: string }[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabaseAdmin.from('site_records')
+      .select('id, status, updated_at')
+      .eq('collection', 'articles')
+      .order('created_at', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, from + PAGE - 1);
+    if (error) throw error;
+    hash.update(JSON.stringify(data));
+    rows.push(...data);
+    if (data.length < PAGE) return { revision: hash.digest('hex'), rows };
+  }
+}
+
+async function readPublishedArticles(): Promise<RecordRow[]> {
+  if (!hasArticleReadCache()) return queryRows('articles', false);
+  const index = await readArticleIndex().catch(() => null);
+  if (!index) return queryRows('articles', false);
+  const published = await withArticleReadCache(index.revision, async () =>
+    (await queryRows('articles', false)).filter((row) => row.status === 'published' && row.data),
+  );
+  const byId = new Map(published.map((row) => [row.id, row]));
+  return index.rows.map(({ id, status }) =>
+    (status === 'published' ? byId.get(id) : undefined) ?? toRow({ collection: 'articles', id, status }),
+  );
+}
+
 function readPublishedRows(key: CollectionKey): Promise<RecordRow[]> {
-  return unstable_cache(() => queryRows(key, false), ['cms-records-v1', key], {
+  return unstable_cache(() => key === 'articles' ? readPublishedArticles() : queryRows(key, false), ['cms-records-v2', key], {
     revalidate: 600,
     tags: [recordsCacheTag(key)],
   })();
