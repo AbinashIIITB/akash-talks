@@ -2,7 +2,7 @@
 // See records.ts for the storage model. All failures surface as CmsStoreError (use cmsErrorResponse in routes):
 //   503 database not connected / tables missing   400 bad body   404 unknown record
 //   409 id already exists                         422 validation (with `fields`)
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { COLLECTIONS } from '@/collections';
 import type { CollectionDefinition, CollectionKey, RecordStatus } from './records-types';
@@ -21,6 +21,7 @@ import {
   idOfRecord,
   mergeCollection,
   readRowsFresh,
+  recordsCacheTag,
   resolveRecord,
   type RecordRow,
 } from './records';
@@ -122,8 +123,16 @@ export async function getRecordView(
   def: CollectionDefinition,
   id: string,
 ): Promise<{ view: RecordView | null; unavailable: string | null }> {
-  const { rows, unavailable } = await readRowsSafe(def.key);
-  const row = rows.get(id) ?? null;
+  let unavailable = isSupabaseConfigured ? null : CMS_TABLE_MISSING_MESSAGE;
+  let row: RecordRow | null = null;
+  if (isSupabaseConfigured) {
+    try {
+      row = await getRowFresh(def.key, id);
+    } catch (err) {
+      if (!isTableMissing(err)) throw err;
+      unavailable = CMS_TABLE_MISSING_MESSAGE;
+    }
+  }
   if (!bundledIndex(def).byId.has(id) && !row) return { view: null, unavailable };
   return { view: viewOf(def, id, row), unavailable };
 }
@@ -316,6 +325,11 @@ function safeRevalidate(path: string, type?: 'page' | 'layout'): void {
  */
 export function afterRecordWrite(def: CollectionDefinition, id: string, records: unknown[]): void {
   clearRecordsCache(def.key);
+  try {
+    revalidateTag(recordsCacheTag(def.key), { expire: 0 });
+  } catch (err) {
+    console.warn('[cms] could not revalidate record collection', def.key, err);
+  }
   const paths = new Set<string>(['/', '/sitemap.xml', '/feed.xml', '/api/search-index', ...LISTING_PATHS[def.key]]);
   for (const record of records) {
     if (!record) continue;

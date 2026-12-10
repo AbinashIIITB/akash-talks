@@ -8,6 +8,7 @@
 //   - row for an unknown id -> a new record (row.data = the full record); invisible until published (data != null)
 //   - draft (row.draft) is only visible while Next draftMode is on (admin preview)
 import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { getCollectionDef } from '@/collections';
 import guideRedirects from '@/content/guide-redirects.json';
@@ -100,42 +101,57 @@ function toRow(raw: Record<string, unknown>): RecordRow {
   };
 }
 
-/** Reads every row of a collection straight from the database (throws on failure). Refreshes the cache. */
-export async function readRowsFresh(key: CollectionKey): Promise<Map<string, RecordRow>> {
-  if (!isSupabaseConfigured) return new Map();
-  const rows = new Map<string, RecordRow>();
+async function queryRows(key: CollectionKey, includeDraft: boolean): Promise<RecordRow[]> {
+  const rows: RecordRow[] = [];
+  const fields = includeDraft
+    ? 'collection, id, data, draft, status, updated_at, updated_by, created_at'
+    : 'id, data, status';
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await supabaseAdmin
       .from('site_records')
-      .select('collection, id, data, draft, status, updated_at, updated_by, created_at')
+      .select(fields)
       .eq('collection', key)
       .order('created_at', { ascending: true })
       .order('id', { ascending: true })
       .range(from, from + PAGE - 1);
     if (error) throw error;
-    const batch = (data ?? []) as Record<string, unknown>[];
-    for (const raw of batch) {
-      const row = toRow(raw);
-      rows.set(row.id, row);
-    }
+    const batch = (data ?? []) as unknown as Record<string, unknown>[];
+    for (const raw of batch) rows.push(toRow({ ...raw, collection: key }));
     if (batch.length < PAGE) break;
   }
-  state.entries.set(key, { at: Date.now(), rows });
   return rows;
+}
+
+/** Admin and preview reads go directly to the database, including unpublished fields. */
+export async function readRowsFresh(key: CollectionKey): Promise<Map<string, RecordRow>> {
+  if (!isSupabaseConfigured) return new Map();
+  return new Map((await queryRows(key, true)).map((row) => [row.id, row]));
+}
+
+export const recordsCacheTag = (key: CollectionKey) => `cms-records:${key}`;
+
+function readPublishedRows(key: CollectionKey): Promise<RecordRow[]> {
+  return unstable_cache(() => queryRows(key, false), ['cms-records-v1', key], {
+    revalidate: 600,
+    tags: [recordsCacheTag(key)],
+  })();
 }
 
 const EMPTY: Entry = { at: 0, rows: new Map() };
 
 async function fetchEntry(key: CollectionKey, fresh: boolean): Promise<Entry> {
   if (!isSupabaseConfigured || Date.now() < state.failedUntil) return EMPTY;
+  if (fresh) return { at: Date.now(), rows: await readRowsFresh(key) };
   const hit = state.entries.get(key);
-  if (!fresh && hit && Date.now() - hit.at < TTL_MS) return hit;
-  let pending = fresh ? undefined : state.inflight.get(key);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit;
+  let pending = state.inflight.get(key);
   if (!pending) {
     const run = (async (): Promise<Entry> => {
       try {
-        await readRowsFresh(key);
-        return state.entries.get(key) ?? EMPTY;
+        const rows = await readPublishedRows(key);
+        const entry = { at: Date.now(), rows: new Map(rows.map((row) => [row.id, row])) };
+        state.entries.set(key, entry);
+        return entry;
       } catch (err) {
         state.failedUntil = Date.now() + FAILURE_BACKOFF_MS;
         warnOnce('could not read site_records', err);
@@ -144,7 +160,7 @@ async function fetchEntry(key: CollectionKey, fresh: boolean): Promise<Entry> {
         state.inflight.delete(key);
       }
     })();
-    if (!fresh) state.inflight.set(key, run);
+    state.inflight.set(key, run);
     pending = run;
   }
   return pending;
