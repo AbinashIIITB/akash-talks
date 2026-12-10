@@ -10,7 +10,8 @@ import { getContents } from "@/lib/cms/content";
 import { overlaySeo } from "@/content/cms/p2a-helpers";
 import type { AboutContent } from "@/content/cms/about.defaults";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+export const revalidate = 3600;
 
 const KNOWN = { "building-2": Building2, "graduation-cap": GraduationCap, target: Target, briefcase: Briefcase, heart: Heart, award: Award, "check-circle": CheckCircle };
 
