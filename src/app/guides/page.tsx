@@ -7,7 +7,8 @@ import { LISTING_META, listingSeo } from "@/content/cms/page-seo";
 import { seoOverrides } from "@/content/cms/p2a-helpers";
 import type { GuidesIndexContent } from "@/content/cms/guides-index";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+export const revalidate = 3600;
 
 export async function generateMetadata() {
     const content = await getContent<GuidesIndexContent>("guides-index");

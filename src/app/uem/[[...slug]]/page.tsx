@@ -1,8 +1,9 @@
 import { articleRouteMetadata, renderArticleRoute, sectionPaths } from "@/lib/cms/record-article-route";
 
 type Props = { params: Promise<{ slug?: string[] }> };
-// Records added in the admin render on demand; ids that exist nowhere still return 404.
-export const dynamic = 'force-dynamic';
+// Cache public HTML. Records added after the build can still render on demand.
+export const dynamic = 'force-static';
+export const revalidate = 3600;
 export const dynamicParams = true;
 const pathOf = (slug: string[]) => `/uem${slug.length ? `/${slug.join("/")}` : ""}`;
 export async function generateStaticParams() {

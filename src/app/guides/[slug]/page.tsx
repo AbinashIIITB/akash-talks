@@ -1,9 +1,10 @@
-import { articleRouteMetadata, renderArticleRoute, sectionPaths } from "@/lib/cms/record-article-route";
+import { articleRouteMetadata, renderArticleRoute } from "@/lib/cms/record-article-route";
 type Props = { params: Promise<{ slug: string }> };
 // Records added in the admin render on demand; ids that exist nowhere still return 404.
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+export const revalidate = 3600;
 export const dynamicParams = true;
-export async function generateStaticParams() { return (await sectionPaths("/guides/")).map((path) => ({ slug: path.split("/")[2] })); }
+export function generateStaticParams() { return []; }
 export async function generateMetadata({ params }: Props) {
  const { slug } = await params;
  return articleRouteMetadata(`/guides/${slug}`);
