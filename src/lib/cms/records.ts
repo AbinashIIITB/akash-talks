@@ -17,7 +17,7 @@ import { hiddenArticlePaths as bundledHiddenArticlePaths } from '@/lib/content';
 import type { CollectionDefinition, CollectionKey, RecordStatus, StoredRecordRow } from './records-types';
 import { deepMerge, isPlainObject } from './merge';
 import { isDraftMode } from './draft';
-import { hasArticleReadCache, withArticleReadCache } from './article-read-cache';
+import { articleReadCacheConfig, withArticleReadCache } from './article-read-cache';
 
 /** Row as returned by the store (adds created_at, which only orders new records). */
 export type RecordRow = StoredRecordRow & { created_at?: string | null };
@@ -154,10 +154,11 @@ async function readArticleIndex() {
 }
 
 async function readPublishedArticles(): Promise<RecordRow[]> {
-  if (!hasArticleReadCache()) return queryRows('articles', false);
+  const cacheConfig = articleReadCacheConfig();
+  if (!cacheConfig) return queryRows('articles', false);
   const index = await readArticleIndex().catch(() => null);
   if (!index) return queryRows('articles', false);
-  const published = await withArticleReadCache(index.revision, async () =>
+  const published = await withArticleReadCache(cacheConfig, index.revision, async () =>
     (await queryRows('articles', false)).filter((row) => row.status === 'published' && row.data),
   );
   const byId = new Map(published.map((row) => [row.id, row]));

@@ -2,19 +2,23 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 
 const MAX_SNAPSHOT_BYTES = 4 * 1024 * 1024;
 
-export function hasArticleReadCache(): boolean {
-  return Boolean(process.env.CMS_REDIS_REST_URL && process.env.CMS_REDIS_REST_TOKEN);
+export function articleReadCacheConfig() {
+  const { ARTICLE_CACHE_KV_REST_API_URL, ARTICLE_CACHE_KV_REST_API_TOKEN } = process.env;
+  if (ARTICLE_CACHE_KV_REST_API_URL && ARTICLE_CACHE_KV_REST_API_TOKEN) {
+    return { url: ARTICLE_CACHE_KV_REST_API_URL, token: ARTICLE_CACHE_KV_REST_API_TOKEN };
+  }
+  const { CMS_REDIS_REST_URL, CMS_REDIS_REST_TOKEN } = process.env;
+  return CMS_REDIS_REST_URL && CMS_REDIS_REST_TOKEN
+    ? { url: CMS_REDIS_REST_URL, token: CMS_REDIS_REST_TOKEN }
+    : null;
 }
 
 /** Optional shared cache for public article rows. Supabase remains authoritative. */
 export async function withArticleReadCache<T>(
+  { url, token }: NonNullable<ReturnType<typeof articleReadCacheConfig>>,
   revision: string,
   load: () => Promise<T[]>,
 ): Promise<T[]> {
-  const url = process.env.CMS_REDIS_REST_URL;
-  const token = process.env.CMS_REDIS_REST_TOKEN;
-  if (!url || !token) return load();
-
   const redis = async (command: (string | number)[]) => {
     const response = await fetch(url, {
       method: 'POST',
