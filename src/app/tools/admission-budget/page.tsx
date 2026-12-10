@@ -8,7 +8,8 @@ import { LISTING_META, listingSeo } from "@/content/cms/page-seo";
 import { seoOverrides } from "@/content/cms/p2a-helpers";
 import type { BudgetToolContent } from "@/content/cms/budget-tool";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+export const revalidate = 3600;
 
 export async function generateMetadata() {
     const content = await getContent<BudgetToolContent>("budget-tool");

@@ -9,11 +9,11 @@ import { seoOverrides } from "@/content/cms/p2a-helpers";
 import { InlineText } from "@/components/content/InlineText";
 import type { BlogIndexContent } from "@/content/cms/blog-index";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+export const revalidate = 3600;
 
 export async function generateMetadata() {
-    const [content, articles] = await Promise.all([getContent<BlogIndexContent>("blog-index"), getListingArticles()]);
- const blogPosts = articles.filter((item) => item.path.startsWith("/blog/"));
+    const content = await getContent<BlogIndexContent>("blog-index");
     return { ...contentMetadata("/blog", LISTING_META.blog.title, LISTING_META.blog.description), ...buildMetadata(seoOverrides(content.seo, listingSeo(LISTING_META.blog))) };
 }
 export default async function Page() {

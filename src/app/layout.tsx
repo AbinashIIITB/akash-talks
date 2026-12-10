@@ -15,8 +15,6 @@ import { GA4_ID as DEFAULT_GA4_ID, GOOGLE_ADS_ID as DEFAULT_ADS_ID, GOOGLE_ADS_L
 
 const inter = localFont({ src: "../fonts/inter-latin.woff2", display: "swap", weight: "100 900" });
 
-export const dynamic = 'force-dynamic';
-
 export async function generateMetadata(): Promise<Metadata> {
   return buildRootMetadata(await getSiteContent());
 }
