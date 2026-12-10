@@ -1,5 +1,5 @@
 # Akash Talks
-.
+
 Next.js 16 application with the existing college directory and lead integrations, plus a 1,015-page IEM/UEM admission, course-decision and exam-preparation library and blog.
 
 This delivery is local only. See [the SEO setup and operating notes](docs/SEO-SETUP.md), [the primary-source research](docs/IEM-UEM-RESEARCH-2026-10-26.md) and [verification evidence](docs/VERIFICATION.md).
