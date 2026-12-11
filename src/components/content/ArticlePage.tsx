@@ -8,6 +8,7 @@ import { fill } from "@/lib/cms/record-labels";
 import { JsonLd } from "@/lib/cms/seo";
 import type { SeoFields } from "@/lib/cms/types";
 import { GuideAdmissionsCard } from "./GuideAdmissionsCard";
+import { GuideEnquiryLink } from "./GuideEnquiryLink";
 import { getGuideContext } from "@/lib/guide-elevate";
 import { getGuideEnquiry, iemFeesGuidePath, iemFeesPlannerLink } from "@/lib/guide-enquiry";
 
@@ -102,13 +103,7 @@ export function ArticlePage({
                         {isIemFees && <Link className="reading-button mt-5" href={iemFeesPlannerLink}>Plan your IEM B.Tech budget <ArrowUpRight size={17} aria-hidden="true" /></Link>}
                         {enquiry && (
                             <div className="mt-5">
-                                <Link
-                                    className="reading-button"
-                                    data-counselling-context={item.path}
-                                    href={`/contact?guide=${encodeURIComponent(item.path)}#enquiry`}
-                                >
-                                    {enquiry.button} <ArrowUpRight size={17} aria-hidden="true" />
-                                </Link>
+                                <GuideEnquiryLink guidePath={item.path} label={enquiry.button} />
                                 <p className="mt-2 text-sm text-slate-600">Independent counselling from Akash Talks</p>
                                 {enquiry.bengali && <p lang="bn-IN" className="mt-1 text-sm text-slate-600">{enquiry.bengali}</p>}
                             </div>
