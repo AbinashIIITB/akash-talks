@@ -29,6 +29,7 @@ export function SiteShell({
   const pathname = usePathname();
   const { navbar } = useSiteContent();
   const isAdmin = pathname === "/admin" || pathname?.startsWith("/admin/");
+  const hasProgrammeEnquiry = /^\/iem\/enquiry\/(en|bn)\/(btech|bba|bca|mba)$/.test(pathname ?? "");
 
   if (isAdmin) {
     return (
@@ -50,11 +51,13 @@ export function SiteShell({
       <Footer />
       <FloatingContact />
       <CounsellingDialog />
-      <OpeningFormDialog
-        key={pathname}
-        colleges={enquiryColleges as any}
-        medicalColleges={enquiryMedical as any}
-      />
+      {!hasProgrammeEnquiry && (
+        <OpeningFormDialog
+          key={pathname}
+          colleges={enquiryColleges as any}
+          medicalColleges={enquiryMedical as any}
+        />
+      )}
       <LeadAnalytics />
       <Analytics />
     </div>
