@@ -15,8 +15,12 @@ export interface ContactFormData {
 const esc = (v: unknown) =>
     String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 
+/** Clean env values pasted with stray spaces, newlines, or wrapping quotes. */
+const cleanEnv = (v: string | undefined) =>
+    (v ?? '').trim().replace(/^['"]|['"]$/g, '').trim();
+
 /** Telegram Markdown: escape the characters that would break formatting or the whole message. */
-const md = (v: unknown) => String(v ?? '').replace(/([_*`\[\]])/g, '\\$1');
+const md = (v: unknown) => String(v ?? '').replace(/([\\_*`\[\]])/g, '\\$1');
 
 /**
  * Send email notification to admin about new contact form submission
@@ -71,10 +75,13 @@ export async function sendEmailNotification(data: ContactFormData): Promise<void
  * 3. Start a chat with your bot and get your chat ID
  */
 export async function sendTelegramNotification(data: ContactFormData): Promise<void> {
-    const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    const chatId = process.env.TELEGRAM_CHAT_ID;
+    const botToken = cleanEnv(process.env.TELEGRAM_BOT_TOKEN);
+    const chatIds = cleanEnv(process.env.TELEGRAM_CHAT_ID)
+        .split(',')
+        .map((id) => cleanEnv(id))
+        .filter(Boolean);
 
-    if (!botToken || !chatId) {
+    if (!botToken || chatIds.length === 0) {
         console.warn('Telegram notification skipped: Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID');
         return;
     }
@@ -82,7 +89,7 @@ export async function sendTelegramNotification(data: ContactFormData): Promise<v
     const leadType = md(data.leadType || 'Contact Us');
     const collegeInfo = data.interestedCollege ? `\n🏫 *College:* ${md(data.interestedCollege)}` : '';
 
-    const message =
+    const markdownMessage =
         `🔔 *New ${leadType} Lead*\n\n` +
         `📋 *Type:* ${leadType}\n` +
         `👤 *Name:* ${md(data.firstName)} ${md(data.lastName)}\n` +
@@ -92,20 +99,49 @@ export async function sendTelegramNotification(data: ContactFormData): Promise<v
         `\n💬 *Message:* ${md(data.message || 'No message')}\n\n` +
         `🕐 ${data.submittedAt}`;
 
+    const plainCollegeInfo = data.interestedCollege ? `\n🏫 College: ${data.interestedCollege}` : '';
+    const plainMessage =
+        `🔔 New ${data.leadType || 'Contact Us'} Lead\n\n` +
+        `📋 Type: ${data.leadType || 'Contact Us'}\n` +
+        `👤 Name: ${data.firstName} ${data.lastName || ''}\n` +
+        `📞 Phone: ${data.phone}\n` +
+        `📧 Email: ${data.email || 'Not provided'}` +
+        plainCollegeInfo +
+        `\n💬 Message: ${data.message || 'No message'}\n\n` +
+        `🕐 ${data.submittedAt}`;
+
     const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
 
-    const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            chat_id: chatId,
-            text: message,
-            parse_mode: 'Markdown',
-        }),
-    });
+    for (const chatId of chatIds) {
+        let response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: markdownMessage,
+                parse_mode: 'Markdown',
+            }),
+        });
 
-    if (!response.ok) {
-        console.error('Telegram notification failed:', await response.text());
+        // Fall back to plain text if Markdown entity parsing fails on unusual input
+        if (!response.ok) {
+            const firstError = await response.text();
+            if (response.status === 400 && firstError.toLowerCase().includes('parse')) {
+                response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: plainMessage,
+                    }),
+                });
+                if (!response.ok) {
+                    console.error(`Telegram notification failed for chat ${chatId} (plain fallback):`, response.status, await response.text());
+                }
+            } else {
+                console.error(`Telegram notification failed for chat ${chatId}:`, response.status, firstError);
+            }
+        }
     }
 }
 
