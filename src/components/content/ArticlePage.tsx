@@ -15,6 +15,20 @@ import { getGuideEnquiry, iemFeesGuidePath, iemFeesPlannerLink } from "@/lib/gui
 type ArticleCard = Pick<Article, "path" | "category" | "title" | "description">;
 type ArticleLike = Article & { seo?: SeoFields };
 
+const iemAdmissionLinks = [
+    { href: "/iem", label: "IEM Kolkata admission" },
+    { href: "/iem/exams/iemjee", label: "IEMJEE 2027 exam and registration" },
+    { href: "/guides/iem-exam-counselling", label: "IEM direct admission and offer checks" },
+];
+const iemAdmissionNavigationPaths = new Set([
+    ...iemAdmissionLinks.map(({ href }) => href),
+    "/iem/exams/iemjee/eligibility",
+    "/guides/iem-exam-dates",
+    "/guides/iem-exam-apply",
+    "/iem/salt-lake",
+    "/iem/salt-lake/fees",
+]);
+
 const DEFAULT_LABELS = articlePageDefinition.defaults;
 
 const formatReviewed = (iso: string, monthNames: string) => {
@@ -142,6 +156,15 @@ export function ArticlePage({
                             </div>
                         )}
                         <p className="reading-disclosure">{`${L.disclosure} `}<Link href={L.disclosureLinkHref}>{L.disclosureLink}</Link></p>
+                        {iemAdmissionNavigationPaths.has(item.path) && (
+                            <nav aria-label="IEM admission guides" className="mb-6">
+                                <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                                    {iemAdmissionLinks.filter(({ href }) => href !== item.path).map(({ href, label }) => (
+                                        <li key={href}><Link href={href}>{label}</Link></li>
+                                    ))}
+                                </ul>
+                            </nav>
+                        )}
                         {item.sections.map((block) => <section id={sectionId(block.heading)} key={block.heading}>
                             <h2>{block.heading}</h2>
                             {block.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

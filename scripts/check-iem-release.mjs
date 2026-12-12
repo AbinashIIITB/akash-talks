@@ -20,8 +20,9 @@ const redirects = [
   ["/iem/exams/iemjee-2027/pattern", "/iem/exams/iemjee/pattern"],
 ];
 const guideTitles = [
-  ["/guides/iem-exam-counselling", "IEM Kolkata B.Tech Admission Routes and IEMJEE Counselling"],
-  ["/iem/exams/iemjee", "IEMJEE 2027: IEM Kolkata B.Tech Entrance Exam"],
+  ["/iem", "IEM Kolkata Admission 2027: Courses, Eligibility & Fees"],
+  ["/guides/iem-exam-counselling", "IEM Direct Admission 2027: B.Tech Routes & Offer Checks"],
+  ["/iem/exams/iemjee", "IEMJEE 2027: Exam Date, Registration & B.Tech Eligibility"],
   ["/iem/exams/iemjee/pattern", "IEMJEE 2027 Exam Pattern: B.Tech Questions and Marking"],
   ["/guides/iem-exam-apply", "IEMJEE 2027 Registration: Official Application and Documents"],
   ["/guides/iem-exam-dates", "IEMJEE 2027 Exam Date, Online Slots and Application Deadline"],
@@ -59,7 +60,7 @@ async function checkGuide(path, expectedTitle) {
   const html = await response.text();
   const title = html.match(/<title>([^<]*)<\/title>/i)?.[1] || "(missing title)";
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
-  report(response.ok && title.includes(expectedTitle) && canonical === new URL(path, canonicalOrigin).href,
+  report(response.ok && title.replace(/&amp;/g, "&").includes(expectedTitle) && canonical === new URL(path, canonicalOrigin).href,
     `${path} returned ${response.status}, title "${title}", canonical ${canonical || "(missing)"}`);
 }
 

@@ -169,14 +169,49 @@
   "articles": [
     {
       "path": "/iem",
-      "title": "IEM Kolkata B.Tech Admission 2027: IEMJEE & Fees | Akash Talks",
-      "description": "Akash Talks' independent guide to IEM Kolkata B.Tech admission: IEMJEE 2027, Salt Lake and New Town campuses, eligibility and published fees for West Bengal applicants.",
+      "title": "IEM Kolkata Admission 2027: Courses, Eligibility & Fees | Akash Talks",
+      "description": "Compare IEM Kolkata admission routes for B.Tech, BBA, BCA and MBA. Check eligibility, Salt Lake and New Town campuses, entrance exams and fees.",
       "category": "Campuses",
       "published": "2026-10-26",
-      "updated": "2026-11-26",
+      "updated": "2026-12-12",
       "author": "Akash Talks Editorial Team",
-      "summary": "IEM Kolkata B.Tech admission starts with the official IEMJEE route. Confirm the campus, branch and written fee terms for your 2027 offer.",
+      "summary": "Applying to the Institute of Engineering and Management in Kolkata? Check the 2027 admission route for your course, then confirm the campus, eligibility and fees.",
       "sections": [
+        {
+          "heading": "IEM Kolkata admission by course",
+          "paragraphs": [
+            "Start with the exact programme and teaching campus. Ask IEM which current requirements apply to your programme before paying a booking fee."
+          ],
+          "table": {
+            "columns": [
+              "Course",
+              "Published admission route",
+              "What to confirm"
+            ],
+            "rows": [
+              [
+                "B.Tech",
+                "IEMJEE and counselling",
+                "Branch-specific marks and the teaching campus."
+              ],
+              [
+                "BBA",
+                "IEMCET and counselling",
+                "Class 12 requirements and the exact programme."
+              ],
+              [
+                "BCA",
+                "IEMCET and counselling",
+                "Which Class 12 subjects count for eligibility."
+              ],
+              [
+                "MBA",
+                "IEM MBA application and selection",
+                "Accepted entrance scores and academic thresholds for 2027–29."
+              ]
+            ]
+          }
+        },
         {
           "heading": "IEM Kolkata, Salt Lake and New Town",
           "paragraphs": [
@@ -217,7 +252,8 @@
       "sources": [
         "exam",
         "iem",
-        "iemjee-2027"
+        "iemjee-2027",
+        "iem-mba-2027"
       ],
       "faqs": [
         {
@@ -1160,13 +1196,13 @@
     },
     {
       "path": "/iem/exams/iemjee",
-      "title": "IEMJEE 2027: IEM Kolkata B.Tech Entrance Exam | Akash Talks",
-      "description": "Understand the IEMJEE 2027 B.Tech route for IEM and UEM. Check eligibility, the exam pattern, syllabus, official application and West Bengal venues.",
+      "title": "IEMJEE 2027: Exam Date, Registration & B.Tech Eligibility | Akash Talks",
+      "description": "Check the IEMJEE 2027 offline exam date, official registration, online slot notice, eligibility and the IEM Kolkata B.Tech counselling route.",
       "category": "Exams",
       "published": "2026-10-26",
-      "updated": "2026-11-27",
+      "updated": "2026-12-12",
       "author": "Akash Talks Editorial Team",
-      "summary": "Independent IEMJEE 2027 guide for West Bengal applicants: the official B.Tech route, 3 April offline sitting, conflicting online dates, venues, and eligibility checks for Class 12 students and droppers.",
+      "summary": "IEM lists the IEMJEE 2027 offline exam for 3 April, 11 am–2 pm. The published online date range conflicts. Confirm your slot at the official portal.",
       "sources": [
         "exam",
         "iem",
@@ -1224,6 +1260,41 @@
         "/iem/salt-lake"
       ],
       "sections": [
+        {
+          "heading": "IEMJEE 2027 registration and exam dates at a glance",
+          "paragraphs": [
+            "Use the official IEM exam portal to start or review an application. Confirm you selected B.Tech before checking your exam mode and campus."
+          ],
+          "table": {
+            "columns": [
+              "Step",
+              "Published information",
+              "What to do"
+            ],
+            "rows": [
+              [
+                "Offline exam",
+                "3 April 2027, 11 am–2 pm",
+                "Confirm your assigned venue on the admit card."
+              ],
+              [
+                "Online exam",
+                "The date range in IEM’s notice runs backwards",
+                "Check the slot in your application account or ask IEM."
+              ],
+              [
+                "Registration",
+                "Official IEMJEE and IEMCET portal",
+                "Keep your acknowledgement and check for your hall ticket."
+              ],
+              [
+                "B.Tech counselling",
+                "IEM lists IEMJEE counselling for its B.Tech programmes",
+                "Confirm branch, campus, fees and refund terms in the written offer."
+              ]
+            ]
+          }
+        },
         {
           "heading": "IEMJEE 2027 for IEM and UEM B.Tech",
           "paragraphs": [
@@ -1661,18 +1732,44 @@
     },
     {
       "path": "/guides/iem-exam-counselling",
-      "title": "IEM Kolkata B.Tech Admission Routes and IEMJEE Counselling",
-      "description": "Check what IEM publishes about B.Tech admission and direct admission claims. Use a written offer checklist to verify your branch, campus, fees and refund terms.",
+      "title": "IEM Direct Admission 2027: B.Tech Routes & Offer Checks",
+      "description": "Looking for IEM Kolkata direct admission? Check the published B.Tech counselling route and what to verify on a Salt Lake or New Town offer before paying.",
       "category": "Exams",
       "published": "2026-10-26",
-      "updated": "2026-11-26",
+      "updated": "2026-12-12",
       "author": "Akash Talks Editorial Team",
-      "summary": "IEM lists IEMJEE counselling for the B.Tech courses in its admissions table. Before relying on a direct admission claim, verify the entry route and get a written offer from IEM.",
+      "summary": "IEM lists IEMJEE counselling for its B.Tech courses. If you are offered IEM direct admission, confirm the route, branch, campus and fee in writing before you pay.",
       "sections": [
+        {
+          "heading": "What to check on an IEM direct admission offer",
+          "paragraphs": [
+            "If a counsellor or intermediary contacts you, verify the offer using IEM’s published admissions contact. Ask which current notice covers the proposed route."
+          ],
+          "table": {
+            "columns": [
+              "Ask for",
+              "Verify in writing"
+            ],
+            "rows": [
+              [
+                "Entry route and eligibility",
+                "The applicable notice, entrance score requirements and branch criteria."
+              ],
+              [
+                "Institution and campus",
+                "The degree-awarding institution, teaching campus and exact branch."
+              ],
+              [
+                "Amount, payee and refund",
+                "An itemised schedule, official payment instructions and the refund deadline."
+              ]
+            ]
+          }
+        },
         {
           "heading": "Can I get direct admission to IEM Kolkata for B.Tech?",
           "paragraphs": [
-            "IEM's published admissions table lists IEMJEE counselling for its B.Tech rows. The official pages reviewed on 26 November 2026 do not establish an exam waiver or guaranteed management quota seat for an individual applicant. If someone proposes another route, ask IEM admissions for the applicable notice and written eligibility for your branch and campus.",
+            "IEM's published admissions table lists IEMJEE counselling for its B.Tech rows. The official pages reviewed on 12 December 2026 do not establish an exam waiver or guaranteed management quota seat for an individual applicant. If someone proposes another route, ask IEM admissions for the applicable notice and written eligibility for your branch and campus.",
             "IEMCET covers listed courses outside B.Tech. If you are applying for another course, confirm the route for that course through the official exam portal."
           ]
         },
