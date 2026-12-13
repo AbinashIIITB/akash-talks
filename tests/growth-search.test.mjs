@@ -90,3 +90,27 @@ test('paginates Search Console results and validates required configuration', as
     if (previousEnv.site === undefined) delete process.env.GSC_SITE_URL; else process.env.GSC_SITE_URL = previousEnv.site;
   }
 });
+
+test('refreshes read-only OAuth and rejects excess scopes before querying', async (t) => {
+  const saved = {...process.env};
+  t.after(() => { process.env = saved; });
+  delete process.env.GSC_SERVICE_ACCOUNT_JSON;
+  process.env.GSC_SITE_URL = 'sc-domain:akash.example';
+  process.env.GSC_READONLY_OAUTH_JSON = JSON.stringify({client_id:'test',client_secret:'test',refresh_token:'test'});
+  let scope = 'https://www.googleapis.com/auth/webmasters.readonly';
+  let queries = 0;
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (url === 'https://oauth2.googleapis.com/token') {
+      assert.equal(init.body.get('grant_type'), 'refresh_token');
+      assert.equal(init.redirect, 'error');
+      return Response.json({access_token:'test', scope});
+    }
+    queries++;
+    return Response.json({rows:[]});
+  });
+  await collectSearch();
+  assert.equal(queries, 2);
+  scope += ' other';
+  await assert.rejects(collectSearch(), /read-only/);
+  assert.equal(queries, 2);
+});

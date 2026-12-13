@@ -43,6 +43,21 @@ function opportunityScore(impressions: number, position: number, clicks: number)
   return Math.round(Math.min(100, demandFactor * rankFactor * clickGap * 12));
 }
 
+async function refreshReadOnly(raw: string): Promise<string> {
+  const {client_id, client_secret, refresh_token} = JSON.parse(raw);
+  if (![client_id, client_secret, refresh_token].every(v => typeof v === 'string' && v.trim())) {
+    throw new Error('Incomplete GSC OAuth configuration');
+  }
+  const response = await fetch(TOKEN_URL, {
+    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(12000),
+    body: new URLSearchParams({grant_type:'refresh_token', client_id, client_secret, refresh_token}),
+  });
+  if (!response.ok) throw new Error(`GSC OAuth refresh failed (${response.status})`);
+  const result = await response.json();
+  if (!result.access_token || result.scope !== SCOPE) throw new Error('Expected read-only Search Console access');
+  return result.access_token;
+}
+
 async function accessToken(account: ServiceAccount): Promise<string> {
   if (!account.client_email || !account.private_key) throw new Error('GSC service account JSON is missing client_email or private_key');
   const now = Math.floor(Date.now() / 1000);
@@ -120,16 +135,17 @@ function aggregate(rows: GscRow[]): Map<string, { query: string; path: string; c
 export async function collectSearch(now = new Date()): Promise<{ start: string; end: string; previousStart: string; previousEnd: string; rows: SearchRow[] }> {
   const rawAccount = process.env.GSC_SERVICE_ACCOUNT_JSON;
   const siteUrl = process.env.GSC_SITE_URL;
-  if (!rawAccount || !siteUrl) throw new Error('GSC_SERVICE_ACCOUNT_JSON and GSC_SITE_URL are required');
+  const oauth = process.env.GSC_READONLY_OAUTH_JSON;
+  if ((!rawAccount && !oauth) || !siteUrl) throw new Error('GSC_SERVICE_ACCOUNT_JSON and GSC_SITE_URL are required');
   let account: ServiceAccount;
-  try { account = JSON.parse(rawAccount) as ServiceAccount; } catch { throw new Error('GSC_SERVICE_ACCOUNT_JSON must contain valid JSON'); }
+  try { account = JSON.parse(rawAccount || "{}") as ServiceAccount; } catch { throw new Error('GSC_SERVICE_ACCOUNT_JSON must contain valid JSON'); }
 
   const endDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - LAG_DAYS));
   const startDate = new Date(endDate.getTime() - (WINDOW_DAYS - 1) * DAY_MS);
   const previousEndDate = new Date(startDate.getTime() - DAY_MS);
   const previousStartDate = new Date(previousEndDate.getTime() - (WINDOW_DAYS - 1) * DAY_MS);
   const [start, end, previousStart, previousEnd] = [startDate, endDate, previousStartDate, previousEndDate].map(formatDate);
-  const token = await accessToken(account);
+  const token = rawAccount ? await accessToken(account) : await refreshReadOnly(oauth!);
   const [currentRaw, previousRaw] = await Promise.all([
     fetchWindow(siteUrl, token, start, end),
     fetchWindow(siteUrl, token, previousStart, previousEnd),
