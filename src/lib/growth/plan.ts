@@ -28,7 +28,7 @@ export function actions(rows:SearchRow[]) {
 
 type Lead = {status:string; source:string; btech_qualification:string|null; mba_qualification:string|null;
   iem_enrolment_verified_at:string|null; utm:Record<string,string>|null};
-export function outcomes(rows:Lead[]) {
+export function outcomes(rows:Lead[],fields?:string[]) {
   const totals = {enquiries:0,qualified:0,admitted:0,verified:0};
   for(const r of rows){
     const u=r.utm??{};
@@ -42,7 +42,10 @@ export function outcomes(rows:Lead[]) {
       if(r.iem_enrolment_verified_at) totals.verified++;
     }
   }
-  return totals;
+  return {...totals,
+    qualified:fields && (!fields.includes('btech_qualification')||!fields.includes('mba_qualification'))?null:totals.qualified,
+    verified:fields && !fields.includes('iem_enrolment_verified_at')?null:totals.verified};
+
 }
 
 export function compareSources(current:Evidence[],last:Evidence[]){

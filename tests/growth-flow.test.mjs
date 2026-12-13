@@ -81,3 +81,17 @@ test('writer respects the off switch and cap, then stores a passing article priv
  assert.equal(result.published.length,0);assert.equal(pings,0);
  }finally{if(old===undefined)delete process.env.CONTENT_GROWTH;else process.env.CONTENT_GROWTH=old}
 });
+
+test('legacy CRM counts enquiries while unavailable qualification and verification remain null',async()=>{
+ const seen=[];
+ const query={select(fields){seen.push(fields);return this},eq(){return this},gte(){return this},lte(){return this},order(){return this},
+ range(){
+ const missing=seen.at(-1).split(',').find(f=>f.includes('qualification')||f.includes('verified_at'));
+ if(missing)return {error:{code:'42703',message:'column leads.'+missing+' does not exist'}};
+ return {data:[{source:'website',status:'Admitted',utm:{utm_medium:'organic',landing_page:'/iem'}}],count:1};
+ }};
+ const run=load('growth/run',{'@/lib/supabase':{supabaseAdmin:{from:()=>query}},'./search':{},'./sources':{},'./plan':plan,
+ '@/lib/engine/topics-store':{},'@/lib/engine/refill-briefs':seed});
+ assert.deepEqual(await run.cohort('2026-11-14','2026-12-11'),{enquiries:1,qualified:null,admitted:1,verified:null});
+ assert.equal(seen.length,4);
+});

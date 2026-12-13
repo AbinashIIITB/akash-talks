@@ -57,3 +57,11 @@ This supersedes the pilot instructions when CONTENT_GROWTH is true. Leave both g
 ## Verification commands
 
 Run npm test, npm run typecheck and npm run build. Run node scripts/verify-growth-local.mjs only against a locally built site with no production credentials. A live credential test and editorial approval are separate release checks. Do not treat successful mocks as a live publish.
+
+## Rehearsal on 13 December 2026
+
+- Search Console browser, India web searches, 14 November through 11 December. IEMJEE 2027 had 9 clicks from 146 impressions at position 9.2. IEM direct admission had 8 from 73 at 7.2. Browser access does not authenticate the scheduled collector. The local Google CLI token lacked the required scope.
+- Free-tier Gemini 3.5 Flash generated an 875-word draft which failed the length check. A second generation with a more specific example brief passed at 900 words. The quality gate stayed unchanged.
+- A separate local PostgreSQL database and PostgREST instance used the CMS, topic and growth schema. The scheduled handler replayed the second article with a seeded report. The public collection excluded it until review. Repeated runs did not create a duplicate. Approval without review and repeated approval were rejected. Local fixtures replaced sign-in, cache invalidation and external indexing. No live publication.
+- Production CRM read-only comparison for the same 28 days returned zero explicitly organic IEM enquiries. Missing outcome columns now return unavailable. Tagged counts alone cannot establish how many admissions organic search influenced.
+- The existing master schedule fired at 06:18 and 19:32 IST and skipped the empty queue. This does not establish a reliable half-hour cadence or validate the unreleased branch on a hosted schedule.

@@ -21,15 +21,19 @@ export async function history(limit=8){
   return data??[];
 }
 
-async function cohort(start:string,end:string){
+export async function cohort(start:string,end:string,fields=['btech_qualification','mba_qualification','iem_enrolment_verified_at']):Promise<ReturnType<typeof outcomes>|null>{
   const rows=[];
   for(let i=0;i<20000;i+=500){
-    const {data,error,count}=await db.from('leads').select('status,source,btech_qualification,mba_qualification,iem_enrolment_verified_at,utm',{count:'exact'})
+    const {data,error,count}=await db.from('leads').select(['status','source','utm',...fields].join(','),{count:'exact'})
       .eq('source','website').eq('utm->>utm_medium','organic').gte('created_at',start+'T00:00:00+05:30')
       .lte('created_at',end+'T23:59:59.999999+05:30').order('id').range(i,i+499);
+    if(error?.code==='42703'||error?.code==='PGRST204'){
+      const available=fields.filter(f=>!error.message.includes(f));
+      if(available.length<fields.length)return cohort(start,end,available);
+    }
     if(error||count===null||!data) return null;
     rows.push(...data);
-    if(rows.length===count)return outcomes(rows);
+    if(rows.length===count)return outcomes(rows as unknown as Parameters<typeof outcomes>[0],fields);
     if(data.length<500)return null;
   }
   return null;
