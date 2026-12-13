@@ -11,8 +11,9 @@ import type { ArticleRecord } from '@/lib/cms/record-shapes';
 import { GeminiError, generateJson, isGeminiConfigured } from './gemini';
 import { ARTICLE_SCHEMA, CLUSTERS, articlePrompt, factsText } from './prompts';
 import { articleText, checkArticle, shingleSet, slugify, type DraftArticle } from './quality';
-import { MAX_ATTEMPTS, claimNext, claimTopic, finishTopic, publishedToday, type TopicRow } from './topics-store';
+import { MAX_ATTEMPTS, addTopics, claimNext, claimTopic, finishTopic, openTopicCount, pendingAutoBriefCount, publishedToday, type TopicRow } from './topics-store';
 import { submitIndexNow } from './indexnow';
+import { AUTO_REFILL_BRIEFS, AUTO_REVIEW_MARKER } from './refill-briefs';
 
 export interface RunOutcome {
   ran: number;
@@ -43,7 +44,7 @@ export async function loadSettings(): Promise<ContentEngineSettings> {
 const today = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
 
 function tokens(s: string): Set<string> {
-  return new Set(s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2));
+  return new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => [...w].length > 2));
 }
 
 /** Existing articles most related to a topic (by shared words), for the prompt and "related" links. */
@@ -105,6 +106,23 @@ export async function runEngine(opts: { max?: number; force?: boolean; topicId?:
   const max = opts.topicId ? 1 : Math.min(opts.max ?? settings.perRun, room);
   if (max <= 0) return { ...out, skippedReason: `Daily limit of ${settings.perDay} reached.` };
 
+  // Refill only a genuinely empty scheduled queue. The generated briefs enter the normal
+  // writer as queued work, but carry a marker so their resulting articles are saved for review.
+  // Count-only checks keep ordinary idle cron runs away from the full article/topic corpus.
+  if (!opts.force && !opts.topicId && await openTopicCount() === 0) {
+    if (process.env.CONTENT_AUTO_REFILL !== 'true') {
+      return { ...out, skippedReason: 'The topic queue is empty and automatic refill is not enabled.' };
+    }
+    if (await pendingAutoBriefCount() > 0) {
+      return { ...out, skippedReason: 'Auto-generated article drafts are awaiting review.' };
+    }
+    // Static, distinct admission briefs avoid an external planner call and any extra model spend.
+    await addTopics(AUTO_REFILL_BRIEFS);
+    if (await openTopicCount() === 0) {
+      return { ...out, skippedReason: 'Queue refill found no new topics to process.' };
+    }
+  }
+
   const def = getCollectionDef('articles')!;
   const articles = [...(await getPublishedCollection<ArticleRecord>('articles'))];
   const taken = new Set(articles.map((a) => a.path));
@@ -121,8 +139,10 @@ export async function runEngine(opts: { max?: number; force?: boolean; topicId?:
     out.ran++;
     try {
       const rel = relatedTo(topic, articles, 25);
+      const requiresReview = topic.angle?.startsWith(AUTO_REVIEW_MARKER) || topic.notes?.includes(AUTO_REVIEW_MARKER) || false;
+      const articleTopic = requiresReview ? { ...topic, angle: topic.angle?.replace(/^\[auto-refill\]\s*/, '') || null } : topic;
       const draft = await generateJson<DraftArticle>(
-        articlePrompt(topic, settings, rel.map((a) => ({ path: a.path, title: a.title }))),
+        articlePrompt(articleTopic, settings, rel.map((a) => ({ path: a.path, title: a.title }))),
         ARTICLE_SCHEMA,
       );
       draft.sections = (draft.sections ?? []).filter((s) => s?.heading && s.paragraphs?.length);
@@ -133,15 +153,21 @@ export async function runEngine(opts: { max?: number; force?: boolean; topicId?:
       const record = toRecord(draft, topic, path, settings, rel.slice(0, 5).map((a) => a.path));
       const check = checkArticle(draft, { factsText: facts, bannedPhrases: settings.bannedPhrases, existing });
 
-      if (check.ok) {
+      if (check.ok && !requiresReview) {
         await createRecord(def, record, 'content-engine', true);
         await finishTopic(topic.id, { status: 'published', article_path: path, notes: `${check.words} words, ${Math.round(check.similarity * 100)}% max overlap` });
         out.published.push({ path, title: record.title });
         published.push(`${SITE_URL}${path}`);
       } else {
         await createRecord(def, record, 'content-engine', false); // draft: visible in the admin, not on the site
-        await finishTopic(topic.id, { status: 'held', article_path: path, notes: check.problems.join(' ') });
-        out.held.push({ path, reasons: check.problems });
+        const reasons = requiresReview
+          ? ['Auto-generated topic brief: article saved as a draft for human review.', ...check.problems]
+          : check.problems;
+        await finishTopic(topic.id, {
+          status: 'held', article_path: path,
+          notes: `${requiresReview ? '[auto-refill] ' : ''}${reasons.join(' ')}`,
+        });
+        out.held.push({ path, reasons });
       }
       taken.add(path);
       articles.push(record);

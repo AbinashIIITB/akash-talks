@@ -71,10 +71,12 @@ FACTS YOU MAY USE (the only fees, dates and numbers you may state; copy them exa
 ${factsText(settings)}
 
 STRICT RULES
-- Never state any fee, date, cutoff, rank, seat count, package or percentage that is not in the facts above. If the reader needs it and it is not there, say it is not published yet or must be confirmed with the college, and explain how to check.
+- Never state any fee, date, cutoff, rank, seat count, package or percentage that is not in the facts above. If the reader needs it and it is not there, say you cannot confirm it and explain which official notice to check. Missing information here does not establish that a notice is unpublished. Never invent a source, quotation, link or date.
 - Never claim guaranteed admission, guaranteed seats or placements. Never present Akash Talks as the college or as official.
-- Answer the search directly in "summary" (2-4 sentences). That is what search engines and AI assistants quote.
-- 1,200-1,800 words in total. 5-8 sections with specific, useful headings (not "Introduction" / "Conclusion"). Paragraphs of 2-4 sentences. Use bullets for steps and checklists.
+- Answer the search directly in "summary" (2-4 sentences). Put the decision first. Avoid generic openings about the importance of education.
+- Aim for 950-1,300 useful words. Never pad an answer to reach the target. 5-8 sections with specific, useful headings (not "Introduction" / "Conclusion"). Paragraphs of 2-4 sentences. Use bullets for steps and checklists.
+- Walk through one clearly hypothetical student decision with two alternatives and a concrete next step for each. Never invent a testimonial, student result or institutional rule.
+- Give readers something reusable such as a call checklist, document comparison or study routine. Keep general advice separate from official requirements.
 - Include a short section with practical next steps, and one section that is specific to Kolkata / West Bengal students where relevant.
 - 4-6 FAQs: the exact questions students type, each answered in 1-3 sentences.
 - The title must contain the main search phrase near the start, max 60 characters, no site name.

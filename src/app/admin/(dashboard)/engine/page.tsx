@@ -166,7 +166,7 @@ export default function EnginePage() {
         <div>
           <h1 className="font-adm-display text-2xl font-bold text-adm-navy md:text-3xl">Content engine</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Writes an article from the queue every 30 minutes (Gemini), checks it, and publishes it straight to the site. Articles quoting fees, dates or
+            Scheduled runs request articles from Gemini twice an hour. Timing can vary. Review automatically suggested drafts before publication. Articles quoting fees, dates or
             ranks that aren&apos;t in your facts table are held for review instead.
           </p>
         </div>
@@ -190,13 +190,13 @@ export default function EnginePage() {
           </span>
           <span>Today: <strong>{data.today}</strong> / {s?.perDay}</span>
           <span>Queue: <strong>{counts?.queued ?? 0}</strong></span>
-          {ready && counts?.queued === 0 && <span role="status" className="font-medium text-amber-800">No topics queued. Plan or add topics below to resume scheduled publishing.</span>}
+          {ready && counts?.queued === 0 && <span role="status" className="font-medium text-amber-800">No topics queued. Check held drafts before adding more topics.</span>}
           <span>Published: <strong>{counts?.published ?? 0}</strong></span>
           <span>Held: <strong>{counts?.held ?? 0}</strong></span>
           <span>Facts: {s?.facts}</span>
           {!data.geminiConfigured && <span className="text-amber-800">Add GEMINI_API_KEY on the server.</span>}
           {!s?.enabled && <span className="text-amber-800">Switch the engine on in Settings.</span>}
-          {!data.cronConfigured && <span className="text-amber-800">Add CRON_SECRET (Vercel + GitHub) for the schedule.</span>}
+          {!data.cronConfigured && <span className="text-amber-800">Add CRON_SECRET (server + GitHub) for the schedule.</span>}
         </div>
       )}
 

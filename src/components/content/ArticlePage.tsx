@@ -138,6 +138,9 @@ export function ArticlePage({
                         {(isIemFees || item.path === "/iem" || isIemjeeOverview || item.path === "/guides/iem-exam-counselling") && (
                             <Link href="/tools/iem-admission-checklist" className="reading-tool-link">IEM B.Tech admission checklist <ArrowUpRight size={17} aria-hidden="true" /></Link>
                         )}
+                        {isIemjeeOverview && (
+                            <Link href="/tools/iemjee-study-planner" className="reading-tool-link">IEMJEE weekly study planner <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        )}
                     </aside>
                     <article className="reading-article">
                         {!isHub && ctx.relevant && (

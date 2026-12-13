@@ -9,7 +9,7 @@ import { addTopics, allTopicTexts } from './topics-store';
 const BATCH = 40;
 const DUPLICATE_OVERLAP = 0.6;
 
-const words = (s: string) => new Set(s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w)));
+const words = (s: string) => new Set(s.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter((w) => [...w].length > 2 && !STOP.has(w)));
 const STOP = new Set(['the', 'and', 'for', 'with', 'how', 'what', 'your', 'you', 'are', 'can', 'iem', 'uem', '2027', 'kolkata', 'guide']);
 
 function overlap(a: Set<string>, b: Set<string>): number {
@@ -19,7 +19,11 @@ function overlap(a: Set<string>, b: Set<string>): number {
   return n / Math.min(a.size, b.size);
 }
 
-export async function planCluster(cluster: string, count: number): Promise<{ added: number; proposed: number }> {
+export async function planCluster(
+  cluster: string,
+  count: number,
+  options: { status?: 'queued' | 'held'; notes?: string } = {},
+): Promise<{ added: number; proposed: number }> {
   const c = CLUSTERS[cluster];
   if (!c) throw new Error(`Unknown cluster "${cluster}".`);
   const articles = await getPublishedCollection<ArticleRecord>('articles');
@@ -43,7 +47,9 @@ export async function planCluster(cluster: string, count: number): Promise<{ add
       known.push(t.topic);
       return true;
     });
-    added += await addTopics(fresh.map((t) => ({ ...t, cluster, priority: 50 })));
+    added += await addTopics(fresh.map((t) => ({
+      ...t, cluster, priority: 50, status: options.status, notes: options.notes,
+    })));
   }
   return { added, proposed };
 }

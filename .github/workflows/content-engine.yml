@@ -4,8 +4,13 @@ name: Content Engine Publish
 # Runs every 30 minutes. Needs repository secret: CRON_SECRET.
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: content-engine-publish
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -19,10 +24,24 @@ jobs:
         run: |
           if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET secret is not set"; exit 1; fi
           code=$(curl -sS -o out.json -w '%{http_code}' -m 180 -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/cron/content-publish")
-          cat out.json
+          # Only log aggregate counts. Never print raw provider errors or credentials.
           echo ""
           echo "HTTP $code"
           test "$code" = "200"
-          if jq -e '.skipped == "The topic queue is empty."' out.json > /dev/null; then
-            echo '::warning::Content topic queue is empty. Add or plan topics in the Content Engine admin panel.'
+          jq -e '.ok == true and ([.published,.held,.failed] | all(type == "number"))' out.json >/dev/null
+          jq -r '"Published: \(.published) | Review: \(.held) | Failed: \(.failed)"' out.json | tee -a "$GITHUB_STEP_SUMMARY"
+          if jq -e '.failed > 0' out.json >/dev/null; then
+            echo '::error::Article generation failed. Inspect failed and queued topics in admin.'
+            exit 1
+          fi
+          if jq -e '.held > 0' out.json >/dev/null; then
+            echo '::warning::Drafts need editorial review in the Content Engine.'
+          fi
+          if jq -e '.skipped != null' out.json >/dev/null; then
+            case "$(jq -r .skipped out.json)" in
+              "Daily limit"*|"The engine is switched off"*) echo "Skipped by publishing settings." ;;
+              "Auto-generated article drafts"*) echo "::warning::Review pending drafts before refill." ;;
+              "The topic queue is empty"*|"Queue refill found no new topics"*) echo "::warning::No ready topics. Review drafts and add distinct briefs." ;;
+              *) echo "::warning::Publisher skipped work. Check engine configuration and queue." ;;
+            esac
           fi

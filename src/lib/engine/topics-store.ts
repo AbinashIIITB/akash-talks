@@ -48,6 +48,27 @@ export async function publishedToday(): Promise<number> {
   return count ?? 0;
 }
 
+/** A count-only queue check keeps idle cron runs from loading articles or topic history. */
+export async function openTopicCount(): Promise<number> {
+  const { count, error } = await supabaseAdmin
+    .from('content_topics')
+    .select('id', { count: 'exact', head: true })
+    .in('status', ['queued', 'writing']);
+  if (error) throw engineError(error);
+  return count ?? 0;
+}
+
+/** Auto-generated briefs awaiting a person prevent repeated cron refills while the queue stays empty. */
+export async function pendingAutoBriefCount(): Promise<number> {
+  const { count, error } = await supabaseAdmin
+    .from('content_topics')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'held')
+    .or('notes.ilike.%[auto-refill]%,angle.ilike.%[auto-refill]%');
+  if (error) throw engineError(error);
+  return count ?? 0;
+}
+
 /** Atomically claims the next topic (queued, or stale "writing"), highest priority first. */
 export async function claimNext(): Promise<TopicRow | null> {
   const staleBefore = new Date(Date.now() - STALE_WRITING_MS).toISOString();
@@ -135,6 +156,8 @@ export interface NewTopic {
   cluster?: string | null;
   angle?: string | null;
   priority?: number;
+  status?: TopicStatus;
+  notes?: string | null;
 }
 
 /** Adds topics, skipping ones whose text already exists (case-insensitive). Returns how many were added. */
@@ -147,6 +170,8 @@ export async function addTopics(items: NewTopic[]): Promise<number> {
       cluster: t.cluster ? String(t.cluster).trim().slice(0, 40) : null,
       angle: t.angle ? String(t.angle).trim().slice(0, 300) : null,
       priority: Number.isFinite(t.priority) ? Math.max(0, Math.min(100, Number(t.priority))) : 50,
+      status: t.status ?? 'queued',
+      notes: t.notes?.slice(0, 2000) ?? null,
     }))
     .filter((t) => t.topic.length >= 8);
   const existing = new Set((await allTopicTexts()).map((t) => t.toLowerCase()));
