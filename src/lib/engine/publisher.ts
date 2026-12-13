@@ -117,6 +117,7 @@ export async function runEngine(opts: { max?: number; force?: boolean; topicId?:
       return { ...out, skippedReason: 'Auto-generated article drafts are awaiting review.' };
     }
     // Static, distinct admission briefs avoid an external planner call and any extra model spend.
+    if(process.env.CONTENT_GROWTH==='true') return {...out,skippedReason:'No new search-backed brief is ready.'};
     await addTopics(AUTO_REFILL_BRIEFS);
     if (await openTopicCount() === 0) {
       return { ...out, skippedReason: 'Queue refill found no new topics to process.' };
@@ -139,7 +140,7 @@ export async function runEngine(opts: { max?: number; force?: boolean; topicId?:
     out.ran++;
     try {
       const rel = relatedTo(topic, articles, 25);
-      const requiresReview = topic.angle?.startsWith(AUTO_REVIEW_MARKER) || topic.notes?.includes(AUTO_REVIEW_MARKER) || false;
+      const requiresReview = process.env.CONTENT_GROWTH==='true' || topic.angle?.startsWith(AUTO_REVIEW_MARKER) || topic.notes?.includes(AUTO_REVIEW_MARKER) || false;
       const articleTopic = requiresReview ? { ...topic, angle: topic.angle?.replace(/^\[auto-refill\]\s*/, '') || null } : topic;
       const draft = await generateJson<DraftArticle>(
         articlePrompt(articleTopic, settings, rel.map((a) => ({ path: a.path, title: a.title }))),
@@ -161,7 +162,7 @@ export async function runEngine(opts: { max?: number; force?: boolean; topicId?:
       } else {
         await createRecord(def, record, 'content-engine', false); // draft: visible in the admin, not on the site
         const reasons = requiresReview
-          ? ['Auto-generated topic brief: article saved as a draft for human review.', ...check.problems]
+          ? ['Verify the article against current institutional sources before approval.', ...check.problems]
           : check.problems;
         await finishTopic(topic.id, {
           status: 'held', article_path: path,

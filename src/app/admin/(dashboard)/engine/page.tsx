@@ -1,5 +1,6 @@
 'use client';
 
+import Growth from './Growth';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -143,7 +144,8 @@ export default function EnginePage() {
   }
 
   async function approveTopic(t: Topic) {
-    const r = await act('approve', { id: t.id }, `approve-${t.id}`);
+    if (!window.confirm('Have you reviewed the draft, checked dates and claims against official sources, and confirmed it adds a distinct answer? Approval publishes it immediately.')) return;
+    const r = await act('approve', { id: t.id, reviewed: true }, `approve-${t.id}`);
     if (r) push('success', 'Approved! The article is now live on the site.');
   }
 
@@ -182,6 +184,7 @@ export default function EnginePage() {
 
       {data?.error && <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{data.error}</div>}
 
+      <Growth />
       {data && !data.error && (
         <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border px-4 py-3 text-sm ${ready ? 'border-emerald-200 bg-emerald-50/60' : 'border-amber-200 bg-amber-50'}`}>
           <span className="flex items-center gap-1.5 font-semibold text-adm-navy">

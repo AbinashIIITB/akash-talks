@@ -1,3 +1,4 @@
+import { growthEnabled, locked } from '@/lib/growth/run';
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { checkAdminAuth } from '@/lib/auth';
@@ -65,7 +66,9 @@ export async function POST(req: Request) {
   try {
     switch (body.action) {
       case 'run': {
-        const r = await runEngine({ max: 1, force: true, topicId: body.id ? Number(body.id) : undefined });
+        const write=()=>runEngine({max:1,force:true,topicId:body.id?Number(body.id):undefined});
+        const r=growthEnabled()?await locked('writer',write):await write();
+        if(!r)return NextResponse.json({error:'Writer busy'},{status:409});
         return NextResponse.json({ ok: true, ...r });
       }
       case 'plan': {
@@ -110,7 +113,11 @@ export async function POST(req: Request) {
         return NextResponse.json({ ok: true });
       }
       case 'approve': {
+        if(growthEnabled() && body.reviewed!==true)return NextResponse.json({error:'Editorial review required'},{status:409});
+        const approve=async()=>{
         const topic = await getTopic(Number(body.id));
+        if(!topic?.article_path||topic.status!=='held')return NextResponse.json({error:'A held draft is required'},{status:409});
+        if(growthEnabled() && await publishedToday()>=(await loadSettings()).perDay)return NextResponse.json({error:'Daily cap reached'},{status:409});
         if (!topic) return NextResponse.json({ error: 'Topic not found' }, { status: 404 });
         if (topic.article_path) {
           const def = getCollectionDef('articles')!;
@@ -130,6 +137,9 @@ export async function POST(req: Request) {
         }
         await finishTopic(topic.id, { status: 'published', notes: 'Approved and published by admin' });
         return NextResponse.json({ ok: true });
+      };
+        const result=growthEnabled()?await locked('writer',approve):await approve();
+        return result??NextResponse.json({error:'Writer busy'},{status:409});
       }
       case 'retry':
       case 'skip':

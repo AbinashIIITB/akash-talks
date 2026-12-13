@@ -87,7 +87,7 @@ export default function Page() {
                     <aside className="rounded-xl border border-[#f6c804]/50 bg-[#f6c804]/10 p-4 text-sm">
                         <h2 className="font-bold">Make it work for you</h2>
                         <p className="mt-1">Split each subject block into focused sessions with short breaks. Use your current school syllabus and trusted materials to choose topics; this planner does not assume an official IEMJEE syllabus, question count or exam date. If you miss a session, move it to your lighter day instead of doubling the next day.</p>
-                        <p className="mt-3"><Link className="font-semibold underline underline-offset-4" href="/iem/exams/iemjee">Read the IEMJEE guide</Link> for application information and links to official sources.</p>
+                        <p className="mt-3"><Link className="font-semibold underline underline-offset-4" href="/iem/exams/iemjee">Read the IEMJEE guide</Link> for application information and links to official sources. <Link className="ml-2 font-semibold underline underline-offset-4" href="/tools/iem-course-fit">Explore IEM course fit and compare branches</Link> before shortlisting a programme.</p>
                     </aside>
                 </section>
             </div>

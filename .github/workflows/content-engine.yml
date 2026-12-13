@@ -34,6 +34,9 @@ jobs:
             echo '::error::Article generation failed. Inspect failed and queued topics in admin.'
             exit 1
           fi
+          if jq -e '.growth == "partial"' out.json >/dev/null; then
+            echo '::warning::Growth report incomplete. Check source, Search Console and CRM access.'
+          fi
           if jq -e '.held > 0' out.json >/dev/null; then
             echo '::warning::Drafts need editorial review in the Content Engine.'
           fi
