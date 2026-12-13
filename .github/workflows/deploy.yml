@@ -1,9 +1,7 @@
 name: Deploy to Vercel
 
 on:
-  push:
-    branches:
-      - master
+  workflow_dispatch:
 
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}

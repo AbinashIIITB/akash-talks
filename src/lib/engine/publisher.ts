@@ -140,8 +140,13 @@ export async function runEngine(opts: { max?: number; force?: boolean; topicId?:
     out.ran++;
     try {
       const rel = relatedTo(topic, articles, 25);
-      const requiresReview = process.env.CONTENT_GROWTH==='true' || topic.angle?.startsWith(AUTO_REVIEW_MARKER) || topic.notes?.includes(AUTO_REVIEW_MARKER) || false;
-      const articleTopic = requiresReview ? { ...topic, angle: topic.angle?.replace(/^\[auto-refill\]\s*/, '') || null } : topic;
+      const marked = topic.angle?.startsWith(AUTO_REVIEW_MARKER) || topic.notes?.includes(AUTO_REVIEW_MARKER);
+      const approvedBrief = marked && process.env.CONTENT_PUBLISH_CURATED === 'true' &&
+        AUTO_REFILL_BRIEFS.some(b => b.topic === topic.topic && b.keyword === topic.keyword &&
+          b.cluster === topic.cluster && b.angle === topic.angle);
+      const requiresReview = !approvedBrief && (process.env.CONTENT_GROWTH === 'true' || marked);
+
+      const articleTopic = marked ? { ...topic, angle: 'Give two concrete worked examples with practical steps. Avoid official claims without evidence.' } : topic;
       const draft = await generateJson<DraftArticle>(
         articlePrompt(articleTopic, settings, rel.map((a) => ({ path: a.path, title: a.title }))),
         ARTICLE_SCHEMA,

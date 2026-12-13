@@ -64,7 +64,7 @@ test('writer respects the off switch and cap, then stores a passing article priv
  const publisher=load('engine/publisher',{
   '@/lib/cms/content':{getContent:async()=>({enabled,perDay:1,perRun:1})},
   '@/lib/cms/records':{getPublishedCollection:async()=>[]},
-  '@/lib/cms/records-store':{createRecord:async(_,record,author,publish)=>{assert.equal(publish,false);assert.equal(record.path,'/guides/iem-practice');writes++}},
+  '@/lib/cms/records-store':{createRecord:async(_,record,author,publish)=>{assert.equal(publish,process.env.CONTENT_PUBLISH_CURATED==='true');assert.equal(record.path,'/guides/iem-practice');writes++}},
   '@/collections':{getCollectionDef:()=>({})},'@/lib/seo':{SITE_URL:'https://example.test'},
   '@/content/cms/content-engine.defaults':{contentEngineDefaults:{facts:[]}},
   './gemini':{isGeminiConfigured:()=>true,GeminiError:Error,generateJson:async()=>({title:'IEM practice',description:'Practice',summary:'Summary',sections:[],faqs:[]})},
@@ -79,6 +79,11 @@ test('writer respects the off switch and cap, then stores a passing article priv
  const result=await publisher.runEngine();
  assert.equal(result.held.length,1);assert.equal(state,'held');assert.equal(writes,1);
  assert.equal(result.published.length,0);assert.equal(pings,0);
+ process.env.CONTENT_PUBLISH_CURATED='true';
+ try {
+   const approved=await publisher.runEngine();
+   assert.equal(approved.published.length,1);assert.equal(pings,1);
+ } finally {delete process.env.CONTENT_PUBLISH_CURATED}
  }finally{if(old===undefined)delete process.env.CONTENT_GROWTH;else process.env.CONTENT_GROWTH=old}
 });
 
