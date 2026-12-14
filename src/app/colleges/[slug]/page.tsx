@@ -9,7 +9,6 @@ import { CmsIcon } from "@/components/cms/CmsIcon";
 import { JsonLd } from "@/lib/cms/seo";
 import { overlaySeo } from "@/lib/cms/record-seo";
 import { fill } from "@/lib/cms/record-labels";
-import { getRecordIds } from "@/lib/cms/records";
 import { loadCollege, loadRelatedColleges } from "@/lib/cms/record-server";
 import type { CollegeRecord } from "@/lib/cms/record-shapes";
 import type { CollegePageContent } from "@/content/cms/college-page";
@@ -28,7 +27,8 @@ import {
 } from "lucide-react";
 
 // Records added in the admin render on demand; slugs that exist nowhere (or are hidden) still return 404.
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 const DEFAULT_HERO_IMAGE = "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1920&auto=format&fit=crop";
@@ -759,6 +759,6 @@ export default async function CollegeDetailPage(props: PageProps) {
     );
 }
 
-export async function generateStaticParams() {
-    return (await getRecordIds("colleges")).map((slug) => ({ slug }));
+export function generateStaticParams() {
+    return [];
 }

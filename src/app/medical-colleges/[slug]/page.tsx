@@ -8,7 +8,6 @@ import { CmsIcon } from "@/components/cms/CmsIcon";
 import { JsonLd } from "@/lib/cms/seo";
 import { overlaySeo } from "@/lib/cms/record-seo";
 import { fill } from "@/lib/cms/record-labels";
-import { getRecordIds } from "@/lib/cms/records";
 import { loadMedicalCollege, loadRelatedMedicalColleges } from "@/lib/cms/record-server";
 import type { MedicalCollegePageContent } from "@/content/cms/medical-college-page";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -42,11 +41,12 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 // Records added in the admin render on demand; slugs that exist nowhere (or are hidden) still return 404.
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+export const revalidate = 3600;
 export const dynamicParams = true;
 
-export async function generateStaticParams() {
-    return (await getRecordIds("medical-colleges")).map((slug) => ({ slug }));
+export function generateStaticParams() {
+    return [];
 }
 
 const DEFAULT_HERO_IMAGE = "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=1920&auto=format&fit=crop";
