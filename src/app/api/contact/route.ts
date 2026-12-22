@@ -8,11 +8,19 @@ import { validateIndianMobile } from '@/lib/validation';
 import { markLeadSheetState, saveLeadToSupabase } from '@/lib/cms/leads-store';
 import { clean, formRateLimit, readFormBody } from '@/lib/leads/form-input';
 import { extractLeadAttribution, extractLeadSourcePage } from '@/lib/leads/attribution';
+import { formatEnquiryPayload } from '@/lib/enquiry-courses';
 
 export async function POST(request: NextRequest) {
     try {
         const body = await readFormBody(request);
         if (!body) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+
+        const enquiryPayload = body.formType === 'iem_programme_enquiry'
+            ? formatEnquiryPayload({ course: body.course, exam: body.exam, message: body.message })
+            : null;
+        if (body.formType === 'iem_programme_enquiry' && !enquiryPayload) {
+            return NextResponse.json({ error: 'Please select a valid course' }, { status: 400 });
+        }
 
         // Validate required fields
         const firstName = clean.name(body.firstName);
@@ -42,12 +50,12 @@ export async function POST(request: NextRequest) {
 
         const formData = {
             leadId,
-            leadType: clean.leadType(body.leadType, 'Contact Us'),
+            leadType: clean.leadType(enquiryPayload?.leadType ?? body.leadType, 'Contact Us'),
             firstName,
             lastName: clean.name(body.lastName),
             phone: phoneValidation.cleanPhone || phone,
             email: clean.email(body.email),
-            message: clean.message(body.message),
+            message: clean.message(enquiryPayload?.message ?? body.message),
             interestedCollege: clean.college(body.interestedCollege),
             sourcePage: extractLeadSourcePage(request, body),
             utm: extractLeadAttribution(request, body),

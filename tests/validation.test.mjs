@@ -20,6 +20,27 @@ function loadTs(relPath) {
 }
 
 const { validateIndianMobile } = loadTs('src/lib/validation.ts');
+const { enquiryCourses, validateEnquiryCourse, formatEnquiryPayload } = loadTs('src/lib/enquiry-courses.ts');
+
+test('IEM enquiry courses are a fixed allowlist and validate to canonical values', () => {
+    assert.deepEqual(enquiryCourses, ['B.Tech', 'BBA', 'BCA', 'MCA', 'MBA', 'Medical', 'Others']);
+    assert.equal(validateEnquiryCourse(' B.Tech '), 'B.Tech');
+    assert.equal(validateEnquiryCourse('Pharmacy'), null);
+    assert.equal(validateEnquiryCourse(undefined), null);
+});
+
+test('IEM enquiry payload includes the selected course and safely preserves exam context', () => {
+    const payload = formatEnquiryPayload({
+        course: 'MBA',
+        exam: 'IEMCET\u0000',
+        message: 'Interested in IEMCET counselling',
+    });
+    assert.equal(payload?.leadType, 'Exam Counselling');
+    assert.match(payload?.message ?? '', /Course: MBA/);
+    assert.match(payload?.message ?? '', /Exam: IEMCET/);
+    assert.doesNotMatch(payload?.message ?? '', /\u0000/);
+    assert.equal(formatEnquiryPayload({ course: 'invalid' }), null);
+});
 
 test('validateIndianMobile accepts valid 10-digit Indian mobile numbers', () => {
     const validSamples = [
