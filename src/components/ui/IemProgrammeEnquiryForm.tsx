@@ -51,10 +51,13 @@ type EnquiryProps = {
     exam?: string;
     guidePath?: string;
     heading?: string;
+    popup?: boolean;
+    interestedCollege?: string;
 };
 
-export function IemProgrammeEnquiryForm({ language, programme, exam, guidePath, heading }: EnquiryProps) {
-    const college = exam || "IEM Kolkata";
+export function IemProgrammeEnquiryForm({ language, programme, exam, guidePath, heading, popup, interestedCollege }: EnquiryProps) {
+    const college = exam || interestedCollege || (popup ? undefined : "IEM Kolkata");
+    const titleId = popup ? "counselling-popup-title" : "iem-enquiry-title";
     const labels = copy[language];
 
     const submissionLocked = useRef(false);
@@ -123,8 +126,8 @@ export function IemProgrammeEnquiryForm({ language, programme, exam, guidePath, 
     }
 
     return (
-        <section data-enquiry-card id="enquiry" lang={language} aria-labelledby="iem-enquiry-title" className="programme-enquiry scroll-mt-24">
-            <h2 id="iem-enquiry-title" className="flex items-center gap-3 text-xl font-bold leading-tight tracking-tight">
+        <section data-enquiry-card id={popup ? undefined : "enquiry"} lang={language} aria-labelledby={titleId} className="programme-enquiry scroll-mt-24">
+            <h2 id={titleId} className="flex items-center gap-3 text-xl font-bold leading-tight tracking-tight">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fbd137] text-slate-950">
                     <GraduationCap size={24} aria-hidden="true" />
                 </span>

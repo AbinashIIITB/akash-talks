@@ -6,7 +6,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { PublicGoogleTags } from "@/components/analytics/PublicGoogleTags";
 import { getContents } from "@/lib/cms/content";
 import { isDraftMode } from "@/lib/cms/draft";
-import { getListingColleges, getListingMedicalColleges } from "@/lib/cms/listing-data";
 import { JsonLd } from "@/lib/cms/seo";
 import { getSiteContent, buildRootMetadata, buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/cms/site-server";
 import { SiteContentProvider } from "@/components/cms/SiteContentProvider";
@@ -28,10 +27,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [c, enquiryColleges, enquiryMedical, isPreview] = await Promise.all([
+  const [c, isPreview] = await Promise.all([
     getContents(["site", "navbar", "footer", "floating", "forms"]),
-    getListingColleges(),
-    getListingMedicalColleges(),
     isDraftMode(),
   ]);
   const site = c.site as SiteContent;
@@ -81,12 +78,7 @@ export default async function RootLayout({
               }}
             >
             <CounsellingDialogProvider>
-              <SiteShell
-                enquiryColleges={enquiryColleges.map(({ name, reviews }) => ({ name, reviews }))}
-                enquiryMedical={enquiryMedical.map(({ name, reviews }) => ({ name, reviews }))}
-              >
-                {children}
-              </SiteShell>
+              <SiteShell>{children}</SiteShell>
             </CounsellingDialogProvider>
             </SiteContentProvider>
           </ThemeTransitionProvider>

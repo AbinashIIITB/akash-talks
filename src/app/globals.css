@@ -471,3 +471,4 @@
 .enquiry-field input::placeholder, .enquiry-field select:invalid { color: #bac9de; }
 .enquiry-field option { color: white; background: #1c2d46; }
 .programme-enquiry a { color: inherit; }
+.counselling-popup h2 { padding-right: 32px; }
