@@ -361,7 +361,7 @@
         "/uem/jaipur",
         "/iem/salt-lake",
         "/iem/compare/salt-lake-vs-new-town",
-        "/iem/fees",
+        "/iem/salt-lake/fees",
         "/iem/exams/iemjee",
         "/iem/exams/iemcet"
       ]
@@ -448,10 +448,10 @@
         "/iem",
         "/uem/kolkata",
         "/iem/compare/salt-lake-vs-new-town",
-        "/iem/fees",
+        "/iem/salt-lake/fees",
         "/iem/exams/iemjee",
         "/iem/exams/iemjee/eligibility",
-        "/iem/direct-admission"
+        "/guides/iem-exam-counselling"
       ]
     },
     {
@@ -1010,7 +1010,7 @@
         "/guides/iem-wbjee-route",
         "/guides/admission-documents",
         "/guides/iem-cutoff",
-        "/iem/direct-admission",
+        "/guides/iem-exam-counselling",
         "/iem",
         "/uem"
       ]
@@ -1493,7 +1493,7 @@
       ],
       "related": [
         "/iem/exams/iemjee",
-        "/iem/fees",
+        "/iem/salt-lake/fees",
         "/iem/salt-lake",
         "/uem/kolkata",
         "/guides/iem-exam-dates"
@@ -1918,7 +1918,7 @@
         "/iem/exams/iemcet/syllabus",
         "/guides/iem-exam-result",
         "/guides/iem-exam-dates",
-        "/iem/fees",
+        "/iem/salt-lake/fees",
         "/iem",
         "/uem/kolkata",
         "/guides/mba-iem-uem"
@@ -2371,11 +2371,11 @@
         }
       ],
       "related": [
-        "/guides/iem-admission-through-iemjee-or-wbjee-a-decision-guide",
+        "/blog/wbjee-vs-iemjee-admission-strategy",
         "/iem/exams/iemjee",
         "/iem/salt-lake",
         "/iem/salt-lake/fees",
-        "/iem/direct-admission"
+        "/guides/iem-exam-counselling"
       ]
     },
     {
@@ -4280,7 +4280,7 @@
       "related": [
         "/iem",
         "/iem/exams/iemcet",
-        "/iem/fees",
+        "/iem/salt-lake/fees",
         "/iem/salt-lake",
         "/guides/admission-documents"
       ]
@@ -5802,7 +5802,7 @@
         "/iem/exams/iemjee/eligibility",
         "/iem/compare/salt-lake-vs-new-town",
         "/guides/admission-documents",
-        "/iem/fees",
+        "/iem/salt-lake/fees",
         "/blog/salt-lake-new-town-commute"
       ]
     },

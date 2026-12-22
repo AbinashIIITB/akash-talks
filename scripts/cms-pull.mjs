@@ -65,7 +65,9 @@ function toPublicShape(record) {
   for (const k of ['path', 'title', 'description', 'category', 'published', 'updated', 'author', 'summary']) out[k] = out[k] ?? '';
   out.sources = (out.sources ?? []).filter(nonBlank);
   out.faqs = out.faqs ?? [];
-  out.related = (out.related ?? []).filter(nonBlank);
+  out.related = [...new Set((out.related ?? []).filter(nonBlank)
+    .map((path) => Object.hasOwn(guideRedirects, path) ? guideRedirects[path] : path)
+    .filter((path) => path !== out.path))];
   out.sections = (sections ?? []).map((raw) => {
     const s = { heading: raw.heading ?? '', paragraphs: (raw.paragraphs ?? []).filter(nonBlank) };
     const bullets = (raw.bullets ?? []).filter(nonBlank);

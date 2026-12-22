@@ -3,6 +3,7 @@ import { GUIDE_PAGE_SIZE, guidePagePath } from "@/lib/guide-directory";
 import { publishedArticles, CONTENT_UPDATED } from "@/lib/content";
 import { SEO_UPDATED, SITE_URL } from "@/lib/seo";
 import guideRedirects from "@/content/guide-redirects.json";
+import { examListingPath } from "@/content/cms/exams-index.defaults";
 
 export type SitemapEntry = { url: string; lastModified: string };
 export const SITEMAP_CHUNK_SIZE = 2000;
@@ -29,7 +30,7 @@ export function sitemapSections(input: SitemapInput = bundledInput) {
  const { articles, colleges, medicalColleges, exams } = input;
  const indexableArticles = canonicalArticles(articles);
  const core = ["/", "/colleges", "/exams", "/about", "/contact", "/privacy-policy", "/terms"].map((path) => entry(path));
- core.push(...colleges.map((c) => entry(`/colleges/${c.slug}`, SEO_UPDATED)), ...medicalColleges.map((c) => entry(`/medical-colleges/${c.slug}`)), ...exams.filter((e) => !["iemjee", "iemcet-entrance-exam"].includes(e.slug)).map((e) => entry(`/exams/${e.slug}`)));
+ core.push(...colleges.map((c) => entry(`/colleges/${c.slug}`, SEO_UPDATED)), ...medicalColleges.map((c) => entry(`/medical-colleges/${c.slug}`)), ...exams.filter((e) => examListingPath(e.slug) === `/exams/${e.slug}`).map((e) => entry(examListingPath(e.slug))));
  const groups = [
   { id: "core", entries: core },
   { id: "guides", entries: [...[...guidePaths(indexableArticles), "/sources", "/editorial-policy", "/sitemap"].map((p) => entry(p, CONTENT_UPDATED)), entry("/tools/admission-budget", "2026-11-27"), entry("/tools/iem-admission-checklist", "2026-12-07"), entry("/tools/iemjee-study-planner", "2026-12-13"), entry("/tools/iem-course-fit", "2026-12-13"), ...indexableArticles.filter((a) => a.category !== "Blog" && !a.category.endsWith(" preparation")).map((a) => entry(a.path, a.updated))] },

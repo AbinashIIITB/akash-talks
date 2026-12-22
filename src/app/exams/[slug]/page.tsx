@@ -11,6 +11,7 @@ import { getRecordIds } from "@/lib/cms/records";
 import { loadExam, loadRelatedExams } from "@/lib/cms/record-server";
 import type { ExamRecord } from "@/lib/cms/record-shapes";
 import { GUIDE_TONES, type ExamPageContent } from "@/content/cms/exam-page";
+import { examListingPath } from "@/content/cms/exams-index.defaults";
 
 export async function generateMetadata({ params }: PageProps) {
     const resolvedParams = await params;
@@ -108,7 +109,7 @@ export default async function ExamDetailPage(props: PageProps) {
                             {relatedExams.map((re) => (
                                 <a
                                     key={re.slug}
-                                    href={`/exams/${re.slug}`}
+                                    href={examListingPath(re.slug)}
                                     className="block p-4 border rounded-xl bg-card hover:border-[#f6c804]/50 hover:shadow-md transition-all"
                                 >
                                     <h3 className="font-semibold text-sm mb-1">{re.name}</h3>

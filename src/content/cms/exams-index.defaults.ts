@@ -29,5 +29,8 @@ export const examsIndexDefaults: ExamsIndexContent = {
 export function examListingPath(slug: string): string {
   if (slug === "iemjee" || slug === "iemjee-2027") return "/iem/exams/iemjee";
   if (slug === "iemcet" || slug === "iemcet-entrance-exam" || slug === "iemcet-2027") return "/iem/exams/iemcet";
+  if (slug === "bitsat-2026") return "/exams/bitsat-2027";
+  if (slug === "srmjeee-2026") return "/exams/srmjeee-2027";
+  if (slug === "wbjee-2026") return "/exams/wbjee-2027";
   return `/exams/${slug}`;
 }

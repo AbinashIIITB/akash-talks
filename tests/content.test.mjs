@@ -21,6 +21,7 @@ function load(file) {
 const { articles, publishedArticles, hiddenArticlePaths, canonicalArticlePath, findArticle, contentMetadata, articleSchema, articleBreadcrumbTrail, articleDisplayTitle, articleForDisplay, jsonLdText } = load('src/lib/content.ts');
 const { calculateBudget, programmeFees } = load('src/lib/budget.ts');
 const { sitemapSections, liveSitemapUrls, sitemapIndexXml, xmlEscape } = load('src/lib/sitemap-data.ts');
+const { examListingPath } = load('src/content/cms/exams-index.defaults.ts');
 const { sources } = nodeRequire('../src/content/admissions.json');
 
 test('published pages have unique decisions, sources, dates and no orphan related links', () => {
@@ -34,7 +35,7 @@ test('published pages have unique decisions, sources, dates and no orphan relate
   assert(a.sections.every(s => s.paragraphs.length && s.paragraphs.every(p => p.trim())), a.path);
   const body = JSON.stringify(a.sections); assert(!bodies.has(body), `Duplicate body: ${a.path}`); bodies.add(body);
   assert(a.sources.length && a.sources.every(key => sources[key]?.url.startsWith('https://')), a.path);
-  assert(a.related.length && a.related.every(p => p !== a.path && findArticle(p)), a.path);
+  assert(a.related.length && a.related.every(p => p !== a.path && canonicalArticlePath(p) === p && findArticle(p)), a.path);
   assert.match(a.updated, /^\d{4}-\d{2}-\d{2}$/);
   assert(a.published <= a.updated && a.updated <= new Date().toISOString().slice(0,10));
  }
@@ -104,6 +105,23 @@ test('sitemaps contain canonical published URLs and separate blog inventory', ()
  assert(sitemapSections().find(s => s.id.startsWith('blog-')).entries.every(e => e.url.includes('/blog')));
  assert.match(sitemapIndexXml(), /sitemapindex/);
  assert.equal(xmlEscape('A&B<"'), 'A&amp;B&lt;&quot;');
+});
+test('exam listing paths canonicalize aliases and exclude them from CMS sitemaps', () => {
+ assert.equal(examListingPath('bitsat-2026'), '/exams/bitsat-2027');
+ assert.equal(examListingPath('srmjeee-2026'), '/exams/srmjeee-2027');
+ assert.equal(examListingPath('wbjee-2026'), '/exams/wbjee-2027');
+ assert.equal(examListingPath('iemjee-2027'), '/iem/exams/iemjee');
+ const urls = liveSitemapUrls({ articles: [], colleges: [], medicalColleges: [], exams: [
+  { slug: 'bitsat-2026' }, { slug: 'bitsat-2027' }, { slug: 'srmjeee-2026' },
+  { slug: 'srmjeee-2027' }, { slug: 'wbjee-2026' }, { slug: 'wbjee-2027' },
+  { slug: 'iemjee-2027' }, { slug: 'iemcet-2027' }, { slug: 'iemjee' }, { slug: 'iemcet' }, { slug: 'iemcet-entrance-exam' },
+ ] });
+ for (const alias of ['bitsat-2026', 'srmjeee-2026', 'wbjee-2026', 'iemjee-2027', 'iemcet-2027', 'iemjee', 'iemcet', 'iemcet-entrance-exam']) {
+  assert(!urls.includes(`https://www.akashtalks.in/exams/${alias}`), alias);
+ }
+ for (const canonical of ['bitsat-2027', 'srmjeee-2027', 'wbjee-2027']) {
+  assert(urls.includes(`https://www.akashtalks.in/exams/${canonical}`), canonical);
+ }
 });
 test('budget preserves cash-flow meaning and does not double-count refundable deposits', () => {
  assert.equal(161000 + 7 * 115000, programmeFees[0].total);

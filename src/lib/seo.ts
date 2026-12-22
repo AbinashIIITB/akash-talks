@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { College, Exam, MedicalCollege } from "@/lib/data";
+import { examListingPath } from "@/content/cms/exams-index.defaults";
 
 export const SITE_URL = "https://www.akashtalks.in";
 export const SITE_NAME = "Akash Talks";
@@ -419,7 +420,7 @@ export function medicalSeo(college: MedicalCollege): EntitySeo {
 }
 
 export function examSeo(exam: Exam): EntitySeo {
-    const url = `${SITE_URL}/exams/${exam.slug}`;
+    const url = `${SITE_URL}${examListingPath(exam.slug)}`;
     const title = `${exam.name} Exam Date, Registration Schedule & Pattern | Akash Talks`;
     const description = clip(
         `${exam.fullName} (${exam.name}) complete guide: expected exam date, registration schedule, eligibility criteria, paper pattern, and admission counselling by Akash Talks.`
