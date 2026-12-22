@@ -15,7 +15,7 @@ export const definition: ContentDefinition = {
       fields: [group('hero', 'Hero', [
         image('image', 'Background image'), text('imageAlt', 'Image alt text'),
         text('titleLine1', 'Heading line 1'), text('titleHighlight1', 'Heading line 1 highlight'),
-        text('titleLine2', 'Heading line 2 (before brand)'), text('brandName', 'Brand name (highlighted)', 'Empty = company name.'),
+        text('titleLine2', 'Heading line 2'), text('brandName', 'Brand name below heading', 'Empty = company name.'),
         area('description', 'Description'),
         text('primaryCtaLabel', 'Primary button label'), url('primaryCtaHref', 'Primary button link'), icon('primaryCtaIcon', 'Primary button icon'),
         text('secondaryCtaLabel', 'Consultation button label'), icon('secondaryCtaIcon', 'Consultation button icon'),

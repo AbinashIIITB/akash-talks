@@ -7,7 +7,7 @@ import { trackConversion } from "@/lib/gtag";
 import { getStoredUtm } from "@/lib/utm";
 import { validateIndianMobile } from "@/lib/validation";
 
-const college = "IEM Kolkata";
+
 
 const copy = {
     en: {
@@ -38,9 +38,18 @@ const copy = {
     },
 };
 
-export function IemProgrammeEnquiryForm({ language, programme }: { language: keyof typeof copy; programme: string }) {
+type EnquiryProps = {
+    language: keyof typeof copy;
+    programme: string;
+    exam?: string;
+    guidePath?: string;
+    heading?: string;
+};
+
+export function IemProgrammeEnquiryForm({ language, programme, exam, guidePath, heading }: EnquiryProps) {
+    const college = exam || "IEM Kolkata";
     const labels = copy[language];
-    const leadType = `${programme} Counselling`;
+    const leadType = exam ? "Exam Counselling" : `${programme} Counselling`;
     const submissionLocked = useRef(false);
     const [submitting, setSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);
@@ -76,6 +85,8 @@ export function IemProgrammeEnquiryForm({ language, programme }: { language: key
                     firstName: name,
                     phone: phone.cleanPhone,
                     leadType,
+                    guidePath,
+                    message: exam ? `Interested in ${exam} counselling` : undefined,
                     interestedCollege: college,
                     sourcePage: window.location.pathname,
                     utm: getStoredUtm(),
@@ -93,27 +104,27 @@ export function IemProgrammeEnquiryForm({ language, programme }: { language: key
             setSubmitting(false);
         }
 
-        void trackConversion({ leadId, leadType, college });
+        void trackConversion({ leadId, leadType, guidePath, ...(exam ? { exam } : { college }) });
     }
 
     return (
-        <section id="enquiry" aria-labelledby="iem-enquiry-title" className="scroll-mt-24 space-y-4 rounded-xl border bg-card p-4 sm:p-6">
-            <h2 id="iem-enquiry-title" className="text-xl font-semibold">{labels.heading(programme)}</h2>
-            {success ? <p role="status">{labels.success(programme)}</p> : (
+        <section data-enquiry-card id="enquiry" aria-labelledby="iem-enquiry-title" className="programme-enquiry scroll-mt-24 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-slate-950 shadow-sm sm:p-5">
+            <h2 id="iem-enquiry-title" className="text-xl font-semibold">{heading ?? labels.heading(programme)}</h2>
+            {success ? <p role="status">{exam ? `Akash Talks received your enquiry about ${exam}.` : labels.success(programme)}</p> : (
                 <form data-form="iem_programme_enquiry" onSubmit={submit} className="space-y-3">
                     <label className="block space-y-1">
                         <span>{labels.name}</span>
-                        <Input name="name" autoComplete="name" maxLength={100} required />
+                        <Input className="h-11 border-slate-300 bg-white text-base text-slate-950" name="name" autoComplete="name" maxLength={100} required />
                     </label>
                     <label className="block space-y-1">
                         <span>{labels.phone}</span>
-                        <Input name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={20} required />
+                        <Input className="h-11 border-slate-300 bg-white text-base text-slate-950" name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={20} required />
                     </label>
                     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-                    <Button type="submit" disabled={submitting} className="w-full">
+                    <Button type="submit" disabled={submitting} className="h-11 w-full bg-[#f6c804] font-semibold text-black hover:bg-[#e5b703]">
                         {submitting ? labels.sending : labels.submit}
                     </Button>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs leading-5 text-slate-600">
                         {labels.privacy} <a href="/privacy-policy" className="underline">{labels.policy}</a>
                     </p>
                 </form>

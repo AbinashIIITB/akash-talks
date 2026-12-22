@@ -13,6 +13,7 @@ import type { ExamRecord } from "@/lib/cms/record-shapes";
 import { fill } from "@/lib/cms/record-labels";
 import { CmsIcon } from "@/components/cms/CmsIcon";
 import { definition as examPageDefinition, type ExamPageContent } from "@/content/cms/exam-page";
+import { IemProgrammeEnquiryForm } from "@/components/ui/IemProgrammeEnquiryForm";
 import { ExamCounsellingDialog } from "@/components/ui/ExamCounsellingDialog";
 
 interface ExamDetailContentProps {
@@ -102,9 +103,9 @@ export default function ExamDetailContent({ exam, labels = examPageDefinition.de
     };
 
     return (
-        <div className="min-h-screen bg-background pt-24 pb-12">
+        <div className="min-h-screen bg-background pt-2 md:pt-10 pb-12">
             <div className="container mx-auto px-4 md:px-6 lg:px-8 xl:px-12">
-                <div className="grid gap-8 lg:grid-cols-12 w-full">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 w-full">
 
                     {/* Sidebar / Table of Contents - Hidden on mobile, sticky on desktop */}
                     <div className="lg:col-span-3 hidden lg:block">
@@ -160,13 +161,13 @@ export default function ExamDetailContent({ exam, labels = examPageDefinition.de
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="bg-card border rounded-3xl p-6 md:p-8 shadow-sm"
+                            className="grid min-w-0 grid-cols-1 gap-4 rounded-3xl border bg-card p-4 shadow-sm xl:grid-cols-2 md:p-6"
                         >
                             <div className="flex flex-col md:flex-row items-start gap-6">
-                                <div className="h-24 w-24 bg-white rounded-2xl p-2 border shadow-sm flex-shrink-0 flex items-center justify-center">
+                                <div className="hidden md:flex h-14 w-14 bg-white rounded-2xl p-2 border shadow-sm flex-shrink-0 items-center justify-center">
                                     <img src={exam.logoUrl} alt={exam.logoAlt || exam.name} className="w-full h-full object-contain" />
                                 </div>
-                                <div className="flex-1 space-y-3">
+                                <div className="min-w-0 flex-1 space-y-3">
                                     <div>
                                         <Badge className="bg-[#f6c804] text-black hover:bg-[#e5b703] mb-2">{L.badge}</Badge>
                                         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{exam.name}</h1>
@@ -180,16 +181,10 @@ export default function ExamDetailContent({ exam, labels = examPageDefinition.de
                                                 {`${L.officialWebsite} `}<ExternalLink className="ml-2 h-4 w-4" />
                                             </Button>
                                         </a>
-                                        <Button
-                                            variant="outline"
-                                            className="rounded-full"
-                                            onClick={() => setIsCounsellingDialogOpen(true)}
-                                        >
-                                            {L.talkToCounselor}
-                                        </Button>
                                     </div>
                                 </div>
                             </div>
+                            <IemProgrammeEnquiryForm language="en" programme={exam.name} exam={exam.name} heading={`Ask about ${exam.name}`} />
                         </motion.div>
 
                         {/* Content Sections */}
@@ -269,7 +264,7 @@ export default function ExamDetailContent({ exam, labels = examPageDefinition.de
                                         {exam.documents.map((doc, idx) => (
                                             <li key={idx} className="flex items-start gap-3 text-muted-foreground">
                                                 <CheckCircle2 className="h-5 w-5 text-[#f6c804] flex-shrink-0 mt-0.5" />
-                                                <span>{doc}</span>
+                                                <span className="min-w-0 [overflow-wrap:anywhere]">{doc}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -286,7 +281,7 @@ export default function ExamDetailContent({ exam, labels = examPageDefinition.de
                                         {exam.eligibility.map((item, idx) => (
                                             <li key={idx} className="flex items-start gap-3 text-muted-foreground">
                                                 <ChevronRight className="h-5 w-5 text-[#f6c804] flex-shrink-0 mt-0.5" />
-                                                <span>{item}</span>
+                                                <span className="min-w-0 [overflow-wrap:anywhere]">{item}</span>
                                             </li>
                                         ))}
                                     </ul>

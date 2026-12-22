@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Loader2, CheckCircle } from 'lucide-react';
@@ -22,12 +22,14 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
         phone: '',
         email: '',
     });
+    const locked = useRef(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [error, setError] = useState('');
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (locked.current) return;
         setError('');
 
         const phoneCheck = validateIndianMobile(formData.phone, forms.phoneErrors);
@@ -36,6 +38,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
             return;
         }
 
+        locked.current = true;
         setIsSubmitting(true);
 
         try {
@@ -49,6 +52,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     utm: getStoredUtm(),
+                    sourcePage: window.location.pathname,
                     firstName,
                     lastName,
                     phone: phoneCheck.cleanPhone || formData.phone,
@@ -75,6 +79,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
         } catch (err) {
             setError(err instanceof Error ? err.message : forms.common.genericError);
         } finally {
+            locked.current = false;
             setIsSubmitting(false);
         }
     };
@@ -97,10 +102,10 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
     }
 
     return (
-        <form data-form="college_enquiry" onSubmit={handleSubmit} className="space-y-4">
+        <form data-form="college_enquiry" onSubmit={handleSubmit} className="space-y-3">
             <div className="space-y-2">
                 <Input
-                    placeholder={f.namePlaceholder}
+                    aria-label={f.namePlaceholder} autoComplete="name" placeholder={f.namePlaceholder}
                     className="bg-muted/50"
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -110,7 +115,7 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
             <div className="space-y-2">
                 <Input
                     type="tel"
-                    placeholder={f.phonePlaceholder}
+                    aria-label={f.phonePlaceholder} autoComplete="tel" placeholder={f.phonePlaceholder}
                     className="bg-muted/50"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -120,14 +125,14 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
             <div className="space-y-2">
                 <Input
                     type="email"
-                    placeholder={f.emailPlaceholder}
+                    aria-label={`${f.emailPlaceholder} (optional)`} autoComplete="email" placeholder={`${f.emailPlaceholder} (optional)`}
                     className="bg-muted/50"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 />
             </div>
 
-            {error && <p className="text-red-500 text-sm">{error}</p>}
+            {error && <p role="alert" className="text-red-500 text-sm">{error}</p>}
 
             <Button
                 type="submit"
@@ -140,9 +145,12 @@ export function CollegeEnquiryForm({ collegeName }: CollegeEnquiryFormProps) {
                         {f.submittingLabel}
                     </>
                 ) : (
-                    f.submitLabel
+                    "Request counselling"
                 )}
             </Button>
+            <p className="text-xs leading-5 text-muted-foreground">
+                By submitting, you ask Akash Talks to contact you about this enquiry. <a href="/privacy-policy" className="underline">Privacy policy</a>
+            </p>
         </form>
     );
 }

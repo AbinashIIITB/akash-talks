@@ -55,9 +55,9 @@ export const guideDirectoryLabelDefaults: GuideDirectoryLabels = {
 
 export const guidesIndexDefaults: GuidesIndexContent = {
   ...guideDirectoryLabelDefaults,
-  title: 'Your IEM & UEM research starts here.',
+  title: 'IEM & UEM admission and entrance exam guides',
   pagedTitle: 'IEM & UEM guide library — page {page}',
-  deck: 'Find the right campus. Understand the offer. Prepare for the examination.',
+  deck: 'Compare campuses, courses and fees, and prepare for IEMJEE and IEMCET with independent guides.',
   shortcutsLabel: 'Popular guides',
   shortcuts: [
     { label: 'IEM Kolkata', href: '/iem' },

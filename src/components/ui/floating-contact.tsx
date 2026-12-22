@@ -8,9 +8,37 @@ import { useCounsellingDialog } from "@/components/providers/CounsellingDialogPr
 import { useSiteContent } from "@/components/cms/SiteContentProvider";
 import { CmsIcon } from "@/components/cms/CmsIcon";
 
+// Keep mobile actions clear of on-page enquiry cards.
+export function useVisibleEnquiryCard() {
+    const pathname = usePathname();
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+        const cards = Array.from(document.querySelectorAll("[data-enquiry-card]"));
+        const intersecting = new Set(cards.filter(card => {
+            const bounds = card.getBoundingClientRect();
+            return bounds.bottom > 0 && bounds.top < window.innerHeight;
+        }));
+        setVisible(intersecting.size > 0);
+
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) intersecting.add(entry.target);
+                else intersecting.delete(entry.target);
+            }
+            setVisible(intersecting.size > 0);
+        });
+        cards.forEach(card => observer.observe(card));
+        return () => observer.disconnect();
+    }, [pathname]);
+
+    return visible;
+}
+
 export function FloatingContact() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const pathname = usePathname();
+    const enquiryVisible = useVisibleEnquiryCard();
     const { openDialog } = useCounsellingDialog();
     const { floating } = useSiteContent();
 
@@ -27,9 +55,9 @@ export function FloatingContact() {
     if (floating.hideOnPaths.includes(pathname)) return null;
 
     return (
-        <div className={`fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-none transition-opacity duration-200 ${isMenuOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+        <div className={`fixed bottom-6 right-6 z-50 flex-col items-end pointer-events-none transition-opacity duration-200 ${enquiryVisible ? "hidden lg:flex" : "flex"} ${isMenuOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
             {/* Pulse Ring Animation - Ultra Smooth */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="absolute -inset-6 flex items-center justify-center overflow-hidden pointer-events-none">
                 <motion.div
                     className="absolute h-14 w-14 rounded-full bg-[#f6c804]/25"
                     animate={{

@@ -1,5 +1,5 @@
 export const programmeFees = [
- { name: "B.Tech", total: 945000, years: 4 },
+ { name: "B.Tech", total: 966000, years: 4 },
  { name: "BBA / BCA", total: 490000, years: 4 },
  { name: "BBA LLB", total: 510000, years: 5 },
  { name: "BHM", total: 410000, years: 4 },

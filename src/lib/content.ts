@@ -15,19 +15,100 @@ export const cmsContentAuthorityPaths = new Set(catalogue.cmsContentAuthorityPat
 export const sources = catalogue.sources;
 export const CONTENT_UPDATED = "2026-10-26";
 export const blogPosts = publishedArticles.filter((item) => item.path.startsWith("/blog/"));
+
+export function articleDisplayTitle(path: string, title: string): string {
+    if (path === "/iem" && legacyIemHubTitles.has(title.trim().replace(/\s*\|\s*Akash Talks\s*$/i, "").toLowerCase())) return "IEM Kolkata Admission 2027: Courses, Eligibility & Fees";
+    if (path === "/iem/exams/iemjee") return "IEMJEE 2027: Exam Date, Registration & B.Tech Eligibility";
+    return title.trim().replace(/\s*\|\s*Akash Talks\s*$/i, "");
+}
+
+const legacyIemHubTitles = new Set([
+    "IEM Kolkata Admission 2027: IEMJEE, Fees & Eligibility",
+    "IEM Kolkata B.Tech Admission 2027: IEMJEE, Fees & Eligibility",
+    "IEM Kolkata B.Tech Admission 2027: IEMJEE & Fees",
+].map((title) => title.toLowerCase()));
+const legacyIemHubHeadings = [
+    "IEM Kolkata, Salt Lake and New Town",
+    "Which entrance exam should I take?",
+    "Class 12 and gap year eligibility",
+    "What does IEM Kolkata publish for fees?",
+    "Counselling for West Bengal applicants",
+    "বাংলায় IEM ভর্তি",
+];
+
+export function articleForDisplay<T extends Article>(item: T): T {
+    const title = articleDisplayTitle(item.path, item.title);
+    if (item.path !== "/iem") return { ...item, title };
+    const isKnownLegacyHub = legacyIemHubTitles.has(item.title.trim().replace(/\s*\|\s*Akash Talks\s*$/i, "").toLowerCase())
+        && item.sections.length === legacyIemHubHeadings.length
+        && item.sections.every((section, index) => section.heading === legacyIemHubHeadings[index]);
+    const isReviewedCourseHub = item.title === "IEM Kolkata Admission 2027: Courses, Eligibility & Fees | Akash Talks"
+        && item.sections[0]?.heading === "IEM Kolkata admission by course"
+        && item.sections.length === legacyIemHubHeadings.length + 1
+        && item.sections.slice(1).every((section, index) => section.heading === legacyIemHubHeadings[index]);
+    if (!isKnownLegacyHub && !isReviewedCourseHub) return { ...item, title };
+    return {
+        ...item,
+        title,
+        description: "Compare IEM Kolkata admission routes for B.Tech, BBA, BCA and MBA. Check eligibility, Salt Lake and New Town campuses, entrance exams and fees.",
+        summary: "Find the right admission route for IEM Kolkata in 2027. Compare courses, entrance exams, Salt Lake and New Town campuses, eligibility and fees before applying.",
+        sources: [...new Set([...item.sources, "iem-courses", "iem-mba-2027"])],
+        faqs: [
+            { question: "Which entrance exam is required for IEM Kolkata admission?", answer: "IEM lists IEMJEE for B.Tech and IEMCET for specified non-B.Tech programmes. Check the current instructions for your selected programme, including the separate IEM Kolkata MBA application." },
+            { question: "How do I apply for IEM Kolkata MBA admission?", answer: "IEM publishes a programme-specific MBA application for the 2027–29 intake. Check that page for accepted entrance scores, eligibility and the official application process." },
+            ...item.faqs.filter((faq) => !/what is the iemjee 2027 exam date/i.test(faq.question)),
+        ],
+        sections: [
+            ...(isReviewedCourseHub ? [item.sections[0]] : []),
+            {
+                heading: "IEM Kolkata, Salt Lake and New Town",
+                paragraphs: ["The official portal lists IEM Salt Lake in Sector V and uses IEM New Town for its Action Area III programme listing. The New Town address is labelled UEM Building. Confirm the teaching campus and institution awarding the degree on your written admission offer."],
+            },
+            {
+                heading: "Courses and entrance exams",
+                paragraphs: ["IEM's group exam portal lists IEMJEE for B.Tech and B.Tech lateral entry, and IEMCET for specified non-B.Tech courses. IEM Kolkata also publishes a programme-specific MBA application for its 2027–29 intake. Check each programme's current application route and accepted entrance scores before applying."],
+            },
+            {
+                heading: "Eligibility and admission process",
+                paragraphs: ["Requirements vary by programme and branch. IEM's official course listings show different Class 10 and Class 12 eligibility criteria by branch. Candidates for postgraduate programmes should check the required degree, qualifying marks and any accepted exam scores. Confirm eligibility directly with IEM for your chosen course."],
+            },
+            {
+                heading: "Fees and financing",
+                paragraphs: ["The IEM admissions table shows ₹9.66 lakh in semester fees for its listed B.Tech rows (₹1.61 lakh for semester 1 plus ₹1.15 lakh for each of semesters 2–8). For MBA, BBA, BCA and other programmes, obtain the fee schedule for your specific intake and campus. Confirm booking payments, extra charges, hostel costs and refund terms in writing."],
+            },
+            {
+                heading: "Counselling for West Bengal applicants",
+                paragraphs: ["Akash Talks helps families compare official admission requirements and prepare questions in English or Bengali. Use the official institutional portal for applications and written admission terms for your course."],
+            },
+            {
+                heading: "বাংলায় IEM ভর্তি",
+                paragraphs: ["কলকাতায় IEM-এ ২০২৭ সালে B.Tech, BBA, BCA বা MBA-তে ভর্তির আগে নিজের কোর্সের প্রবেশিকা পরীক্ষা, যোগ্যতা, ক্যাম্পাস ও সম্পূর্ণ ফি যাচাই করুন। B.Tech-এর জন্য IEMJEE-এর নিয়ম এবং MBA-এর জন্য আলাদা অফিসিয়াল আবেদনের তথ্য দেখুন। Akash Talks একটি স্বাধীন ভর্তি নির্দেশিকা।"],
+            },
+        ],
+    };
+}
+
 export function articleBreadcrumbTrail(item: Pick<Article, "path" | "title" | "category">) {
-    const isIem = item.path === "/iem" || item.path.startsWith("/iem/");
+    const isIem = item.path === "/iem" || item.path.startsWith("/iem/") || (
+        item.path.startsWith("/guides/") && /\biem(?:jee|cet)?\b/i.test(`${item.path} ${item.title}`)
+    );
     const isUem = item.path === "/uem" || item.path.startsWith("/uem/");
     const section = isIem
-        ? { path: "/iem", label: "IEM admission guides | Akash Talks" }
+        ? { path: "/iem", label: "IEM Kolkata admission" }
         : isUem
-          ? { path: "/uem", label: "UEM admission guides | Akash Talks" }
+          ? { path: "/uem", label: "UEM admission guides" }
           : item.category === "Blog"
             ? { path: "/blog", label: "Blog" }
             : { path: "/guides", label: "Guides" };
     const breadcrumbs: { label: string; href?: string }[] = [{ label: "Home", href: "/" }];
     if (item.path !== section.path) breadcrumbs.push({ label: section.label, href: section.path });
-    breadcrumbs.push({ label: item.title });
+    if (item.path.startsWith("/iem/exams/iemjee/") || /^\/guides\/(iemjee-|iem-exam-)/.test(item.path)) {
+        breadcrumbs.push({ label: "IEMJEE 2027", href: "/iem/exams/iemjee" });
+    }
+    if (item.path.startsWith("/iem/exams/iemcet/") || item.path.startsWith("/guides/iemcet-")) {
+        breadcrumbs.push({ label: "IEMCET", href: "/iem/exams/iemcet" });
+    }
+    breadcrumbs.push({ label: articleDisplayTitle(item.path, item.title) });
     return breadcrumbs;
 }
 export function canonicalArticlePath(path: string): string | null {
@@ -57,7 +138,8 @@ export const sectionId = (heading: string) => heading
 export function contentMetadata(path: string, title: string, description: string, article?: Article): Metadata {
     const canonical = `${SITE_URL}${path}`;
     const image = `${SITE_URL}/opengraph-image`;
-    const absoluteTitle = title.trim().endsWith(`| ${SITE_NAME}`) ? title.trim() : `${title} | ${SITE_NAME}`;
+    title = articleDisplayTitle(path, title);
+    const absoluteTitle = `${title} | ${SITE_NAME}`;
     return {
         title: { absolute: absoluteTitle },
         description: clip(description, 160),
@@ -69,6 +151,7 @@ export function contentMetadata(path: string, title: string, description: string
 }
 
 export function articleSchema(item: Article) {
+    item = { ...item, title: articleDisplayTitle(item.path, item.title) };
     const url = `${SITE_URL}${item.path}`;
     const languages = item.sections.some(({ heading, paragraphs }) =>
         /\p{Script=Bengali}/u.test(heading) || paragraphs.some((text) => /\p{Script=Bengali}/u.test(text))

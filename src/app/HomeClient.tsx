@@ -187,8 +187,10 @@ export default function HomeClient({ recentVideos, popularVideos, content = home
                     {c.hero.titleLine1}{" "}
                     <span className="gradient-text-yellow">{c.hero.titleHighlight1}</span>
                     <br />
-                    {c.hero.titleLine2}{" "}<span className="gradient-text-yellow">{c.hero.brandName || company.name}</span>
+                    {c.hero.titleLine2}
                   </m.h1>
+
+                  <p className="text-white/90 font-semibold">{c.hero.brandName || company.name}</p>
 
                   {/* Specific Description Text */}
                   <m.p

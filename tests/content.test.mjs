@@ -18,7 +18,7 @@ function load(file) {
  new Function('require', 'module', 'exports', code)(scopedRequire, loadedModule, loadedModule.exports);
  return loadedModule.exports;
 }
-const { articles, publishedArticles, hiddenArticlePaths, canonicalArticlePath, findArticle, contentMetadata, articleSchema, articleBreadcrumbTrail, jsonLdText } = load('src/lib/content.ts');
+const { articles, publishedArticles, hiddenArticlePaths, canonicalArticlePath, findArticle, contentMetadata, articleSchema, articleBreadcrumbTrail, articleDisplayTitle, articleForDisplay, jsonLdText } = load('src/lib/content.ts');
 const { calculateBudget, programmeFees } = load('src/lib/budget.ts');
 const { sitemapSections, liveSitemapUrls, sitemapIndexXml, xmlEscape } = load('src/lib/sitemap-data.ts');
 const { sources } = nodeRequire('../src/content/admissions.json');
@@ -48,7 +48,7 @@ test('metadata and article schema resolve each canonical page and visible source
   assert.equal(meta.robots.index, true);
   assert.equal(meta.openGraph.url, meta.alternates.canonical);
   const schema = articleSchema(a)['@graph'][0];
-  assert.equal(schema.headline, a.title);
+  assert.equal(schema.headline, articleDisplayTitle(a.path, a.title));
   assert.equal(schema.citation.length, a.sources.length);
   assert.equal(schema.author.name, a.author);
   assert(!JSON.stringify(schema).includes('AggregateRating'));
@@ -62,18 +62,33 @@ test('IEM and UEM article breadcrumbs describe the admission guide hierarchy', (
  const iemjeeGuide = findArticle('/iem/exams/iemjee');
  const uemGuide = publishedArticles.find(a => a.path.startsWith('/uem/'));
  assert.deepEqual(articleBreadcrumbTrail(iemHub).map(({ label, href }) => ({ label, href })), [
-  { label: 'Home', href: '/' }, { label: iemHub.title, href: undefined },
+  { label: 'Home', href: '/' }, { label: 'IEM Kolkata Admission 2027: Courses, Eligibility & Fees', href: undefined },
  ]);
  assert.deepEqual(articleBreadcrumbTrail(iemGuide).map(({ label, href }) => ({ label, href })), [
-  { label: 'Home', href: '/' }, { label: 'IEM admission guides | Akash Talks', href: '/iem' }, { label: iemGuide.title, href: undefined },
+  { label: 'Home', href: '/' }, { label: 'IEM Kolkata admission', href: '/iem' }, { label: articleDisplayTitle(iemGuide.path, iemGuide.title), href: undefined },
  ]);
- assert.equal(articleBreadcrumbTrail(uemGuide)[1].label, 'UEM admission guides | Akash Talks');
+ assert.equal(articleBreadcrumbTrail(uemGuide)[1].label, 'UEM admission guides');
  const iemjeeMetadata = contentMetadata(iemjeeGuide.path, iemjeeGuide.title, iemjeeGuide.description, iemjeeGuide);
- assert.equal(iemjeeMetadata.title.absolute, iemjeeGuide.title);
+ assert.equal(iemjeeMetadata.title.absolute, 'IEMJEE 2027: Exam Date, Registration & B.Tech Eligibility | Akash Talks');
  assert.equal((iemjeeMetadata.title.absolute.match(/Akash Talks/g) || []).length, 1);
  const crumbs = articleSchema(iemGuide)['@graph'].find(node => node['@type'] === 'BreadcrumbList').itemListElement;
  assert.equal(crumbs[1].item, 'https://www.akashtalks.in/iem');
  assert(!Object.hasOwn(crumbs.at(-1), 'item'));
+ const examCrumbs = articleBreadcrumbTrail(findArticle('/guides/iem-exam-dates'));
+ assert.equal(examCrumbs[1].href, '/iem');
+ assert.equal(examCrumbs[2].href, '/iem/exams/iemjee');
+ assert.equal(articleBreadcrumbTrail(findArticle('/guides/mba-iem-uem'))[1].href, '/iem');
+ assert.equal(articleBreadcrumbTrail(findArticle('/blog/read-a-fee-letter'))[1].href, '/blog');
+ const hub = articleForDisplay(iemHub);
+ assert.match(hub.summary, /courses/);
+ assert(hub.sections.some(section => section.paragraphs.some(paragraph => paragraph.includes('MBA'))));
+ assert(hub.sources.includes('iem-mba-2027'));
+ const feeFaqs = hub.faqs.filter(faq => faq.question === 'Where can I check IEM Kolkata B.Tech fees?');
+ assert.equal(feeFaqs.length, 1);
+ assert.match(feeFaqs[0].answer, /₹9\.66 lakh/);
+ const editedHub = articleForDisplay({ ...iemHub, title: 'Editor title', sections: [{ heading: 'Editor section', paragraphs: ['Editor copy'] }] });
+ assert.equal(editedHub.title, 'Editor title');
+ assert.deepEqual(editedHub.sections, [{ heading: 'Editor section', paragraphs: ['Editor copy'] }]);
 });
 test('sitemaps contain canonical published URLs and separate blog inventory', () => {
  const urls = liveSitemapUrls();
@@ -91,7 +106,7 @@ test('sitemaps contain canonical published URLs and separate blog inventory', ()
  assert.equal(xmlEscape('A&B<"'), 'A&amp;B&lt;&quot;');
 });
 test('budget preserves cash-flow meaning and does not double-count refundable deposits', () => {
- assert.equal(140000 + 7 * 115000, programmeFees[0].total);
+ assert.equal(161000 + 7 * 115000, programmeFees[0].total);
  const b = calculateBudget(945000, 4, 10000, 5000, 20000);
  assert.deepEqual(b, { living: 480000, other: 20000, deposit: 20000, cost: 1445000, cashNeeded: 1465000 });
  assert.deepEqual(calculateBudget(300000, 2, 0, 0, 0), { living: 0, other: 0, deposit: 0, cost: 300000, cashNeeded: 300000 });

@@ -55,3 +55,32 @@ export function seoOverrides(seo: SeoFields | undefined, defaults: SeoFields): S
   if (out.description === defaults.description) delete out.description;
   return out;
 }
+
+/** Refresh known published defaults while honoring distinct editor-authored metadata. */
+export function listingMetadata(
+  base: Metadata,
+  seo: SeoFields | undefined,
+  defaults: { title: string; description: string },
+  legacy: { titles?: string[]; descriptions?: string[] } = {},
+): Metadata {
+  const title = (value?: string) => value && !legacy.titles?.includes(value) ? value : undefined;
+  const description = (value?: string) => value && !legacy.descriptions?.includes(value) ? value : undefined;
+  const resolvedTitle = title(seo?.title) || defaults.title;
+  const resolvedDescription = description(seo?.description) || defaults.description;
+
+  return overlaySeo(base, {
+    ...seo,
+    title: resolvedTitle,
+    description: resolvedDescription,
+    og: {
+      ...seo?.og,
+      title: title(seo?.og?.title) || resolvedTitle,
+      description: description(seo?.og?.description) || resolvedDescription,
+    },
+    twitter: {
+      ...seo?.twitter,
+      title: title(seo?.twitter?.title) || resolvedTitle,
+      description: description(seo?.twitter?.description) || resolvedDescription,
+    },
+  });
+}

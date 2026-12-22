@@ -192,7 +192,7 @@ export const colleges: College[] = [
         state: "West Bengal",
         rating: 0,
         reviews: 0,
-        fees: "₹9,45,000 listed for core CSE",
+        fees: "₹9,66,000 listed for core CSE",
         courses: ["B.Tech", "M.Tech", "MBA", "BCA", "MCA"],
         type: "Private",
         tags: ["IEMJEE", "B.Tech", "Salt Lake"],
@@ -214,7 +214,7 @@ export const colleges: College[] = [
             { name: "Master of Computer Applications", duration: "2 Years", type: "MCA" }
         ],
         feesDetails: [
-            { title: "Published core CSE semester fees", items: [{ label: "Semester 1", value: "₹1,40,000" }, { label: "Semesters 2–8, each", value: "₹1,15,000" }, { label: "Listed total", value: "₹9,45,000" }], note: "IEM course table checked 24 November 2026. Ask for the written 2027 schedule for your campus and branch, including additional charges and refund terms." },
+            { title: "Published core CSE semester fees", items: [{ label: "Semester 1", value: "₹1,61,000" }, { label: "Semesters 2–8, each", value: "₹1,15,000" }, { label: "Listed total", value: "₹9,66,000" }], note: "IEM course table checked 21 December 2026. Ask for the written 2027 schedule for your campus and branch, including additional charges and refund terms." },
         ],
         placements: {
             stats: [
@@ -247,7 +247,7 @@ export const colleges: College[] = [
         ],
         faqs: [
             { question: "How do I apply for IEM Salt Lake B.Tech in 2027?", answer: "Use the official IEM exam portal and choose IEMJEE for B.Tech. Confirm branch eligibility and the teaching campus before accepting a seat." },
-            { question: "How much does IEM list for B.Tech CSE fees?", answer: "IEM’s core CSE fee table lists ₹9,45,000 across eight semesters. Ask for a written 2027 fee schedule for your branch and campus." },
+            { question: "How much does IEM list for B.Tech CSE fees?", answer: "IEM’s core CSE fee table lists ₹9,66,000 across eight semesters. Ask for a written 2027 fee schedule for your branch and campus." },
             { question: "Are Salt Lake and New Town the same campus?", answer: "The exam portal lists separate Salt Lake and New Town locations. Verify the teaching campus and the institution awarding the degree on the offer." },
             { question: "Is there a fixed WBJEE cutoff for IEM CSE?", answer: "Check the applicable WBJEE Board seat matrix, then use opening and closing ranks for the correct year, branch, round, category and quota." },
         ],
@@ -298,7 +298,7 @@ export const colleges: College[] = [
         whyChoose: ["Affordable fee structure", "Salt Lake location with IT hub proximity", "Part of established Techno India Group", "Good placement support"],
         scholarships: [{ title: "Merit Scholarship", items: [{ label: "Top WBJEE Rankers", value: "Up to 30% fee waiver" }] }],
         alumni: { description: "Strong network of Techno India alumni working in IT companies across India.", companies: ["TCS", "Wipro", "Infosys", "Cognizant", "Capgemini"] },
-        compare: [{ parameter: "Average Package", thisCollege: "₹4.5 LPA", competitor1: "₹6.5 LPA (IEM)", competitor2: "₹5.8 LPA (Heritage)" }, { parameter: "Total Fees (4 Years)", thisCollege: "₹4-5.2 Lakhs", competitor1: "₹9.45L shown (IEM; verify batch/campus)", competitor2: "₹8-9 Lakhs (Heritage)" }],
+        compare: [{ parameter: "Average Package", thisCollege: "₹4.5 LPA", competitor1: "₹6.5 LPA (IEM)", competitor2: "₹5.8 LPA (Heritage)" }, { parameter: "Total Fees (4 Years)", thisCollege: "₹4-5.2 Lakhs", competitor1: "₹9.66L shown (IEM; verify batch/campus)", competitor2: "₹8-9 Lakhs (Heritage)" }],
         faqs: [
             { question: "Is Techno India Salt Lake good for CSE?", answer: "Yes, it offers quality CSE education at an affordable price with decent placements in IT companies." },
             { question: "What is the fee at Techno India?", answer: "The annual fee is around ₹1-1.3 Lakhs, making it one of the most affordable options." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }
@@ -342,7 +342,7 @@ export const colleges: College[] = [
         whyChoose: ["Affordable fees", "Industrial location", "Strong core placements", "Large campus"],
         scholarships: [{ title: "Merit Scholarship", items: [{ label: "Merit Students", value: "Up to 25% fee waiver" }] }, { title: "TFW Scheme", items: [{ label: "Tuition Fee Waiver", value: "Full Tuition Fee Waived" }] }],
         alumni: { description: "HIT alumni work in major core sector companies across India.", companies: ["IOCL", "HPCL", "L&T", "Tata Steel", "ONGC", "NTPC"] },
-        compare: [{ parameter: "Strength", thisCollege: "Core Engineering Focus", competitor1: "IT Focus (IEM)", competitor2: "IT Focus (Techno India)" }, { parameter: "Total Fees (4 Years)", thisCollege: "₹4-5 Lakhs", competitor1: "₹9.45L shown (IEM; verify batch/campus)", competitor2: "₹4-5.2 Lakhs (Techno India)" }],
+        compare: [{ parameter: "Strength", thisCollege: "Core Engineering Focus", competitor1: "IT Focus (IEM)", competitor2: "IT Focus (Techno India)" }, { parameter: "Total Fees (4 Years)", thisCollege: "₹4-5 Lakhs", competitor1: "₹9.66L shown (IEM; verify batch/campus)", competitor2: "₹4-5.2 Lakhs (Techno India)" }],
         faqs: [{ question: "Is HIT good for core branches?", answer: "Yes, HIT is excellent for Mechanical, Chemical, and Civil Engineering with good industrial exposure." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }],
         whyChooseAkashTalks: ["Guidance for core branch selection", "Industrial placement insights", "Hostel and location guidance", "Complete admission assistance", "Post-admission support for hostel and documentation", "Guidance on scholarship applications and education loans", "Zero hidden charges policy"]
     },
@@ -372,7 +372,7 @@ export const colleges: College[] = [
         whyChoose: ["Semi-government status", "Affordable fees", "IT focused curriculum", "Central Kolkata location"],
         scholarships: [{ title: "TFW Scheme", items: [{ label: "Tuition Fee Waiver", value: "Full Tuition Fee Waived for eligible students" }] }],
         alumni: { description: "RCCIIT alumni work in IT companies across India.", companies: ["TCS", "Wipro", "Infosys", "Cognizant", "Tech Mahindra"] },
-        compare: [{ parameter: "Type", thisCollege: "Semi-Government", competitor1: "Private (IEM)", competitor2: "Private (Heritage)" }, { parameter: "Total Fees", thisCollege: "₹3.5-4.5 Lakhs", competitor1: "₹9.45L shown; verify batch/campus", competitor2: "₹8-9 Lakhs" }],
+        compare: [{ parameter: "Type", thisCollege: "Semi-Government", competitor1: "Private (IEM)", competitor2: "Private (Heritage)" }, { parameter: "Total Fees", thisCollege: "₹3.5-4.5 Lakhs", competitor1: "₹9.66L shown; verify batch/campus", competitor2: "₹8-9 Lakhs" }],
         faqs: [{ question: "Is RCCIIT a government college?", answer: "It's a semi-government college with government-aided status, making it affordable." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }],
         whyChooseAkashTalks: ["Affordable college guidance", "IT career counseling", "Admission support", "Post-admission support for hostel and documentation", "Guidance on scholarship applications and education loans", "Zero hidden charges policy"]
     },
@@ -494,7 +494,7 @@ export const colleges: College[] = [
         whyChoose: ["South Kolkata location", "Metro connectivity", "Affordable fees", "Established since 1998"],
         scholarships: [{ title: "Merit Scholarship", items: [{ label: "Merit Students", value: "Fee concession available" }] }],
         alumni: { description: "NSEC alumni network in IT sector.", companies: ["TCS", "Wipro", "Infosys", "HCL"] },
-        compare: [{ parameter: "Location", thisCollege: "South Kolkata", competitor1: "Salt Lake (Techno India)", competitor2: "Central Kolkata (IEM)" }, { parameter: "Fees", thisCollege: "₹4-5 Lakhs", competitor1: "₹4-5.2 Lakhs", competitor2: "₹9.45L shown; verify batch/campus" }],
+        compare: [{ parameter: "Location", thisCollege: "South Kolkata", competitor1: "Salt Lake (Techno India)", competitor2: "Central Kolkata (IEM)" }, { parameter: "Fees", thisCollege: "₹4-5 Lakhs", competitor1: "₹4-5.2 Lakhs", competitor2: "₹9.66L shown; verify batch/campus" }],
         faqs: [{ question: "Where is NSEC located?", answer: "NSEC is located in Garia, South Kolkata, with easy metro connectivity." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }],
         whyChooseAkashTalks: ["South Kolkata college guidance", "Affordable option counseling", "Admission support", "Post-admission support for hostel and documentation", "Guidance on scholarship applications and education loans", "Zero hidden charges policy"]
     },

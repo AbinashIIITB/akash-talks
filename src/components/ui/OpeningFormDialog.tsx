@@ -49,10 +49,13 @@ export function OpeningFormDialog({
     const [collegeFilter, setCollegeFilter] = useState<CollegeFilter>('all');
 
     useEffect(() => {
-        if (usesCounsellingPopup) return;
+        if (usesCounsellingPopup || document.querySelector("[data-enquiry-card]")) {
+            setIsOpen(false);
+            return;
+        }
         const timer = window.setTimeout(() => setIsOpen(true), 5_000);
         return () => window.clearTimeout(timer);
-    }, [usesCounsellingPopup]);
+    }, [usesCounsellingPopup, pathname]);
 
     // Build combined college list keeping their original order from data.ts
     const allColleges = useMemo(() => {

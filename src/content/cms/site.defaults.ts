@@ -6,7 +6,7 @@ import type { SeoFields } from '@/lib/cms/types';
 const SITE_URL = 'https://www.akashtalks.in';
 const TITLE = 'IEM Kolkata Admission 2027: IEMJEE Guide | Akash Talks';
 const DESCRIPTION =
-  'Independent IEM Kolkata B.Tech guide: IEMJEE 2027, IEM Salt Lake, UEM New Town, branch eligibility and published fees. Verify applications with IEM.';
+  'Independent guide to IEM Kolkata B.Tech admission and IEMJEE 2027. Compare IEM Salt Lake, UEM New Town, eligibility and published fees.';
 
 export const siteDefaults = {
   name: 'Akash Talks',

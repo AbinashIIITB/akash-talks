@@ -16,7 +16,7 @@ export const contentEngineDefaults = {
     'Akash Talks is an independent admission counsellor in Sector V, Salt Lake, Kolkata, not the college. End with how a free counselling call helps, without pressure.',
   /** The ONLY numbers (fees, dates, cutoffs) an article may state. Anything else is held for review. */
   facts: [
-    { label: 'IEM B.Tech tuition listed on the admissions page', value: 'Rs 9,45,000 total from the listed semester amounts: Rs 1,40,000 for semester 1 and Rs 1,15,000 each for semesters 2–8', note: 'Official IEM admissions page checked 26 Nov 2026; page does not state the fee applicability year. Confirm the current written schedule and additional charges with IEM before advising.' },
+    { label: 'IEM B.Tech tuition listed on the admissions page', value: 'Rs 9,66,000 total from the listed semester amounts: Rs 1,61,000 for semester 1 and Rs 1,15,000 each for semesters 2–8', note: 'Official IEM admissions page checked 21 Dec 2026; page does not state the fee applicability year. Confirm the current written schedule and additional charges with IEM before advising.' },
     { label: 'IEM BBA / BCA fee (admissions table)', value: 'Rs 4,90,000', note: '2026 table, confirm 2027 invoice' },
     { label: 'IEM BBA LLB fee (admissions table)', value: 'Rs 5,10,000 for the 5-year programme', note: '2026 table' },
     { label: 'IEM BHM fee (admissions table)', value: 'Rs 4,10,000', note: '2026 table' },

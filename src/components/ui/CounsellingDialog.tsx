@@ -28,7 +28,7 @@ export function CounsellingDialog() {
     }, [pathname]);
 
     useEffect(() => {
-        if (!isCounsellingPopupGuide(pathname)) return;
+        if (!isCounsellingPopupGuide(pathname) || document.querySelector("[data-enquiry-card]")) return;
         if (isOpen) {
             lastPopupPath.current = pathname;
             return;

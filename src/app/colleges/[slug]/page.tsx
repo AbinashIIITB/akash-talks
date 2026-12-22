@@ -95,7 +95,7 @@ export default async function CollegeDetailPage(props: PageProps) {
     const isIemSaltLake = college.slug === "institute-of-engineering-management-kolkata";
     const enquiryText = isIemSaltLake
         ? "Ask Akash Talks about IEM B.Tech eligibility, campuses or fees. Apply through IEM’s official portal."
-        : fill(L.enquiryText, { name: college.name });
+        : `Ask Akash Talks about eligibility, fees and the official admission process for ${college.name}.`;
 
     // Build dynamic sections based on available data - using iconName strings for Client Component
     const allSections = [
@@ -123,30 +123,30 @@ export default async function CollegeDetailPage(props: PageProps) {
             <CollegeJsonLd college={college} />
 
             {/* Hero Section - Premium Engineering Theme */}
-            <div className="relative h-[400px] w-full bg-slate-900 overflow-hidden">
+            <div className="relative min-h-36 md:min-h-52 w-full bg-slate-900 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-amber-900/70 via-slate-900/80 to-slate-900/90 z-10" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent z-20" />
 
                 {/* Background Image - Generic Engineering Theme */}
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
-                        className={`w-full h-full ${heroIsDefault ? "bg-[url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1920&auto=format&fit=crop')]" : ""} bg-cover bg-center opacity-40`}
+                        className={`hidden md:block w-full h-full ${heroIsDefault ? "bg-[url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1920&auto=format&fit=crop')]" : ""} bg-cover bg-center opacity-40`}
                         style={heroIsDefault ? undefined : { backgroundImage: `url('${L.heroImage}')` }}
                     />
                 </div>
 
-                <div className="relative z-30 container h-full flex flex-col justify-end pb-12 px-4 md:px-8">
+                <div className="relative z-30 container flex flex-col justify-end py-5 md:py-8 px-4 md:px-8">
                     <div className="flex flex-col md:flex-row md:items-end gap-4 md:gap-6 max-w-5xl">
                         {college.imageUrl && (
                             <img 
                                 src={college.imageUrl} 
                                 alt={college.imageAlt || college.name} 
-                                className="w-20 h-20 md:w-32 md:h-32 rounded-xl object-cover border-4 border-white/10 shadow-lg bg-white shrink-0" 
+                                className="w-12 h-12 md:w-20 md:h-20 rounded-xl object-cover border-4 border-white/10 shadow-lg bg-white shrink-0"
                             />
                         )}
                         <div className="space-y-4">
                             {/* College Name - First for better mobile hierarchy */}
-                            <h1 className="text-3xl md:text-6xl font-bold text-white tracking-tight">
+                            <h1 className="text-2xl md:text-5xl font-bold text-white tracking-tight">
                                 {college.name}
                             </h1>
 
@@ -180,54 +180,14 @@ export default async function CollegeDetailPage(props: PageProps) {
                 </div>
             </div>
 
-            <div className="container mx-auto px-4 md:px-6 lg:px-8 xl:px-12 mt-8">
+            <div className="container mx-auto px-4 md:px-6 lg:px-8 xl:px-12 mt-4">
                 <Breadcrumbs ariaLabel={L.breadcrumbAria} items={[
                     { name: L.breadcrumbHome, href: "/" },
                     { name: L.breadcrumbParent, href: "/colleges" },
                     { name: college.name },
                 ]} />
-                {isIemSaltLake && (
-                    <section aria-labelledby="iem-btech-admissions" className="mb-8 rounded-2xl border bg-card p-5 md:p-6">
-                        <h2 id="iem-btech-admissions" className="text-2xl font-bold">IEM Salt Lake B.Tech admission 2027</h2>
-                        <p className="mt-2 text-muted-foreground">IEM lists IEMJEE counselling for B.Tech. Check your branch requirements, teaching campus and written fees before accepting a seat.</p>
-                        <p lang="bn-IN" className="mt-2 text-muted-foreground">দ্বাদশ শ্রেণিতে পড়ছেন বা ড্রপার? বি.টেকের জন্য IEMJEE-এর নিয়ম, শাখার যোগ্যতা ও সল্টলেকের ফি দেখে নিন। আবেদন করুন IEM-এর অফিসিয়াল পোর্টালে।</p>
-                        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold underline underline-offset-4">
-                            <li><a href="https://exam.iem.edu.in/">Official IEMJEE application</a></li>
-                            <li><Link href="/iem/exams/iemjee/eligibility">Class 12 and dropper eligibility</Link></li>
-                            <li><Link href="/iem/salt-lake/fees">Salt Lake fees and charges</Link></li>
-                            <li><Link href="/iem/compare/salt-lake-vs-new-town">Salt Lake vs New Town</Link></li>
-                            <li><a href="https://iem.edu.in/courses/">IEM course and fee table</a></li>
-                            <li><a href="https://wbjeeb.nic.in/seat-matrix/">WBJEE Board seat matrix</a></li>
-                            <li><a href="https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf">IEM’s NIRF 2026 engineering submission</a></li>
-                        </ul>
-                    </section>
-                )}
                 {/* Mobile Table of Contents - Floating button with drawer */}
                 <FloatingMobileTOC sections={sections} className="lg:hidden" labels={{ title: L.tocQuickNav, hint: L.tocQuickNavHint, close: L.tocClose }} />
-
-                {/* Mobile Enquiry Form (Visible only on mobile/tablet) */}
-                <div className="block lg:hidden mb-8">
-                    <div className="border border-[#f6c804]/20 rounded-2xl p-6 bg-card shadow-lg relative overflow-hidden">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-[#f6c804]" />
-                        <h3 className="text-xl font-bold mb-2">{L.enquiryTitle}</h3>
-                        <p className="text-sm text-muted-foreground mb-6">{enquiryText}</p>
-
-                        <CollegeEnquiryForm collegeName={college.name} />
-
-                        <p className="text-xs text-center text-muted-foreground mt-4">
-                            {L.enquiryNote}
-                        </p>
-                    </div>
-
-                    <a
-                        href={college.contact?.whatsapp ? `https://wa.me/${college.contact.whatsapp.replace(/[^0-9]/g, '')}` : L.whatsappFallbackUrl}
-                        target="_blank"
-                        className="mt-4 flex items-center justify-center gap-2 w-full p-4 rounded-xl border-2 border-dashed border-green-500/20 bg-green-500/5 text-green-600 font-bold hover:bg-green-500/10 transition-colors cursor-pointer"
-                    >
-                        <MessageCircle className="h-5 w-5" />
-                        {L.whatsappButton}
-                    </a>
-                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
@@ -240,6 +200,22 @@ export default async function CollegeDetailPage(props: PageProps) {
 
                     {/* Main Content */}
                     <div className="col-span-1 lg:col-span-6 space-y-10">
+                        {isIemSaltLake && (
+                            <section aria-labelledby="iem-btech-admissions" className="mb-8 rounded-2xl border bg-card p-5 md:p-6">
+                                <h2 id="iem-btech-admissions" className="text-2xl font-bold">IEM Salt Lake B.Tech admission 2027</h2>
+                                <p className="mt-2 text-muted-foreground">IEM lists IEMJEE counselling for B.Tech. Check your branch requirements, teaching campus and written fees before accepting a seat.</p>
+                                <p lang="bn-IN" className="mt-2 text-muted-foreground">দ্বাদশ শ্রেণিতে পড়ছেন বা ড্রপার? বি.টেকের জন্য IEMJEE-এর নিয়ম, শাখার যোগ্যতা ও সল্টলেকের ফি দেখে নিন। আবেদন করুন IEM-এর অফিসিয়াল পোর্টালে।</p>
+                                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold underline underline-offset-4">
+                                    <li><a href="https://exam.iem.edu.in/">Official IEMJEE application</a></li>
+                                    <li><Link href="/iem/exams/iemjee/eligibility">Class 12 and dropper eligibility</Link></li>
+                                    <li><Link href="/iem/salt-lake/fees">Salt Lake fees and charges</Link></li>
+                                    <li><Link href="/iem/compare/salt-lake-vs-new-town">Salt Lake vs New Town</Link></li>
+                                    <li><a href="https://iem.edu.in/courses/">IEM course and fee table</a></li>
+                                    <li><a href="https://wbjeeb.nic.in/seat-matrix/">WBJEE Board seat matrix</a></li>
+                                    <li><a href="https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf">IEM’s NIRF 2026 engineering submission</a></li>
+                                </ul>
+                            </section>
+                        )}
 
                         {/* Image Gallery */}
                         {college.galleryImages && college.galleryImages.length > 0 && (
@@ -704,18 +680,15 @@ export default async function CollegeDetailPage(props: PageProps) {
                     </div>
 
                     {/* Right Sidebar: Enquiry Form */}
-                    <div className="hidden lg:block lg:col-span-3">
+                    <div className="order-first lg:order-none lg:col-span-3">
                         <div className="sticky top-24 space-y-6">
-                            <div className="border border-[#f6c804]/20 rounded-2xl p-6 bg-card shadow-lg relative overflow-hidden">
+                            <div data-enquiry-card className="border border-[#f6c804]/20 rounded-2xl p-4 lg:p-6 bg-card shadow-lg relative overflow-hidden">
                                 <div className="absolute top-0 left-0 w-full h-1 bg-[#f6c804]" />
-                                <h3 className="text-xl font-bold mb-2">{L.enquiryTitle}</h3>
-                                <p className="text-sm text-muted-foreground mb-6">{enquiryText}</p>
+                                <h3 className="text-xl font-bold mb-2">Independent admission counselling</h3>
+                                <p className="text-sm text-muted-foreground mb-3">{enquiryText}</p>
 
                                 <CollegeEnquiryForm collegeName={college.name} />
 
-                                <p className="text-xs text-center text-muted-foreground mt-4">
-                                    {L.enquiryNote}
-                                </p>
                             </div>
 
                             <a

@@ -16,7 +16,7 @@ export interface ExamsIndexContent {
 export const examsIndexDefaults: ExamsIndexContent = {
   titlePrefix: 'Entrance Exams',
   titleHighlight: '2027',
-  deck: 'Stay updated with the latest entrance exam dates, syllabus, and application details for top engineering colleges.',
+  deck: 'Find dates, eligibility, syllabus and application details for IEMJEE, IEMCET, WBJEE, BITSAT and SRMJEEE.',
   dateIcon: 'calendar',
   detailsLabel: 'Details',
   detailsIcon: 'graduation-cap',
@@ -24,3 +24,10 @@ export const examsIndexDefaults: ExamsIndexContent = {
   applyIcon: 'external-link',
   seo: {},
 };
+
+/** The dedicated IEM exam guides are authoritative at these routes. */
+export function examListingPath(slug: string): string {
+  if (slug === "iemjee" || slug === "iemjee-2027") return "/iem/exams/iemjee";
+  if (slug === "iemcet" || slug === "iemcet-entrance-exam" || slug === "iemcet-2027") return "/iem/exams/iemcet";
+  return `/exams/${slug}`;
+}

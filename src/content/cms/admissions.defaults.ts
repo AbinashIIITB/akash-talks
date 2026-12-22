@@ -58,7 +58,7 @@ export const admissionsDefaults: AdmissionsContent = {
     stats: [
       { value: 'IEMJEE 2027', label: 'Check the official schedule and instructions', tone: 'foreground' },
       { value: '8 semesters', label: 'Published B.Tech tuition schedule', tone: 'yellow' },
-      { value: '₹9.45 lakh', label: 'Tuition total from published semester fees', tone: 'emerald' },
+      { value: '₹9.66 lakh', label: 'Tuition total from published semester fees', tone: 'emerald' },
       { value: 'Kolkata', label: 'IEM Salt Lake campus', tone: 'foreground' },
     ],
     trustIcon: 'shield-check',
@@ -118,12 +118,12 @@ export const admissionsDefaults: AdmissionsContent = {
   fees: {
     eyebrow: 'Published Information — Confirm Current Terms with IEM',
     title: 'IEM Salt Lake B.Tech Published Tuition Schedule',
-    subtitle: 'The official IEM admissions page lists ₹1,40,000 for semester 1 and ₹1,15,000 for each of semesters 2–8. That adds up to ₹9,45,000 in tuition. Check the latest notice for other charges and your admission year.',
+    subtitle: 'The official IEM admissions page lists ₹1,61,000 for semester 1 and ₹1,15,000 for each of semesters 2–8. That adds up to ₹9,66,000 in tuition. Check the latest notice for other charges and your admission year.',
     headers: ['Fee component', 'Frequency', 'Published amount', 'Notes'],
     rows: [
-      { component: 'Semester 1 tuition', frequency: 'Once', amount: '₹1,40,000', remarks: 'Confirm the current admission notice and payment instructions with IEM.', emphasis: false, boldAmount: true },
+      { component: 'Semester 1 tuition', frequency: 'Once', amount: '₹1,61,000', remarks: 'Confirm the current admission notice and payment instructions with IEM.', emphasis: false, boldAmount: true },
       { component: 'Semesters 2–8 tuition', frequency: 'Each semester (7 semesters)', amount: '₹1,15,000 / semester', remarks: 'Amounts shown on the IEM admissions page.', emphasis: false, boldAmount: true },
-      { component: 'Total tuition from listed semester amounts', frequency: '8 semesters', amount: '₹9,45,000', remarks: 'Calculated from the published semester amounts; confirm applicable year and terms with IEM.', emphasis: true, boldAmount: true },
+      { component: 'Total tuition from listed semester amounts', frequency: '8 semesters', amount: '₹9,66,000', remarks: 'Calculated from the published semester amounts; confirm applicable year and terms with IEM.', emphasis: true, boldAmount: true },
       { component: 'Other charges and accommodation', frequency: 'Varies', amount: 'Check with IEM', remarks: 'Ask IEM for a written, current breakdown of any applicable charges and accommodation costs.', emphasis: false, boldAmount: false },
     ],
   },
@@ -168,7 +168,7 @@ export const admissionsDefaults: AdmissionsContent = {
     title: 'IEM Kolkata B.Tech Admission FAQs',
     items: [
       { q: 'How do I check IEM Kolkata B.Tech admission requirements for 2027?', a: 'Check IEM’s current admissions page, IEMJEE notice and exam portal. Requirements, dates and available branches may change; confirm your eligibility and application steps with IEM.' },
-      { q: 'What is the published IEM Salt Lake B.Tech tuition total?', a: 'The IEM admissions page lists ₹1,40,000 for semester 1 and ₹1,15,000 for each of semesters 2–8. These amounts total ₹9,45,000 in tuition. Ask IEM for the current written fee schedule and any other applicable charges.' },
+      { q: 'What is the published IEM Salt Lake B.Tech tuition total?', a: 'The IEM admissions page lists ₹1,61,000 for semester 1 and ₹1,15,000 for each of semesters 2–8. These amounts total ₹9,66,000 in tuition. Ask IEM for the current written fee schedule and any other applicable charges.' },
       { q: 'Can Akash Talks guarantee an IEM seat or direct admission?', a: 'No. Akash Talks provides independent counselling guidance and cannot guarantee admission, a seat, a branch or a particular route. IEM determines eligibility and makes admission decisions. Confirm any offer directly with the institute.' },
       { q: 'Is IEM Salt Lake the same campus as UEM Kolkata New Town?', a: 'No. IEM Salt Lake and UEM Kolkata in New Town are different institutions/campuses. This page covers IEM Salt Lake B.Tech guidance; verify the institution, campus and degree details in the relevant official notice.' },
       { q: 'Who should I contact to confirm an IEM admission offer or payment?', a: 'Contact IEM using the contact details on its official website. Verify any offer, deadline, fee and bank details directly with the institute before paying.' },

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar, ExternalLink, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { CmsIcon } from "@/components/cms/CmsIcon";
-import { examsIndexDefaults, type ExamsIndexContent } from "@/content/cms/exams-index.defaults";
+import { examListingPath, examsIndexDefaults, type ExamsIndexContent } from "@/content/cms/exams-index.defaults";
 
 export default function ExamsPageClient({ content = examsIndexDefaults, exams = bundledExams }: { content?: ExamsIndexContent; exams?: Exam[] }) {
     return (
@@ -59,7 +59,7 @@ export default function ExamsPageClient({ content = examsIndexDefaults, exams = 
                                         </div>
                                     </CardContent>
                                     <CardFooter className="grid grid-cols-2 gap-3">
-                                        <Link href={`/exams/${exam.slug}`} className="w-full">
+                                        <Link href={examListingPath(exam.slug)} className="w-full">
                                             <Button variant="outline" className="w-full hover:bg-[#f6c804] hover:text-black">
                                                 <CmsIcon name={content.detailsIcon} known={{ "graduation-cap": GraduationCap }} fallback={GraduationCap} className="mr-2 h-4 w-4" /> {content.detailsLabel}
                                             </Button>

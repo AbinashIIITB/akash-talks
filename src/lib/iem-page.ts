@@ -107,7 +107,7 @@ const FEE_BY_COURSE: Record<string, string> = {
 
 function btechFeeCopy(slug: CampusSlug): string {
     if (slug === "salt-lake") {
-        return "As checked on 26 November 2026, IEM's admissions page displays Rs 9,45,000 across eight semesters for its listed B.Tech rows. The fee rows do not specify a 2027 batch or Salt Lake campus. Confirm the applicable branch, campus, full charges and refund terms in a current written offer. Hostel and mess are additional where applicable.";
+        return "As checked on 21 December 2026, IEM's admissions page displays Rs 9,66,000 across eight semesters for its listed B.Tech rows (Rs 1,61,000 for semester 1 and Rs 1,15,000 for semesters 2–8). The fee rows do not specify a 2027 batch or Salt Lake campus. Confirm the applicable branch, campus, full charges and refund terms in a current written offer. Hostel and mess are additional where applicable.";
     }
     if (slug === "new-town") {
         return "UEM Kolkata labels its published B.Tech schedule for the 2026 admission batch and lists Rs 9,45,000 across eight semesters for the shown branches. UEM says semester 2-8 fees exclude books, uniform, medical test and semester examination fees. This is not a confirmed 2027 quote; request a current written schedule for the branch and campus. Hostel and mess are additional where applicable.";
@@ -116,7 +116,7 @@ function btechFeeCopy(slug: CampusSlug): string {
 }
 
 function btechFeeDescription(slug: CampusSlug): string {
-    if (slug === "salt-lake") return "IEM displays Rs 9.45 lakh across eight semesters, but its fee rows do not specify a 2027 batch or Salt Lake campus. Check charges and the written offer.";
+    if (slug === "salt-lake") return "IEM displays Rs 9.66 lakh across eight semesters, but its fee rows do not specify a 2027 batch or Salt Lake campus. Check charges and the written offer.";
     if (slug === "new-town") return "UEM Kolkata's official B.Tech fee table is labelled for the 2026 batch. Check its listed exclusions and request the 2027 schedule in writing.";
     return "Check UEM Jaipur's current B.Tech fee schedule and written offer; Kolkata and Salt Lake fee references do not establish Jaipur's 2027 total.";
 }
@@ -185,7 +185,7 @@ function hub(): IemPage {
             {
                 heading: "What this section does not invent",
                 paragraphs: [
-                    "Branch-wise 2027 closing ranks are not published here. The city and rank URLs stay out of the search index until a seat matrix or a closing rank is in hand. The IEM admissions table currently displays Rs 9,45,000 for its listed B.Tech rows but does not specify a 2027 batch or campus; that figure is not a confirmed 2027 fee.",
+                    "Branch-wise 2027 closing ranks are not published here. The city and rank URLs stay out of the search index until a seat matrix or a closing rank is in hand. The IEM admissions table currently displays Rs 9,66,000 for its listed B.Tech rows but does not specify a 2027 batch or campus; that figure is not a confirmed 2027 fee.",
                 ],
             },
         ],

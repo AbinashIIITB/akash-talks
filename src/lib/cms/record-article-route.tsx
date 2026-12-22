@@ -3,7 +3,7 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArticlePage } from '@/components/content/ArticlePage';
-import { canonicalArticlePath, contentMetadata } from '@/lib/content';
+import { articleForDisplay, canonicalArticlePath, contentMetadata } from '@/lib/content';
 import { getContent } from './content';
 import { loadArticle, loadArticleExtras, articlePaths } from './record-server';
 import { overlaySeo } from './record-seo';
@@ -13,7 +13,9 @@ export async function articleRouteMetadata(path: string): Promise<Metadata> {
   if (!canonicalPath) return { title: 'Guide not found', robots: { index: false } };
   const item = await loadArticle(canonicalPath);
   if (!item) return { title: 'Guide not found', robots: { index: false } };
-  return overlaySeo(contentMetadata(item.path, item.title, item.description, item), item.seo);
+  const display = articleForDisplay(item);
+  const base = contentMetadata(display.path, display.title, display.description, display);
+  return overlaySeo(base, item.seo);
 }
 
 export async function renderArticleRoute(path: string) {
@@ -22,8 +24,9 @@ export async function renderArticleRoute(path: string) {
   if (canonicalPath !== path) permanentRedirect(canonicalPath);
   const item = await loadArticle(canonicalPath);
   if (!item) notFound();
-  const [labels, extras] = await Promise.all([getContent<Record<string, string>>('article-page'), loadArticleExtras(item)]);
-  return <ArticlePage item={item} labels={labels} related={extras.related} topics={extras.topics} sources={extras.sources} />;
+  const display = articleForDisplay(item);
+  const [labels, extras] = await Promise.all([getContent<Record<string, string>>('article-page'), loadArticleExtras(display)]);
+  return <ArticlePage item={display} labels={labels} related={extras.related} topics={extras.topics} sources={extras.sources} />;
 }
 
 /** generateStaticParams helper: article paths for a section, e.g. sectionPaths("/iem") or sectionPaths("/guides/"). */

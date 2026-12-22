@@ -1,19 +1,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpen, Sparkles, GraduationCap } from "lucide-react";
-import { Article, articleBreadcrumbTrail, articles, findArticle, jsonLdText, readingMinutes, sectionId, sources as bundledSources } from "@/lib/content";
+import { Article, articleBreadcrumbTrail, articleDisplayTitle, publishedArticles, findArticle, jsonLdText, readingMinutes, sectionId, sources as bundledSources } from "@/lib/content";
 import { definition as articlePageDefinition } from "@/content/cms/article-page";
 import { articleSchemaWithSources, type SourceMap } from "@/lib/cms/record-seo";
 import { fill } from "@/lib/cms/record-labels";
 import { JsonLd } from "@/lib/cms/seo";
 import type { SeoFields } from "@/lib/cms/types";
 import { GuideAdmissionsCard } from "./GuideAdmissionsCard";
-import { GuideEnquiryLink } from "./GuideEnquiryLink";
+import { IemProgrammeEnquiryForm } from "@/components/ui/IemProgrammeEnquiryForm";
 import { getGuideContext } from "@/lib/guide-elevate";
 import { getGuideEnquiry, iemFeesGuidePath, iemFeesPlannerLink } from "@/lib/guide-enquiry";
 
 type ArticleCard = Pick<Article, "path" | "category" | "title" | "description">;
 type ArticleLike = Article & { seo?: SeoFields };
+
+import { IemAdmissionTopics, iemAdmissionGroups } from "./IemAdmissionTopics";
 
 const iemAdmissionLinks = [
     { href: "/iem", label: "IEM Kolkata admission" },
@@ -59,11 +61,15 @@ export function ArticlePage({
     const isIemjeeOverview = item.path === "/iem/exams/iemjee";
     const breadcrumbTrail = articleBreadcrumbTrail(item).map((crumb, index) => index === 0 ? { ...crumb, label: L.breadcrumbHome } : crumb);
     const related: ArticleCard[] = relatedProp ?? item.related.map(findArticle).filter((value): value is Article => Boolean(value));
-    const topics = topicsProp ?? articles.filter((a) => a.path.startsWith(`${item.path}/`) && a.category !== "Blog");
+    const featuredIemPaths = new Set<string>(iemAdmissionGroups.flatMap((group) => group.links.map((link) => link.href)));
+    const topics = (topicsProp ?? publishedArticles.filter((a) => a.path.startsWith(`${item.path}/`) && a.category !== "Blog"))
+        .filter((a) => item.path !== "/iem" || !featuredIemPaths.has(a.path));
     const reviewedDate = item.updated ? formatReviewed(item.updated, L.monthNames) : L.reviewedDate;
     const ctx = getGuideContext(item);
     const displayFaqs = ctx.faqs;
     const enquiry = getGuideEnquiry(item.path);
+    const showForm = Boolean(enquiry) || /^\/iem(?:\/|$)|^\/guides\/(?:iem-exam-|mba-.*iem-uem$)/.test(item.path);
+    const programme = item.path === "/iem" ? "Admission" : item.path.includes("mba-") ? "MBA" : ctx.isIemjee || item.path.startsWith("/iem/salt-lake") ? "B.Tech" : "Admission";
     const isIemFees = item.path === iemFeesGuidePath;
     const nextHref = isIemFees ? iemFeesPlannerLink : `/contact?guide=${encodeURIComponent(item.path)}`;
     const mbaPortal = item.path === "/guides/mba-iem-uem" ? sources["iem-mba-2027"]?.url : undefined;
@@ -86,7 +92,7 @@ export function ArticlePage({
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(articleSchemaWithSources(item, sources)) }} />
             {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(faqSchema) }} />}
             <JsonLd seo={item.seo} />
-            <div className="reading-shell">
+            <div className={showForm ? "reading-shell admission-entry" : "reading-shell"}>
                 <nav aria-label={L.breadcrumbAria} className="reading-breadcrumb">
                     {breadcrumbTrail.map((crumb, index) => (
                         <span className="contents-inline" key={`${crumb.href ?? crumb.label}-${index}`}>
@@ -97,9 +103,9 @@ export function ArticlePage({
                         </span>
                     ))}
                 </nav>
-                <header className={isHub ? "reading-hero reading-hub-hero" : "reading-hero"}>
+                <header className={isHub || showForm ? "reading-hero reading-hub-hero" : "reading-hero"}>
                     <div>
-                        {!isHub && ctx.relevant && (
+                        {!showForm && !isHub && ctx.relevant && (
                             <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
                                 <span className="inline-flex items-center gap-1.5 rounded-full bg-adm-royal/10 px-3 py-1 font-semibold text-adm-royal border border-adm-royal/20">
                                     <GraduationCap className="h-3.5 w-3.5" /> {ctx.examBadge}
@@ -112,20 +118,17 @@ export function ArticlePage({
                                 </span>
                             </div>
                         )}
-                        <h1>{item.title}</h1>
+                        <h1>{articleDisplayTitle(item.path, item.title)}</h1>
                         <p className="reading-deck">{item.summary}</p>
                         {isIemFees && <Link className="reading-button mt-5" href={iemFeesPlannerLink}>Plan your IEM B.Tech budget <ArrowUpRight size={17} aria-hidden="true" /></Link>}
-                        {enquiry && (
-                            <div className="mt-5">
-                                <GuideEnquiryLink guidePath={item.path} label={enquiry.button} />
-                                <p className="mt-2 text-sm text-slate-600">Independent counselling from Akash Talks</p>
-                                {enquiry.bengali && <p lang="bn-IN" className="mt-1 text-sm text-slate-600">{enquiry.bengali}</p>}
-                            </div>
-                        )}
+                        {showForm && <p className="mt-3 text-sm text-slate-600">Independent counselling by Akash Talks. Apply through IEM’s official portal.</p>}
                         <p className="reading-byline"><Link href="/editorial-policy">{item.author}</Link><span>{`${L.reviewedPrefix} `}<time dateTime={item.updated}>{reviewedDate}</time></span><span>{fill(L.readTime, { minutes: readingMinutes(item) })}</span></p>
                     </div>
-                    {isHub && <Image src={L.hubImage} width={760} height={500} alt={L.hubImageAlt} className="reading-campus-image" sizes="(max-width: 767px) 100vw, 45vw" priority />}
+                    {showForm && <IemProgrammeEnquiryForm language="en" programme={programme} guidePath={item.path}
+                        heading={programme === "Admission" ? "Ask about IEM admission" : `Ask about IEM ${programme}`} />}
+                    {isHub && !showForm && <Image src={L.hubImage} width={760} height={500} alt={L.hubImageAlt} className="reading-campus-image" sizes="(max-width: 767px) 100vw, 45vw" priority />}
                 </header>
+                {item.path === "/iem" && <IemAdmissionTopics />}
                 <div className="reading-layout">
                     <aside className="reading-toc">
                         <nav aria-label={L.tocTitle}>
@@ -135,6 +138,9 @@ export function ArticlePage({
                             {displayFaqs.length > 0 && <a href="#faqs">{L.faqHeading}</a>}
                         </nav>
                         <Link href={L.budgetLinkHref} className="reading-tool-link">{`${L.budgetLink} `}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        {(item.path === "/blog/salt-lake-new-town-commute" || item.path === "/blog/autonomous-vs-makaut-colleges") && (
+                            <Link href="/iem" className="reading-tool-link">IEM Kolkata admissions guide <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        )}
                         {(isIemFees || item.path === "/iem" || isIemjeeOverview || item.path === "/guides/iem-exam-counselling") && (
                             <Link href="/tools/iem-admission-checklist" className="reading-tool-link">IEM B.Tech admission checklist <ArrowUpRight size={17} aria-hidden="true" /></Link>
                         )}
@@ -143,7 +149,14 @@ export function ArticlePage({
                         )}
                     </aside>
                     <article className="reading-article">
-                        {!isHub && ctx.relevant && (
+                        {item.path === "/iem" && (
+                            <section id="iem-kolkata-ranking">
+                                <h2>IEM Kolkata ranking in NIRF Engineering</h2>
+                                <p>The Ministry of Education lists the Institute of Engineering &amp; Management, Kolkata in the <strong>151–200 band</strong> for NIRF Engineering 2025. The institutions in this band are listed alphabetically. <a href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking200.html">See the official 2025 rank band</a>.</p>
+                                <p>Use this institution-level ranking alongside the branch, campus and costs in your offer. Review <Link href="/iem/salt-lake/placements">IEM Salt Lake placement data</Link> and the <Link href="/iem/salt-lake/fees">published B.Tech fees</Link> before deciding.</p>
+                            </section>
+                        )}
+                        {!showForm && !isHub && ctx.relevant && (
                             <div className="mb-8 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-blue-50/40 p-5 shadow-xs">
                                 <div className="flex items-center gap-2 font-semibold text-adm-navy text-sm">
                                     <Sparkles className="h-4 w-4 text-adm-royal" />
@@ -180,7 +193,7 @@ export function ArticlePage({
                                 <p>Use the <Link href="/tools/admission-budget">IEM and UEM B.Tech budget planner</Link> with your written tuition amount, travel or hostel costs, and refundable deposits.</p>
                             </section>
                         )}
-                        {isHub && <section><h2>{fill(L.hubTopics, { hub: item.path === "/iem" ? L.hubIem : L.hubUem })}</h2><div className="reading-topic-list">{topics.map((a) => <Link key={a.path} href={a.path}><span>{a.title}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>)}</div></section>}
+                        {isHub && <section><h2>{item.path === "/iem" ? "More IEM admission and exam guides" : fill(L.hubTopics, { hub: L.hubUem })}</h2><div className="reading-topic-list">{topics.map((a) => <Link key={a.path} href={a.path}><span>{articleDisplayTitle(a.path, a.title)}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>)}</div></section>}
                         {!isHub && !isIemFees && (
                             <GuideAdmissionsCard guidePath={item.path} isIemjee={ctx.isIemjee} isIemcet={ctx.isIemcet} />
                         )}
@@ -190,7 +203,7 @@ export function ArticlePage({
                     </article>
                 </div>
 
-                {!isHub && ctx.relevant && (
+                {!showForm && !isHub && ctx.relevant && (
                     <section className="my-12 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:p-8">
                         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
                             <div>
@@ -262,7 +275,7 @@ export function ArticlePage({
                     </section>
                 )}
 
-                <nav className="reading-related" aria-label={L.relatedAria}><h2>{L.relatedHeading}</h2><div>{related.map((a) => <Link key={a.path} href={a.path}><span>{a.category}</span><h3>{a.title}</h3><p>{a.description}</p><ArrowUpRight size={20} aria-hidden="true" /></Link>)}</div></nav>
+                <nav className="reading-related" aria-label={L.relatedAria}><h2>{L.relatedHeading}</h2><div>{related.map((a) => <Link key={a.path} href={a.path}><span>{a.category}</span><h3>{articleDisplayTitle(a.path, a.title)}</h3><p>{a.description}</p><ArrowUpRight size={20} aria-hidden="true" /></Link>)}</div></nav>
             </div>
         </div>
     );

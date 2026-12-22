@@ -3,7 +3,8 @@ import CollegesPageClient, { type CollegeType } from "./CollegesPageClient";
 import { jsonLdText } from "@/lib/content";
 import { getListingColleges, getListingMedicalColleges } from "@/lib/cms/listing-data";
 import { getContent } from "@/lib/cms/content";
-import { buildMetadata } from "@/lib/cms/seo";
+import { listingMetadata } from "@/content/cms/p2a-helpers";
+import { collegesIndexDefaults } from "@/content/cms/colleges-index.defaults";
 import type { CollegesIndexContent } from "@/content/cms/colleges-index";
 import { directoryJsonLd, sitePageByPath, sitePageMetadata, SITE_URL } from "@/lib/seo";
 
@@ -11,12 +12,25 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
     const content = await getContent<CollegesIndexContent>("colleges-index");
-    return { ...sitePageMetadata(sitePageByPath("/colleges")), ...buildMetadata(content.seo) };
+    const page = sitePageByPath("/colleges");
+    return listingMetadata(sitePageMetadata(page), content.seo, page, {
+        descriptions: [
+            "Browse partner engineering and MBBS colleges across West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand, Odisha, and Uttar Pradesh.",
+            "Browse partner engineering and MBBS colleges across West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand, Odisha, and Uttar Pradesh. Compare fees, cutoffs, and ask for counseling.",
+        ],
+    });
 }
 
 export default async function CollegesPage({ searchParams }: { searchParams: Promise<{ type?: string; state?: string }> }) {
     const query = await searchParams;
-    const content = await getContent<CollegesIndexContent>("colleges-index");
+    const savedContent = await getContent<CollegesIndexContent>("colleges-index");
+    const content = {
+        ...savedContent,
+        titlePrefix: savedContent.titlePrefix === "Top" && savedContent.titleHighlight === "Colleges"
+            ? collegesIndexDefaults.titlePrefix : savedContent.titlePrefix,
+        deck: savedContent.deck === "Discover premier institutions for your higher education journey. Get direct admission insights and expert guidance."
+            ? collegesIndexDefaults.deck : savedContent.deck,
+    };
     const initialType: CollegeType = query.type === "Medical" || query.type === "All" ? query.type : "Engineering";
     const [colleges, medicalColleges] = await Promise.all([getListingColleges(), getListingMedicalColleges()]);
     const items = [

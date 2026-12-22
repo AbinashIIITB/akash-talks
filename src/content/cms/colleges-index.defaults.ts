@@ -25,9 +25,9 @@ export interface CollegesIndexContent {
 }
 
 export const collegesIndexDefaults: CollegesIndexContent = {
-  titlePrefix: 'Top',
+  titlePrefix: 'Engineering & Medical',
   titleHighlight: 'Colleges',
-  deck: 'Discover premier institutions for your higher education journey. Get direct admission insights and expert guidance.',
+  deck: 'Explore IEM Kolkata and other engineering and medical colleges by state. Compare courses, fees and admission requirements.',
   allLabel: 'All Colleges',
   allIcon: 'building-2',
   engineeringLabel: 'Engineering',

@@ -13,7 +13,7 @@ export const LISTING_META = {
   editorialPolicy: { title: 'Editorial policy and independent publisher disclosure', description: 'How Akash Talks checks IEM and UEM admission information, handles source conflicts, publishes corrections and distinguishes independent guidance from official notices.' },
   sources: { title: 'IEM and UEM official source register', description: 'Find the official IEM, UEM, examination, fee, recognition and placement sources used in Akash Talks admission guides.' },
   budgetTool: { title: 'IEM and UEM Kolkata B.Tech Fee and Budget Planner', description: 'Estimate four years of B.Tech tuition, hostel, travel and deposits. Compare written IEM Salt Lake and UEM Kolkata offers with an English and Bengali checklist.' },
-  guides: { title: 'IEM and UEM admission and exam preparation library', description: 'Browse IEM/UEM admission decisions, fees, course comparisons and original IEMJEE/IEMCET preparation lessons with scoped sources.' },
+  guides: { title: 'IEM & UEM Admission Guides and IEMJEE Preparation', description: 'Find IEM and UEM admission guides, fees, course comparisons and original IEMJEE and IEMCET preparation lessons with official-source references.' },
 } satisfies Record<string, PageMeta>;
 
 export const listingSeo = (meta: PageMeta): SeoFields => ({ title: `${meta.title} | ${SITE_NAME}`, description: meta.description });

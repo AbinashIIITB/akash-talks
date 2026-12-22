@@ -345,6 +345,15 @@
 .reading-hub-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
 .reading-hub-hero h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
 .reading-campus-image { width: 100%; height: 310px; object-fit: cover; border-radius: 10px; }
+.admission-entry .reading-breadcrumb { margin-bottom: 12px; }
+.admission-entry .reading-hero { padding-top: 0; }
+@media (max-width: 767px) {
+  .admission-entry .reading-breadcrumb > :last-child:has([aria-current]) { display: none; }
+  .admission-entry .reading-hero h1 { font-size: 1.8rem; }
+  .admission-entry .reading-deck { margin-top: 10px; font-size: 1rem; line-height: 1.45; }
+  .admission-entry .reading-byline { margin-top: 10px; gap: 6px 12px; }
+  .admission-entry .reading-hub-hero { gap: 16px; }
+}
 .reading-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; align-items: start; }
 .reading-toc { position: sticky; top: 96px; font-size: 14px; }
 .reading-toc nav { display: flex; flex-direction: column; gap: 14px; }
@@ -436,3 +445,9 @@
   --font-adm-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-adm-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Inline enquiry cards follow the site's manually selected theme. */
+.dark .programme-enquiry { background: #0f172a; color: #f1f5f9; border-color: #334155; }
+.dark .programme-enquiry input { background: #0f172a; color: #f1f5f9; border-color: #64748b; }
+.dark .programme-enquiry form p { color: #cbd5e1; }
+.dark .programme-enquiry form [role="alert"] { color: #fca5a5; }

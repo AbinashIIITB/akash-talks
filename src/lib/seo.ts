@@ -586,7 +586,7 @@ export const sitePages: SitePageSeo[] = [
         path: "/",
         title: "IEM Kolkata Admission 2027: IEMJEE Guide | Akash Talks",
         description: clip(
-            "Independent IEM Kolkata B.Tech guide: IEMJEE 2027, IEM Salt Lake, UEM New Town, branch eligibility and published fees. Verify applications with IEM."
+            "Independent guide to IEM Kolkata B.Tech admission and IEMJEE 2027. Compare IEM Salt Lake, UEM New Town, eligibility and published fees."
         ),
         keywords: [
             "IEM Kolkata admission 2027",
@@ -597,7 +597,7 @@ export const sitePages: SitePageSeo[] = [
             "UEM Kolkata New Town",
         ],
         canonical: SITE_URL,
-        h1: "IEM Kolkata Admission Guide",
+        h1: "IEM Kolkata Admission 2027 IEMJEE Guide",
         schema: "Organization + EducationalOrganization and WebSite with SearchAction, emitted on every page from the root layout. Office geo is Kolkata (Aurora Waterfront).",
     }),
     sitePage({
@@ -605,7 +605,7 @@ export const sitePages: SitePageSeo[] = [
         path: "/colleges",
         title: "Engineering & Medical Colleges for Admission 2027 | Akash Talks",
         description: clip(
-            "Browse partner engineering and MBBS colleges across West Bengal, Karnataka, Maharashtra, Tamil Nadu, Uttarakhand, Odisha, and Uttar Pradesh. Compare fees, cutoffs, and ask for counseling."
+            "Browse engineering and medical colleges for 2027 admission, including IEM Kolkata. Compare courses, locations, fees and admission requirements."
         ),
         keywords: [
             "engineering colleges India 2027",
@@ -617,15 +617,15 @@ export const sitePages: SitePageSeo[] = [
             "direct admission colleges",
         ],
         canonical: `${SITE_URL}/colleges`,
-        h1: "Top Colleges",
+        h1: "Engineering & Medical Colleges",
         schema: "CollectionPage plus an ItemList of every engineering and medical college URL.",
     }),
     sitePage({
         name: "Exam guides",
         path: "/exams",
-        title: "WBJEE, BITSAT, SRMJEEE & IEM Entrance 2027 | Akash Talks",
+        title: "IEMJEE, IEMCET & Engineering Entrance Exams 2027 | Akash Talks",
         description: clip(
-            "Dates, eligibility, pattern, and counselling for WBJEE, BITSAT, SRMJEEE, IEM CET, and IEMJEE. Use the guide, then book admission counseling."
+            "Explore IEMJEE, IEMCET, WBJEE, BITSAT and SRMJEEE 2027 guides for exam dates, eligibility, syllabus, application details and counselling."
         ),
         keywords: [
             "WBJEE 2027",
@@ -738,7 +738,7 @@ export function directoryJsonLd(items: { name: string; url: string }[]): Record<
     return {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        name: "Colleges for direct admission",
+        name: "Engineering and medical college directory",
         url: `${SITE_URL}/colleges`,
         isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
         mainEntity: {

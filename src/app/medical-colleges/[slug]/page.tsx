@@ -105,22 +105,22 @@ export default async function MedicalCollegeDetailPage({ params }: PageProps) {
             />
             <JsonLd seo={college.seo} />
             {/* Hero Section - Premium Medical Theme Design */}
-            <div className="relative h-[400px] w-full bg-slate-800 overflow-hidden">
+            <div className="relative min-h-36 md:min-h-52 w-full bg-slate-800 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-teal-900/80 via-slate-900/70 to-slate-900/90 z-10" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent z-20" />
 
                 {/* Background Image - Generic Medical Theme */}
                 <div className="absolute inset-0">
                     <div
-                        className={`w-full h-full ${heroIsDefault ? "bg-[url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=1920&auto=format&fit=crop')]" : ""} bg-cover bg-center opacity-40`}
+                        className={`hidden md:block w-full h-full ${heroIsDefault ? "bg-[url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=1920&auto=format&fit=crop')]" : ""} bg-cover bg-center opacity-40`}
                         style={heroIsDefault ? undefined : { backgroundImage: `url('${L.heroImage}')` }}
                     />
                 </div>
 
-                <div className="relative z-30 container h-full flex flex-col justify-end pb-12 px-4 md:px-8">
+                <div className="relative z-30 container flex flex-col justify-end py-5 md:py-8 px-4 md:px-8">
                     <div className="max-w-4xl space-y-4">
                         {/* College Name */}
-                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-lg">
+                        <h1 className="text-2xl md:text-5xl font-bold text-white tracking-tight drop-shadow-lg">
                             {college.name}
                         </h1>
 
@@ -152,7 +152,7 @@ export default async function MedicalCollegeDetailPage({ params }: PageProps) {
                 </div>
             </div>
 
-            <div className="container mx-auto px-4 md:px-6 lg:px-8 xl:px-12 mt-8">
+            <div className="container mx-auto px-4 md:px-6 lg:px-8 xl:px-12 mt-4">
                 <Breadcrumbs ariaLabel={L.breadcrumbAria} items={[
                     { name: L.breadcrumbHome, href: "/" },
                     { name: L.breadcrumbParent, href: "/colleges" },
@@ -578,18 +578,15 @@ export default async function MedicalCollegeDetailPage({ params }: PageProps) {
                     </div>
 
                     {/* Right Sidebar: Enquiry Form */}
-                    <div className="lg:col-span-3">
+                    <div className="order-first lg:order-none lg:col-span-3">
                         <div className="sticky top-24 space-y-6">
-                            <div className="border border-[#f6c804]/20 rounded-2xl p-6 bg-card shadow-lg relative overflow-hidden">
+                            <div data-enquiry-card className="border border-[#f6c804]/20 rounded-2xl p-4 lg:p-6 bg-card shadow-lg relative overflow-hidden">
                                 <div className="absolute top-0 left-0 w-full h-1 bg-[#f6c804]" />
-                                <h3 className="text-xl font-bold mb-2">{L.enquiryTitle}</h3>
-                                <p className="text-sm text-muted-foreground mb-6">{fill(L.enquiryText, { name: college.name })}</p>
+                                <h3 className="text-xl font-bold mb-2">Independent admission counselling</h3>
+                                <p className="text-sm text-muted-foreground mb-3">Ask Akash Talks about eligibility, fees and the official admission process for {college.name}.</p>
 
                                 <CollegeEnquiryForm collegeName={college.name} />
 
-                                <p className="text-xs text-center text-muted-foreground mt-4">
-                                    {L.enquiryNote}
-                                </p>
                             </div>
 
                             <a

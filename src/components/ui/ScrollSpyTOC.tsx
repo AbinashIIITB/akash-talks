@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useVisibleEnquiryCard } from "@/components/ui/floating-contact"
 import { motion, AnimatePresence } from "framer-motion"
 import {
     Building2, BookOpen, DollarSign, Briefcase, Calendar,
@@ -207,6 +208,7 @@ interface FloatingMobileTOCProps {
 
 export function FloatingMobileTOC({ sections, className = "", labels }: FloatingMobileTOCProps) {
     const [isOpen, setIsOpen] = React.useState(false)
+    const enquiryVisible = useVisibleEnquiryCard()
     const [activeSection, setActiveSection] = React.useState<string>(sections[0]?.id || "")
 
     React.useEffect(() => {
@@ -286,11 +288,12 @@ export function FloatingMobileTOC({ sections, className = "", labels }: Floating
     }
 
     return (
-        <div className={`${className} transition-opacity duration-200 ${isMenuOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+        <div className={`absolute ${className} transition-opacity duration-200 ${isMenuOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
             {/* Floating Button - positioned above the contact button */}
             <motion.button
                 onClick={() => setIsOpen(true)}
-                className="fixed bottom-28 right-6 z-40 h-11 w-11 rounded-full bg-[#f6c804] text-black shadow-lg flex items-center justify-center"
+                aria-label={labels?.title ?? "Quick Navigation"}
+                className={`fixed bottom-28 right-6 z-40 h-11 w-11 rounded-full bg-[#f6c804] text-black shadow-lg items-center justify-center ${enquiryVisible ? "hidden" : "flex"}`}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 initial={{ scale: 0, opacity: 0 }}
