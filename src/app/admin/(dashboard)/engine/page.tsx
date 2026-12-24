@@ -261,8 +261,8 @@ export default function EnginePage() {
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-xs">
-        <table className="w-full text-left text-sm max-md:block md:min-w-[860px]">
-          <thead className="border-b border-gray-100 bg-gray-50/70 text-[11px] font-bold uppercase tracking-wider text-gray-500 max-md:sr-only">
+        <table className="w-full text-left text-sm max-xl:block xl:min-w-[860px]">
+          <thead className="border-b border-gray-100 bg-gray-50/70 text-[11px] font-bold uppercase tracking-wider text-gray-500 max-xl:sr-only">
             <tr>
               <th className="px-4 py-3">Topic</th>
               <th className="px-4 py-3">Cluster</th>
@@ -271,7 +271,7 @@ export default function EnginePage() {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 max-md:block">
+          <tbody className="divide-y divide-gray-100 max-xl:block">
             {!data ? (
               <tr>
                 <td colSpan={5} className="py-10 text-center text-gray-400">
@@ -280,20 +280,20 @@ export default function EnginePage() {
               </tr>
             ) : data.items?.length ? (
               data.items.map((t) => (
-                <tr key={t.id} className="max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-2 max-md:p-4">
-                  <td className="max-md:w-full md:max-w-[360px] md:px-4 md:py-3">
+                <tr key={t.id} className="max-xl:flex max-xl:flex-wrap max-xl:items-center max-xl:gap-2 max-xl:p-4">
+                  <td className="max-xl:w-full xl:max-w-[360px] xl:px-4 xl:py-3">
                     <span className="block font-medium text-adm-navy">{t.topic}</span>
                     {t.keyword && <span className="block text-xs text-gray-600">{t.keyword}</span>}
                   </td>
-                  <td className="text-xs text-gray-600 md:px-4 md:py-3">{t.cluster ?? '-'}</td>
-                  <td className="md:px-4 md:py-3">
+                  <td className="text-xs text-gray-600 xl:px-4 xl:py-3">{t.cluster ?? '-'}</td>
+                  <td className="xl:px-4 xl:py-3">
                     <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${BADGE[t.status]}`}>{t.status}</span>
                   </td>
-                  <td className="text-xs text-gray-600 max-md:w-full max-md:empty:hidden md:max-w-[280px] md:px-4 md:py-3">
-                    {t.notes && <span className="md:line-clamp-3" title={t.notes}>{t.notes}</span>}
+                  <td className="text-xs text-gray-600 max-xl:w-full max-xl:empty:hidden xl:max-w-[280px] xl:px-4 xl:py-3">
+                    {t.notes && <span className="xl:line-clamp-3" title={t.notes}>{t.notes}</span>}
                   </td>
-                  <td className="max-md:w-full md:px-4 md:py-3 md:text-right">
-                    <div className="inline-flex flex-wrap items-center gap-1.5 max-md:[&>button]:min-h-11 max-md:[&>button]:min-w-11 max-md:[&>a]:min-h-11">
+                  <td className="max-xl:w-full xl:px-4 xl:py-3 xl:text-right">
+                    <div className="inline-flex flex-wrap items-center gap-1.5 max-xl:[&>button]:min-h-11 max-xl:[&>button]:min-w-11 max-xl:[&>a]:min-h-11">
                       {/* QUEUED */}
                       {t.status === 'queued' && (
                         <>
