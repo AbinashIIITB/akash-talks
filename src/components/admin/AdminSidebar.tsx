@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { PageSwitcher } from '@/components/admin/cms/PageSwitcher';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import {
+  Menu,
   Home,
   GraduationCap,
   Stethoscope,
@@ -74,6 +76,17 @@ export function AdminSidebar() {
   const search = useSearchParams();
   const filter = (search.get('filter') || '').replace(/^\//, '');
   const [me, setMe] = useState<Me | null>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, [open]);
 
   useEffect(() => {
     fetch('/api/admin/me', { cache: 'no-store' })
@@ -104,9 +117,9 @@ export function AdminSidebar() {
     return true;
   };
 
-  return (
-    <aside className="w-64 bg-adm-navy text-white flex flex-col fixed inset-y-0 left-0 z-50 shadow-xl border-r border-white/5 font-adm-sans">
-      <div className="px-5 py-5 border-b border-white/10">
+  const navigation = (
+    <aside className="min-h-0 flex-1 bg-adm-navy text-white flex flex-col font-adm-sans">
+      <div className="pl-5 pr-11 py-5 lg:pr-5 border-b border-white/10">
         <Link href="/admin" className="flex items-center gap-3 outline-none focus-visible:ring-2 focus-visible:ring-[#f6c804] rounded-lg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.webp" alt="" className="h-9 w-auto max-w-[84px] rounded-md bg-white p-1 object-contain" />
@@ -119,11 +132,18 @@ export function AdminSidebar() {
 
       {me?.can.content && (
         <div className="px-3 pt-4">
-          <PageSwitcher variant="sidebar" hotkey={!/^\/admin\/(content|records)\/[^/]+/.test(pathname)} />
+          <PageSwitcher
+            variant="sidebar"
+            hotkey={!/^\/admin\/(content|records)\/[^/]+/.test(pathname)}
+            beforeNavigate={() => {
+              setOpen(false);
+              return true;
+            }}
+          />
         </div>
       )}
 
-      <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto" aria-label="Admin">
+      <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto overscroll-contain" aria-label="Admin">
         {visible.map((item) => {
           const active = isActive(item);
           const Icon = item.icon;
@@ -132,7 +152,7 @@ export function AdminSidebar() {
               key={item.href}
               href={item.href}
               aria-current={active ? 'page' : undefined}
-              className={`flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-[#f6c804] ${
+              className={`flex min-h-11 lg:min-h-0 items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-[#f6c804] ${
                 active ? 'bg-[#f6c804] text-[#142033] font-semibold shadow-md' : 'text-white/75 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -184,5 +204,29 @@ export function AdminSidebar() {
         </form>
       </div>
     </aside>
+  );
+
+  return (
+    <>
+      <div className="fixed inset-y-0 left-0 z-50 hidden w-64 shadow-xl lg:flex lg:flex-col">
+        {navigation}
+      </div>
+      <header className="flex h-14 items-center gap-2 bg-adm-navy px-3 text-white lg:hidden">
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger className="grid size-11 place-items-center rounded-lg bg-white/10" aria-label="Open admin menu">
+            <Menu className="size-5" aria-hidden />
+          </SheetTrigger>
+          <SheetContent side="left" aria-describedby={undefined}
+            className="w-80 max-w-[92vw] gap-0 border-0 bg-adm-navy text-white [&>button]:p-2"
+            onClick={(event) => {
+              if ((event.target as Element).closest('a')) setOpen(false);
+            }}>
+            <SheetTitle className="sr-only">Admin menu</SheetTitle>
+            {navigation}
+          </SheetContent>
+        </Sheet>
+        <Link href="/admin" className="font-bold">AkashTalks Admin</Link>
+      </header>
+    </>
   );
 }

@@ -80,7 +80,8 @@ export function PageSwitcher({
 
   const openIt = useCallback(() => {
     const r = btnRef.current?.getBoundingClientRect();
-    if (r) setPos({ left: Math.max(8, Math.min(r.left, window.innerWidth - 408)), top: r.bottom + 6 });
+    if (!r?.width) return;
+    setPos({ left: Math.max(8, Math.min(r.left, window.innerWidth - 408)), top: r.bottom + 6 });
     setQ('');
     setCursor(0);
     setOpen(true);

@@ -15,12 +15,14 @@ export default function Growth(){
  }).catch(()=>setMessage('Could not load growth reports.'))},[]);
  const r=items[index]?.report;
  if(!r)return <p className="text-sm">{message}</p>;
- return <section className="space-y-4 rounded-xl border bg-white p-5 text-sm">
- <h2 className="text-lg font-bold">IEM organic search · India</h2>
- <label>Snapshot <select className="rounded border p-2" value={index} onChange={e=>select(Number(e.target.value))}>{items.map((x,i)=><option value={i} key={x.day}>{x.day}</option>)}</select></label>
- <p>{r.window?r.window.start+' to '+r.window.end+' compared with the previous 28 days':'Search Console unavailable. Check read access and credentials.'}</p>
- <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{([['enquiries','Organic enquiries'],['qualified','Staff qualified'],['admitted','CRM admitted'],['verified','Verified IEM enrolments']] as const).map(([k,label])=>
- <div key={k} className="rounded-lg bg-slate-50 p-3">{label}<strong className="block text-2xl">{r.current?.[k]??'—'}</strong>Previous {r.previous?.[k]??'—'}</div>)}</div>
+ return <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-4 text-sm text-adm-text shadow-xs sm:p-5">
+ <div className="flex flex-wrap items-center justify-between gap-3">
+ <h2 className="text-lg font-bold text-adm-navy">IEM organic search · India</h2>
+ <label className="flex flex-wrap items-center gap-2 font-medium">Snapshot <select className="min-h-11 rounded-lg border border-slate-300 bg-white p-2 text-adm-text focus-visible:outline-adm-royal" value={index} onChange={e=>select(Number(e.target.value))}>{items.map((x,i)=><option value={i} key={x.day}>{x.day}</option>)}</select></label>
+ </div>
+ <p className={r.window?'text-slate-600':'rounded-lg bg-amber-50 p-3 text-amber-900'}>{r.window?r.window.start+' to '+r.window.end+' compared with the previous 28 days':'Search Console unavailable. Check read access and credentials.'}</p>
+ <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4">{([['enquiries','Organic enquiries'],['qualified','Staff qualified'],['admitted','CRM admitted'],['verified','Verified IEM enrolments']] as const).map(([k,label])=>
+ <div key={k} className="flex flex-col rounded-lg bg-slate-50 p-3 text-slate-700">{label}<strong className="mt-auto block text-2xl text-adm-navy">{r.current?.[k]??'—'}</strong>Previous {r.previous?.[k]??'—'}</div>)}</div>
  <p>Website CRM records tagged organic on IEM landing pages. Geography is not verified in CRM. A dash means unavailable.</p>
  <h3 className="font-semibold">Editorial priorities</h3>
  {r.tasks.length===0&&<p>No recommendations available for this window.</p>}
@@ -30,7 +32,7 @@ export default function Growth(){
  <p className="break-all text-xs">Ranking URLs {t.paths.join(', ')}</p></div>)}
  <h3 className="font-semibold">Official source checks</h3>
  {!r.sources.length&&<p>Source status unavailable.</p>}
- {r.sources.map(s=><details key={s.url}><summary>{s.title} · {s.state}</summary>
- <a className="underline" href={s.url}>Check original</a><p>{s.error||s.excerpt}</p></details>)}
+ {r.sources.map(s=><details key={s.url} className="border-t border-slate-200"><summary className="cursor-pointer py-3 font-medium text-adm-navy">{s.title} · {s.state}</summary>
+ <a className="text-adm-royal underline" href={s.url}>Check original</a><p className="mt-2 max-h-48 overflow-y-auto text-slate-700">{s.error||s.excerpt}</p></details>)}
  </section>
 }

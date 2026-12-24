@@ -172,7 +172,7 @@ export default function EnginePage() {
             ranks that aren&apos;t in your facts table are held for review instead.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link href="/admin/content/content-engine" className={btnGhost}>
             <Settings2 className="h-3.5 w-3.5" /> Settings & facts
           </Link>
@@ -210,7 +210,7 @@ export default function EnginePage() {
           </h2>
           <p className="text-xs text-gray-500">Proposes distinct article ideas for a keyword cluster and skips anything too close to existing pages or queued topics.</p>
           <div className="flex flex-wrap gap-2">
-            <select value={planCluster} onChange={(e) => setPlanCluster(e.target.value)} className={`${inputCls} !w-auto`} aria-label="Cluster">
+            <select value={planCluster} onChange={(e) => setPlanCluster(e.target.value)} className={`${inputCls} max-w-full sm:!w-auto`} aria-label="Cluster">
               {(data?.clusters ?? []).map((c) => (
                 <option key={c.key} value={c.key}>
                   {c.label}
@@ -257,12 +257,12 @@ export default function EnginePage() {
             {t.key && counts ? ` (${counts[t.key]})` : ''}
           </button>
         ))}
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search topics…" className={`${inputCls} ml-auto !w-64`} aria-label="Search topics" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search topics…" className={`${inputCls} ml-auto sm:!w-64`} aria-label="Search topics" />
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-xs">
-        <table className="w-full min-w-[860px] text-left text-sm">
-          <thead className="border-b border-gray-100 bg-gray-50/70 text-[11px] font-bold uppercase tracking-wider text-gray-500">
+        <table className="w-full text-left text-sm max-md:block md:min-w-[860px]">
+          <thead className="border-b border-gray-100 bg-gray-50/70 text-[11px] font-bold uppercase tracking-wider text-gray-500 max-md:sr-only">
             <tr>
               <th className="px-4 py-3">Topic</th>
               <th className="px-4 py-3">Cluster</th>
@@ -271,7 +271,7 @@ export default function EnginePage() {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-gray-100 max-md:block">
             {!data ? (
               <tr>
                 <td colSpan={5} className="py-10 text-center text-gray-400">
@@ -280,20 +280,20 @@ export default function EnginePage() {
               </tr>
             ) : data.items?.length ? (
               data.items.map((t) => (
-                <tr key={t.id}>
-                  <td className="max-w-[360px] px-4 py-3">
+                <tr key={t.id} className="max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-2 max-md:p-4">
+                  <td className="max-md:w-full md:max-w-[360px] md:px-4 md:py-3">
                     <span className="block font-medium text-adm-navy">{t.topic}</span>
-                    {t.keyword && <span className="block text-xs text-gray-400">{t.keyword}</span>}
+                    {t.keyword && <span className="block text-xs text-gray-600">{t.keyword}</span>}
                   </td>
-                  <td className="px-4 py-3 text-xs text-gray-500">{t.cluster ?? '-'}</td>
-                  <td className="px-4 py-3">
+                  <td className="text-xs text-gray-600 md:px-4 md:py-3">{t.cluster ?? '-'}</td>
+                  <td className="md:px-4 md:py-3">
                     <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${BADGE[t.status]}`}>{t.status}</span>
                   </td>
-                  <td className="max-w-[280px] px-4 py-3 text-xs text-gray-500">
-                    <span className="line-clamp-3" title={t.notes ?? ''}>{t.notes}</span>
+                  <td className="text-xs text-gray-600 max-md:w-full max-md:empty:hidden md:max-w-[280px] md:px-4 md:py-3">
+                    {t.notes && <span className="md:line-clamp-3" title={t.notes}>{t.notes}</span>}
                   </td>
-                  <td className="px-4 py-3 text-right">
-                    <div className="inline-flex items-center gap-1.5">
+                  <td className="max-md:w-full md:px-4 md:py-3 md:text-right">
+                    <div className="inline-flex flex-wrap items-center gap-1.5 max-md:[&>button]:min-h-11 max-md:[&>button]:min-w-11 max-md:[&>a]:min-h-11">
                       {/* QUEUED */}
                       {t.status === 'queued' && (
                         <>
@@ -425,7 +425,7 @@ export default function EnginePage() {
           </tbody>
         </table>
         {data && data.total > 50 && (
-          <div className="flex items-center justify-between border-t border-gray-100 px-4 py-3 text-xs text-gray-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 px-4 py-3 text-xs text-gray-500">
             <span>
               Page {page} of {Math.ceil(data.total / 50)}
             </span>
@@ -498,7 +498,7 @@ export default function EnginePage() {
               placeholder="e.g. iemjee multiple attempts"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-semibold text-adm-navy">Cluster</label>
               <select value={editCluster} onChange={(e) => setEditCluster(e.target.value)} className={inputCls} aria-label="Cluster">
