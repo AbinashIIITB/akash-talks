@@ -139,7 +139,7 @@ export function ArticlePage({
                         </nav>
                         <Link href={L.budgetLinkHref} className="reading-tool-link">{`${L.budgetLink} `}<ArrowUpRight size={17} aria-hidden="true" /></Link>
                         {(item.path === "/blog/salt-lake-new-town-commute" || item.path === "/blog/autonomous-vs-makaut-colleges") && (
-                            <Link href="/iem" className="reading-tool-link">IEM Kolkata admissions guide <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                            <Link href="/iem" className="reading-tool-link">IEM admission 2027 guide <ArrowUpRight size={17} aria-hidden="true" /></Link>
                         )}
                         {(isIemFees || item.path === "/iem" || isIemjeeOverview || item.path === "/guides/iem-exam-counselling") && (
                             <Link href="/tools/iem-admission-checklist" className="reading-tool-link">IEM B.Tech admission checklist <ArrowUpRight size={17} aria-hidden="true" /></Link>
@@ -215,7 +215,7 @@ export function ArticlePage({
                                 </p>
                             </div>
                             <Link href="/iem" className="text-xs font-bold text-adm-royal hover:underline inline-flex items-center gap-1">
-                                Explore Complete IEM Directory <ArrowUpRight size={14} />
+                                Explore IEM admission 2027 <ArrowUpRight size={14} />
                             </Link>
                         </div>
 

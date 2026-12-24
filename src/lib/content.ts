@@ -50,8 +50,8 @@ export function articleForDisplay<T extends Article>(item: T): T {
     return {
         ...item,
         title,
-        description: "Compare IEM Kolkata admission routes for B.Tech, BBA, BCA and MBA. Check eligibility, Salt Lake and New Town campuses, entrance exams and fees.",
-        summary: "Find the right admission route for IEM Kolkata in 2027. Compare courses, entrance exams, Salt Lake and New Town campuses, eligibility and fees before applying.",
+        description: "Explore IEM admission 2027 in Kolkata. Compare B.Tech, BBA, BCA and MBA eligibility, entrance exams, fees and campuses at Salt Lake and New Town.",
+        summary: "Planning for IEM admission 2027? Compare courses at Salt Lake and New Town, then check eligibility, entrance exams and fees for your chosen programme.",
         sources: [...new Set([...item.sources, "iem-courses", "iem-mba-2027"])],
         faqs: [
             { question: "Which entrance exam is required for IEM Kolkata admission?", answer: "IEM lists IEMJEE for B.Tech and IEMCET for specified non-B.Tech programmes. Check the current instructions for your selected programme, including the separate IEM Kolkata MBA application." },
