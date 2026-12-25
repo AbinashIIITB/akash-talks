@@ -6,21 +6,22 @@ Independent information and counselling. The live canonical guide contains the c
 
 Canonical: https://www.akashtalks.in/iem
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-12-12
+Published: 2026-10-26; reviewed: 2026-12-25
 
 Applying to the Institute of Engineering and Management in Kolkata? Check the 2027 admission route for your course, then confirm the campus, eligibility and fees.
 
 ## IEM Kolkata admission by course
 
-Start with the exact programme and teaching campus. Ask IEM which current requirements apply to your programme before paying a booking fee.
+Start with your course. Check the entrance test and academic requirements, then confirm the teaching campus and total fees on your written offer.
 
 
 | Course | Published admission route | What to confirm |
 | --- | --- | --- |
-| B.Tech | IEMJEE and counselling | Branch-specific marks and the teaching campus. |
-| BBA | IEMCET and counselling | Class 12 requirements and the exact programme. |
-| BCA | IEMCET and counselling | Which Class 12 subjects count for eligibility. |
-| MBA | IEM MBA application and selection | Accepted entrance scores and academic thresholds for 2027–29. |
+| B.Tech | IEMJEE and counselling | Check the Class 12 marks required for your branch and the campus offering it. |
+| BBA | IEMCET and counselling | Check the Class 12 marks and the specialisation offered at your campus. |
+| BCA | IEMCET and counselling | Check your Class 12 subjects against the maths and computing options listed by IEM. |
+| MBA | Separate MBA application for 2027–29 | IEM lists at least 55% in your bachelor’s degree and a valid CAT, MAT or XAT score. |
+| MCA | IEMCET | Confirm the qualifying degree and mathematics requirements with the admissions office. |
 
 ## IEM Kolkata, Salt Lake and New Town
 
@@ -29,7 +30,7 @@ Akash Talks is an independent West Bengal admissions guide, not IEM or its admis
 
 ## Which entrance exam should I take?
 
-The official IEM group portal lists IEMJEE for B.Tech and B.Tech lateral entry, and IEMCET for specified non-B.Tech courses. IEM's 2027 notice lists an offline sitting on 3 April 2027, 11:00 am–2:00 pm. Its online date range reads 8 December 2027 to 30 May 2027, which is contradictory; verify any online slot and application deadline in the live official portal before planning. For alternative entrance routes, confirm that the current offer or official counselling list includes your branch and institution.
+IEM lists IEMJEE for B.Tech and lateral entry. IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027.
 
 
 ## Class 12 and gap year eligibility
@@ -49,14 +50,14 @@ Akash Talks is an independent West Bengal B.Tech admissions guide. It helps Clas
 
 ## বাংলায় IEM ভর্তি
 
-কলকাতায় IEM B.Tech ভর্তির জন্য IEM-এর ২০২৭ বিজ্ঞপ্তিতে অফলাইন IEMJEE পরীক্ষা ৩ এপ্রিল ২০২৭, সকাল ১১টা–দুপুর ২টা বলা হয়েছে। একই বিজ্ঞপ্তির অনলাইন তারিখ ৮ ডিসেম্বর ২০২৭ থেকে ৩০ মে ২০২৭ লেখা—এটি অসঙ্গত। অনলাইন স্লট, আবেদনের শেষ তারিখ ও পরীক্ষাকেন্দ্র অফিসিয়াল পোর্টাল বা প্রবেশপত্রে যাচাই করুন। অফার লেটারে ক্যাম্পাস, ডিগ্রি প্রদানকারী প্রতিষ্ঠান, শাখা ও মোট ফি মিলিয়ে নিন। Akash Talks একটি স্বাধীন ভর্তি-তথ্য নির্দেশিকা; এটি IEM-এর অফিসিয়াল ওয়েবসাইট নয়।
+IEMJEE-এর অফলাইন পরীক্ষা ৩ এপ্রিল ২০২৭, দুপুর ১২টা থেকে ২টো। অনলাইন পরীক্ষার সময়সীমা ৮ ডিসেম্বর ২০২৬ থেকে ৩০ মে ২০২৭। আবেদনের শেষ তারিখ ও নিজের স্লট অফিসিয়াল পোর্টালে যাচাই করুন।
 
 
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 - [IEM Kolkata MBA 2027–29 application and eligibility](https://mba.iem.edu.in/apply/): Programme-specific IEM Kolkata intake and the eligibility information advertised on the MBA application page.
 
 ## Is Akash Talks the official IEM admissions website?
@@ -77,7 +78,7 @@ Select IEMJEE in the official IEM exam portal, then check your chosen campus and
 
 ## What is the IEMJEE 2027 exam date for IEM Kolkata?
 
-IEM's 2027 notice lists an offline sitting on 3 April 2027, 11:00 am–2:00 pm. Its online date range reads 8 December 2027 to 30 May 2027 and is contradictory. Confirm online slots, deadlines and your assigned venue through the official portal or admit card.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027.
 
 ## Where can I check IEM Kolkata B.Tech fees?
 
@@ -144,7 +145,7 @@ Use the written schedule for your chosen institution, branch and intake. The pub
 
 Canonical: https://www.akashtalks.in/iem/salt-lake
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-26
+Published: 2026-10-26; reviewed: 2026-12-25
 
 An independent checklist for West Bengal Class 12 students and droppers comparing IEM Salt Lake. Check the campus, branch-specific eligibility, written fees and official admission route before paying or travelling.
 
@@ -176,7 +177,7 @@ Before paying, ask the institution for a written branch- and batch-specific brea
 
 ## Admission route, cutoffs and placement evidence
 
-The IEM Group says IEMJEE 2027 is the entrance examination for B.Tech at IEM and UEM; non-B.Tech programmes use IEMCET. Its notice lists an offline sitting on 3 April 2027 and says the exam has no fee. The online date range on that notice contains conflicting years, so verify a slot in the official portal before planning travel.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027. IEM lists no IEMJEE examination fee. Confirm your selected mode before planning travel.
 
 For WBJEE-based decisions, use the current WBJEEB counselling notice, seat matrix and institution/branch/category closing ranks once published. Old closing ranks are not a 2027 cutoff or seat promise.
 
@@ -194,7 +195,7 @@ IEM-এর Gurukul College of Engineering সল্টলেকের Sector V-�
 
 - [IEM Group — official campus and admissions office addresses](https://iem.edu.in/contact-us/): Gurukul engineering campus and Ashram admissions office are distinct locations.
 - [IEM Group — displayed programme eligibility and fees](https://iem.edu.in/courses/): Branch-level Class 10/12 requirements and displayed semester fees; confirm the applicable 2027 batch and campus in writing.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 - [IEM — NIRF 2026 engineering institutional submission](https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf): Self-reported institutional data; UG four-year outcomes for 2024–25, not branch guarantees.
 - [WBJEEB — official WBJEE portal](https://wbjeeb.nic.in/wbjee/): Counselling notices, seat matrices and opening/closing ranks for each published cycle.
 
@@ -258,7 +259,7 @@ IEMJEE-এর অফিসিয়াল পোর্টালে B.Tech-এর
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ## Does IEMJEE include IEM New Town B.Tech admission?
 
@@ -718,9 +719,9 @@ Sitting an entrance test does not waive board-subject requirements, minimum mark
 
 Canonical: https://www.akashtalks.in/iem/exams/iemjee
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-12-12
+Published: 2026-10-26; reviewed: 2026-12-25
 
-IEM lists the IEMJEE 2027 offline exam for 3 April, 11 am–2 pm. The published online date range conflicts. Confirm your slot at the official portal.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027. Check eligibility and register on the official portal.
 
 ## IEMJEE 2027 registration and exam dates at a glance
 
@@ -729,8 +730,8 @@ Use the official IEM exam portal to start or review an application. Confirm you 
 
 | Step | Published information | What to do |
 | --- | --- | --- |
-| Offline exam | 3 April 2027, 11 am–2 pm | Confirm your assigned venue on the admit card. |
-| Online exam | The date range in IEM’s notice runs backwards | Check the slot in your application account or ask IEM. |
+| Offline exam | 3 April 2027, noon to 2 pm | Confirm your assigned venue on the admit card. |
+| Online exam | 8 December 2026 to 30 May 2027 | Check the slot in your application account or ask IEM. |
 | Registration | Official IEMJEE and IEMCET portal | Keep your acknowledgement and check for your hall ticket. |
 | B.Tech counselling | IEM lists IEMJEE counselling for its B.Tech programmes | Confirm branch, campus, fees and refund terms in the written offer. |
 
@@ -749,7 +750,7 @@ For Kolkata applicants, distinguish IEM Salt Lake in Sector V from IEM New Town.
 
 IEM’s 2027 notice says the online B.Tech test follows the JEE Main pattern: Physics, Chemistry and Mathematics, with 30 questions per subject, 4 marks per question, 360 marks in total and a two-hour duration. The notice states a one-mark deduction for each wrong answer in the online test.
 
-These details are specific to the online mode described in the notice. IEM lists the offline sitting separately for 3 April 2027, 11 am to 2 pm. Check the current portal and your admit card for the instructions that apply to your mode and venue.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. Follow the instructions on your admit card for your mode and venue.
 
 
 ## IEMJEE 2027 B.Tech syllabus: Physics, Chemistry and Mathematics
@@ -761,7 +762,7 @@ The official notice does not provide verified IEMJEE chapter-wise weightage. Thi
 
 ## IEMJEE 2027 exam date, venues and application
 
-IEM lists an offline IEMJEE sitting on 3 April 2027 from 11 am to 2 pm. The notice also lists online slots from 12 pm to 2 pm and 2:30 pm to 4:30 pm, but its online date range reads 8 December 2027 to 30 May 2027, which runs backwards. Treat the online dates and deadline as unconfirmed until the official portal clarifies them.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027. Choose an available slot on the official portal and keep the booking confirmation.
 
 The published offline venue list includes West Bengal centres in Salt Lake and New Town, Bankura, Suri, Chandannagar, Tarakeswar, Howrah, Purulia, Malda, Berhampore, Durgapur, Bardhaman, Midnapore and Kharagpur. A test centre is not necessarily a teaching campus. Confirm your assigned centre, reporting time and required documents in the official portal or admit card before travelling.
 
@@ -779,7 +780,7 @@ Ask IEM admissions to confirm in writing the valid route, eligibility, degree-aw
 
 IEM Group-এর ২০২৭ বিজ্ঞপ্তিতে IEMJEE-কে IEM ও UEM-এর B.Tech প্রোগ্রামে ভর্তির পরীক্ষা বলা হয়েছে। অনলাইন B.Tech পরীক্ষায় Physics, Chemistry ও Mathematics থেকে ৩০টি করে প্রশ্ন, প্রতিটি ৪ নম্বর, মোট ৩৬০ নম্বর ও ২ ঘণ্টা সময়ের কথা বিজ্ঞপ্তিতে আছে। ভুল উত্তরে ১ নম্বর কাটা হয়। অনলাইন B.Tech পরীক্ষার জন্য আলাদা ইংরেজি বা যোগাযোগ দক্ষতার বিভাগ বিজ্ঞপ্তিতে উল্লেখ নেই। নিজের পরীক্ষার মোড ও নির্দেশনা অফিসিয়াল পোর্টালে যাচাই করুন।
 
-IEM-এর বিজ্ঞপ্তিতে ৩ এপ্রিল ২০২৭, সকাল ১১টা থেকে দুপুর ২টা পর্যন্ত একটি অফলাইন পরীক্ষার কথা আছে। একই বিজ্ঞপ্তির অনলাইন তারিখের পরিসর অসঙ্গত, তাই অনলাইন স্লট ও আবেদনের শেষ তারিখ অফিসিয়াল পোর্টালে যাচাই করুন। IEM Salt Lake ও IEM New Town-এর ক্যাম্পাস, শাখা এবং ডিগ্রি প্রদানকারী প্রতিষ্ঠান অফার লেটারে মিলিয়ে নিন। Akash Talks একটি স্বাধীন গাইড, IEM-এর ভর্তি দপ্তর নয়।
+IEMJEE-এর অফলাইন পরীক্ষা ৩ এপ্রিল ২০২৭, দুপুর ১২টা থেকে ২টো। অনলাইন পরীক্ষার সময়সীমা ৮ ডিসেম্বর ২০২৬ থেকে ৩০ মে ২০২৭। আবেদনের শেষ তারিখ ও নিজের স্লট অফিসিয়াল পোর্টালে যাচাই করুন।
 
 
 ## Official sources
@@ -788,7 +789,7 @@ IEM-এর বিজ্ঞপ্তিতে ৩ এপ্রিল ২০২৭
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
 - [IEM — engineering programmes and campus information](https://btech.iem.edu.in/): Current engineering programme listings, campus allocation and affiliation wording.
 - [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ## Does IEMJEE 2027 have an examination fee?
 
@@ -804,7 +805,7 @@ IEM’s 2027 notice lists Physics, Chemistry and Mathematics for the online B.Te
 
 ## When is the IEMJEE 2027 exam date?
 
-IEM lists the offline sitting on 3 April 2027, 11 am to 2 pm. Its online date range is internally inconsistent, so confirm any online slot and deadline on the official portal.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027.
 
 ## Can I get direct admission to IEM Kolkata for B.Tech?
 
@@ -828,22 +829,27 @@ IEM-এর বর্তমান ভর্তি পৃষ্ঠায় তাল
 
 ---
 
-# IEMJEE 2027 Exam Date, Online Slots and Application Deadline
+# IEMJEE 2027 Exam Date: 3 April Offline, Online Slots
 
 Canonical: https://www.akashtalks.in/guides/iem-exam-dates
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-26
+Published: 2026-10-26; reviewed: 2026-12-25
 
-IEM lists an offline IEMJEE B.Tech exam on 3 April 2027. The notice's online date range is contradictory; confirm current slots on the official portal.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027. Check your booking for the exact date and venue.
 
 ## IEMJEE 2027 exam date: offline sitting
 
-IEM's current notice lists the IEMJEE 2027 offline sitting on 3 April 2027, 11 am to 2 pm. It names venues in Salt Lake, New Town and several districts. Check the official notice and your hall ticket for the exact venue and reporting instructions.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. Check the reporting time, building and room on your hall ticket before travelling.
 
+
+| Mode | Exam date | Published time |
+| --- | --- | --- |
+| Offline | 3 April 2027 | Noon to 2 pm |
+| Online | 8 December 2026 to 30 May 2027 | Noon to 2 pm, subject to booking |
 
 ## IEMJEE 2027 online slots and date status
 
-The notice lists online slots of noon to 2 pm and 2:30 to 4:30 pm, but its published date range runs backwards. That does not confirm a reliable online test window or application deadline. Check the official booking portal and ask IEM to confirm if the dates remain unclear.
+The online exam window runs from 8 December 2026 to 30 May 2027. IEM lists a noon to 2 pm slot. Check which dates and locations are available when you book. Save the confirmation and compare it with your hall ticket.
 
 
 ## How to verify the IEMJEE application last date
@@ -853,21 +859,21 @@ Open the official exam portal below, choose IEMJEE for B.Tech, and check the app
 
 ## বাংলায় IEMJEE পরীক্ষার তারিখ ও স্লট
 
-আইইএমজেইই ২০২৭-এর অফলাইন পরীক্ষা ৩ এপ্রিল, সকাল ১১টা থেকে দুপুর ২টা পর্যন্ত। অনলাইন পরীক্ষার তারিখের প্রকাশিত তালিকায় বছরের অসঙ্গতি রয়েছে। উপলভ্য তারিখ, পরীক্ষাকেন্দ্র ও আবেদনের শেষ তারিখ অফিসিয়াল পোর্টাল exam.iem.edu.in-এ যাচাই করুন। পরীক্ষার ধরন, রিপোর্টিং সময় ও নির্দিষ্ট কেন্দ্র প্রবেশপত্রে মিলিয়ে নিন।
+IEMJEE-এর অফলাইন পরীক্ষা ৩ এপ্রিল ২০২৭, দুপুর ১২টা থেকে ২টো। অনলাইন পরীক্ষার সময়সীমা ৮ ডিসেম্বর ২০২৬ থেকে ৩০ মে ২০২৭। আবেদনের শেষ তারিখ ও নিজের স্লট অফিসিয়াল পোর্টালে যাচাই করুন।
 
 
 ## Official sources
 
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 
 ## What is the IEMJEE 2027 exam date?
 
-IEM's current notice lists an offline exam on 3 April 2027 from 11 am to 2 pm. Its online date range is contradictory, so confirm online dates and slots on the official IEM portal.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027.
 
 ## What is the last date to apply for IEMJEE 2027?
 
-The online date range on the IEM notice is inconsistent. Check the official application portal or ask IEM to confirm the current deadline.
+30 May 2027 is the end of the online exam window. IEM does not identify it as the application deadline in the schedule. Check registration availability at exam.iem.edu.in.
 
 ## Where can I confirm my IEMJEE 2027 slot and venue?
 
@@ -914,7 +920,7 @@ IEM-এ B.Tech ভর্তির জন্য দশম ও দ্বাদশ 
 
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ## Is 60% enough for IEMJEE B.Tech admission?
 
@@ -926,18 +932,25 @@ The displayed IEM admissions table includes students who have already passed Cla
 
 ---
 
-# IEMJEE 2027 Registration: Official Application and Documents
+# IEMJEE 2027 Registration: How to Apply for B.Tech
 
 Canonical: https://www.akashtalks.in/guides/iem-exam-apply
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-24
+Published: 2026-10-26; reviewed: 2026-12-25
 
-Start at exam.iem.edu.in and choose IEMJEE for B.Tech or B.Tech lateral entry. IEMCET serves other listed courses such as BBA and BCA.
+For B.Tech or lateral entry, choose IEMJEE at exam.iem.edu.in. Keep a photograph, signature and marksheets ready. IEM lists no examination fee.
 
 ## Use the official application
 
 On exam.iem.edu.in, open Apply for Admission and select your exam, course, date and mode from the available options. IEM’s notice says IEMJEE has no examination fee. Akash Talks offers independent guidance alongside the official application.
 
+
+| Step | Action |
+| --- | --- |
+| 1. Choose the exam | Select IEMJEE for B.Tech or lateral entry. Check the programme and campus. |
+| 2. Add details | Match your name to your school records and enter a working mobile number and email. |
+| 3. Check the slot | Review your mode, date and venue before submitting. |
+| 4. Save proof | Keep your application number and confirmation for the hall ticket. |
 
 ## Prepare the documents
 
@@ -969,7 +982,7 @@ Use this checklist before submitting the official form. If you are reapplying af
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ## Where is the official IEMJEE 2027 registration form?
 
@@ -1022,7 +1035,7 @@ Download the hall ticket and follow the instructions on identification, arrival 
 
 - [IEM — official hall ticket login](https://exam.iem.edu.in/hall-ticket): Candidate login for downloading the hall ticket.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ## Where can I download the IEMJEE 2027 admit card?
 
@@ -1070,7 +1083,7 @@ Ask IEM for the current counselling instructions and confirm branch, teaching ca
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ## Where do I check IEMJEE results?
 
@@ -1136,7 +1149,7 @@ IEM-এর প্রকাশিত B.Tech ভর্তি তালিকায
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ## Where can I verify an IEM B.Tech admission offer?
 
@@ -1148,9 +1161,9 @@ Use IEM's official admissions contact and candidate portal. Ask for the entry ro
 
 Canonical: https://www.akashtalks.in/iem/exams/iemjee/syllabus
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-12-25
 
-Check the official paper instructions for your programme before choosing study materials.
+Plan IEMJEE 2027 B.Tech preparation by subject. Review Physics, Chemistry and Mathematics, then practise with JEE Main papers.
 
 ## Choose the right syllabus
 
@@ -1254,9 +1267,9 @@ Prepare school marksheets, pass certificates, identification, entrance result an
 
 Canonical: https://www.akashtalks.in/iem/exams/iemcet/syllabus
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-12-25
 
-Check the official paper instructions for your programme before choosing study materials.
+Choose your IEMCET 2027 syllabus by course. Check the paper for BBA, BCA or MCA before selecting practice questions.
 
 ## Choose the right syllabus
 
@@ -1291,9 +1304,9 @@ After a timed practice set, separate conceptual gaps, calculation mistakes and p
 
 Canonical: https://www.akashtalks.in/iem/exams/iemjee/pattern
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-28
+Published: 2026-10-26; reviewed: 2026-12-25
 
-For online B.Tech, IEM lists 90 PCM questions in two hours, worth 360 marks total. The candidate portal lists three hours for offline exams. Check your paper instructions for the offline question count and marking.
+IEM lists a two-hour offline sitting on 3 April 2027. For B.Tech, use JEE Main papers for practice and check the marking instructions for your chosen mode.
 
 ## Online B.Tech exam pattern
 
@@ -1302,7 +1315,7 @@ IEM’s 2027 notice lists 30 questions each in Physics, Chemistry and Mathematic
 
 ## Offline instructions
 
-The candidate portal lists a three-hour offline duration. The question count and marking above come from the online section of the notice. For offline B.Tech, use the instructions on your admit card and exam paper.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. Check the reporting time on your admit card. Read the marking rules printed on your paper before answering.
 
 
 ## Practise for the mode you select
@@ -1318,7 +1331,7 @@ Practise timed mixed-subject sets and track accuracy as well as attempts. If neg
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 - [UEM — IEMJEE examination information](https://uem.edu.in/uem-kolkata/iemjee-2026/): Historical examination pattern; verify the current cycle on the central portal.
 
 ---
@@ -1327,13 +1340,13 @@ Practise timed mixed-subject sets and track accuracy as well as attempts. If neg
 
 Canonical: https://www.akashtalks.in/iem/exams/iemjee/centres
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-26
+Published: 2026-10-26; reviewed: 2026-12-25
 
 IEM lists offline venues for 3 April 2027, including Kolkata and district locations. Use the exact address and reporting time on your own hall ticket before travelling.
 
 ## IEMJEE 2027 offline venues in Kolkata and West Bengal
 
-IEM lists an offline sitting on 3 April 2027, 11 am to 2 pm. Its published venue table names the following Kolkata and West Bengal locations. The list is not an individual assignment; use the centre, address and reporting time on your hall ticket.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. Use the exact building, address and reporting time on your hall ticket.
 
 
 | Venue named in IEM notice | Locality named in IEM notice |
@@ -1359,7 +1372,7 @@ IEM lists an offline sitting on 3 April 2027, 11 am to 2 pm. Its published venue
 
 ## Computer-based venues and online dates
 
-The notice lists Salt Lake Ashram and the UEM Kolkata building in New Town as computer-based venues. Its published online date range is inconsistent. Check available dates in the booking portal and the assigned venue on the hall ticket.
+The online exam window runs from 8 December 2026 to 30 May 2027. The notice lists Ashram Building in Salt Lake and a home option. Check your booking for the mode and address assigned to you.
 
 
 ## Check the building before travelling
@@ -1375,7 +1388,7 @@ Use the hall ticket’s full address, date, mode and reporting time. IEM lists s
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ## Are IEMJEE exam centres available outside Kolkata?
 
@@ -1725,32 +1738,32 @@ Compare the same metric for similar cohorts. IEM’s NIRF 2026 submission gives 
 
 ---
 
-# IEM admission 2027: what is verified and what is pending
+# IEM 2027 offer checklist: campus, fees and admission documents
 
 Canonical: https://www.akashtalks.in/guides/iem-2027
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-12-25
 
-Prepare for the 2027 intake using verified sources while keeping unannounced dates, fees and seats clearly pending.
+Before you pay an IEM booking fee, check the campus, degree, semester costs and refund terms against your 2027 admission offer.
 
-## Verified reference material
+## Match the offer to your application
 
-The central exam portal checked for this guide displays the 2026 examination cycle. The Kolkata admissions page explicitly labels its course fee and eligibility table for 2026.
-
-
-## Still needs a 2027 source
-
-No verified 2027 exam calendar, final programme seat matrix or universal fee quotation is asserted here. Do not simply change 2026 to 2027 in a date or price.
+Find the course, branch, intake year, teaching campus and degree-awarding institution on your offer letter. If you applied to Salt Lake but the letter says New Town, ask admissions to clarify the campus in writing before you pay. An exam centre alone does not identify your teaching campus.
 
 
-## What you can prepare now
+## Calculate what you will pay
 
-Collect qualifying records, identify the correct campus, compare curricula and create a full-cost budget. Review the prior paper pattern for preparation while checking for official changes.
+Ask for a semester-by-semester fee schedule for your joining batch. Check whether the booking amount counts towards the first semester. Add any compulsory laboratory, examination and registration charges, then budget separately for travel or accommodation.
 
 
-## When the new notice arrives
+## Confirm the refund process
 
-Match the date and issuing institution, update deadlines and save the notice. Confirm your branch eligibility, fee schedule and refund policy for the actual joining batch.
+Ask for the withdrawal deadline, deductions, refund timeline and the official address for submitting a cancellation. Keep the written policy with your signed offer and payment receipt.
+
+
+## Keep a record of the decision
+
+Save your application acknowledgement, result, offer letter and the latest fee notice together. Confirm the payment recipient and instructions directly with the institution through its published contact details. Never share an OTP with a counsellor.
 
 
 ## Official sources
@@ -2968,7 +2981,7 @@ No. Use branch-specific data only when the report provides it for the same campu
 
 Canonical: https://www.akashtalks.in/blog/admission-calendar
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-10-26
+Published: 2026-10-26; reviewed: 2026-12-25
 
 Track applications, tests, counselling and payments as separate events, each tied to an official notice.
 
@@ -3004,7 +3017,7 @@ Regularly check official websites for updates on application deadlines, examinat
 
 All admission-related information should be verified through official sources before publication. The sources listed in this section were checked on 26 October 2026. However, official websites may be updated or revised after the review, so students should revisit the relevant pages before making decisions.
 
-The IEM Group official examination portal provides information related to IEMJEE and IEMCET, including the displayed 2026 examination cycle, historical dates, course-related admission routes, and official admission contacts. These details should be interpreted within the specific admission cycle, programme, and campus to which they apply. Historical dates must not be presented as confirmed schedules for 2027 or any future cycle without a new official notification.
+For IEMJEE, record the exam window separately from the application deadline. IEM lists the online window from 8 December 2026 to 30 May 2027 and the offline sitting on 3 April 2027 from noon to 2 pm. Check the portal for your confirmed slot.
 
 If you notice a discrepancy in an application deadline, examination date, counselling schedule, or other admission detail, verify it against the latest official notice. You can also contact us to report a correction by sharing the relevant webpage and the official notification. This verification process helps maintain accurate, transparent, and reliable admission information for students.
 
@@ -3012,6 +3025,7 @@ If you notice a discrepancy in an application deadline, examination date, counse
 ## Official sources
 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 
 ---
 
@@ -3121,7 +3135,7 @@ Confirm the teaching campus and degree-awarding institution before comparing the
 
 Canonical: https://www.akashtalks.in/blog/avoid-admission-misinformation
 Author: Akash Talks Editorial Team
-Published: 2026-10-26; reviewed: 2026-11-26
+Published: 2026-10-26; reviewed: 2026-12-25
 
 Follow each IEM or UEM admission claim to an official, dated source and check that it applies to the course, campus and intake in question.
 
@@ -3142,7 +3156,7 @@ Use a notice for the current admission cycle. A fee table or eligibility row lab
 
 ## Record contradictions instead of guessing
 
-At the 26 November 2026 review, IEM’s IEMJEE 2027 page listed an online date interval whose end date precedes its start date. Treat that schedule as inconsistent and check for a corrected notice or written confirmation in the official portal. Do not infer a deadline from the malformed range.
+An earlier version of the IEMJEE 2027 notice listed the online dates in reverse order. The corrected notice now lists 8 December 2026 to 30 May 2027. Save the current notice and confirm your own slot instead of relying on an old screenshot.
 
 
 ## Check payment and seat claims in writing
@@ -3157,7 +3171,7 @@ Akash Talks is an independent admissions-information and counselling resource. I
 
 ## বাংলায় ভর্তি-দাবি যাচাই
 
-IEM বা UEM-এর ভর্তি দাবি যাচাই করতে প্রতিষ্ঠানের নিজের admissions page থেকে অফিসিয়াল exam portal খুলুন। কোর্স, ক্যাম্পাস, শিক্ষাবর্ষ, যোগ্যতা ও ফি লিখিত নথির সঙ্গে মিলিয়ে নিন। অসঙ্গত তারিখ বা cutoff অনুমান করে নেবেন না। Akash Talks একটি স্বাধীন গাইড; এটি IEM বা UEM-এর ভর্তি দপ্তর নয়।
+IEM বা UEM-এর ভর্তির তথ্য যাচাই করতে প্রতিষ্ঠানের ওয়েবসাইট থেকে পরীক্ষার পোর্টাল খুলুন। পুরনো স্ক্রিনশটের বদলে বর্তমান বিজ্ঞপ্তি ও নিজের অ্যাডমিট কার্ডে তারিখ, সময় ও কেন্দ্র মিলিয়ে নিন।
 
 
 ## Official sources
@@ -3165,7 +3179,7 @@ IEM বা UEM-এর ভর্তি দাবি যাচাই করতে 
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
 - [UEM Kolkata — admissions and 2026 fee table](https://uem.edu.in/uem-kolkata/admissions/): Explicit 2026 batch fee and eligibility table. Lower undated blocks can conflict.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 - [IEM — NIRF 2026 engineering institutional submission](https://media.iem.edu.in/uploads/2026/03/NIRF2026-ENGG.pdf): Self-reported institutional data; UG four-year outcomes for 2024–25, not branch guarantees.
 
 ## How do I find the official IEMJEE 2027 portal?
@@ -44971,7 +44985,7 @@ Equal absolute increases and decreases do not necessarily have equal percentages
 
 Canonical: https://www.akashtalks.in/blog/wbjee-vs-iemjee-admission-strategy
 Author: Akash Talks Editorial Team
-Published: 2026-10-31; reviewed: 2026-11-26
+Published: 2026-10-31; reviewed: 2026-12-25
 
 An independent Akash Talks guide for West Bengal students comparing IEMJEE and WBJEE without assuming one exam score guarantees a seat or campus.
 
@@ -44984,7 +44998,7 @@ For exact IEMJEE 2027 mode, syllabus and instructions, use the current IEM notic
 
 ## Plan around confirmed dates, not assumed exam phases
 
-IEM's 2027 notice lists an offline IEMJEE sitting on 3 April 2027 from 11 am to 2 pm. The same notice displays an online date range that runs backwards, so the online window and application deadline need confirmation from IEM before you plan around them.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027. Compare your confirmed slot with the WBJEE calendar before arranging travel.
 
 The notice says the IEMJEE B.Tech syllabus and online mode follow the JEE Main pattern. It does not establish that an early slot improves a rank or guarantees a later seat. Check current WBJEEB notices independently for the state exam schedule.
 
@@ -45008,12 +45022,12 @@ Use the official IEMJEE portal for the application, available slots and candidat
 
 IEM-এর ২০২৭ সালের বিজ্ঞপ্তিতে IEMJEE-কে IEM ও UEM-এর B.Tech প্রোগ্রামের প্রবেশিকা পরীক্ষা বলা হয়েছে। WBJEE আলাদা রাজ্যস্তরের পরীক্ষা, যা WBJEEB পরিচালনা করে। একটি পরীক্ষার স্কোর অন্য পরীক্ষার কাউন্সেলিং বা আসন নিশ্চিত করে না।
 
-IEM-এর বিজ্ঞপ্তিতে ৩ এপ্রিল ২০২৭ অফলাইন পরীক্ষার কথা আছে, কিন্তু অনলাইন পরীক্ষার তারিখের পরিসরে বছরের অসঙ্গতি রয়েছে। অনলাইন স্লট ও আবেদনের শেষ তারিখ IEM-এর অফিসিয়াল পোর্টালে যাচাই করুন। নিজের যোগ্যতা, ক্যাম্পাস, শাখা, সম্পূর্ণ ফি ও ফেরতের শর্ত লিখিতভাবে নিশ্চিত করুন। Akash Talks একটি স্বাধীন গাইড, IEM-এর ভর্তি দপ্তর নয়।
+IEMJEE-এর অফলাইন পরীক্ষা ৩ এপ্রিল ২০২৭, দুপুর ১২টা থেকে ২টো। অনলাইন পরীক্ষার সময়সীমা ৮ ডিসেম্বর ২০২৬ থেকে ৩০ মে ২০২৭। আবেদনের শেষ তারিখ ও নিজের স্লট অফিসিয়াল পোর্টালে যাচাই করুন।
 
 
 ## Official sources
 
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
 - [WBJEEB — official WBJEE portal](https://wbjeeb.nic.in/wbjee/): Counselling notices, seat matrices and opening/closing ranks for each published cycle.
@@ -45078,7 +45092,7 @@ Autonomous status is granted for specific multi-year terms; confirm that the col
 
 Canonical: https://www.akashtalks.in/guides/iemjee-2027-vidya-lakshmi-loan-guide-for-iem-and-uem-admissions
 Author: Akash Talks Editorial Team
-Published: 2026-11-23; reviewed: 2026-11-27
+Published: 2026-11-23; reviewed: 2026-12-25
 
 A source-based checklist for West Bengal families comparing IEM's published B.Tech fee schedule and official education-loan application information. Fee figures are references, not an individual quote or loan offer.
 
@@ -45091,7 +45105,7 @@ Ask which additional costs apply to your offer, including compulsory charges, ac
 
 ## Confirm the admission route and current schedule
 
-IEM's 2027 notice describes IEMJEE as its B.Tech entrance examination for IEM and UEM. The notice lists an offline sitting on 3 April 2027 from 11 am to 2 pm, but its online date range runs backwards. Confirm available slots, deadlines, the assigned campus and all instructions on the official candidate portal and your hall ticket.
+IEM lists the offline IEMJEE exam on 3 April 2027 from noon to 2 pm. The online exam window runs from 8 December 2026 to 30 May 2027. Keep your admission letter and fee schedule for the loan application.
 
 An exam score or venue does not by itself establish a loan decision, teaching campus, branch allotment or final fee. Have the institution confirm your exact programme, degree-awarding institution and campus in writing.
 
@@ -45125,7 +45139,7 @@ Ask IEM for the complete payable amount, fee due dates, additional charges and w
 ## Official sources
 
 - [IEM — official admissions information](https://iem.edu.in/admissions/): Displayed programme fee table; confirm the applicable campus, intake and batch.
-- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech examination route, listed 3 April 2027 offline sitting and venues; the online date range has conflicting years.
+- [IEM Group — IEMJEE 2027 official notice](https://iem.edu.in/iemjee-2027/): B.Tech exam schedule, online booking window, offline venues and examination fee.
 - [IEM Group — IEMJEE and IEMCET official examination notice](https://exam.iem.edu.in/): Official 2027 application portal, programme routes, candidate services and admission contacts.
 - [PM-Vidyalaxmi - official education-loan portal and FAQs](https://pmvidyalaxmi.co.in/PublicFaq.aspx): Official portal application information and FAQs; confirm current scheme eligibility, participating bank products and terms directly in the portal.
 
@@ -45143,7 +45157,7 @@ No. The portal is an application route; the bank evaluates the application and d
 
 ## Are IEMJEE 2027 online dates confirmed?
 
-IEM's current notice lists an offline sitting on 3 April 2027, but the online date range on that notice runs backwards. Verify an online slot and deadline on the official candidate portal.
+The online exam window runs from 8 December 2026 to 30 May 2027. Confirm your slot with IEM.
 
 ---
 

@@ -14,7 +14,11 @@ export async function loadCollege(slug: string): Promise<CollegeRecord | null> {
   const college = normalizeCollege(record);
   if (slug === 'institute-of-engineering-management-kolkata') {
     // Keep the sourced NIRF cohort together until the older CMS figures are reconciled.
-    college.placements = bundledColleges.find((item) => item.slug === slug)?.placements;
+    const reviewed = bundledColleges.find((item) => item.slug === slug);
+    college.placements = reviewed?.placements;
+    if (reviewed?.keyDates && college.keyDates?.some(row => row.date.includes('3 April 2027, 11 am'))) {
+      college.keyDates = reviewed.keyDates;
+    }
   }
   return college;
 }

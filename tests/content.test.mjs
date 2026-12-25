@@ -255,3 +255,19 @@ test('preparation variants are distinct pages with their own titles, description
   }
  }
 });
+
+test('IEM schedule, course routes and sitemap dates stay consistent', () => {
+ const hub = articleForDisplay(findArticle('/iem'));
+ assert.deepEqual(hub.sections[0].table.rows.map(row => row[0]), ['B.Tech', 'BBA', 'BCA', 'MBA', 'MCA']);
+ const dates = new Map(sitemapSections().flatMap(section => section.entries.map(entry => [new URL(entry.url).pathname, entry.lastModified])));
+ for (const route of ['/iem', '/guides/iem-exam-dates', '/iem/exams/iemjee', '/guides/iem-exam-apply']) {
+  const page = articleForDisplay(findArticle(route));
+  assert.doesNotMatch(JSON.stringify(page), /11 am to 2 pm|runs backwards|8 December 2027/);
+  assert.equal(dates.get(route), page.updated);
+ }
+ const schedule = findArticle('/guides/iem-exam-dates').sections[0].table.rows;
+ assert.equal(schedule[0][1], '3 April 2027');
+ assert.equal(schedule[0][2], 'Noon to 2 pm');
+ assert.equal(schedule[1][1], '8 December 2026 to 30 May 2027');
+ assert.notEqual(findArticle('/iem/exams/iemjee/syllabus').description, findArticle('/iem/exams/iemcet/syllabus').description);
+});

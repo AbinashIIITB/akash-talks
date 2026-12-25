@@ -23,7 +23,7 @@ export const contentEngineDefaults = {
     { label: 'IEM MCA fee (admissions table)', value: 'Rs 3,00,000 over four semesters', note: '2026 table' },
     { label: 'IEM MBA fee (admissions table)', value: 'Rs 7,00,000; CAT or MAT accepted', note: '2026 table' },
     { label: 'IEM M.Tech fee (admissions table)', value: 'Rs 3,02,000', note: '2026 table' },
-    { label: 'IEMJEE 2027 schedule', value: 'IEM currently lists an offline exam on 3 April 2027 from 11 am to 2 pm and also describes online slots, but its published online date range is internally inconsistent. Do not state an online application or exam deadline; direct applicants to confirm dates, mode, slot and venue on the official portal.', note: 'Official IEM IEMJEE 2027 page checked 26 Nov 2026; recheck before publication.' },
+    { label: 'IEMJEE 2027 schedule', value: 'Offline on 3 April 2027 from noon to 2 pm. Online window from 8 December 2026 to 30 May 2027. Verify individual bookings and application deadlines separately.', note: 'Official IEM notice checked 25 December 2026. Recheck before publication.' },
     { label: 'Which exam for which course', value: 'IEM identifies IEMJEE for B.Tech and IEMCET for non-B.Tech courses, while its admissions table lists CAT/MAT for MBA. Follow the current official criteria for the specific programme and do not generalize the exam route.' },
     { label: 'Campuses', value: 'IEM Salt Lake (MAKAUT-affiliated); New Town sits under UEM Kolkata; Jaipur sits under UEM Jaipur' },
     { label: 'Akash Talks contact', value: 'Sector V, Salt Lake, Kolkata; phone/WhatsApp +91 98748 78782' },

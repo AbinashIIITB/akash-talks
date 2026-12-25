@@ -19,7 +19,7 @@ type ArticleLike = Article & { seo?: SeoFields };
 import { IemAdmissionTopics, iemAdmissionGroups } from "./IemAdmissionTopics";
 
 const iemAdmissionLinks = [
-    { href: "/iem", label: "IEM Kolkata admission" },
+    { href: "/iem", label: "IEM admission 2027 by course" },
     { href: "/iem/exams/iemjee", label: "IEMJEE 2027 exam and registration" },
     { href: "/guides/iem-exam-counselling", label: "IEM direct admission and offer checks" },
 ];
@@ -28,6 +28,8 @@ const iemAdmissionNavigationPaths = new Set([
     "/iem/exams/iemjee/eligibility",
     "/guides/iem-exam-dates",
     "/guides/iem-exam-apply",
+    "/guides/iem-2027",
+    "/guides/iemjee-2027-form-complete-application-guide-and-exam-process",
     "/iem/salt-lake",
     "/iem/salt-lake/fees",
 ]);
@@ -163,6 +165,12 @@ export function ArticlePage({
                                     </Link>
                                 </div>
                             </div>
+                        )}
+                        {(item.path === "/guides/iem-exam-dates" || isIemjeeOverview) && (
+                            <p><a href="https://iem.edu.in/iemjee-2027/">Check IEM’s exam notice</a> or follow the <Link href="/guides/iem-exam-apply">IEMJEE registration steps</Link>.</p>
+                        )}
+                        {item.path === "/guides/iem-exam-apply" && (
+                            <p><a href="https://exam.iem.edu.in/">Open the official registration portal</a> or check <Link href="/guides/iem-exam-dates">exam dates and available modes</Link> before choosing a slot.</p>
                         )}
                         <p className="reading-disclosure">{`${L.disclosure} `}<Link href={L.disclosureLinkHref}>{L.disclosureLink}</Link></p>
                         {iemAdmissionNavigationPaths.has(item.path) && (

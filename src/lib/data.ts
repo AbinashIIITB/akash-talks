@@ -242,8 +242,8 @@ export const colleges: College[] = [
             ]
         },
         keyDates: [
-            { event: "Published IEMJEE offline sitting", date: "3 April 2027, 11 am to 2 pm" },
-            { event: "Online slots and application deadline", date: "Confirm on the official portal" },
+            { event: "Published IEMJEE offline sitting", date: "3 April 2027, noon to 2 pm" },
+            { event: "Online IEMJEE exam window", date: "8 December 2026 to 30 May 2027" },
         ],
         faqs: [
             { question: "How do I apply for IEM Salt Lake B.Tech in 2027?", answer: "Use the official IEM exam portal and choose IEMJEE for B.Tech. Confirm branch eligibility and the teaching campus before accepting a seat." },
@@ -1330,7 +1330,7 @@ export const exams: Exam[] = [
         ],
         examPattern: {
             mode: "Online and offline",
-            duration: "2 hours online, 3 hours offline",
+            duration: "Noon to 2 pm for the published IEMJEE slot",
             totalMarks: "Not printed as one total for every course",
             markingScheme: "Negative marking applies. The notice does not publish the fraction.",
             subjects: ["Course-wise. B.Tech uses IEMJEE, not IEMCET."]
@@ -1338,7 +1338,7 @@ export const exams: Exam[] = [
         counselling: "Counseling is done by the institute based on IEMCET score and Class 12 marks. Students are called for offline/online counseling to select their branch.",
         faqs: [
             { question: "Is IEMCET mandatory?", answer: "IEMCET is the exam for BBA, BCA, BHM, BBA LLB, BPT, M.Tech, MBA at UEM Jaipur, and MCA. B.Tech uses IEMJEE. WBJEEB can still allot MAKAUT seats." },
-            { question: "Is there an exam fee?", answer: "The 2026 notice did not list an IEMJEE exam fee. Check the official exam portal before the 2027 cycle, and do not pay an exam fee to a third party." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }, { question: "How can Akash Talks help in counseling?", answer: "We provide personalized rank analysis and college preference lists to help you get the best seat." }, { question: "Is the application process online?", answer: "Yes, the entire application process is conducted online through the official portal." }, { question: "What documents are needed for counseling?", answer: "Standard documents include Admit Card, Rank Card, 10th/12th Marksheets, and Domicile Certificate." }
+            { question: "Is there an exam fee?", answer: "IEM lists no IEMJEE examination fee for 2027. Check the official exam portal before the 2027 cycle, and do not pay an exam fee to a third party." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }, { question: "How can Akash Talks help in counseling?", answer: "We provide personalized rank analysis and college preference lists to help you get the best seat." }, { question: "Is the application process online?", answer: "Yes, the entire application process is conducted online through the official portal." }, { question: "What documents are needed for counseling?", answer: "Standard documents include Admit Card, Rank Card, 10th/12th Marksheets, and Domicile Certificate." }
         ]
     },
     {
@@ -1348,21 +1348,19 @@ export const exams: Exam[] = [
         logoUrl: "/images/exams/iemjee-logo.png",
         fullName: "Institute of Engineering & Management Joint Entrance Exam",
         description: "IEMJEE 2027 is the B.Tech and B.Tech lateral exam for IEM Salt Lake, IEM New Town, and IEM Jaipur.",
-        date: "2027 calendar not published",
-        applicationLink: "https://iemjee.iem.edu.in/",
-        introduction: "IEMJEE is the B.Tech and B.Tech lateral exam for IEM Salt Lake, IEM New Town, and IEM Jaipur. The same notice says it is valid for UEM campuses as well. BBA, BCA, law, hotel, and the postgraduate list use IEMCET.",
-        aboutExam: "IEM has not published the 2027 exam calendar. The last notice still covers any date from 8 December 2025 to 30 May 2026, with online slots at 12:00–14:00 and 14:30–16:30, and one offline sitting on 3 April 2026 from 11:00 to 14:00. That notice did not list an IEMJEE exam fee. Akash Talks helps you choose the campus and course. The official form stays on the IEM exam portal.",
-        overview: "The B.Tech paper follows the JEE Main pattern: 90 questions from physics, chemistry, and mathematics. Lateral entry follows the WB JELET pattern. Online is 2 hours. Offline is 3 hours. Negative marking applies, and the notice does not print the fraction.",
+        date: "Online from 8 December 2026 to 30 May 2027. Offline on 3 April 2027.",
+        applicationLink: "https://exam.iem.edu.in/",
+        introduction: "IEMJEE is the entrance exam for B.Tech and B.Tech lateral entry. Check your course and campus before booking a slot.",
+        aboutExam: "IEM lists a noon to 2 pm offline sitting on 3 April 2027. Choose an available online date in the official portal. The end of the exam window is not a published application deadline.",
+        overview: "IEM recommends JEE Main practice for B.Tech and WB JELET practice for lateral entry. Check the paper instructions for marking rules.",
         importantDates: [
-            { event: "2027 exam calendar", date: "Not published yet" },
-            { event: "Last published window", date: "8 December 2025 to 30 May 2026" },
-            { event: "Last offline sitting", date: "3 April 2026, 11:00 to 14:00" }
+            { event: "Online exam window", date: "8 December 2026 to 30 May 2027" },
+            { event: "Offline sitting", date: "3 April 2027, noon to 2 pm" }
         ],
         applicationProcess: [
-            { step: "Visit Application Portal", description: "Go to iemjee.iem.edu.in." },
-            { step: "Register", description: "Fill the simple registration form with basic details." },
-            { step: "Take Exam", description: "In many cases, you can take the exam immediately or book a near slot." },
-            { step: "Result", description: "Instant or near-instant result generation." }
+            { step: "Choose the exam", description: "Select IEMJEE at exam.iem.edu.in." },
+            { step: "Check your application", description: "Review your course, mode and appointment before submitting." },
+            { step: "Save your confirmation", description: "Keep the application number and download your hall ticket when available." }
         ],
         documents: [
             "Standard academic documents (10th/12th Marksheets).",
@@ -1374,14 +1372,14 @@ export const exams: Exam[] = [
         ],
         examPattern: {
             mode: "Online and offline",
-            duration: "2 hours online, 3 hours offline",
+            duration: "Noon to 2 pm for the published IEMJEE slot",
             totalMarks: "90 PCM questions on the JEE Main pattern",
             markingScheme: "Negative marking applies. The notice does not publish the fraction.",
             subjects: ["Physics", "Chemistry", "Mathematics"]
         },
         counselling: "Immediate provisional admission offers are often made based on scores. Students have to pay a registration fee to book their seat.",
         faqs: [
-            { question: "Is there an exam fee?", answer: "The 2026 notice did not list an IEMJEE exam fee. Confirm on the official exam portal, and do not pay an exam fee to a third party." },
+            { question: "Is there an exam fee?", answer: "IEM lists no IEMJEE examination fee for 2027. Confirm on the official exam portal, and do not pay an exam fee to a third party." },
             { question: "Can I get admission in IEM Kolkata through IEMJEE?", answer: "IEMJEE is the B.Tech exam for IEM Salt Lake, IEM New Town, and IEM Jaipur. WBJEEB counselling can still allot MAKAUT seats. Keep both routes until the 2027 brochure says otherwise." }, { question: "Does the college provide internship support?", answer: "Yes, the college has a dedicated placement cell that assists students in securing summer internships and industrial training." }, { question: "Is there a dedicated placement cell?", answer: "Yes, the Training and Placement Cell works year-round to bring top companies for recruitment and trains students in soft skills." }, { question: "Are there hostel facilities available?", answer: "Yes, separate hostel facilities are available for boys and girls with all necessary amenities and security." }, { question: "How can Akash Talks help in counseling?", answer: "We provide personalized rank analysis and college preference lists to help you get the best seat." }, { question: "Is the application process online?", answer: "Yes, the entire application process is conducted online through the official portal." }, { question: "What documents are needed for counseling?", answer: "Standard documents include Admit Card, Rank Card, 10th/12th Marksheets, and Domicile Certificate." }
         ]
     }

@@ -38,6 +38,17 @@ const legacyIemHubHeadings = [
 
 export function articleForDisplay<T extends Article>(item: T): T {
     const title = articleDisplayTitle(item.path, item.title);
+    if (item.path === "/guides/iemjee-2027-form-complete-application-guide-and-exam-process") {
+        // Preserve CMS edits. Replace only the superseded schedule in the December form walkthrough.
+        const correct = (text: string) => text
+            .replace("3 April 2027 from 11 am to 2 pm", "3 April 2027 from noon to 2 pm")
+            .replace("the published online date range is internally inconsistent", "the online window runs from 8 December 2026 to 30 May 2027")
+            .replace("Because of these variations, applicants must not rely on unverified online application or examination deadlines found on third-party websites.", "Check the booking portal separately for the application deadline.");
+        return { ...item, title, summary: correct(item.summary),
+            sections: item.sections.map(section => ({ ...section, paragraphs: section.paragraphs.map(correct) })),
+            faqs: item.faqs.map(faq => ({ ...faq, answer: correct(faq.answer) })),
+        };
+    }
     if (item.path !== "/iem") return { ...item, title };
     const isKnownLegacyHub = legacyIemHubTitles.has(item.title.trim().replace(/\s*\|\s*Akash Talks\s*$/i, "").toLowerCase())
         && item.sections.length === legacyIemHubHeadings.length

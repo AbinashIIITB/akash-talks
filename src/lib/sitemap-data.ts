@@ -7,7 +7,13 @@ import { examListingPath } from "@/content/cms/exams-index.defaults";
 
 export type SitemapEntry = { url: string; lastModified: string };
 export const SITEMAP_CHUNK_SIZE = 2000;
-const entry = (path: string, date = SEO_UPDATED): SitemapEntry => ({ url: `${SITE_URL}${path === "/" ? "" : path}`, lastModified: date });
+// Significant changes to rendered pages outside the CMS record itself.
+const pageUpdates: Record<string, string> = {
+ "/": "2026-12-22",
+ "/colleges/institute-of-engineering-management-kolkata": "2026-12-25",
+ "/guides/iemjee-2027-form-complete-application-guide-and-exam-process": "2026-12-25",
+};
+const entry = (path: string, date = SEO_UPDATED): SitemapEntry => ({ url: `${SITE_URL}${path === "/" ? "" : path}`, lastModified: pageUpdates[path] > date ? pageUpdates[path] : date });
 /** What the sitemap is built from. The default is the bundled data; src/lib/cms/site-data.ts feeds merged (edited / added / hidden) records. */
 export type SitemapInput = {
  articles: { path: string; category: string; updated: string }[];

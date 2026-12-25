@@ -206,6 +206,8 @@ export default async function CollegeDetailPage(props: PageProps) {
                                 <p className="mt-2 text-muted-foreground">IEM lists IEMJEE counselling for B.Tech. Check your branch requirements, teaching campus and written fees before accepting a seat.</p>
                                 <p lang="bn-IN" className="mt-2 text-muted-foreground">দ্বাদশ শ্রেণিতে পড়ছেন বা ড্রপার? বি.টেকের জন্য IEMJEE-এর নিয়ম, শাখার যোগ্যতা ও সল্টলেকের ফি দেখে নিন। আবেদন করুন IEM-এর অফিসিয়াল পোর্টালে।</p>
                                 <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold underline underline-offset-4">
+                                    <li><Link href="/iem">IEM admission 2027 by course</Link></li>
+                                    <li><Link href="/guides/iem-exam-dates">IEMJEE exam dates and slots</Link></li>
                                     <li><a href="https://exam.iem.edu.in/">Official IEMJEE application</a></li>
                                     <li><Link href="/iem/exams/iemjee/eligibility">Class 12 and dropper eligibility</Link></li>
                                     <li><Link href="/iem/salt-lake/fees">Salt Lake fees and charges</Link></li>
