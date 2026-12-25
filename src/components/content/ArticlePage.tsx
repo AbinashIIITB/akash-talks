@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpen, Sparkles, GraduationCap } from "lucide-react";
@@ -128,7 +129,6 @@ export function ArticlePage({
                         heading={programme === "Admission" ? "Ask about IEM admission" : `Ask about IEM ${programme}`} />}
                     {isHub && !showForm && <Image src={L.hubImage} width={760} height={500} alt={L.hubImageAlt} className="reading-campus-image" sizes="(max-width: 767px) 100vw, 45vw" priority />}
                 </header>
-                {item.path === "/iem" && <IemAdmissionTopics />}
                 <div className="reading-layout">
                     <aside className="reading-toc">
                         <nav aria-label={L.tocTitle}>
@@ -149,13 +149,6 @@ export function ArticlePage({
                         )}
                     </aside>
                     <article className="reading-article">
-                        {item.path === "/iem" && (
-                            <section id="iem-kolkata-ranking">
-                                <h2>IEM Kolkata ranking in NIRF Engineering</h2>
-                                <p>The Ministry of Education lists the Institute of Engineering &amp; Management, Kolkata in the <strong>151–200 band</strong> for NIRF Engineering 2025. The institutions in this band are listed alphabetically. <a href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking200.html">See the official 2025 rank band</a>.</p>
-                                <p>Use this institution-level ranking alongside the branch, campus and costs in your offer. Review <Link href="/iem/salt-lake/placements">IEM Salt Lake placement data</Link> and the <Link href="/iem/salt-lake/fees">published B.Tech fees</Link> before deciding.</p>
-                            </section>
-                        )}
                         {!showForm && !isHub && ctx.relevant && (
                             <div className="mb-8 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/80 via-white to-blue-50/40 p-5 shadow-xs">
                                 <div className="flex items-center gap-2 font-semibold text-adm-navy text-sm">
@@ -181,12 +174,26 @@ export function ArticlePage({
                                 </ul>
                             </nav>
                         )}
-                        {item.sections.map((block) => <section id={sectionId(block.heading)} key={block.heading}>
+                        {item.sections.map((block, index) => <Fragment key={block.heading}><section id={sectionId(block.heading)}>
                             <h2>{block.heading}</h2>
                             {block.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                             {"bullets" in block && block.bullets && <ul>{block.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
                             {"table" in block && block.table && <div className="reading-table-wrap" role="region" aria-label={block.heading} tabIndex={0}><table><caption>{fill(L.tableCaption, { heading: block.heading })}</caption><thead><tr>{block.table.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead><tbody>{block.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th scope="row" key={index}>{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>}
-                        </section>)}
+                        </section>
+                        {item.path === "/iem" && index === 0 && (
+                            <>
+                                <p>For B.Tech, check the <Link href="/guides/iem-exam-dates">IEMJEE 2027 exam dates</Link> and <Link href="/guides/iem-exam-apply">registration steps</Link>. MBA applicants can check the <a href="https://mba.iem.edu.in/apply/">official MBA application</a>.</p>
+                                <IemAdmissionTopics />
+                            </>
+                        )}
+                        </Fragment>)}
+                        {item.path === "/iem" && (
+                            <section id="iem-kolkata-ranking">
+                                <h2>IEM Kolkata ranking in NIRF Engineering</h2>
+                                <p>The Ministry of Education lists the Institute of Engineering &amp; Management, Kolkata in the <strong>151–200 band</strong> for NIRF Engineering 2025. The institutions in this band are listed alphabetically. <a href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking200.html">See the official 2025 rank band</a>.</p>
+                                <p>Use this institution-level ranking alongside the branch, campus and costs in your offer. Review <Link href="/iem/salt-lake/placements">IEM Salt Lake placement data</Link> and the <Link href="/iem/salt-lake/fees">published B.Tech fees</Link> before deciding.</p>
+                            </section>
+                        )}
                         {(item.path === "/iem/salt-lake/fees" || item.path === "/uem/kolkata/fees" || item.path === "/iem/compare/salt-lake-vs-new-town") && (
                             <section>
                                 <h2>Estimate your full B.Tech cost</h2>

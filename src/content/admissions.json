@@ -173,14 +173,14 @@
       "description": "Compare IEM Kolkata admission routes for B.Tech, BBA, BCA and MBA. Check eligibility, Salt Lake and New Town campuses, entrance exams and fees.",
       "category": "Campuses",
       "published": "2026-10-26",
-      "updated": "2026-12-12",
+      "updated": "2026-12-25",
       "author": "Akash Talks Editorial Team",
       "summary": "Applying to the Institute of Engineering and Management in Kolkata? Check the 2027 admission route for your course, then confirm the campus, eligibility and fees.",
       "sections": [
         {
           "heading": "IEM Kolkata admission by course",
           "paragraphs": [
-            "Start with the exact programme and teaching campus. Ask IEM which current requirements apply to your programme before paying a booking fee."
+            "Start with your course. Check the entrance test and academic requirements, then confirm the teaching campus and total fees on your written offer."
           ],
           "table": {
             "columns": [
@@ -192,22 +192,27 @@
               [
                 "B.Tech",
                 "IEMJEE and counselling",
-                "Branch-specific marks and the teaching campus."
+                "Check the Class 12 marks required for your branch and the campus offering it."
               ],
               [
                 "BBA",
                 "IEMCET and counselling",
-                "Class 12 requirements and the exact programme."
+                "Check the Class 12 marks and the specialisation offered at your campus."
               ],
               [
                 "BCA",
                 "IEMCET and counselling",
-                "Which Class 12 subjects count for eligibility."
+                "Check your Class 12 subjects against the maths and computing options listed by IEM."
               ],
               [
                 "MBA",
-                "IEM MBA application and selection",
-                "Accepted entrance scores and academic thresholds for 2027–29."
+                "Separate MBA application for 2027–29",
+                "IEM lists at least 55% in your bachelor’s degree and a valid CAT, MAT or XAT score."
+              ],
+              [
+                "MCA",
+                "IEMCET",
+                "Confirm the qualifying degree and mathematics requirements with the admissions office."
               ]
             ]
           }
